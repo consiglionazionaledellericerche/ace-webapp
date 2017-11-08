@@ -1,0 +1,26 @@
+<div class="input-group mb-3" [formGroup]="parent">
+
+    <div class="input-group-addon"><i class="fa fa-university" aria-hidden="true"></i></div>
+
+    <input #realInput
+           type="text"
+           class="form-control" [ngClass]="{'d-none': typing}"
+           placeholder="{{ placeholder }}"
+           formControlName="{{ name }}"
+           (focus)="switchToTyping()"
+    >
+
+    <input #typeInput
+           id="typeahead-basic"
+           type="text"
+           class="form-control" [ngClass]="{'d-none': !typing}"
+           placeholder="{{ typingPlaceholder }}"
+
+           [ngbTypeahead]="search"
+           [inputFormatter]="valueFormatter"
+           [resultFormatter]="valueFormatter"
+           (selectItem)="itemSelected($event)"
+           (click)="switchToReal()"
+    >
+
+</div>

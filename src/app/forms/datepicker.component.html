@@ -1,0 +1,15 @@
+<div class="input-group mb-3" [formGroup]="parent">
+
+    <div class="input-group-addon cursor-pointer" (click)="dp.toggle()">
+        <i class="fa fa-calendar" aria-hidden="true"></i>
+    </div>
+    <input type="text"
+           class="form-control"
+           placeholder="{{ placeholder }}"
+           formControlName="{{ name }}"
+           ngbDatepicker
+           #dp="ngbDatepicker"
+           (click)="dp.toggle(); openDatepicker(dp)"
+           [(ngModel)]="ngbDate"
+           (ngModelChange)="itemSelected($event)">
+</div>
