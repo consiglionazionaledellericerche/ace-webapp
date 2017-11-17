@@ -2,8 +2,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
 import { User } from '../../shared/user.model';
 import { Subscription } from 'rxjs/Subscription';
-import { NotificationsService } from 'angular2-notifications/dist';
 import {ApiMessage, ApiMessageService, MessageType} from '../../services/message.service';
+import {NotificationsService} from 'angular2-notifications';
 
 @Component({
     selector: 'app-header1',

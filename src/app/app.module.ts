@@ -17,7 +17,7 @@ import {
     NgbDropdownModule, NgbTypeaheadModule
 } from '@ng-bootstrap/ng-bootstrap';
 
-import { SimpleNotificationsModule } from 'angular2-notifications';
+import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AceService } from './services/ace.service';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
@@ -31,78 +31,77 @@ import { TypeaheadComponent } from './forms/typeahead.component';
 import { EntitaOrganizzativeShowComponent } from './admin/entita-organizzative/show/entita-organizzative-show.component';
 import { EntitaOrganizzativeListComponent } from './admin/entita-organizzative/list/entita-organizzative-list.component';
 import { ShowTextComponent } from './layout/tags/show-text.component';
-import { NotificationsService } from 'angular2-notifications/dist';
-import {TreeViewConfig, TreeViewModule} from 'ng-treeview';
+import {NgTreeViewModule, TreeViewConfig} from 'ng-treeview';
 
 export class TreeViewConfigAce extends TreeViewConfig {
 
-    // icons
-    expandFaIcon = 'plus';
-    reduceFaIcon = 'minus';
-    leafFaIcon = 'circle-thin';
+  // icons
+  expandFaIcon = 'plus';
+  reduceFaIcon = 'minus';
+  leafFaIcon = 'circle-thin';
 
-    // buttons
-    expandBootstrapColor = 'primary';
-    expandBootstrapText = 'light';
+  // buttons
+  expandBootstrapColor = 'primary';
+  expandBootstrapText = 'light';
 
-    reduceBootstrapColor = 'primary';
-    reduceBootstrapText = 'light';
+  reduceBootstrapColor = 'primary';
+  reduceBootstrapText = 'light';
 
-    // filter
-    filterPlaceholder = 'Search';
+  // filter
+  filterPlaceholder = 'Search';
 
-    // tree
-    iconBootstrapColor = 'primary';
+  // tree
+  iconBootstrapColor = 'primary';
 
-    itemViewColor = 'secondary';
-    itemEditColor = 'secondary';
+  itemViewColor = 'secondary';
+  itemEditColor = 'secondary';
 }
 
 @NgModule({
-    declarations: [
-        AppComponent,
-        HeaderComponent,
-        HomeComponent,
-        SigninComponent,
+  declarations: [
+    AppComponent,
+    HeaderComponent,
+    HomeComponent,
+    SigninComponent,
 
-        LayoutTitleComponent,
-        ShowTextComponent,
+    LayoutTitleComponent,
+    ShowTextComponent,
 
-        EntitaOrganizzativeShowComponent,
-        EntitaOrganizzativeListComponent,
-        GerarchiaComponent,
+    EntitaOrganizzativeShowComponent,
+    EntitaOrganizzativeListComponent,
+    GerarchiaComponent,
 
-        DatepickerComponent,
-        TypeaheadComponent
-    ],
-    imports: [
-        BrowserModule,
-        AppRoutingModule,
-        HttpClientModule,
-        FormsModule,
-        ReactiveFormsModule,
-        NgbDropdownModule.forRoot(),
-        NgbAlertModule.forRoot(),
-        NgbCollapseModule.forRoot(),
-        NgbDatepickerModule.forRoot(),
-        NgbTypeaheadModule.forRoot(),
-        BrowserAnimationsModule,
-        SimpleNotificationsModule.forRoot(),
+    DatepickerComponent,
+    TypeaheadComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule,
+    FormsModule,
+    ReactiveFormsModule,
+    NgbDropdownModule.forRoot(),
+    NgbAlertModule.forRoot(),
+    NgbCollapseModule.forRoot(),
+    NgbDatepickerModule.forRoot(),
+    NgbTypeaheadModule.forRoot(),
+    BrowserAnimationsModule,
+    SimpleNotificationsModule.forRoot(),
 
-        TreeViewModule.forRoot()
-    ],
-    providers: [
-        AuthService,
-        AuthGuard,
-        AceService,
-        ApiMessageService,
-        NotificationsService,
-        {provide: TreeViewConfig, useClass: TreeViewConfigAce},
-        {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
-        I18n,
-        {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
-        {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter},
-        ],
-    bootstrap: [AppComponent]
+    NgTreeViewModule.forRoot()
+  ],
+  providers: [
+    AuthService,
+    AuthGuard,
+    AceService,
+    ApiMessageService,
+    NotificationsService,
+    {provide: TreeViewConfig, useClass: TreeViewConfigAce},
+    {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
+    I18n,
+    {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
+    {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter},
+  ],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -14,6 +14,8 @@ import {ApiMessageService, MessageType} from '../services/message.service';
 @Injectable()
 export class AuthService {
 
+    static URL_OAUTH = 'http://localhost:5555/api/authentication/auth/oauth/token';
+
     static tokenHeaders = new HttpHeaders()
         .set('Content-Type', 'application/x-www-form-urlencoded')
         .set('Authorization', 'Basic YWNlOnRoaXNpc3NlY3JldA==');
@@ -69,7 +71,7 @@ export class AuthService {
     public signinUser(username: string, password: string): Observable<any> {
         const post = 'grant_type=password&scope=webclient&username=' + username + '&password=' + password;
 
-        return this.httpClient.post<Token>('/auth/oauth/token', post, {headers: AuthService.tokenHeaders})
+        return this.httpClient.post<Token>(AuthService.URL_OAUTH, post, {headers: AuthService.tokenHeaders})
             .map(
                 (token) => {
                     token.valid_until = new Date().getTime() + (token.expires_in * 1000);
@@ -91,7 +93,7 @@ export class AuthService {
 
         const post = 'grant_type=refresh_token&scope=webclient&refresh_token=' + this.getToken().refresh_token;
 
-        return this.httpClient.post<Token>('/auth/oauth/token', post, {headers: AuthService.tokenHeaders})
+        return this.httpClient.post<Token>(AuthService.URL_OAUTH, post, {headers: AuthService.tokenHeaders})
             .map(
                 (token) => {
                     this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');

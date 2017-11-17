@@ -1,6 +1,6 @@
 {
   "/": {
-    "target": "http://localhost:8901",
+    "target": "http://localhost:5555",
     "secure": false
   }
 }
