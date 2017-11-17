@@ -6,6 +6,6 @@ export class AppPage {
   }
 
   getParagraphText() {
-    return element(by.css('#welcome')).getText();
+    return element(by.css('app-home p')).getText();
   }
 }

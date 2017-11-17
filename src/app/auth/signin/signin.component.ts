@@ -3,8 +3,8 @@ import { NgForm } from '@angular/forms';
 
 import { AuthService } from '../auth.service';
 import { Error } from '../../shared/error.model';
-import { NotificationsService } from 'angular2-notifications/dist';
 import { Router } from '@angular/router';
+import {NotificationsService} from 'angular2-notifications';
 
 @Component({
     selector: 'app-signin',

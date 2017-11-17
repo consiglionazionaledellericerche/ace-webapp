@@ -17,7 +17,7 @@
 
 </form>
 
-<app-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></app-tree-view>
+<ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
 
 <!-- Custom Template Definition-->
 <ng-template #customTemplate
@@ -71,11 +71,11 @@
     </div>
     <div  *ngIf="node.isExpanded()" >
         <div *ngFor="let child of node.getChildren()">
-            <app-tree-view-node
+            <ng-tree-view-node
                     [treeViewNodeTemplate]="customTemplate"
                     [node]="child"
                     [focusId]="focusId"
-            ></app-tree-view-node>
+            ></ng-tree-view-node>
         </div>
     </div>
 

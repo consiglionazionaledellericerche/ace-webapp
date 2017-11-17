@@ -15,9 +15,9 @@ import {TreeView} from 'ng-treeview';
 export class AceService {
 
     // Urls
-    static URL_ENTITA_ORGANIZZATIVE = 'http://localhost:8080/v1/entitaorganizzativa';
-    static URL_GERARCHIA = 'http://localhost:8080/v1/entitaorganizzativa/tree';
-    static URL_TIPI_GERARCHIE = 'http://localhost:8080/v1/tipogerarchia/list';
+    static URL_ENTITA_ORGANIZZATIVE = 'http://localhost:5555/api/ace/v1/entitaorganizzativa';
+    static URL_GERARCHIA = 'http://localhost:5555/api/ace/v1/entitaorganizzativa/tree';
+    static URL_TIPI_GERARCHIE = 'http://localhost:5555/api/ace/v1/tipogerarchia/list';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
@@ -117,11 +117,11 @@ export class AceService {
                 this.apiMessageService.onLoad.next(false);
                 return entitaorganizzativa;
             }
-        ).catch( (error: HttpErrorResponse) => {
-            this.apiMessageService.onLoad.next(false);
-            // se decido di cachare posso restituire la copia cachata
-            return null;
-        });
+        );
+        //   .catch( (error: HttpErrorResponse) => {
+        //     this.apiMessageService.onLoad.next(false);
+        //     // se decido di cachare posso restituire la copia cachata
+        // });
 
     }
 
@@ -133,7 +133,6 @@ export class AceService {
      * @returns {Observable<R|T>}
      */
     public getTree(tipoGerarchiaId: number, dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
-
         let params = new HttpParams();
         if (tipoGerarchiaId) {
             params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', AceService.formatDate(dataRif));
@@ -150,11 +149,11 @@ export class AceService {
                 const tree = new TreeView();
                 tree.withNodes(rootsDto.map(root => AceService.buildForEntitaorganizzativa(root, 0, selectedId)));
                 return tree;
-            })
-            .catch( (error: HttpErrorResponse) => {
-            this.apiMessageService.onLoad.next(false);
-            return Observable.of([]);
-        });
+            });
+            // .catch( (error: HttpErrorResponse) => {
+            // this.apiMessageService.onLoad.next(false);
+            // // return Observable.of([]);
+            // });
 
     }
 
