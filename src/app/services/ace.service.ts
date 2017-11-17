@@ -8,7 +8,7 @@ import 'rxjs/add/operator/catch';
 import { EntitaOrganizzativa } from '../admin/entita-organizzative/entitaorganizzative.model';
 import { ApiMessageService, MessageType } from './message.service';
 import { TipoGerarchia } from '../admin/entita-organizzative/gerarchia/tipogerarchia.model';
-import {TreeViewNodeAce} from './tree-view-node-ace.model';
+import {TreeViewNodeAce} from '../modules/ng-treeview/tree-view-node-ace.model';
 import {TreeView} from 'ng-treeview';
 
 @Injectable()
