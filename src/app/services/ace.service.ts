@@ -39,27 +39,27 @@ export class AceService {
 
         const node = new TreeViewNodeAce();
 
-        node.setId(item.entitaorganizzativa.id);
+        node.setId(item.entitaOrganizzativa.id);
 
-        node.code1 = item.entitaorganizzativa.cdsuo;
+        node.code1 = item.entitaOrganizzativa.cdsuo;
 
         // la descripion dipende da che livello sono
         if (level === 0 || level === 1) {
-            node.title = item.entitaorganizzativa.sigla;
-            node.description = item.entitaorganizzativa.denominazione;
+            node.title = item.entitaOrganizzativa.sigla;
+            node.description = item.entitaOrganizzativa.denominazione;
         } else {
-            node.description = item.entitaorganizzativa.denominazionebreve;
-            node.code2 = item.entitaorganizzativa.idnsip;
+            node.description = item.entitaOrganizzativa.denominazionebreve;
+            node.code2 = item.entitaOrganizzativa.idnsip;
         }
 
-        node.date1 = item.entitaorganizzativa.iniziovalidita;
-        node.date2 = item.entitaorganizzativa.finevalidita;
+        node.date1 = item.entitaOrganizzativa.iniziovalidita;
+        node.date2 = item.entitaOrganizzativa.finevalidita;
 
         node.setChildren(item.children.map( child =>
             AceService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
 
-        node.setShowRoute('/admin/entitaorganizzative/show/' + item.entitaorganizzativa.id);
-        node.setEditRoute('/admin/entitaorganizzative/edit/' + item.entitaorganizzativa.id);
+        node.setShowRoute('/admin/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
+        node.setEditRoute('/admin/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
 
         node.setFiltered(true);
 
