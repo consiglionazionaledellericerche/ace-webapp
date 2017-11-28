@@ -10,14 +10,15 @@ import { ApiMessageService, MessageType } from './message.service';
 import { TipoGerarchia } from '../admin/entita-organizzative/gerarchia/tipogerarchia.model';
 import {TreeViewNodeAce} from '../modules/ng-treeview/tree-view-node-ace.model';
 import {TreeView} from 'ng-treeview';
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class AceService {
 
     // Urls
-    static URL_ENTITA_ORGANIZZATIVE = 'http://localhost:5555/api/ace/v1/entitaorganizzativa';
-    static URL_GERARCHIA = 'http://localhost:5555/api/ace/v1/entitaorganizzativa/tree';
-    static URL_TIPI_GERARCHIE = 'http://localhost:5555/api/ace/v1/tipogerarchia/list';
+    static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzativa';
+    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/entitaorganizzativa/tree';
+    static URL_TIPI_GERARCHIE = environment.zuul_uri + '/api/ace/v1/tipogerarchia/list';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;

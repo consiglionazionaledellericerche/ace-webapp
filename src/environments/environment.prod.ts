@@ -1,3 +1,4 @@
 export const environment = {
-  production: true
+  production: true,
+  zuul_uri: 'http://zuulserver:5555'
 };

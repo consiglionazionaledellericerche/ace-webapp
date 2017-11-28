@@ -9,12 +9,13 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../services/message.service';
+import { environment } from '../../environments/environment';
 
 
 @Injectable()
 export class AuthService {
 
-    static URL_OAUTH = 'http://localhost:5555/api/authentication/auth/oauth/token';
+    static URL_OAUTH = environment.zuul_uri + '/api/authentication/auth/oauth/token';
 
     static tokenHeaders = new HttpHeaders()
         .set('Content-Type', 'application/x-www-form-urlencoded')
