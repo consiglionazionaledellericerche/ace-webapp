@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  zuul_uri: 'http://zuulserver:5555'
+  zuul_uri: 'http://cloud-services.devel.iit.cnr.it:5555'
 };
