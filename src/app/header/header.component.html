@@ -43,7 +43,8 @@
                     [routerLinkActiveOptions]="{exact: true}">
                  <a class="nav-link" ngbDropdownToggle id="dropDownMenu">Amministrazione</a>
                     <div ngbDropdownMenu aria-labelledby="dropDownMenu">
-                        <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative']" (click)="collapseNavbar()" >Entità Organizzative</a>
+                        <!--<a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative']" (click)="collapseNavbar()" >Entità Organizzative</a>-->
+                        <a class="dropdown-item" [routerLink]="['/admin/ruoli']" (click)="collapseNavbar()">Ruoli</a>
                         <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" (click)="collapseNavbar()" >Gerarchia</a>
                     </div>
                 </li>
