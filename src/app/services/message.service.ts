@@ -11,7 +11,7 @@ export class ApiMessageService {
     public onLoad = new Subject<boolean>();
 
     public sendMessage(type: MessageType, message: string) {
-        // this.onApiMessage.next(new ApiMessage(type, message));
+        this.onApiMessage.next(new ApiMessage(type, message));
     }
 }
 

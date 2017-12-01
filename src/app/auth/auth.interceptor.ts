@@ -32,8 +32,7 @@ export class AuthInterceptor implements HttpInterceptor {
         if (!authService.isAuthenticated()) {
             return next.handle(req)
                 .catch( (error: HttpErrorResponse) => {
-                    console.log('qui1');
-                    this.apiMessageService.sendMessage(MessageType.ERROR, error.message);
+                    // this.apiMessageService.sendMessage(MessageType.ERROR, error.message);
                     return Observable.throw(error);
                 });
         }
@@ -48,7 +47,7 @@ export class AuthInterceptor implements HttpInterceptor {
                 return next.handle(copiedReq);
             })
             .catch( (error: HttpErrorResponse) => {
-                this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
+                // this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
                 return Observable.throw(error);
             });
 
