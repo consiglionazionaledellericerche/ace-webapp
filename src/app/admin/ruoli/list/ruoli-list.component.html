@@ -9,7 +9,10 @@
     <div *ngIf="ruoli.length > 0; else nessun_ruolo" >
       <ul class="list-group">
           <li *ngFor="let ruolo of ruoli" class="list-group-item">
+            <div>
               {{ ruolo.descr }}
+              <button class="btn btn-secondary btn-sm float-right" [routerLink]="['show/' + ruolo.id]"><i class="fa fa-eye"></i></button>
+            </div>
           </li>
       </ul>
     </div>

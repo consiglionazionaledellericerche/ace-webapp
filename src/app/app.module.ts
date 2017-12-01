@@ -25,6 +25,7 @@ import {TreeViewConfigAce} from './modules/ng-treeview/TreeViewConfigAce';
 import {AceTagsModule} from './modules/tags/tags.module';
 import {RuoliListComponent} from './admin/ruoli/list/ruoli-list.component';
 import {RuoliCreateComponent} from './admin/ruoli/create/ruoli-create.component';
+import {RuoliShowComponent} from './admin/ruoli/show/ruoli-show.component';
 
 @NgModule({
   declarations: [
@@ -35,6 +36,7 @@ import {RuoliCreateComponent} from './admin/ruoli/create/ruoli-create.component'
 
     RuoliListComponent,
     RuoliCreateComponent,
+    RuoliShowComponent,
 
     EntitaOrganizzativeShowComponent,
     EntitaOrganizzativeListComponent,

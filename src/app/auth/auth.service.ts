@@ -83,6 +83,7 @@ export class AuthService {
             )
             .catch(
                 (error: HttpErrorResponse) => {
+                  this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
                     return Observable.throw(error);
                 }
             );
@@ -97,7 +98,7 @@ export class AuthService {
         return this.httpClient.post<Token>(AuthService.URL_OAUTH, post, {headers: AuthService.tokenHeaders})
             .map(
                 (token) => {
-                    this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');
+                    // this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');
                     token.valid_until = new Date().getTime() + (token.expires_in * 1000);
                     this.setToken(token);
                     return this.getToken();

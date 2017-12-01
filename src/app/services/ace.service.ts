@@ -12,6 +12,7 @@ import {TreeViewNodeAce} from '../modules/ng-treeview/tree-view-node-ace.model';
 import {TreeView} from 'ng-treeview';
 import { environment } from '../../environments/environment';
 import {Ruolo} from '../admin/ruoli/ruolo.model';
+import {ResponseError} from '../shared/rest-error.model';
 
 @Injectable()
 export class AceService {
@@ -189,12 +190,56 @@ export class AceService {
     );
   }
 
-  public createRole(descrizione: string): Observable<Ruolo> {
+  public createRole(descrizione: string): any {
 
     return this.httpClient.post<Ruolo>(AceService.URL_RUOLI, {'descr': descrizione}).map((ruolo) => {
       this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo ' + descrizione + ' creato correttamente.');
       return ruolo;
+    }).catch((responseError: HttpErrorResponse) => {
+      const restError = ResponseError.build(responseError).getRestError();
+      this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
+      console.log(restError.errors);
+      return Observable.throw(restError.errors);
     });
+  }
+
+  /***
+   *
+   * @param {number} id
+   * @returns {Observable<Ruolo>}
+   */
+  public getRuolo(id: number): Observable<Ruolo> {
+
+    this.apiMessageService.onLoad.next(true);
+    return this.httpClient.get<Ruolo>(AceService.URL_RUOLI + '/' + id).map(
+      (ruolo) => {
+        // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
+        this.apiMessageService.onLoad.next(false);
+        return ruolo;
+      }
+    );
+    //   .catch( (error: HttpErrorResponse) => {
+    //     this.apiMessageService.onLoad.next(false);
+    //     // se decido di cachare posso restituire la copia cachata
+    // });
+
+  }
+
+  /***
+   *
+   * @param {number} id
+   * @returns {Observable<Ruolo>}
+   */
+  public deleteRuolo(id: number): any {
+
+    this.apiMessageService.onLoad.next(true);
+    return this.httpClient.delete<any>(AceService.URL_RUOLI + '/delete/' + id).map(
+      (ruolo) => {
+        this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo eliminato correttamente');
+        this.apiMessageService.onLoad.next(false);
+        return;
+      }
+    );
   }
 
 }

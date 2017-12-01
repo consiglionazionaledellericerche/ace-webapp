@@ -7,6 +7,7 @@ import { EntitaOrganizzativeShowComponent } from './admin/entita-organizzative/s
 import { GerarchiaComponent } from './admin/entita-organizzative/gerarchia/gerarchia.component';
 import {RuoliListComponent} from './admin/ruoli/list/ruoli-list.component';
 import {RuoliCreateComponent} from './admin/ruoli/create/ruoli-create.component';
+import {RuoliShowComponent} from './admin/ruoli/show/ruoli-show.component';
 
 
 const appRoutes: Routes = [
@@ -18,6 +19,7 @@ const appRoutes: Routes = [
 
   { path: 'admin/ruoli', component: RuoliListComponent },
   { path: 'admin/ruoli/create', component: RuoliCreateComponent },
+  { path: 'admin/ruoli/show/:id', component: RuoliShowComponent },
 
   { path: '', component: HomeComponent }
 

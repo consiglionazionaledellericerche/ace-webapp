@@ -18,8 +18,10 @@ export class RuoliCreateComponent {
         this.aceService.createRole(form.value.descrizione).subscribe(
           (ruolo) => {
             this.router.navigate(['../'], {relativeTo: this.route});
-          }
-        );
+          },
+          (error) =>  {
+            // console.log(error);
+          });
       }
       console.log(form.value);
     }

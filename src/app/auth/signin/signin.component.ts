@@ -2,9 +2,7 @@ import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
 
 import { AuthService } from '../auth.service';
-import { Error } from '../../shared/error.model';
 import { Router } from '@angular/router';
-import {NotificationsService} from 'angular2-notifications';
 
 @Component({
     selector: 'app-signin',
@@ -13,8 +11,7 @@ import {NotificationsService} from 'angular2-notifications';
 export class SigninComponent {
 
     constructor(private authService: AuthService,
-                private router: Router,
-                private notificationService: NotificationsService) { }
+                private router: Router) { }
 
     onSignin(form: NgForm) {
         const username = form.value.username;
@@ -26,9 +23,6 @@ export class SigninComponent {
                 // Su jhipster la navigazione avviene nel servizio di autenticazione, ma credo sia
                 // una scelta non ottimale.
                 this.router.navigate(['/']);
-            },
-            (error: Error) => {
-                this.notificationService.error('Error', error.error_description);
             }
         );
 
