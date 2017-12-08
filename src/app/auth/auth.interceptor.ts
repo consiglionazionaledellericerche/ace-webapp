@@ -10,7 +10,7 @@ import 'rxjs/add/operator/take';
 import 'rxjs/add/operator/catch';
 import 'rxjs/add/observable/throw';
 
-import {ApiMessageService, MessageType} from '../services/message.service';
+import {ApiMessageService, MessageType} from '../core/api-message.service';
 
 
 

@@ -1,34 +1,26 @@
 import {TestBed, async} from '@angular/core/testing';
 import {AppComponent} from './app.component';
-import {HomeComponent} from './home/home.component';
-import {HeaderComponent} from './header/header.component';
 import {AuthService} from './auth/auth.service';
 import {AppRoutingModule} from './app-routing.module';
-import {SigninComponent} from './auth/signin/signin.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {GerarchiaComponent} from './admin/entita-organizzative/gerarchia/gerarchia.component';
 import {HttpClientModule} from '@angular/common/http';
-import {ApiMessageService} from './services/message.service';
-import {AceService} from './services/ace.service';
-import {EntitaOrganizzativeListComponent} from './admin/entita-organizzative/list/entita-organizzative-list.component';
-import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
-import {EntitaOrganizzativeShowComponent} from './admin/entita-organizzative/show/entita-organizzative-show.component';
-import {NgTreeViewModule} from 'ng-treeview';
-import {AceFormsModule} from './modules/forms/forms.module';
-import {AceTagsModule} from './modules/tags/tags.module';
+import {ApiMessageService} from './core/api-message.service';
+import {AdminService} from './admin/admin.service';
+import {NotificationsService} from 'angular2-notifications';
+import {RouterTestingModule} from '@angular/router/testing';
+import {SharedModule} from './shared/shared.module';
+import {CoreModule} from './core/core.module';
 
 describe('AppComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       imports: [
-        AppRoutingModule, FormsModule, ReactiveFormsModule, HttpClientModule,
-        SimpleNotificationsModule, NgTreeViewModule,
-        AceFormsModule, AceTagsModule ],
-      providers: [AuthService, ApiMessageService, AceService, NotificationsService],
+        AppRoutingModule, FormsModule, ReactiveFormsModule, HttpClientModule, RouterTestingModule,
+        CoreModule, SharedModule ],
+      providers: [AuthService, ApiMessageService, AdminService, NotificationsService,
+      ],
       declarations: [
-        AppComponent, HomeComponent, HeaderComponent, SigninComponent,
-        EntitaOrganizzativeListComponent, EntitaOrganizzativeShowComponent,
-        GerarchiaComponent,
+        AppComponent
       ],
     }).compileComponents();
   }));

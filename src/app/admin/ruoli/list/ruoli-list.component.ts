@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {AceService} from '../../../services/ace.service';
+import {AdminService} from '../../admin.service';
 import {Ruolo} from '../ruolo.model';
 
 @Component({
@@ -10,11 +10,11 @@ export class RuoliListComponent implements OnInit {
 
     public ruoli: Ruolo[] = [];
 
-    public constructor(private aceService: AceService) {}
+    public constructor(private adminService: AdminService) {}
 
     public ngOnInit() {
 
-       this.aceService.getRuoli().subscribe(
+       this.adminService.getRuoli().subscribe(
             (ruoli) => {
                 this.ruoli = ruoli;
             }

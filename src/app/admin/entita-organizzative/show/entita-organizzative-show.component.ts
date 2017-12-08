@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {AceService} from '../../../services/ace.service';
+import {AdminService} from '../../admin.service';
 import {ActivatedRoute} from '@angular/router';
 import {EntitaOrganizzativa} from '../entitaorganizzative.model';
 
@@ -12,7 +12,7 @@ export class EntitaOrganizzativeShowComponent implements OnInit {
     id: number;
     entitaOrganizzativa: EntitaOrganizzativa;
 
-    public constructor(private aceService: AceService, private route: ActivatedRoute) {}
+    public constructor(private aceService: AdminService, private route: ActivatedRoute) {}
 
     public ngOnInit() {
        this.route.params.subscribe((params) => {

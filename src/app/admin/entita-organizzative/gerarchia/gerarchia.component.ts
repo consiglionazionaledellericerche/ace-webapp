@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
-import { TipoGerarchia } from './tipogerarchia.model';
-import { AceService } from '../../../services/ace.service';
-import { ActivatedRoute } from '@angular/router';
+import {TipoGerarchia} from './tipogerarchia.model';
+import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
+import {AdminService} from '../../admin.service';
 
 @Component({
   selector: 'app-gerarchia',
@@ -24,7 +24,7 @@ export class GerarchiaComponent implements OnInit {
     /**
      * Constructor.
      */
-    public constructor(private aceService: AceService, private route: ActivatedRoute) {}
+    public constructor(private aceService: AdminService, private route: ActivatedRoute) {}
 
     /**
      * OnInit.

@@ -10,8 +10,7 @@ import { Router } from '@angular/router';
 })
 export class SigninComponent {
 
-    constructor(private authService: AuthService,
-                private router: Router) { }
+    constructor(private authService: AuthService, private router: Router) { }
 
     onSignin(form: NgForm) {
         const username = form.value.username;

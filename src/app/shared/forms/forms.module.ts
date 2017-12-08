@@ -7,7 +7,6 @@ import {
   NgbDateParserFormatter,
   NgbDatepickerI18n,
   NgbModule
-
 } from '@ng-bootstrap/ng-bootstrap';
 import {CustomDatepickerI18n} from './helpers/datepicker-i18n';
 import {NgbDateItParserFormatter} from './helpers/ngb-date-it-parser-formatter';
@@ -15,11 +14,18 @@ import {I18n} from './i18n/i18n.service';
 
 @NgModule({
   declarations: [
-    DatepickerComponent, TypeaheadComponent
+    DatepickerComponent,
+    TypeaheadComponent
   ],
-  imports: [FormsModule, ReactiveFormsModule, CommonModule, NgbModule.forRoot()],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    NgbModule.forRoot()],
   exports: [
-    DatepickerComponent, TypeaheadComponent, NgbModule
+    DatepickerComponent,
+    TypeaheadComponent,
+    NgbModule
   ],
   providers: [
     I18n,

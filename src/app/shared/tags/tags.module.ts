@@ -5,11 +5,13 @@ import {LayoutTitleComponent} from './layout-title.component';
 
 @NgModule({
   declarations: [
-    ShowTextComponent, LayoutTitleComponent
+    ShowTextComponent,
+    LayoutTitleComponent
   ],
   imports: [CommonModule],
   exports: [
-    ShowTextComponent, LayoutTitleComponent
+    ShowTextComponent,
+    LayoutTitleComponent
   ]
 })
 export class AceTagsModule {}

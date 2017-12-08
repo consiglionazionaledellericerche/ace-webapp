@@ -1,21 +1,22 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs/Observable';
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
+import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
-import { EntitaOrganizzativa } from '../admin/entita-organizzative/entitaorganizzative.model';
-import { ApiMessageService, MessageType } from './message.service';
-import { TipoGerarchia } from '../admin/entita-organizzative/gerarchia/tipogerarchia.model';
-import {TreeViewNodeAce} from '../modules/ng-treeview/tree-view-node-ace.model';
+import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
+import {TipoGerarchia} from './entita-organizzative/gerarchia/tipogerarchia.model';
+
 import {TreeView} from 'ng-treeview';
-import { environment } from '../../environments/environment';
-import {Ruolo} from '../admin/ruoli/ruolo.model';
-import {ResponseError} from '../shared/rest-error.model';
+import {environment} from '../../environments/environment';
+import {ApiMessageService, MessageType} from '../core/api-message.service';
+import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
+import {Ruolo} from './ruoli/ruolo.model';
+import {ResponseError} from '../shared/model/rest-error.model';
 
 @Injectable()
-export class AceService {
+export class AdminService {
 
     // Urls
     static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzativa';
@@ -60,7 +61,7 @@ export class AceService {
         node.date2 = item.entitaOrganizzativa.finevalidita;
 
         node.setChildren(item.children.map( child =>
-            AceService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
+            AdminService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
 
         node.setShowRoute('/admin/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
         node.setEditRoute('/admin/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
@@ -92,10 +93,10 @@ export class AceService {
         }
 
         this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<EntitaOrganizzativa[]>(AceService.URL_ENTITA_ORGANIZZATIVE).map(
+        return this.httpClient.get<EntitaOrganizzativa[]>(AdminService.URL_ENTITA_ORGANIZZATIVE).map(
             (entitaorganizzative) => {
                 // this.entitaOrganizzative = entita-organizzative;
-                // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
+                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);
                 // return this.entitaOrganizzative;
                 return entitaorganizzative;
@@ -115,9 +116,9 @@ export class AceService {
     public getEntitaOrganizzativa(id: number): Observable<EntitaOrganizzativa> {
 
         this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<EntitaOrganizzativa>(AceService.URL_ENTITA_ORGANIZZATIVE + '/' + id).map(
+        return this.httpClient.get<EntitaOrganizzativa>(AdminService.URL_ENTITA_ORGANIZZATIVE + '/' + id).map(
             (entitaorganizzativa) => {
-                // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
+                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);
                 return entitaorganizzativa;
             }
@@ -139,19 +140,19 @@ export class AceService {
     public getTree(tipoGerarchiaId: number, dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
         let params = new HttpParams();
         if (tipoGerarchiaId) {
-            params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', AceService.formatDate(dataRif));
+            params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', AdminService.formatDate(dataRif));
         }
 
         this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<Node[]>(AceService.URL_GERARCHIA, { params: params })
+        return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA, { params: params })
             .map( (rootsDto) => {
-                // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
+                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);
                 return rootsDto;
             })
             .map( (rootsDto) => {
                 const tree = new TreeView();
-                tree.withNodes(rootsDto.map(root => AceService.buildForEntitaorganizzativa(root, 0, selectedId)));
+                tree.withNodes(rootsDto.map(root => AdminService.buildForEntitaorganizzativa(root, 0, selectedId)));
                 return tree;
             });
             // .catch( (error: HttpErrorResponse) => {
@@ -166,7 +167,7 @@ export class AceService {
      * @returns {Observable<R>}
      */
     public getTipiGerarchia(): Observable<TipoGerarchia[]> {
-        return this.httpClient.get<TipoGerarchia[]>(AceService.URL_TIPI_GERARCHIE).map(
+        return this.httpClient.get<TipoGerarchia[]>(AdminService.URL_TIPI_GERARCHIE).map(
             (tipigerarchia) => {
                 return tipigerarchia;
             }
@@ -180,7 +181,7 @@ export class AceService {
   public getRuoli(): Observable<Ruolo[]> {
 
     this.apiMessageService.onLoad.next(true);
-    return this.httpClient.get<Ruolo[]>(AceService.URL_RUOLI).map(
+    return this.httpClient.get<Ruolo[]>(AdminService.URL_RUOLI).map(
       (ruoli) => {
         // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
         this.apiMessageService.onLoad.next(false);
@@ -190,9 +191,10 @@ export class AceService {
     );
   }
 
+
   public createRole(descrizione: string): any {
 
-    return this.httpClient.post<Ruolo>(AceService.URL_RUOLI, {'descr': descrizione}).map((ruolo) => {
+    return this.httpClient.post<Ruolo>(AdminService.URL_RUOLI, {'descr': descrizione}).map((ruolo) => {
       this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo ' + descrizione + ' creato correttamente.');
       return ruolo;
     }).catch((responseError: HttpErrorResponse) => {
@@ -211,7 +213,7 @@ export class AceService {
   public getRuolo(id: number): Observable<Ruolo> {
 
     this.apiMessageService.onLoad.next(true);
-    return this.httpClient.get<Ruolo>(AceService.URL_RUOLI + '/' + id).map(
+    return this.httpClient.get<Ruolo>(AdminService.URL_RUOLI + '/' + id).map(
       (ruolo) => {
         // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
         this.apiMessageService.onLoad.next(false);
@@ -233,7 +235,7 @@ export class AceService {
   public deleteRuolo(id: number): any {
 
     this.apiMessageService.onLoad.next(true);
-    return this.httpClient.delete<any>(AceService.URL_RUOLI + '/delete/' + id).map(
+    return this.httpClient.delete<any>(AdminService.URL_RUOLI + '/delete/' + id).map(
       (ruolo) => {
         this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo eliminato correttamente');
         this.apiMessageService.onLoad.next(false);
@@ -241,5 +243,6 @@ export class AceService {
       }
     );
   }
+
 
 }

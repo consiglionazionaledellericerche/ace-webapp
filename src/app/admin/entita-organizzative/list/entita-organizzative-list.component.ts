@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from '../entitaorganizzative.model';
-import {AceService} from '../../../services/ace.service';
+import {AdminService} from '../../admin.service';
 
 @Component({
   selector: 'app-entitaorganizzative',
@@ -10,7 +10,7 @@ export class EntitaOrganizzativeListComponent implements OnInit {
 
     public entitaOrganizzative: EntitaOrganizzativa[] = [];
 
-    public constructor(private aceService: AceService) {}
+    public constructor(private aceService: AdminService) {}
 
     public ngOnInit() {
 

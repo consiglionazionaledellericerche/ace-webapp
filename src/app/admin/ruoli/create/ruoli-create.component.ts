@@ -1,5 +1,5 @@
-import {Component, ViewChild} from '@angular/core';
-import {AceService} from '../../../services/ace.service';
+import {Component} from '@angular/core';
+import {AdminService} from '../../admin.service';
 import {NgForm} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 
@@ -9,13 +9,13 @@ import {ActivatedRoute, Router} from '@angular/router';
 })
 export class RuoliCreateComponent {
 
-    public constructor(private aceService: AceService, private router: Router, private route: ActivatedRoute) {}
+    public constructor(private adminService: AdminService, private router: Router, private route: ActivatedRoute) {}
 
     public onCreazioneRuolo(form: NgForm) {
 
       // se la form è valid post ace
       if (form.valid) {
-        this.aceService.createRole(form.value.descrizione).subscribe(
+        this.adminService.createRole(form.value.descrizione).subscribe(
           (ruolo) => {
             this.router.navigate(['../'], {relativeTo: this.route});
           },

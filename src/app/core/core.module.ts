@@ -1,0 +1,45 @@
+import {NgModule} from '@angular/core';
+
+import {HeaderComponent} from './header/header.component';
+import {HomeComponent} from './home/home.component';
+import {AppRoutingModule} from '../app-routing.module';
+import {SharedModule} from '../shared/shared.module';
+import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
+import {ApiMessageService} from './api-message.service';
+
+/**
+ * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
+ * Esempio Pagina Iniziale ed Header.
+ * Deve essere importato esclusivamente da AppModule.
+ *
+ * Questo modulo inoltre fornisce l'istanza di tutti quei servizi singleton necessari all'applicazione
+ * Esempio: notificationService, apiMessageService.
+ */
+@NgModule({
+
+  declarations: [
+    HeaderComponent,
+    HomeComponent
+  ],
+
+  imports: [
+    AppRoutingModule,
+    SharedModule,                       // Componenti condivisi da tutta l'applicazione (ex. Tags).
+
+    SimpleNotificationsModule.forRoot() // Le notifiche (per ora) vengono tutte generate nell'header component.
+  ],
+
+  exports: [
+    SharedModule,
+
+    HomeComponent,
+    HeaderComponent
+  ],
+
+  providers: [
+    // Capire il discorso del root-injector e child-injector.
+    ApiMessageService,
+    NotificationsService
+  ]
+})
+export class CoreModule {}
