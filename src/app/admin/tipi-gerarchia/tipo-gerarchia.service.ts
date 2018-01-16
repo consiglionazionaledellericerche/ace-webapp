@@ -1,22 +1,23 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {CommonService} from './common.service';
-import {Tool} from './tool.model';
+import {CommonService} from '../common.service';
 
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
+import {TipoGerarchia} from './tipo-gerarchia.model';
 
 @Injectable()
-export class ToolService extends CommonService<Tool> {
+export class TipiGerarchiaService extends CommonService<TipoGerarchia> {
 
-  public constructor(protected httpClient: HttpClient, protected apiMessageService: ApiMessageService) {
+  public constructor(protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
     super(httpClient, apiMessageService);
   }
 
   public getRequestMapping(): string {
-    return '/tools';
+    return '/tipigerarchia';
   }
 
 }

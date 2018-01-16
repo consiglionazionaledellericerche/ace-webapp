@@ -2,6 +2,7 @@ import {Component} from '@angular/core';
 import {NgForm} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TipiGerarchiaService} from '../tipo-gerarchia.service';
+import {TipoGerarchia} from '../tipo-gerarchia.model';
 
 @Component({
   selector: 'app-tipi-gerarchia-create',
@@ -9,19 +10,21 @@ import {TipiGerarchiaService} from '../tipo-gerarchia.service';
 })
 export class TipiGerarchiaCreateComponent {
 
-    public constructor(private tipoGerarchiaService: TipiGerarchiaService,
+    public constructor(private service: TipiGerarchiaService,
                        private router: Router, private route: ActivatedRoute) {}
 
     public onCreate(form: NgForm) {
 
       // se la form è valid post ace
       if (form.valid) {
-        this.tipoGerarchiaService.create(form.value.descrizione).subscribe(
+
+        const entity = new TipoGerarchia(null, form.value.descrizione);
+        this.service.create(entity).subscribe(
           (value) => {
             this.router.navigate(['../'], {relativeTo: this.route});
           },
           (error) =>  {
-            // console.log(error);
+             console.log(error);
           });
       }
       console.log(form.value);

@@ -7,6 +7,8 @@ import {RuoliListComponent} from './ruoli/list/ruoli-list.component';
 import {RuoliCreateComponent} from './ruoli/create/ruoli-create.component';
 import {RuoliShowComponent} from './ruoli/show/ruoli-show.component';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
+import {TipiGerarchiaListComponent} from './tipi-gerarchia/list/tipi-gerarchia-list.component';
+import {TipiGerarchiaCreateComponent} from './tipi-gerarchia/create/tipi-gerarchia-create.component';
 
 const adminRoutes: Routes = [
 
@@ -17,6 +19,9 @@ const adminRoutes: Routes = [
   { path: 'ruoli', component: RuoliListComponent },
   { path: 'ruoli/create', component: RuoliCreateComponent },
   { path: 'ruoli/show/:id', component: RuoliShowComponent },
+
+  { path: 'tipigerarchia', component: TipiGerarchiaListComponent },
+  { path: 'tipigerarchia/create', component: TipiGerarchiaCreateComponent },
 
 ];
 

@@ -17,6 +17,7 @@ export class RuoliCreateComponent {
       if (form.valid) {
         this.adminService.createRole(form.value.descrizione).subscribe(
           (ruolo) => {
+
             this.router.navigate(['../'], {relativeTo: this.route});
           },
           (error) =>  {

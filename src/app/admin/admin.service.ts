@@ -6,7 +6,7 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
 import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
-import {TipoGerarchia} from './entita-organizzative/gerarchia/tipogerarchia.model';
+import {TipoGerarchia} from './tipi-gerarchia/tipo-gerarchia.model';
 
 import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';
@@ -19,9 +19,9 @@ import {ResponseError} from '../shared/model/rest-error.model';
 export class AdminService {
 
     // Urls
-    static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzativa';
-    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/entitaorganizzativa/tree';
-    static URL_TIPI_GERARCHIE = environment.zuul_uri + '/api/ace/v1/tipogerarchia/list';
+    static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzative';
+    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchie/tree';
+    static URL_TIPI_GERARCHIE = environment.zuul_uri + '/api/ace/v1/tipigerarchia';
     static URL_RUOLI = environment.zuul_uri + '/api/ace/v1/ruoli';
 
     // Data
@@ -30,7 +30,7 @@ export class AdminService {
     public constructor(private httpClient: HttpClient, private apiMessageService: ApiMessageService) {}
 
     static formatDate(date) {
-        return date.getUTCFullYear() + '-' + date.getUTCMonth() + '-' + date.getUTCDate();
+        return date.getUTCFullYear() + '-' + '0' + date.getUTCMonth() + '-' + date.getUTCDate();
     }
 
     /**
@@ -140,11 +140,11 @@ export class AdminService {
     public getTree(tipoGerarchiaId: number, dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
         let params = new HttpParams();
         if (tipoGerarchiaId) {
-            params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', AdminService.formatDate(dataRif));
+            params = new HttpParams().set('dateRif', AdminService.formatDate(dataRif));
         }
 
         this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA, { params: params })
+        return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
                 this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);

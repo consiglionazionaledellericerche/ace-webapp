@@ -1,9 +1,9 @@
-<app-layout-title [title]="'Tools'"></app-layout-title>
+<app-layout-title [title]="'Tipi Gerarchia'"></app-layout-title>
 
 <!-- Provides extra visual weight and identifies the primary action in a set of buttons -->
 <div class="row">
   <div class="container">
-    <!--<button type="button" [routerLink]="['/admin/ruoli/create']" class="btn btn-info btn-sm float-right">Nuovo Ruolo</button>-->
+    <button type="button" [routerLink]="['/admin/tipigerarchia/create']" class="btn btn-info btn-sm float-right">Nuovo Tipo Gerarchia</button>
   </div>
   <div class="container">
     <div *ngIf="values.length > 0; else nessun_values" >

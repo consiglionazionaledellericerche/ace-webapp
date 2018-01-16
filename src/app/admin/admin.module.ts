@@ -11,6 +11,9 @@ import {AdminService} from './admin.service';
 import {NgTreeViewModule} from 'ng-treeview';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
 import {SharedModule} from '../shared/shared.module';
+import {TipiGerarchiaListComponent} from './tipi-gerarchia/list/tipi-gerarchia-list.component';
+import {TipiGerarchiaService} from './tipi-gerarchia/tipo-gerarchia.service';
+import {TipiGerarchiaCreateComponent} from './tipi-gerarchia/create/tipi-gerarchia-create.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +24,11 @@ import {SharedModule} from '../shared/shared.module';
     GerarchiaComponent,
 
     EntitaOrganizzativeShowComponent,
-    EntitaOrganizzativeListComponent
+    EntitaOrganizzativeListComponent,
+
+    TipiGerarchiaListComponent,
+    TipiGerarchiaCreateComponent
+
   ],
   imports: [
     FormsModule,
@@ -34,7 +41,8 @@ import {SharedModule} from '../shared/shared.module';
   ],
   providers: [
     // Servizi necessari solo al AdminModule.
-    AdminService
+    AdminService,
+    TipiGerarchiaService
   ]
 
 })

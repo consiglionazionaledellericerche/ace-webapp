@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
-import {TipoGerarchia} from './tipogerarchia.model';
+import {TipoGerarchia} from '../../tipi-gerarchia/tipo-gerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
 import {AdminService} from '../../admin.service';

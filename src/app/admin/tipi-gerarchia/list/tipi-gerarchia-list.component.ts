@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {TipoGerarchiaService} from '../tipo-gerarchia.service';
+import {TipiGerarchiaService} from '../tipo-gerarchia.service';
 import {HttpErrorResponse} from '@angular/common/http';
 import {TipoGerarchia} from '../tipo-gerarchia.model';
 
@@ -7,15 +7,16 @@ import {TipoGerarchia} from '../tipo-gerarchia.model';
   selector: 'app-tipi-gerarchia-list',
   templateUrl: './tipi-gerarchia-list.component.html'
 })
-export class TipoGerarchiaListComponent implements OnInit {
+export class TipiGerarchiaListComponent implements OnInit {
+
   public values: TipoGerarchia[] = [];
 
-  public constructor(private tipoGerarchiaService: TipoGerarchiaService) {}
+  public constructor(private service: TipiGerarchiaService) {}
 
   public ngOnInit() {
 
-     this.tipoGerarchiaService.getAll().subscribe(
-       (values) => {
+     this.service.getAll().subscribe(
+       (values: TipoGerarchia[]) => {
          this.values = values;
          console.log(this.values);
        },

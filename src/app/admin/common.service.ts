@@ -2,10 +2,10 @@ import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
-import {ApiMessageService, MessageType} from '../../core/api-message.service';
+import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
-import {environment} from '../../../environments/environment';
-import {ResponseError} from '../../shared/model/rest-error.model';
+import {environment} from '../../environments/environment';
+import {ResponseError} from '../shared/model/rest-error.model';
 
 export abstract class CommonService<T> {
 

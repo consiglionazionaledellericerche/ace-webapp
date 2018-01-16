@@ -1,4 +1,4 @@
-<app-layout-title [title]="'Creazione Ruolo'"></app-layout-title>
+<app-layout-title [title]="'Creazione Tipo Gerarchia'"></app-layout-title>
 
 <form (ngSubmit)="onCreate(f)" #f="ngForm">
 
@@ -16,7 +16,7 @@
   </div>
 
   <div class="col-md-4 offset-md-2">
-    <button type="button" [routerLink]="['/admin/ruoli']" class="btn btn-secondary">Annulla</button>
+    <button type="button" [routerLink]="['/admin/tipigerarchia']" class="btn btn-secondary">Annulla</button>
     <button type="submit" class="btn btn-primary" [disabled]="!f.valid">Salva</button>
   </div>
 
