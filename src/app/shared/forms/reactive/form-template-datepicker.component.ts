@@ -1,39 +1,105 @@
-import {
-    Component, Input, ChangeDetectionStrategy, OnInit, ElementRef, OnDestroy, Output,
-    EventEmitter
-} from '@angular/core';
-import {ControlContainer, FormControl, FormGroup} from '@angular/forms';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/fromEvent';
+import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
+import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
+import {BsDatepickerConfig} from 'ngx-bootstrap';
 
 @Component({
-    selector: 'app-form-template-datepicker',
-    template:
-      `
-    <ng-container [formGroup]="group.control">
-    <div class="form-group row">
-      <label for="descrizione" class="col-2 col-form-label"> Data </label>
-      <div class="col-10">
+  selector: 'app-control-datepicker',
+  template:
+     `
+   <div class="form-group row">
+      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> Data </label>
+      <div class="col-sm-10">
         <input
-             class="form-control"
-             type="text"
-             id="data"
-             formControlName="data"
-             required
+          class="form-control form-control-sm"
+          bsDatepicker
+          #input
+          (bsValueChange)="change($event)"
+          (blur)="onTouched()"
+          [disabled]="disabled"
+          type="text"
+          [bsConfig]="bsConfig"
+          [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-      </div>
+        <div class="invalid-feedback">
+          {{ 'required' | translate }}
+        </div>
+       </div>
     </div>
-    </ng-container>
-  `
-
+    `,
+  providers: [
+    // {
+    //   provide: NG_VALUE_ACCESSOR,
+    //   multi: true,
+    //   useExisting: FormTemplateTextComponent
+    // },
+    // {
+    //   provide: NG_VALIDATORS,
+    //   multi: true,
+    //   useExisting: FormTemplateTextComponent
+    // }
+  ]
 })
-export class FormTemplateDatepickerComponent {
+export class FormTemplateDatepickerComponent implements ControlValueAccessor, OnInit {
 
-    // Mantengo alcuni riferimenti del component per poter forzare la chiusura del datepicker.
-    // https://github.com/ng-bootstrap/ng-bootstrap/issues/783
-    // dynamicId -> contiene il riferimento al datepicker
-    // _eref     -> contiene il riferimento al component app-datepicker
-    // Verificare lo stato della issue ed eliminare nel caso openDatepicker e ngOnInit a quel punto inutili.
+  @Input() disabled = false;
 
-    constructor(public group: ControlContainer) { }
+  @ViewChild('input') input: ElementRef;
+
+  colorTheme = 'theme-dark-blue';
+
+  bsConfig: Partial<BsDatepickerConfig> =
+    Object.assign({}, { containerClass: this.colorTheme });
+
+  onChange;
+
+  /**
+   * Self permette di poter innestare form controls... ci assicuriamo
+   * che sia esattamente quello fornito dal parent.
+   * @param {NgControl} controlDir
+   */
+  constructor(@Self() public controlDir: NgControl) {
+    controlDir.valueAccessor = this;
+  }
+
+  ngOnInit() {
+    const control = this.controlDir.control;
+    const validators = control.validator
+      ? [control.validator, Validators.required]
+      : Validators.required;
+    control.setValidators(validators);
+    control.updateValueAndValidity();
+  }
+
+  onTouched = () => {};
+
+  writeValue(value: any): void {
+    this.input.nativeElement.value = value;
+  }
+
+  registerOnChange(fn: (value: any) => void): void {
+    this.onChange = fn;
+  }
+
+  change(value: Date[] ) {
+    // Angular does not know that the value has changed
+    // from our component, so we need to update her with the new value.
+    this.onChange(value);
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState?(isDisabled: boolean): void {
+    this.disabled = isDisabled;
+  }
+
+  isInvalid(): boolean {
+    return this.controlDir && this.controlDir.control.touched && !this.controlDir.control.valid;
+  }
+
+  isValid(): boolean  {
+    return this.controlDir && this.controlDir.control.touched && this.controlDir.control.valid;
+  }
 }
+

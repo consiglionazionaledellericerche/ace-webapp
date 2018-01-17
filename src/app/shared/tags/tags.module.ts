@@ -3,23 +3,17 @@ import {CommonModule} from '@angular/common';
 import {ShowTextComponent} from './show-text.component';
 import {LayoutTitleComponent} from './layout-title.component';
 import {TranslateModule} from '@ngx-translate/core';
-import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {RouterModule} from '@angular/router';
-import {ButtonCreateComponent} from './buttons/button-create.component';
 
 @NgModule({
   declarations: [
     ShowTextComponent,
-    LayoutTitleComponent,
-    ButtonCancelComponent,
-    ButtonCreateComponent
+    LayoutTitleComponent
   ],
   imports: [CommonModule, TranslateModule.forChild(), RouterModule],
   exports: [
     ShowTextComponent,
     LayoutTitleComponent,
-    ButtonCancelComponent,
-    ButtonCreateComponent,
     TranslateModule
   ]
 })

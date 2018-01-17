@@ -2,7 +2,7 @@ import {Component, Input} from '@angular/core';
 
 @Component({
   selector: 'app-layout-title',
-  template: '<h1>{{ title | translate}}</h1><hr>'
+  template: '<h2>{{ title | translate}}</h2><hr>'
 })
 export class LayoutTitleComponent {
 

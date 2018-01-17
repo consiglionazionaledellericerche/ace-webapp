@@ -19,37 +19,44 @@
     </button>
 
     <!-- Navbar content -->
-    <div class="navbar-collapse" [ngbCollapse]="navbarCollapsed" id="navbarContent" [ngSwitch]="isAuthenticated()">
+    <div class="navbar-collapse" [collapse]="navbarCollapsed" id="navbarContent" [ngSwitch]="isAuthenticated()">
 
         <!-- Left side -->
         <ul class="navbar-nav mr-auto">
-            <!-- Home -->
-            <div ngbDropdown class="d-inline-block">
-                <li
-                    class="nav-item"
-                    routerLinkActive="active"
-                    [routerLinkActiveOptions]="{exact: true}">
-                    <a class="nav-link" ngbDropdownToggle id="dropDownMenuHome">Home</a>
-                    <div ngbDropdownMenu aria-labelledby="dropDownMenuHome">
-                        <a class="dropdown-item" [routerLink]="['/']" (click)="collapseNavbar()" >Home</a>
-                    </div>
-                </li>
-            </div>
 
-            <div ngbDropdown class="d-inline-block">
-                <li *ngSwitchCase="true"
-                    class="nav-item"
-                    routerLinkActive="active"
-                    [routerLinkActiveOptions]="{exact: true}">
-                 <a class="nav-link" ngbDropdownToggle id="dropDownMenu">Amministrazione</a>
-                    <div ngbDropdownMenu aria-labelledby="dropDownMenu">
-                        <!--<a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative']" (click)="collapseNavbar()" >Entità Organizzative</a>-->
-                        <a class="dropdown-item" [routerLink]="['/admin/ruoli']" (click)="collapseNavbar()">Ruoli</a>
-                        <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']" (click)="collapseNavbar()">Tipi Gerarchia</a>
-                        <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" (click)="collapseNavbar()" >Gerarchia</a>
-                    </div>
-                </li>
-            </div>
+          <!-- Home -->
+          <div class="btn-group" dropdown>
+            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
+              Home <span class="caret"></span>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu" role="menu">
+              <li
+                role="menuitem"
+                class="nav-item"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}">
+                <a class="dropdown-item" [routerLink]="['/']" (click)="collapseNavbar()" >Home</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Amministrazione -->
+          <div *ngSwitchCase="true" class="btn-group" dropdown>
+            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
+              Amministrazione <span class="caret"></span>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu" role="menu">
+              <li
+                role="menuitem"
+                class="nav-item"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}">
+                <a class="dropdown-item" [routerLink]="['/admin/ruoli']" (click)="collapseNavbar()">Ruoli</a>
+                <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']" (click)="collapseNavbar()">Tipi Gerarchia</a>
+                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" (click)="collapseNavbar()" >Gerarchia</a>
+              </li>
+            </ul>
+          </div>
 
             <i *ngIf="spinner" class="fa fa-spinner fa-spin fa-2x fa-fw" [ngStyle]="{'color': 'white'}"></i>
         </ul>
@@ -57,27 +64,35 @@
         <!-- Right side -->
         <ul class="navbar-nav">
 
-            <div ngbDropdown class="d-inline-block">
+          <div *ngSwitchCase="true" class="btn-group" dropdown>
+            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
+              {{ user.username }} <span class="caret"></span>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu" role="menu">
+              <li
+                role="menuitem"
+                class="nav-item"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}">
+                <a class="dropdown-item" (click)="onLogout()">Logout</a>
+              </li>
+            </ul>
+          </div>
 
-                <!-- If user logged in... -->
-                <li *ngSwitchCase="true" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact: true}" >
-                    <a class="nav-link" ngbDropdownToggle id="dropDownProfile">{{ user.username }}</a>
-                    <div ngbDropdownMenu aria-labelledby="dropDownProfile">
-                        <a class="dropdown-item" (click)="onLogout()">Logout</a>
-                    </div>
-                </li>
-
-                <!-- If user isn't authenticated -->
-                <li *ngSwitchCase="false" class="nav-item" [routerLinkActive]="['active']" [routerLinkActiveOptions]="{exact: true}" >
-                    <a class="nav-link" ngbDropdownToggle id="dropDownAccount">Account</a>
-                    <div ngbDropdownMenu aria-labelledby="dropDownAccount">
-                        <a class="dropdown-item" [routerLink]="['/signin']" (click)="collapseNavbar()">Login</a>
-                    </div>
-                </li>
-
-            </div>
-
-
+          <div *ngSwitchCase="false" class="btn-group" dropdown>
+            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
+              Account <span class="caret"></span>
+            </button>
+            <ul *dropdownMenu class="dropdown-menu" role="menu">
+              <li
+                role="menuitem"
+                class="nav-item"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}">
+                <a class="dropdown-item" [routerLink]="['/signin']" (click)="collapseNavbar()">Login</a>
+              </li>
+            </ul>
+          </div>
         </ul>
     </div>
 

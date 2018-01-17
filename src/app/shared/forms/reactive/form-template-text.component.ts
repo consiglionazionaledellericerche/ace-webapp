@@ -1,46 +1,78 @@
-import {Component, ElementRef, ViewChild} from '@angular/core';
-import {ControlContainer} from '@angular/forms';
+import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
+import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 
 @Component({
-  selector: 'app-form-template-text',
+  selector: 'app-control-text',
   template:
      `
-    <ng-container [formGroup]="group.control">
-    <div class="form-group row">
-      <label for="descrizione" class="col-2 col-form-label"> Descrizione </label>
-      <div class="col-10">
-        <input
-             class="form-control"
-             type="text"
-             (input)="onChange($event.target.value")
+   <div class="form-group row">
+      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> Descrizione </label>
+      <div class="col-sm-10">
+        <input class="form-control form-control-sm"
+             #input
+             (input)="onChange($event.target.value)"
              (blur)="onTouched()"
              [disabled]="disabled"
+             [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-      </div>
+        <div class="invalid-feedback">
+          {{ 'required' | translate }}
+        </div>
+       </div>
     </div>
-    </ng-container>
-  `
+    `,
 })
-export class FormTemplateTextComponent {
+export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
+
+  @Input() disabled = false;
 
   @ViewChild('input') input: ElementRef;
 
-  constructor(public group: ControlContainer) {}
+  /**
+   * Self permette di poter innestare form controls... ci assicuriamo
+   * che sia esattamente quello fornito dal parent.
+   * @param {NgControl} controlDir
+   */
+  constructor(@Self() public controlDir: NgControl) {
+    controlDir.valueAccessor = this;
+  }
 
-  writeValue(value: any) {
+  ngOnInit() {
+    const control = this.controlDir.control;
+    const validators = control.validator
+      ? [control.validator, Validators.required]
+      : Validators.required;
+    control.setValidators(validators);
+    control.updateValueAndValidity();
+  }
+
+  onChange = (value: string) => {};
+
+  onTouched = () => {};
+
+  writeValue(value: any): void {
     this.input.nativeElement.value = value;
   }
 
-  registerOnChange(fn: (value:any) => void) {
+  registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: () => void) {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  setDisabledState(disabled: boolean) {
-    this.disabled = disabled;
+  setDisabledState?(isDisabled: boolean): void {
+    this.disabled = isDisabled;
   }
+
+  isInvalid(): boolean {
+    return this.controlDir && this.controlDir.control.touched && !this.controlDir.control.valid;
+  }
+
+  isValid(): boolean  {
+    return this.controlDir && this.controlDir.control.touched && this.controlDir.control.valid;
+  }
+
 }
 
