@@ -15,6 +15,14 @@ export abstract class CommonService<T> {
 
   abstract getRequestMapping(): string;
 
+  public createMessage(): string {
+    return 'Entity creata correttamente.';
+  }
+
+  public deleteMessage(): string {
+    return 'Entity eliminata correttamente.';
+  }
+
   /**
    * Get All.
    * @returns {Observable<T[]>}
@@ -30,18 +38,59 @@ export abstract class CommonService<T> {
     });
   }
 
+  /**
+   * Get entity by id.
+   * @param {number} id
+   * @returns {Observable<T>}
+   */
+  public getById(id: number): Observable<T> {
+
+    this.apiMessageService.onLoad.next(true);
+    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + '/' + id).map(
+      (ruolo) => {
+        this.apiMessageService.onLoad.next(false);
+        return ruolo;
+      }
+    )
+    .catch( (error: HttpErrorResponse) => {
+         this.apiMessageService.onLoad.next(false);
+         // se decido di cachare posso restituire la copia cachata
+         return Observable.throw(error.error);
+    });
+
+  }
 
   /**
-   * Create.
+   * Create entity.
    * @param entity
    * @returns {Observable<T>}
    */
   public create(entity: any): Observable<T> {
 
     return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/create', entity).map((result: T) => {
-      this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Entity creata correttamente.');
+      this.apiMessageService.sendMessage(MessageType.SUCCESS, this.createMessage());
       return result;
     }).catch((responseError: HttpErrorResponse) => {
+      const restError = ResponseError.build(responseError).getRestError();
+      this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
+      return Observable.throw(restError.errors);
+    });
+  }
+
+  /**
+   * Delete entity.
+   * @param {number} id
+   * @returns {any}
+   */
+  public delete(id: number): Observable<T> {
+
+    return this.httpClient.delete<any>(CommonService.BASE + this.getRequestMapping() + '/delete/' + id).map(
+      (deletedEntity) => {
+        this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
+        this.apiMessageService.onLoad.next(false);
+        return deletedEntity;
+      }
+    ).catch((responseError: HttpErrorResponse) => {
       const restError = ResponseError.build(responseError).getRestError();
       this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
       return Observable.throw(restError.errors);

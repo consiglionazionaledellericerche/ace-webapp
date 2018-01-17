@@ -1,0 +1,18 @@
+
+<!-- Title -->
+<app-layout-title [title]="getTitle()"></app-layout-title>
+
+<!-- Form -->
+<form (ngSubmit)="onSubmit()" [formGroup]="form">
+
+  <app-form-template-text formGroupName=descrizione></app-form-template-text>
+
+  <!--<app-form-template-datepicker formGroupName=data></app-form-template-datepicker>-->
+
+  <!-- Buttons -->
+  <div class="col-md-4 offset-md-2">
+      <app-button-cancel route="{{ goBack() }}"></app-button-cancel>
+      <app-button-create ></app-button-create>
+  </div>
+
+</form>

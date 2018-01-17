@@ -11,7 +11,7 @@
           <li *ngFor="let value of values" class="list-group-item">
             <div>
               {{ value.descr }}
-              <!--<button class="btn btn-secondary btn-sm float-right" [routerLink]="['show/' + tool.id]"><i class="fa fa-eye"></i></button>-->
+              <button class="btn btn-secondary btn-sm float-right" [routerLink]="['show/' + value.id]"><i class="fa fa-eye"></i></button>
             </div>
           </li>
       </ul>

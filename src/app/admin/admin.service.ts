@@ -6,13 +6,13 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
 import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
-import {TipoGerarchia} from './tipi-gerarchia/tipo-gerarchia.model';
+import {TipoGerarchia} from './tipo-gerarchia/tipo-gerarchia.model';
 
 import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
-import {Ruolo} from './ruoli/ruolo.model';
+import {Ruolo} from './ruolo/ruolo.model';
 import {ResponseError} from '../shared/model/rest-error.model';
 
 @Injectable()
@@ -22,7 +22,7 @@ export class AdminService {
     static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzative';
     static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchie/tree';
     static URL_TIPI_GERARCHIE = environment.zuul_uri + '/api/ace/v1/tipigerarchia';
-    static URL_RUOLI = environment.zuul_uri + '/api/ace/v1/ruoli';
+    static URL_RUOLI = environment.zuul_uri + '/api/ace/v1/ruolo';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
@@ -162,87 +162,7 @@ export class AdminService {
 
     }
 
-    /**
-     * I tipi gerarchia.
-     * @returns {Observable<R>}
-     */
-    public getTipiGerarchia(): Observable<TipoGerarchia[]> {
-        return this.httpClient.get<TipoGerarchia[]>(AdminService.URL_TIPI_GERARCHIE).map(
-            (tipigerarchia) => {
-                return tipigerarchia;
-            }
-        );
-    }
 
-  /**
-   * Ruoli.
-   * @returns {any}
-   */
-  public getRuoli(): Observable<Ruolo[]> {
-
-    this.apiMessageService.onLoad.next(true);
-    return this.httpClient.get<Ruolo[]>(AdminService.URL_RUOLI).map(
-      (ruoli) => {
-        // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
-        this.apiMessageService.onLoad.next(false);
-        // return this.entitaOrganizzative;
-        return ruoli;
-      }
-    );
-  }
-
-
-  public createRole(descrizione: string): any {
-
-    return this.httpClient.post<Ruolo>(AdminService.URL_RUOLI, {'descr': descrizione}).map((ruolo) => {
-      this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo ' + descrizione + ' creato correttamente.');
-      return ruolo;
-    }).catch((responseError: HttpErrorResponse) => {
-      const restError = ResponseError.build(responseError).getRestError();
-      this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
-      console.log(restError.errors);
-      return Observable.throw(restError.errors);
-    });
-  }
-
-  /***
-   *
-   * @param {number} id
-   * @returns {Observable<Ruolo>}
-   */
-  public getRuolo(id: number): Observable<Ruolo> {
-
-    this.apiMessageService.onLoad.next(true);
-    return this.httpClient.get<Ruolo>(AdminService.URL_RUOLI + '/' + id).map(
-      (ruolo) => {
-        // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
-        this.apiMessageService.onLoad.next(false);
-        return ruolo;
-      }
-    );
-    //   .catch( (error: HttpErrorResponse) => {
-    //     this.apiMessageService.onLoad.next(false);
-    //     // se decido di cachare posso restituire la copia cachata
-    // });
-
-  }
-
-  /***
-   *
-   * @param {number} id
-   * @returns {Observable<Ruolo>}
-   */
-  public deleteRuolo(id: number): any {
-
-    this.apiMessageService.onLoad.next(true);
-    return this.httpClient.delete<any>(AdminService.URL_RUOLI + '/delete/' + id).map(
-      (ruolo) => {
-        this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Ruolo eliminato correttamente');
-        this.apiMessageService.onLoad.next(false);
-        return;
-      }
-    );
-  }
 
 
 }

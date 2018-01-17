@@ -9,7 +9,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {TipoGerarchia} from './tipo-gerarchia.model';
 
 @Injectable()
-export class TipiGerarchiaService extends CommonService<TipoGerarchia> {
+export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {

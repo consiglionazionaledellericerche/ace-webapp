@@ -1,16 +1,16 @@
 import {Component} from '@angular/core';
 import {NgForm} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {TipiGerarchiaService} from '../tipo-gerarchia.service';
 import {TipoGerarchia} from '../tipo-gerarchia.model';
+import {TipoGerarchiaService} from '../tipo-gerarchia.service';
 
 @Component({
-  selector: 'app-tipi-gerarchia-create',
-  templateUrl: './tipi-gerarchia-create.component.html'
+  selector: 'app-tipo-gerarchia-create',
+  templateUrl: './tipo-gerarchia-create.component.html'
 })
-export class TipiGerarchiaCreateComponent {
+export class TipoGerarchiaCreateComponent {
 
-    public constructor(private service: TipiGerarchiaService,
+    public constructor(private service: TipoGerarchiaService,
                        private router: Router, private route: ActivatedRoute) {}
 
     public onCreate(form: NgForm) {

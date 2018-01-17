@@ -3,12 +3,13 @@ import {Routes, RouterModule} from '@angular/router';
 
 import {EntitaOrganizzativeListComponent} from './entita-organizzative/list/entita-organizzative-list.component';
 import {EntitaOrganizzativeShowComponent} from './entita-organizzative/show/entita-organizzative-show.component';
-import {RuoliListComponent} from './ruoli/list/ruoli-list.component';
-import {RuoliCreateComponent} from './ruoli/create/ruoli-create.component';
-import {RuoliShowComponent} from './ruoli/show/ruoli-show.component';
+import {RuoloListComponent} from './ruolo/list/ruolo-list.component';
+import {RuoloCreateComponent} from './ruolo/create/ruolo-create.component';
+import {RuoloShowComponent} from './ruolo/show/ruolo-show.component';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
-import {TipiGerarchiaListComponent} from './tipi-gerarchia/list/tipi-gerarchia-list.component';
-import {TipiGerarchiaCreateComponent} from './tipi-gerarchia/create/tipi-gerarchia-create.component';
+import {TipoGerarchiaListComponent} from './tipo-gerarchia/list/tipo-gerarchia-list.component';
+import {TipoGerarchiaCreateComponent} from './tipo-gerarchia/create/tipo-gerarchia-create.component';
+import {TipoGerarchiaShowComponent} from './tipo-gerarchia/show/tipo-gerarchia-show.component';
 
 const adminRoutes: Routes = [
 
@@ -16,12 +17,13 @@ const adminRoutes: Routes = [
   { path: 'entitaorganizzative/gerarchia', component: GerarchiaComponent },
   { path: 'entitaorganizzative/show/:id', component: EntitaOrganizzativeShowComponent },
 
-  { path: 'ruoli', component: RuoliListComponent },
-  { path: 'ruoli/create', component: RuoliCreateComponent },
-  { path: 'ruoli/show/:id', component: RuoliShowComponent },
+  { path: 'ruoli', component: RuoloListComponent },
+  { path: 'ruoli/create', component: RuoloCreateComponent },
+  { path: 'ruoli/show/:id', component: RuoloShowComponent },
 
-  { path: 'tipigerarchia', component: TipiGerarchiaListComponent },
-  { path: 'tipigerarchia/create', component: TipiGerarchiaCreateComponent },
+  { path: 'tipigerarchia', component: TipoGerarchiaListComponent },
+  { path: 'tipigerarchia/create', component: TipoGerarchiaCreateComponent },
+  { path: 'tipigerarchia/show/:id', component: TipoGerarchiaShowComponent },
 
 ];
 

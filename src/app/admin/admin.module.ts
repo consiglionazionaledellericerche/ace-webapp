@@ -3,31 +3,35 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {EntitaOrganizzativeListComponent} from './entita-organizzative/list/entita-organizzative-list.component';
 import {EntitaOrganizzativeShowComponent} from './entita-organizzative/show/entita-organizzative-show.component';
-import {RuoliShowComponent} from './ruoli/show/ruoli-show.component';
-import {RuoliCreateComponent} from './ruoli/create/ruoli-create.component';
-import {RuoliListComponent} from './ruoli/list/ruoli-list.component';
+import {RuoloShowComponent} from './ruolo/show/ruolo-show.component';
+import {RuoloCreateComponent} from './ruolo/create/ruolo-create.component';
+import {RuoloListComponent} from './ruolo/list/ruolo-list.component';
 import {AdminRoutingModule} from './admin-routing.module';
 import {AdminService} from './admin.service';
-import {NgTreeViewModule} from 'ng-treeview';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
 import {SharedModule} from '../shared/shared.module';
-import {TipiGerarchiaListComponent} from './tipi-gerarchia/list/tipi-gerarchia-list.component';
-import {TipiGerarchiaService} from './tipi-gerarchia/tipo-gerarchia.service';
-import {TipiGerarchiaCreateComponent} from './tipi-gerarchia/create/tipi-gerarchia-create.component';
+import {RuoloService} from './ruolo/ruolo.service';
+import {TipoGerarchiaShowComponent} from './tipo-gerarchia/show/tipo-gerarchia-show.component';
+import {TipoGerarchiaListComponent} from './tipo-gerarchia/list/tipo-gerarchia-list.component';
+import {TipoGerarchiaCreateComponent} from './tipo-gerarchia/create/tipo-gerarchia-create.component';
+import {TipoGerarchiaService} from './tipo-gerarchia/tipo-gerarchia.service';
+import {NgTreeViewModule} from 'ng-treeview';
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 
 @NgModule({
   declarations: [
-    RuoliListComponent,
-    RuoliCreateComponent,
-    RuoliShowComponent,
+    RuoloListComponent,
+    RuoloCreateComponent,
+    RuoloShowComponent,
 
     GerarchiaComponent,
 
     EntitaOrganizzativeShowComponent,
     EntitaOrganizzativeListComponent,
 
-    TipiGerarchiaListComponent,
-    TipiGerarchiaCreateComponent
+    TipoGerarchiaListComponent,
+    TipoGerarchiaCreateComponent,
+    TipoGerarchiaShowComponent
 
   ],
   imports: [
@@ -42,7 +46,8 @@ import {TipiGerarchiaCreateComponent} from './tipi-gerarchia/create/tipi-gerarch
   providers: [
     // Servizi necessari solo al AdminModule.
     AdminService,
-    TipiGerarchiaService
+    TipoGerarchiaService,
+    RuoloService
   ]
 
 })

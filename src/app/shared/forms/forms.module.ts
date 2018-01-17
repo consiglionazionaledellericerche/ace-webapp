@@ -11,11 +11,15 @@ import {
 import {CustomDatepickerI18n} from './helpers/datepicker-i18n';
 import {NgbDateItParserFormatter} from './helpers/ngb-date-it-parser-formatter';
 import {I18n} from './i18n/i18n.service';
+import {FormTemplateTextComponent} from './reactive/form-template-text.component';
+import {FormTemplateDatepickerComponent} from './reactive/form-template-datepicker.component';
 
 @NgModule({
   declarations: [
     DatepickerComponent,
-    TypeaheadComponent
+    TypeaheadComponent,
+    FormTemplateTextComponent,
+    FormTemplateDatepickerComponent
   ],
   imports: [
     FormsModule,
@@ -25,6 +29,8 @@ import {I18n} from './i18n/i18n.service';
   exports: [
     DatepickerComponent,
     TypeaheadComponent,
+    FormTemplateTextComponent,
+    FormTemplateDatepickerComponent,
     NgbModule
   ],
   providers: [

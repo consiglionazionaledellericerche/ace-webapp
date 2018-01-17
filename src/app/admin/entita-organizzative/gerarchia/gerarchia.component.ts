@@ -1,10 +1,11 @@
 import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
-import {TipoGerarchia} from '../../tipi-gerarchia/tipo-gerarchia.model';
+import {TipoGerarchia} from '../../tipo-gerarchia/tipo-gerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
 import {AdminService} from '../../admin.service';
+import {TipoGerarchiaService} from '../../tipo-gerarchia/tipo-gerarchia.service';
 
 @Component({
   selector: 'app-gerarchia',
@@ -24,13 +25,15 @@ export class GerarchiaComponent implements OnInit {
     /**
      * Constructor.
      */
-    public constructor(private aceService: AdminService, private route: ActivatedRoute) {}
+    public constructor(private aceService: AdminService,
+                       private tipoGerarchiaservice: TipoGerarchiaService,
+                       private route: ActivatedRoute) {}
 
     /**
      * OnInit.
      */
     public ngOnInit() {
-       this.aceService.getTipiGerarchia().subscribe( (tipigerarchia) => {
+       this.tipoGerarchiaservice.getAll().subscribe( (tipigerarchia) => {
            this.tipiGerarchia = tipigerarchia;
            this.tipoGerarchia = tipigerarchia[0];
            this.update();

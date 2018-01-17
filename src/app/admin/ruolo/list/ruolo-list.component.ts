@@ -1,20 +1,20 @@
 import {Component, OnInit} from '@angular/core';
-import {AdminService} from '../../admin.service';
 import {Ruolo} from '../ruolo.model';
+import {RuoloService} from '../ruolo.service';
 
 @Component({
   selector: 'app-ruoli',
-  templateUrl: './ruoli-list.component.html'
+  templateUrl: './ruolo-list.component.html'
 })
-export class RuoliListComponent implements OnInit {
+export class RuoloListComponent implements OnInit {
 
     public ruoli: Ruolo[] = [];
 
-    public constructor(private adminService: AdminService) {}
+    public constructor(private ruoloService: RuoloService) {}
 
     public ngOnInit() {
 
-       this.adminService.getRuoli().subscribe(
+       this.ruoloService.getAll().subscribe(
             (ruoli) => {
                 this.ruoli = ruoli;
             }

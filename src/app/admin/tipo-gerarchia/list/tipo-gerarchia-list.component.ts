@@ -1,17 +1,17 @@
 import {Component, OnInit} from '@angular/core';
-import {TipiGerarchiaService} from '../tipo-gerarchia.service';
+import {TipoGerarchiaService} from '../tipo-gerarchia.service';
 import {HttpErrorResponse} from '@angular/common/http';
 import {TipoGerarchia} from '../tipo-gerarchia.model';
 
 @Component({
   selector: 'app-tipi-gerarchia-list',
-  templateUrl: './tipi-gerarchia-list.component.html'
+  templateUrl: './tipo-gerarchia-list.component.html'
 })
-export class TipiGerarchiaListComponent implements OnInit {
+export class TipoGerarchiaListComponent implements OnInit {
 
   public values: TipoGerarchia[] = [];
 
-  public constructor(private service: TipiGerarchiaService) {}
+  public constructor(private service: TipoGerarchiaService) {}
 
   public ngOnInit() {
 

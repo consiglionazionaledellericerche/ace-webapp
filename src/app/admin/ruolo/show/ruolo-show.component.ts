@@ -1,32 +1,32 @@
 import {Component, OnInit} from '@angular/core';
-import {AdminService} from '../../admin.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Ruolo} from '../ruolo.model';
+import {RuoloService} from '../ruolo.service';
 
 @Component({
   selector: 'app-ruoli-show',
-  templateUrl: './ruoli-show.component.html'
+  templateUrl: './ruolo-show.component.html'
 })
-export class RuoliShowComponent implements OnInit {
+export class RuoloShowComponent implements OnInit {
 
   id: number;
-  ruolo: Ruolo;
+  value: Ruolo;
 
-  public constructor(private aceService: AdminService, private route: ActivatedRoute, private router: Router) {}
+  public constructor(private ruoloService: RuoloService, private route: ActivatedRoute, private router: Router) {}
 
   public ngOnInit() {
     this.route.params.subscribe((params) => {
       this.id = params['id'];
-      this.aceService.getRuolo(this.id).subscribe(
+      this.ruoloService.getById(this.id).subscribe(
         (ruolo) => {
-          this.ruolo = ruolo;
+          this.value = ruolo;
         }
       );
     });
   }
 
-  public eliminaRuolo() {
-    this.aceService.deleteRuolo(this.id).subscribe(
+  public elimina() {
+    this.ruoloService.delete(this.id).subscribe(
       (response) => {
         this.router.navigate(['../..'], {relativeTo: this.route});
       }
