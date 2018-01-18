@@ -6,8 +6,9 @@ import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
 import {environment} from '../../environments/environment';
 import {ResponseError} from '../shared/model/rest-error.model';
+import {Base} from './ruolo/base.model';
 
-export abstract class CommonService<T> {
+export abstract class CommonService<T extends Base> {
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 
@@ -50,7 +51,7 @@ export abstract class CommonService<T> {
       (ruolo) => {
         this.apiMessageService.onLoad.next(false);
         return ruolo;
-      }
+      },
     )
     .catch( (error: HttpErrorResponse) => {
          this.apiMessageService.onLoad.next(false);

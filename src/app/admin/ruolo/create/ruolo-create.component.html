@@ -3,7 +3,7 @@
 <app-layout-title [title]="'nuovo.ruolo'"></app-layout-title>
 
 <!-- Form -->
-<form [formGroup]="form">
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
 
   <app-control-text formControlName="descrizione"></app-control-text>
 

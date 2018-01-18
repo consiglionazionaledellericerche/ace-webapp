@@ -1,18 +1,24 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {NgForm} from '@angular/forms';
+import {FormGroup, NgForm} from '@angular/forms';
 import {CommonService} from './common.service';
+import {Base} from './ruolo/base.model';
 
-export abstract class CRUDCreateComponent<T> {
+export abstract class CRUDCreateComponent<T extends Base> {
 
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
 
-  public abstract buildInstance(form: NgForm): T;
+  public abstract buildInstance(): T;
 
-  public onCreate(form: NgForm) {
+  public abstract getForm(): FormGroup;
+
+  public onSubmit() {
+
+    const form = this.getForm();
 
     if (form.valid) {
 
-      const entity = this.buildInstance(form);
+      const entity = this.buildInstance();
+
       this.service.create(entity).subscribe(
         (value) => {
           this.router.navigate(['../'], {relativeTo: this.route});

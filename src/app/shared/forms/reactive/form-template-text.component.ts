@@ -15,9 +15,15 @@ import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
              [disabled]="disabled"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-        <div class="invalid-feedback">
-          {{ 'required' | translate }}
+        <div *ngIf="controlDir.pending" class="mt-1">
+            <i class="fa fa-circle-o-notch fa-spin fa-fw text-success"></i>
         </div>
+        <div class="invalid-feedback">
+
+        </div>
+        <!--<div class="valid-feedback">-->
+          <!--<i class="fa fa-check" aria-hidden="true"></i>-->
+        <!--</div>-->
        </div>
     </div>
     `,
@@ -67,11 +73,20 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   }
 
   isInvalid(): boolean {
-    return this.controlDir && this.controlDir.control.touched && !this.controlDir.control.valid;
+    return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+      && !this.controlDir.control.valid;
   }
 
   isValid(): boolean  {
-    return this.controlDir && this.controlDir.control.touched && this.controlDir.control.valid;
+    this.errors();
+    return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+      && this.controlDir.control.valid;
+  }
+  errors() {
+    let errors: string[] = [];
+    for (let error of this.controlDir.errors) {
+      console.log(error);
+    }
   }
 
 }

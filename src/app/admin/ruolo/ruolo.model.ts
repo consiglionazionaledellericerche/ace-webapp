@@ -1,4 +1,8 @@
-export class Ruolo {
+import {Base} from './base.model';
 
-  constructor(public id: number, public descr: string) {}
+export class Ruolo extends Base {
+
+  constructor(public id: number, public descr: string) {
+    super(id);
+  }
 }
