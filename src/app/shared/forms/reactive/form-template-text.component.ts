@@ -1,5 +1,6 @@
 import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
-import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
+import {ControlValueAccessor, NgControl, ValidationErrors, Validators} from '@angular/forms';
+import {ValidationHelper} from '../helpers/validation-helper';
 
 @Component({
   selector: 'app-control-text',
@@ -8,6 +9,7 @@ import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
    <div class="form-group row">
       <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> Descrizione </label>
       <div class="col-sm-10">
+
         <input class="form-control form-control-sm"
              #input
              (input)="onChange($event.target.value)"
@@ -15,16 +17,20 @@ import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
              [disabled]="disabled"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-        <div *ngIf="controlDir.pending" class="mt-1">
-            <i class="fa fa-circle-o-notch fa-spin fa-fw text-success"></i>
-        </div>
-        <div class="invalid-feedback">
 
+          <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px'}">
+            <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
+          </div>
+
+        <div *ngIf=isInvalid() >
+          <div *ngFor="let error of errors()" class="text-danger">
+            <small>{{ error | translate }}</small>
+          </div>
         </div>
         <!--<div class="valid-feedback">-->
           <!--<i class="fa fa-check" aria-hidden="true"></i>-->
         <!--</div>-->
-       </div>
+      </div>
     </div>
     `,
 })
@@ -78,15 +84,12 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   }
 
   isValid(): boolean  {
-    this.errors();
     return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && this.controlDir.control.valid;
   }
+
   errors() {
-    let errors: string[] = [];
-    for (let error of this.controlDir.errors) {
-      console.log(error);
-    }
+    return ValidationHelper.getValidationErrors(this.controlDir);
   }
 
 }

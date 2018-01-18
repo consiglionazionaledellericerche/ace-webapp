@@ -24,6 +24,10 @@ export abstract class CommonService<T extends Base> {
     return 'Entity eliminata correttamente.';
   }
 
+  public exists(value: any): Observable<boolean> {
+    return Observable.of(false);
+  }
+
   /**
    * Get All.
    * @returns {Observable<T[]>}

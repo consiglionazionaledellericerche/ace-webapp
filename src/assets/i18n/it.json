@@ -5,5 +5,6 @@
   "cancel": "Annulla",
   "create": "Crea",
 
-  "required": "Obbligatorio"
+  "required": "Obbligatorio",
+  "mustBeUnique": "Deve essere unico"
 }

@@ -17,7 +17,7 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
 
   public ngOnInit() {
     this.form = new FormGroup({
-      descrizione: new FormControl('', [], this.forbiddenRole.bind(this)),
+      descrizione: new FormControl('', [], [this.uniqueValidator.bind(this)]),
       data: new FormControl('')
     });
   }
@@ -36,18 +36,4 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
     return this.form;
   }
 
-  public forbiddenRole(control: FormControl) {
-    return Observable.timer(500).switchMap((value) => {
-      console.log('Eseguo il validatore asincrono');
-      return this.ruoloService.exists(control.value).map(exists => {
-        if (exists) {
-          console.log('Must be unique');
-          return Observable.of({ mustBeUnique: true });
-        } else {
-          console.log('Ok');
-          return null;
-        }
-       });
-    });
-  }
 }
