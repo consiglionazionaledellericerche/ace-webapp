@@ -1,16 +1,26 @@
-import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, Optional, Self, ViewChild} from '@angular/core';
 import {
-  AbstractControl, AbstractControlDirective, ControlValueAccessor, NgControl, ValidationErrors,
-  Validators
+  AbstractControl,
+  AbstractControlDirective, ControlValueAccessor, FormGroup, NgControl, Validators
 } from '@angular/forms';
 import {ValidationHelper} from '../../validation/validation-helper';
 
+/**
+ * Form field text.
+ *
+ * @Input() disabled disabilita il field
+ *
+ * Features:
+ * 1) Rotellina in caso di field pending (in attesa di una validazione asincrona).
+ * 2) Messaggi di validazione in caso di errore.
+ *
+ */
 @Component({
   selector: 'app-control-text',
   template:
      `
    <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> Descrizione </label>
+      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> {{ label | translate }} </label>
       <div class="col-sm-10">
 
         <input class="form-control form-control-sm"
@@ -41,6 +51,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   @Input() disabled = false;
 
+  @Input() label = null;
+
   @ViewChild('input') input: ElementRef;
 
   /**
@@ -48,22 +60,37 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
    * che sia esattamente quello fornito dal parent.
    * @param {NgControl} controlDir
    */
-  constructor(@Self() public controlDir: NgControl) {
+  constructor(@Optional() @Self() public controlDir: NgControl) {
     controlDir.valueAccessor = this;
   }
 
   ngOnInit() {
     const control = this.controlDir.control;
-    const validators = control.validator
-      ? [control.validator, Validators.required]
-      : Validators.required;
+
+    if (this.label == null) {
+      const abstractControl = (<AbstractControlDirective>this.controlDir).control;
+      const formGroup = abstractControl.parent.controls;
+      this.label = Object.keys(formGroup).find(name => abstractControl === formGroup[name]) || null;
+    }
+
+    // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
+    // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
+    const validators = control.validator;
     control.setValidators(validators);
     control.updateValueAndValidity();
   }
 
+  /*
+  Call back da chiamare all'interno del controller se voglio forzare gli eventi di change e touched.
+   */
+
   onChange = (value: string) => {};
 
   onTouched = () => {};
+
+  /*
+  ControlValueAccess Impl.
+   */
 
   writeValue(value: any): void {
     this.input.nativeElement.value = value;
@@ -77,10 +104,9 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
     this.onTouched = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {
-    this.disabled = isDisabled;
-  }
-
+  /*
+  Utils.
+   */
   isInvalid(): boolean {
     return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && !this.controlDir.control.valid;

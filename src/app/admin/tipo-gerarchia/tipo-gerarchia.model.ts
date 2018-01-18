@@ -1,4 +1,4 @@
-import {Base} from '../ruolo/base.model';
+import {Base} from '../common/base.model';
 
 export class TipoGerarchia extends Base {
 

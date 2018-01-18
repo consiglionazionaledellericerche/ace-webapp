@@ -3,7 +3,7 @@ import {FormBuilder, FormControl, FormGroup, NgForm, Validators} from '@angular/
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from '../ruolo.service';
 import {Ruolo} from '../ruolo.model';
-import {CRUDCreateComponent} from '../../crud-create.component';
+import {CRUDCreateComponent} from '../../common/crud-create.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
 import {ValidationHelper} from '../../../shared/validation/validation-helper';
@@ -18,7 +18,7 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
 
   public ngOnInit() {
     this.form = new FormGroup({
-      descr: new FormControl('', [], [this.descrUnique.bind(this)]),
+      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
       data: new FormControl('')
     });
   }

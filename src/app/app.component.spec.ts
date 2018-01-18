@@ -10,14 +10,28 @@ import {NotificationsService} from 'angular2-notifications';
 import {RouterTestingModule} from '@angular/router/testing';
 import {SharedModule} from './shared/shared.module';
 import {CoreModule} from './core/core.module';
+import {TranslateFakeLoader, TranslateLoader, TranslateModule} from '@ngx-translate/core';
 
 describe('AppComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       imports: [
-        AppRoutingModule, FormsModule, ReactiveFormsModule, HttpClientModule, RouterTestingModule,
-        CoreModule, SharedModule ],
-      providers: [AuthService, ApiMessageService, AdminService, NotificationsService,
+        AppRoutingModule,
+        FormsModule,
+        ReactiveFormsModule,
+        HttpClientModule,
+        RouterTestingModule,
+        CoreModule,
+        SharedModule,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
+      ],
+      providers: [
+        AuthService,
+        ApiMessageService,
+        AdminService,
+        NotificationsService
       ],
       declarations: [
         AppComponent

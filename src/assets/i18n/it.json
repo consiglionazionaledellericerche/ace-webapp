@@ -6,5 +6,9 @@
   "create": "Crea",
 
   "required": "Obbligatorio",
-  "UniqueField": "Deve essere unico"
+  "UniqueField": "Deve essere unico",
+
+  "descr" : "Descrizione"
+
+
 }

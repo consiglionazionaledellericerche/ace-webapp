@@ -1,6 +1,8 @@
-import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, Optional, Self, ViewChild} from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig} from 'ngx-bootstrap';
+import {BsDatepickerContainerComponent} from 'ngx-bootstrap/datepicker/themes/bs/bs-datepicker-container.component';
+import {BsDatepickerDirective} from 'ngx-bootstrap/datepicker';
 
 @Component({
   selector: 'app-control-datepicker',
@@ -12,7 +14,9 @@ import {BsDatepickerConfig} from 'ngx-bootstrap';
         <input
           class="form-control form-control-sm"
           bsDatepicker
+          #dp="bsDatepicker"
           #input
+          (focus)="dp.show()"
           (bsValueChange)="change($event)"
           (blur)="onTouched()"
           [disabled]="disabled"
@@ -45,6 +49,8 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   @ViewChild('input') input: ElementRef;
 
+  @ViewChild('datepicker') dp: BsDatepickerDirective;
+
   colorTheme = 'theme-dark-blue';
 
   bsConfig: Partial<BsDatepickerConfig> =
@@ -55,9 +61,10 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
    * che sia esattamente quello fornito dal parent.
+   * Optional https://stackoverflow.com/questions/47886424/error-in-no-provider-for-ngcontrol-angular-aot/48156981#48156981
    * @param {NgControl} controlDir
    */
-  constructor(@Self() public controlDir: NgControl) {
+  constructor(@Optional() @Self() public controlDir: NgControl) {
     controlDir.valueAccessor = this;
   }
 
@@ -100,6 +107,10 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   isValid(): boolean  {
     return this.controlDir && this.controlDir.control.touched && this.controlDir.control.valid;
+  }
+
+  open() {
+    this.dp.show();
   }
 }
 

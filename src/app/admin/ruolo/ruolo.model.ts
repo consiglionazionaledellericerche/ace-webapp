@@ -1,4 +1,4 @@
-import {Base} from './base.model';
+import {Base} from '../common/base.model';
 
 export class Ruolo extends Base {
 

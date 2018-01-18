@@ -2,11 +2,11 @@ import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
-import {ApiMessageService, MessageType} from '../core/api-message.service';
+import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
-import {environment} from '../../environments/environment';
-import {SpringError} from '../shared/validation/spring-error.model';
-import {Base} from './ruolo/base.model';
+import {environment} from '../../../environments/environment';
+import {SpringError} from '../../shared/validation/spring-error.model';
+import {Base} from './base.model';
 
 export abstract class CommonService<T extends Base> {
 

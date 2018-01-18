@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
-import {CommonService} from '../common.service';
+import {CommonService} from '../common/common.service';
 
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
