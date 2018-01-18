@@ -6,6 +6,7 @@ import {Ruolo} from '../ruolo.model';
 import {CRUDCreateComponent} from '../../crud-create.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
+import {ValidationHelper} from '../../../shared/validation/validation-helper';
 
 @Component({
   selector: 'app-ruoli-create',
@@ -17,7 +18,7 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
 
   public ngOnInit() {
     this.form = new FormGroup({
-      descrizione: new FormControl('', [], [this.uniqueValidator.bind(this)]),
+      descr: new FormControl('', [], [this.descrUnique.bind(this)]),
       data: new FormControl('')
     });
   }
@@ -29,11 +30,19 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
   }
 
   public buildInstance(): Ruolo {
-    return new Ruolo(null, this.form.value.descrizione);
+    return new Ruolo(null, this.form.value.descr);
   }
 
   public getForm(): FormGroup {
     return this.form;
+  }
+
+  public descrUnique(control: FormControl) {
+    return Observable.timer(600).switchMap(() => {
+      return this.ruoloService.getByDescr(control.value).map(result => {
+        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      });
+    });
   }
 
 }

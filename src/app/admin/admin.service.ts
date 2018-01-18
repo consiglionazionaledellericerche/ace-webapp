@@ -13,7 +13,7 @@ import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
 import {Ruolo} from './ruolo/ruolo.model';
-import {ResponseError} from '../shared/model/rest-error.model';
+import {SpringError} from '../shared/validation/spring-error.model';
 
 @Injectable()
 export class AdminService {

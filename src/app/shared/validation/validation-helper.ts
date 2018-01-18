@@ -1,0 +1,118 @@
+import {AbstractControl, FormGroup, NgControl, ValidationErrors} from '@angular/forms';
+import {SpringError} from './spring-error.model';
+
+export class ValidationHelper {
+
+  public static UNIQUE_FIELD = 'UniqueField';
+
+  public static CONVERSION_ANGULAR_SPRING = {
+    'NotNull': 'required',
+    'NotBlank': 'required'
+  };
+
+  /**
+   * Oggetto ritornato quando un validator da esito di errore.
+   * @param {string} code
+   * @returns {any}
+   */
+  public static getValidator(code: string): any {
+    const validator = {};
+    validator[code] = true;
+    return validator;
+  }
+
+  /**
+   * Utility per recuperare ogni errore dal control, sia sincrono che asyncrono.
+   * A oggi Angular mette a disposizione il solo metodo control.hasError() dove andrebbe fornita a priori la chiave.
+   * Noi vogliamo che i componenti siano generici quindi gli errori servono tutti.
+   * @param {NgControl} control
+   * @returns {string[]}
+   */
+  public static getValidationCodes(control: AbstractControl): string[] {
+
+    const errors: string[] = [];
+
+    const controlErrors: ValidationErrors = control.errors;
+    if (controlErrors != null) {
+      Object.keys(controlErrors).forEach(keyError => {
+
+        // FIXME: questo check dei valori andrebbe perfezionato
+        if (keyError === '_isScalar' || keyError === 'scheduler') {
+
+        } else if (keyError === 'value') {
+          // validatore asincrono
+          const value = controlErrors[keyError]; // value = {value: {mustBeUnique: true}}
+          Object.keys(value).forEach(errorName => { // errorName = 'mustBeUnique'
+            if (value[errorName]) { // true
+              errors.push(errorName);
+            }
+          });
+        } else if (controlErrors[keyError]) {
+          // validatore sincrono
+          errors.push(keyError);       // keyError = 'required' // controlErrors[keyError] = true
+        }
+
+      });
+    }
+    return errors;
+  }
+
+  /**
+   * Aggiunge ad ogni control della form gli errori presenti nella risposta spring.
+   * @param {FormGroup} form
+   * @param {SpringError} springError
+   */
+  public static formAddErrors(form: FormGroup, springError: SpringError): void {
+
+    // per ogni control della form denominato field
+
+    Object.keys(form.controls).forEach(field => {
+
+      const control = form.get(field);
+
+      // ottengo i codici di errore del controllo e del relativo field nella risposta spring.
+
+      const errorCodes = ValidationHelper.mergeValidationCodes(field, control, springError);
+      console.log(errorCodes);
+
+      // creo la nuova mappa con i codici di errore
+      const map = {};
+      for (const code of errorCodes) {
+        map[code] = true;
+      }
+      console.log(map);
+
+      // applico i nuovi valori al control
+
+      control.setErrors(map);
+
+    });
+  }
+
+  /**
+   * L'unione degli errori nel controllo angular e nella risposta spring.
+   * @param {AbstractControl} control
+   * @param {SpringRestError} springRestError
+   * @returns {any}
+   */
+  private static mergeValidationCodes(field: string, control: AbstractControl, springError: SpringError) {
+    const codes = ValidationHelper.getValidationCodes(control).concat(springError.getFieldValidationCodes(field));
+    return ValidationHelper.uniquify(codes);
+  }
+
+  private static uniquify(array) {
+    const a = array.concat();
+    for (let i = 0; i < a.length; ++i) {
+      for (let j = i + 1; j < a.length; ++j) {
+        if (a[i] === a[j]) {
+          a.splice(j--, 1);
+        }
+      }
+    }
+    return a;
+  }
+
+
+
+}
+

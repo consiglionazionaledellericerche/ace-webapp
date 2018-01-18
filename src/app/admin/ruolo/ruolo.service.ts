@@ -21,10 +21,8 @@ export class RuoloService extends CommonService<Ruolo> {
     return '/ruoli';
   }
 
-  public exists(descr): Observable<any> {
-    const params = new HttpParams().set('descr', descr);
-    const url = CommonService.BASE + this.getRequestMapping() + '/exists';
-    return this.httpClient.get<Ruolo>(CommonService.BASE + this.getRequestMapping() + '/exists', {params: params});
+  public getByDescr(descr: string): Observable<Ruolo> {
+    return this.getEntity('/search', new HttpParams().set('descr', descr));
   }
 
 }

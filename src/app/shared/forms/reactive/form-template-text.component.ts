@@ -1,6 +1,9 @@
 import {Component, ElementRef, Input, OnInit, Self, ViewChild} from '@angular/core';
-import {ControlValueAccessor, NgControl, ValidationErrors, Validators} from '@angular/forms';
-import {ValidationHelper} from '../helpers/validation-helper';
+import {
+  AbstractControl, AbstractControlDirective, ControlValueAccessor, NgControl, ValidationErrors,
+  Validators
+} from '@angular/forms';
+import {ValidationHelper} from '../../validation/validation-helper';
 
 @Component({
   selector: 'app-control-text',
@@ -89,7 +92,7 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   }
 
   errors() {
-    return ValidationHelper.getValidationErrors(this.controlDir);
+    return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 
 }

@@ -1,11 +1,11 @@
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
 import {environment} from '../../environments/environment';
-import {ResponseError} from '../shared/model/rest-error.model';
+import {SpringError} from '../shared/validation/spring-error.model';
 import {Base} from './ruolo/base.model';
 
 export abstract class CommonService<T extends Base> {
@@ -22,10 +22,6 @@ export abstract class CommonService<T extends Base> {
 
   public deleteMessage(): string {
     return 'Entity eliminata correttamente.';
-  }
-
-  public exists(value: any): Observable<boolean> {
-    return Observable.of(false);
   }
 
   /**
@@ -72,13 +68,20 @@ export abstract class CommonService<T extends Base> {
    */
   public create(entity: any): Observable<T> {
 
-    return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/create', entity).map((result: T) => {
+    return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/create', entity)
+      .map((result: T) => {
+
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.createMessage());
+
       return result;
-    }).catch((responseError: HttpErrorResponse) => {
-      const restError = ResponseError.build(responseError).getRestError();
-      this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
-      return Observable.throw(restError.errors);
+
+    }).catch((httpErrorResponse: HttpErrorResponse) => {
+
+      const springError = new SpringError(httpErrorResponse);
+
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+      return Observable.throw(springError);
     });
   }
 
@@ -95,10 +98,35 @@ export abstract class CommonService<T extends Base> {
         this.apiMessageService.onLoad.next(false);
         return deletedEntity;
       }
-    ).catch((responseError: HttpErrorResponse) => {
-      const restError = ResponseError.build(responseError).getRestError();
-      this.apiMessageService.sendMessage(MessageType.ERROR, restError.error);
-      return Observable.throw(restError.errors);
+    ).catch((httpErrorResponse: HttpErrorResponse) => {
+
+      const springError = new SpringError(httpErrorResponse);
+
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+      return Observable.throw(springError);
+    });
+  }
+
+  /**
+   * Get programmabile. Fornire il path relativo e i queryParams.
+   * @param {string} relativePath
+   * @param {HttpParams} params
+   * @returns {Observable<any>}
+   */
+  public getEntity(relativePath: string, params: HttpParams): Observable<T> {
+    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
+      {params: params}).map( (result: T) => {
+      return result;
+    }).catch((responseError: HttpErrorResponse) => {
+      if (responseError.status === 204) {
+        console.log('No content');
+        return Observable.of(null);
+      }
+      console.log('Error:');
+      console.log(responseError);
+      return Observable.throw(responseError);
+
     });
   }
 
