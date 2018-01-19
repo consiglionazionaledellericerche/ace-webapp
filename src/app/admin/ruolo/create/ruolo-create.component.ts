@@ -10,7 +10,23 @@ import {ValidationHelper} from '../../../shared/validation/validation-helper';
 
 @Component({
   selector: 'app-ruoli-create',
-  templateUrl: './ruolo-create.component.html'
+  template: `
+
+      <!-- Title -->
+      <app-layout-title [title]="'nuovo.ruolo'"></app-layout-title>
+
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <app-control-text formControlName="descr"></app-control-text>
+
+          <app-control-datepicker formControlName="data"></app-control-datepicker>
+
+          <app-buttons [backRoute]="'/admin/ruoli'" [disable]="!form.valid"></app-buttons>
+
+      </form>
+
+  `
 })
 export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements OnInit {
 

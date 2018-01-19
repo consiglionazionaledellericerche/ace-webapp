@@ -1,7 +1,7 @@
-<nav class="navbar navbar-expand-lg navbar-toggleable-md fixed-top navbar-light bg-light bg-faded mb-0">
+<nav class="navbar navbar-expand fixed-top navbar-light bg-light bg-faded mb-0">
 
     <!-- Brand -->
-    <a class="navbar-brand" [routerLink]="['/']" (click)="collapseNavbar()">
+    <a class="navbar-brand" [routerLink]="['/']">
         <!--<img src="../../assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">-->
         Ace
         <!--<span class="d-sm-none">xs</span>-->
@@ -12,87 +12,48 @@
 
     </a>
 
-    <!-- Hamburger -->
-    <button class="navbar-toggler navbar-toggler-right" type="button" (click)="toggleNavbar()"
-            [attr.aria-expanded]="!navbarCollapsed" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
+    <!--&lt;!&ndash; Hamburger &ndash;&gt;-->
+    <!--<button class="navbar-toggler navbar-toggler-right" type="button" (click)="toggleNavbar()"-->
+            <!--[attr.aria-expanded]="!navbarCollapsed" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">-->
+        <!--<span class="navbar-toggler-icon"></span>-->
+    <!--</button>-->
 
     <!-- Navbar content -->
-    <div class="navbar-collapse" [collapse]="navbarCollapsed" id="navbarContent" [ngSwitch]="isAuthenticated()">
+    <div class="navbar-collapse" id="navbarContent" [ngSwitch]="isAuthenticated()">
 
-        <!-- Left side -->
+        <!--Left side-->
         <ul class="navbar-nav mr-auto">
 
-          <!-- Home -->
-          <div class="btn-group" dropdown>
-            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-              Home <span class="caret"></span>
-            </button>
-            <ul *dropdownMenu class="dropdown-menu" role="menu">
-              <li
-                role="menuitem"
-                class="nav-item"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{exact: true}">
-                <a class="dropdown-item" [routerLink]="['/']" (click)="collapseNavbar()" >Home</a>
-              </li>
-            </ul>
+           <div *ngSwitchCase="true">
+            <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Amministrazione">
+
+                <a class="dropdown-item" [routerLink]="['/admin/ruoli']" >Ruoli</a>
+                <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']">Tipi Gerarchia</a>
+                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Gerarchia</a>
+
+             </app-dropdown-navbar>
           </div>
 
-          <!-- Amministrazione -->
-          <div *ngSwitchCase="true" class="btn-group" dropdown>
-            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-              Amministrazione <span class="caret"></span>
-            </button>
-            <ul *dropdownMenu class="dropdown-menu" role="menu">
-              <li
-                role="menuitem"
-                class="nav-item"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{exact: true}">
-                <a class="dropdown-item" [routerLink]="['/admin/ruoli']" (click)="collapseNavbar()">Ruoli</a>
-                <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']" (click)="collapseNavbar()">Tipi Gerarchia</a>
-                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" (click)="collapseNavbar()" >Gerarchia</a>
-              </li>
-            </ul>
-          </div>
-
-            <i *ngIf="spinner" class="fa fa-spinner fa-spin fa-2x fa-fw" [ngStyle]="{'color': 'white'}"></i>
+          <i *ngIf="spinner" class="fa fa-spinner fa-spin fa-2x fa-fw" [ngStyle]="{'color': 'white'}"></i>
         </ul>
 
         <!-- Right side -->
         <ul class="navbar-nav">
 
-          <div *ngSwitchCase="true" class="btn-group" dropdown>
-            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-              {{ user.username }} <span class="caret"></span>
-            </button>
-            <ul *dropdownMenu class="dropdown-menu" role="menu">
-              <li
-                role="menuitem"
-                class="nav-item"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{exact: true}">
-                <a class="dropdown-item" (click)="onLogout()">Logout</a>
-              </li>
-            </ul>
-          </div>
-
-          <div *ngSwitchCase="false" class="btn-group" dropdown>
-            <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-              Account <span class="caret"></span>
-            </button>
-            <ul *dropdownMenu class="dropdown-menu" role="menu">
-              <li
-                role="menuitem"
-                class="nav-item"
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{exact: true}">
-                <a class="dropdown-item" [routerLink]="['/signin']" (click)="collapseNavbar()">Login</a>
-              </li>
-            </ul>
-          </div>
+            <app-dropdown-navbar dropdownTitle="Account" rightAlignment="true" [user]="user">
+                <div *ngSwitchCase="false">
+                    <a class="dropdown-item dropdown-item-navbar"
+                       #rla="routerLinkActive"
+                       [routerLink]="['auth/signin']"
+                       routerLinkActive="">
+                        Login
+                    </a>
+                </div>
+                <div *ngSwitchCase="true">
+                    <a class="dropdown-item dropdown-item-navbar"
+                       (click)="onLogout()">Logout</a>
+                </div>
+            </app-dropdown-navbar>
         </ul>
     </div>
 

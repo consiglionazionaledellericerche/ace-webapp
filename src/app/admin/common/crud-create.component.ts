@@ -1,8 +1,7 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormControl, FormGroup, NgForm} from '@angular/forms';
+import {FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
 import {Base} from './base.model';
-import {Observable} from 'rxjs/Observable';
 import {SpringError} from '../../shared/validation/spring-error.model';
 import {ValidationHelper} from '../../shared/validation/validation-helper';
 
@@ -16,7 +15,7 @@ export abstract class CRUDCreateComponent<T extends Base> {
 
   /**
    * Handler del submit form create.
-   * Se la form è in uno stato valid chiama il metodo create del servizio.
+   * Se la form è in uno stato valid chiama il metodo create del servizio, passando una entity costruita.
    * In caso di errore aggiunge alla form gli eventuali altri errori provenienti dalla risposta spring.
    */
   public onSubmit() {
@@ -28,8 +27,13 @@ export abstract class CRUDCreateComponent<T extends Base> {
       const entity = this.buildInstance();
 
       this.service.create(entity).subscribe(
+
+        // success
         () => this.router.navigate(['../'], {relativeTo: this.route}),
+
+        // error
         (springError: SpringError) =>  ValidationHelper.formAddErrors(form, springError)
+
         );
     }
   }

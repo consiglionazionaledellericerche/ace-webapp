@@ -1,4 +1,61 @@
 
+@import '../node_modules/bootstrap/scss/bootstrap';
+
 $fa-font-path : '../node_modules/font-awesome/fonts';
 
-// $border-radius:          .0rem;
+// ####################################################################################
+//                                    Fonts
+// ####################################################################################
+
+
+
+
+// ####################################################################################
+//                                    Colors
+// ####################################################################################
+
+$my-color-gray-0:            $gray-100;
+$my-color-gray-1:            $gray-300;
+$my-color-light:             $gray-700;
+
+// ####################################################################################
+//                                    Navbar Dropdown
+// ####################################################################################
+
+// I button della nav bar è caratterizzato dalla classe .btn.btn-navbar.
+// Dovrebbe avere i seguenti colori:
+$my-btn-navbar-bg:                $my-color-gray-0;
+$my-btn-navbar-border-color:      $my-color-gray-0;
+$my-btn-navbar-text-color:        $my-color-light;
+$my-btn-navbar-height:            3em;
+
+.btn.btn-navbar {
+  height:           $my-btn-navbar-height;        // altezza
+  background-color: $my-btn-navbar-bg;            // colore sfondo
+  border-color:     $my-btn-navbar-border-color;  // colore dei bordi
+  color:            $my-btn-navbar-text-color;    // colore del testo
+}
+
+// Quando passo sopra col mouse dovrebbe cambiare sfondo.
+.btn.btn-navbar:hover {
+  background-color: $my-color-gray-1;
+  border-color: $my-color-gray-1;
+}
+
+// Quando il button è active dovrebbe ulteriormente cambiare sfondo e colore del testo
+.btn.btn-navbar.active {
+  background-color:       $gray-700;
+  border-color:           $gray-700;
+  color:                  white;
+}
+
+
+.dropdown-item.dropdown-item-navbar:active {
+  color: #fff;
+  text-decoration: none;
+  background-color: white;
+}
+
+.dropdown-menu-navbar {
+  display: inherit !important;
+}
