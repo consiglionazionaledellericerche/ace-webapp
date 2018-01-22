@@ -1,13 +1,15 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, Optional, Self,
-  ViewChild
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
 import {
-  AbstractControl,
-  AbstractControlDirective, ControlValueAccessor, FormGroup, NgControl, Validators
+  AbstractControlDirective, ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {ValidationHelper} from '../../validation/validation-helper';
 import {Base} from '../../../admin/common/base.model';
+
+
+declare var jquery: any;   // not required
+// declare var $: any;   // not required
 
 /**
  * Form field text.
@@ -24,26 +26,20 @@ import {Base} from '../../../admin/common/base.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-   <div class="form-group row">
+    <div class="form-group row">
       <label for="descrizione" class="col-sm-2 col-form-label text-right"> {{ label | translate }} </label>
       <div class="col-sm-10">
         <div class="input-group input-group mb-2">
           <div class="input-group-prepend">
             <div class="input-group-text"><i class="fa fa-university" aria-hidden="true"></i></div>
           </div>
-
-          <select class="custom-select"
-                (blur)="onTouched()"
-                [disabled]="disabled"
-                [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
-                [(ngModel)]="selected"
-                (ngModelChange)="toItem()">
-            <option *ngFor="let item of items" [ngValue]="item.id">
-                {{ item.getLabel() }}
+          <select class="custom-select select2-single"
+                  [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
+            <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
+              {{ item.getLabel() }}
             </option>
           </select>
         </div>
-
         <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px'}">
           <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
         </div>
@@ -70,7 +66,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() items: Base[];
 
-  @Input() selected;
+  @Input() selectedId;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -82,6 +78,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   ngOnInit() {
+
     const control = this.controlDir.control;
 
     // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
@@ -90,26 +87,39 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     control.setValidators(validators);
     control.updateValueAndValidity();
 
-    this.controlDir.control.valueChanges.subscribe(item => this.selected = item);
+    // this.controlDir.control.valueChanges.subscribe(value => this.triggerSelect(value));
+
+    jquery('.select2-single, .select2-multiple').select2( {
+      theme: 'bootstrap',
+      width: null,
+      containerCssClass: ':all:'
+    } );
+
+    jquery('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
   }
 
-  /*
-  Call back da chiamare per notificare il parent degli eventi change e touched
-  */
-
-  onChange(value: string) {}
-
-  onTouched = () => {};
+  /**
+   * Callback richiamata quando la select2 cambia valore.
+   * @param e
+   */
+  private select(e) {
+    // console.log(data);
+    const data = e.params.data;
+    this.selectedId = data.id;
+    this.onChange(data.id);
+    this.ref.detectChanges();
+  }
 
   /*
   ControlValueAccess Impl.
    */
 
+  onChange(value: string) {}
+
+  onTouched = () => {};
+
   writeValue(value: any): void {
-    if (this.items) {
-      this.selected = this.items.filter(i => i.id === value)[0];
-      return;
-    }
+    this.selectedId = value;
   }
 
   registerOnChange(fn: (value: string) => void): void {
@@ -146,10 +156,12 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 
-  toItem() {
-    console.log('ToItem was called');
-    this.selected = this.items.filter(i => i.id === this.selected)[0];
-    this.onChange(this.selected.id);
+  isSelected(value: any) {
+    let selected = false;
+    if (this.selectedId) {
+      selected = this.selectedId === value;
+    }
+    return selected;
   }
 
 }

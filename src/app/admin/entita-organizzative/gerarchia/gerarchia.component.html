@@ -6,9 +6,15 @@
 
   <form [formGroup]="form" (ngSubmit)="update()">
 
-    <app-control-select-model label="tipoGerarchia" [items]="tipiGerarchia" formControlName="tipoGerarchia"></app-control-select-model>
+    <app-control-select-model
+      label="tipoGerarchia"
+      [items]="tipiGerarchia"
+      formControlName="tipoGerarchia">
+    </app-control-select-model>
 
-    <app-control-datepicker formControlName="data"></app-control-datepicker>
+    <app-control-datepicker
+      formControlName="data">
+    </app-control-datepicker>
 
   </form>
 

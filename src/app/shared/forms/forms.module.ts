@@ -13,7 +13,6 @@ import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonsComponent} from './buttons/buttons.component';
 import {RouterModule} from '@angular/router';
 import {FormTemplateSelectModelComponent} from './reactive/form-template-select-model.component';
-import {NgSelectModule} from '@ng-select/ng-select';
 
 @NgModule({
   declarations: [
@@ -32,8 +31,7 @@ import {NgSelectModule} from '@ng-select/ng-select';
     TranslateModule.forChild(),
     BsDatepickerModule.forRoot(),
     BsDropdownModule.forRoot(),
-    CollapseModule.forRoot(),
-    NgSelectModule
+    CollapseModule.forRoot()
   ],
   exports: [
     FormTemplateTextComponent,
