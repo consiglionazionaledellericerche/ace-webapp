@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnChanges, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../tipo-gerarchia/tipo-gerarchia.model';
@@ -6,21 +6,24 @@ import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
 import {AdminService} from '../../admin.service';
 import {TipoGerarchiaService} from '../../tipo-gerarchia/tipo-gerarchia.service';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-gerarchia',
+
   templateUrl: './gerarchia.component.html',
   styleUrls: ['./gerarchia.component.scss'],
 })
 export class GerarchiaComponent implements OnInit {
 
     tree: TreeView;
-    filter: string;
     tipiGerarchia: TipoGerarchia[] = [];
-    tipoGerarchia: TipoGerarchia;
-    dataRif: Date = new Date();
     fragment;
 
+    form: FormGroup = new FormGroup({
+      data: new FormControl('', [Validators.required]),
+      tipoGerarchia: new FormControl('', [Validators.required])
+    });
 
     /**
      * Constructor.
@@ -33,39 +36,35 @@ export class GerarchiaComponent implements OnInit {
      * OnInit.
      */
     public ngOnInit() {
-       this.tipoGerarchiaservice.getAll().subscribe( (tipigerarchia) => {
-           this.tipiGerarchia = tipigerarchia;
-           this.tipoGerarchia = tipigerarchia[0];
-           this.update();
-       });
 
-       this.route.fragment.subscribe(
-           fragment => this.fragment = fragment
-       );
+      this.tipoGerarchiaservice.getAll().subscribe( (tipigerarchia) => {
+        this.tipiGerarchia = tipigerarchia;
+        this.form.patchValue({
+          tipoGerarchia: tipigerarchia[0].id,
+          data: new Date()
+        });
+      });
 
-    }
+      this.route.fragment.subscribe(
+         fragment => this.fragment = fragment
+      );
 
-    public changeTipoGerarchia(event) {
-        if ( !this.tipoGerarchia || event.id !== this.tipoGerarchia.id) {
-            this.tipoGerarchia = this.tipiGerarchia.filter(tipoGerarchia => tipoGerarchia.id === event.id)[0];
-            this.update();
-        }
-    }
-
-    public changeDateRif(event) {
-        if (!this.dataRif || event !== this.dataRif) {
-            this.dataRif = event;
-            if (this.tipoGerarchia) {
-                this.update();
-            }
-        }
+      this.form.valueChanges.subscribe(val => {
+        console.log('Value changes.');
+        this.update();
+      });
     }
 
     private update() {
+      console.log('Chiamo update');
+      const id = this.form.value.tipoGerarchia;
+      const data = this.form.value.data;
+      if (id && data) {
         this.aceService
-            .getTree(this.tipoGerarchia.id, this.dataRif, true, this.fragment).subscribe(tree => {
-                this.tree = tree;
+          .getTree(id, data, true, null).subscribe(tree => {
+          this.tree = tree;
         });
+      }
     }
 
 

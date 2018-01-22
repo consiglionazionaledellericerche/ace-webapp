@@ -21,8 +21,6 @@ export class AdminService {
     // Urls
     static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzative';
     static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchie/tree';
-    static URL_TIPI_GERARCHIE = environment.zuul_uri + '/api/ace/v1/tipigerarchia';
-    static URL_RUOLI = environment.zuul_uri + '/api/ace/v1/ruolo';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
@@ -30,7 +28,18 @@ export class AdminService {
     public constructor(private httpClient: HttpClient, private apiMessageService: ApiMessageService) {}
 
     static formatDate(date) {
-        return date.getUTCFullYear() + '-' + '0' + date.getUTCMonth() + '-' + date.getUTCDate();
+      let month = '' + (date.getMonth() + 1);
+      let day = '' + date.getDate();
+      const year = date.getFullYear();
+
+      if (month.length < 2) {
+        month = '0' + month;
+      }
+      if (day.length < 2) {
+        day = '0' + day;
+      }
+
+      return [year, month, day].join('-');
     }
 
     /**
@@ -142,11 +151,10 @@ export class AdminService {
         if (tipoGerarchiaId) {
             params = new HttpParams().set('dateRif', AdminService.formatDate(dataRif));
         }
-
         this.apiMessageService.onLoad.next(true);
         return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
-                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
+                // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);
                 return rootsDto;
             })

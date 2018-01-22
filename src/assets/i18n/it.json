@@ -8,7 +8,9 @@
   "required": "Obbligatorio",
   "UniqueField": "Deve essere unico",
 
-  "descr" : "Descrizione"
+  "descr" : "Descrizione",
+
+  "tipoGerarchia": "Tipo Gerarchia"
 
 
 }

@@ -1,4 +1,7 @@
-import {Component, ElementRef, Input, OnInit, Optional, Self, ViewChild} from '@angular/core';
+import {
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, Optional, Self,
+  ViewChild
+} from '@angular/core';
 import {
   AbstractControl,
   AbstractControlDirective, ControlValueAccessor, FormGroup, NgControl, Validators
@@ -20,10 +23,10 @@ import {ValidationHelper} from '../../validation/validation-helper';
   template:
      `
    <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> {{ label | translate }} </label>
+      <label for="descrizione" class="col-sm-2 col-form-label text-right"> {{ label | translate }} </label>
       <div class="col-sm-10">
 
-        <input class="form-control form-control-sm"
+        <input class="form-control"
              #input
              (input)="onChange($event.target.value)"
              (blur)="onTouched()"

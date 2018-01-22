@@ -1,62 +1,56 @@
-import {Component, ElementRef, Input, OnInit, Optional, Self, ViewChild} from '@angular/core';
+import {
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, Optional,
+  Self, ViewChild
+} from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig} from 'ngx-bootstrap';
-import {BsDatepickerContainerComponent} from 'ngx-bootstrap/datepicker/themes/bs/bs-datepicker-container.component';
-import {BsDatepickerDirective} from 'ngx-bootstrap/datepicker';
+import {AdminService} from '../../../admin/admin.service';
 
 @Component({
   selector: 'app-control-datepicker',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-   <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label-sm text-right"> Data </label>
+     <div class="form-group row">
+      <label for="descrizione" class="col-sm-2 col-form-label text-right"> Data </label>
       <div class="col-sm-10">
-        <input
-          class="form-control form-control-sm"
-          bsDatepicker
-          #dp="bsDatepicker"
-          #input
-          (focus)="dp.show()"
-          (bsValueChange)="change($event)"
-          (blur)="onTouched()"
-          [disabled]="disabled"
-          type="text"
-          [bsConfig]="bsConfig"
-          [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
-        >
+        <div class="input-group input-group mb-2">
+          <div class="input-group-prepend">
+            <div class="input-group-text"><i class="fa fa-calendar" aria-hidden="true"></i></div>
+          </div>
+          <input class="form-control"
+               type="text"
+               #dp="bsDatepicker"
+               bsDatepicker
+               (bsValueChange)="change($event)"
+
+               (blur)="onTouched()"
+               [bsConfig]="bsConfig"
+               [(bsValue)]="bsValue"
+
+               [disabled]="disabled"
+               [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
+          >
         <div class="invalid-feedback">
           {{ 'required' | translate }}
         </div>
        </div>
+       </div>
     </div>
-    `,
-  providers: [
-    // {
-    //   provide: NG_VALUE_ACCESSOR,
-    //   multi: true,
-    //   useExisting: FormTemplateTextComponent
-    // },
-    // {
-    //   provide: NG_VALIDATORS,
-    //   multi: true,
-    //   useExisting: FormTemplateTextComponent
-    // }
-  ]
+  `
 })
 export class FormTemplateDatepickerComponent implements ControlValueAccessor, OnInit {
 
   @Input() disabled = false;
 
-  @ViewChild('input') input: ElementRef;
-
-  @ViewChild('datepicker') dp: BsDatepickerDirective;
+  @Input() showValidation = false;
 
   colorTheme = 'theme-dark-blue';
 
+  bsValue: Date;
+
   bsConfig: Partial<BsDatepickerConfig> =
     Object.assign({}, { containerClass: this.colorTheme });
-
-  onChange;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -64,7 +58,7 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
    * Optional https://stackoverflow.com/questions/47886424/error-in-no-provider-for-ngcontrol-angular-aot/48156981#48156981
    * @param {NgControl} controlDir
    */
-  constructor(@Optional() @Self() public controlDir: NgControl) {
+  constructor(@Optional() @Self() public controlDir: NgControl, private ref: ChangeDetectorRef) {
     controlDir.valueAccessor = this;
   }
 
@@ -77,17 +71,25 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
     control.updateValueAndValidity();
   }
 
+  onChange(value: Date) {}
+
   onTouched = () => {};
 
-  writeValue(value: any): void {
-    this.input.nativeElement.value = value;
+  writeValue(value: Date): void {
+    if (value) {
+      this.bsValue = value;
+      this.ref.detectChanges();
+      // this.input.nativeElement.value = this.formatDate(value);
+    } else {
+      // this.input.nativeElement.value = '';
+    }
   }
 
   registerOnChange(fn: (value: any) => void): void {
     this.onChange = fn;
   }
 
-  change(value: Date[] ) {
+  change(value: Date) {
     // Angular does not know that the value has changed
     // from our component, so we need to update her with the new value.
     this.onChange(value);
@@ -102,15 +104,15 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   }
 
   isInvalid(): boolean {
-    return this.controlDir && this.controlDir.control.touched && !this.controlDir.control.valid;
+    return this.controlDir
+      && this.showValidation
+      && this.controlDir.control.touched && !this.controlDir.control.valid;
   }
 
   isValid(): boolean  {
-    return this.controlDir && this.controlDir.control.touched && this.controlDir.control.valid;
-  }
-
-  open() {
-    this.dp.show();
+    return this.controlDir
+      && this.showValidation
+      && this.controlDir.control.touched && this.controlDir.control.valid;
   }
 }
 

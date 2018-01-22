@@ -17,6 +17,10 @@ export class RuoloService extends CommonService<Ruolo> {
     super(httpClient, apiMessageService);
   }
 
+  public buildInstance(json: any): Ruolo {
+    return new Ruolo(json.id, json.descr);
+  }
+
   public getRequestMapping(): string {
     return '/ruoli';
   }

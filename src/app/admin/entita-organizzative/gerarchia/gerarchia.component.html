@@ -1,6 +1,23 @@
 <app-layout-title [title]="'Gerarchia'"></app-layout-title>
 
-<form>
+<!-- Form -->
+
+<div *ngIf="form">
+
+  <form [formGroup]="form" (ngSubmit)="update()">
+
+    <app-control-select-model label="tipoGerarchia" [items]="tipiGerarchia" formControlName="tipoGerarchia"></app-control-select-model>
+
+    <app-control-datepicker formControlName="data"></app-control-datepicker>
+
+  </form>
+
+</div>
+
+
+<hr>
+
+<!--<form>-->
 
     <!--<app-datepicker-->
       <!--[currentDate]="dataRif"-->
@@ -15,7 +32,7 @@
         <!--(selected)="changeTipoGerarchia($event)"-->
     <!--&gt;</app-typeahead>-->
 
-</form>
+<!--</form>-->
 
 <ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
 
