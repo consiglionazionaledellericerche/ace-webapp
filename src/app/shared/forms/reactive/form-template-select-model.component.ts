@@ -2,9 +2,8 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
 import {
-  AbstractControlDirective, ControlValueAccessor, NgControl
+  ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {ValidationHelper} from '../../validation/validation-helper';
 import {Base} from '../../../admin/common/base.model';
 
 // declare var jquery: any;   // not required
@@ -15,7 +14,7 @@ declare var $: any;   // not required
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-    <app-form-layout [label]="label">
+      <app-form-layout [label]="label" [prepend]="'university'">
 
           <select class="custom-select select2-single" [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
@@ -117,10 +116,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       && !this.controlDir.pending
       && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && this.controlDir.control.valid;
-  }
-
-  errors() {
-    return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 
   isSelected(value: any) {

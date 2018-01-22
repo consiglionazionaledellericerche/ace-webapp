@@ -1,4 +1,6 @@
 import {Component, Input} from '@angular/core';
+import {AbstractControlDirective, NgControl} from '@angular/forms';
+import {ValidationHelper} from '../../validation/validation-helper';
 
 @Component({
   selector: 'app-form-layout',
@@ -8,24 +10,44 @@ import {Component, Input} from '@angular/core';
       <label for="descrizione" class="col-sm-2 col-form-label text-right"> {{ label | translate }} </label>
       <div class="col-sm-10">
         <div class="input-group input-group mb-2">
-          <div class="input-group-prepend">
-            <div class="input-group-text"><i class="fa fa-university" aria-hidden="true"></i></div>
+
+          <div *ngIf="prepend" class="input-group-prepend">
+            <div class="input-group-text"><i class="fa fa-{{ prepend }}" aria-hidden="true"></i></div>
           </div>
 
           <ng-content></ng-content>
 
         </div>
-        <!--<div *ngIf=isInvalid() >-->
-          <!--<div *ngFor="let error of errors()" class="text-danger">-->
-            <!--<small>{{ error | translate }}</small>-->
-          <!--</div>-->
-        <!--</div>-->
+        <div *ngIf=isInvalid()>
+          <div *ngFor="let error of hasErrors()" class="text-danger">
+            <small>{{ error | translate }}</small>
+          </div>
+        </div>
       </div>
     </div>
     `,
 })
 export class FormLayoutComponent {
 
-  @Input() label;
+  @Input() label = '';
+
+  @Input() prepend = null;
+
+  @Input() controlDir: NgControl = null;
+
+  @Input() showValidation = true;
+
+  /*
+    Utils. TODO: static
+ */
+  isInvalid(): boolean {
+    return this.showValidation
+      && this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+      && !this.controlDir.control.valid;
+  }
+
+  hasErrors() {
+    return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
+  }
 }
 

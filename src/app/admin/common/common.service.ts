@@ -16,6 +16,13 @@ export abstract class CommonService<T extends Base> {
 
   abstract getRequestMapping(): string;
 
+  private _buildInstance(json: any): T {
+    if (json) {
+      return this.buildInstance(json);
+    }
+    return null;
+  }
+
   public abstract buildInstance(json: any): T;
 
   public createMessage(): string {
@@ -33,7 +40,7 @@ export abstract class CommonService<T extends Base> {
   public getAll(): Observable<T[]> {
     return this.httpClient.get<T[]>(CommonService.BASE + this.getRequestMapping()).map(
       (list) => {
-        return list.map( (item) => this.buildInstance(item));
+        return list.map( (item) => this._buildInstance(item));
       }
     ).catch( (error: HttpErrorResponse) => {
       this.apiMessageService.onLoad.next(false);
@@ -52,7 +59,7 @@ export abstract class CommonService<T extends Base> {
     return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + '/' + id).map(
       (item) => {
         this.apiMessageService.onLoad.next(false);
-        return this.buildInstance(item);
+        return this._buildInstance(item);
       },
     )
     .catch( (error: HttpErrorResponse) => {
@@ -75,7 +82,7 @@ export abstract class CommonService<T extends Base> {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.createMessage());
 
-      return this.buildInstance(result);
+      return this._buildInstance(result);
 
     }).catch((httpErrorResponse: HttpErrorResponse) => {
 
@@ -98,7 +105,7 @@ export abstract class CommonService<T extends Base> {
       (deletedEntity) => {
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
         this.apiMessageService.onLoad.next(false);
-        return this.buildInstance(deletedEntity);
+        return this._buildInstance(deletedEntity);
       }
     ).catch((httpErrorResponse: HttpErrorResponse) => {
 
@@ -119,7 +126,7 @@ export abstract class CommonService<T extends Base> {
   public getEntity(relativePath: string, params: HttpParams): Observable<T> {
     return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
-      return this.buildInstance(result);
+      return this._buildInstance(result);
     }).catch((responseError: HttpErrorResponse) => {
       if (responseError.status === 204) {
         console.log('No content');

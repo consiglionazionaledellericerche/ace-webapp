@@ -29,7 +29,6 @@ export class ValidationHelper {
    * @returns {string[]}
    */
   public static getValidationCodes(control: AbstractControl): string[] {
-
     const errors: string[] = [];
 
     const controlErrors: ValidationErrors = control.errors;

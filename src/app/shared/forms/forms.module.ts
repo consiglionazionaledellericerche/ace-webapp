@@ -1,7 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {I18n} from './i18n/i18n.service';
 import {FormTemplateTextComponent} from './reactive/form-template-text.component';
 import {FormTemplateDatepickerComponent} from './reactive/form-template-datepicker.component';
 import {BsDatepickerModule} from 'ngx-bootstrap/datepicker';
@@ -46,11 +45,11 @@ import {FormLayoutComponent} from './reactive/form-layout.component';
     BsDatepickerModule,
     BsDropdownModule,
     CollapseModule
-  ],
-  providers: [
-    I18n
-    // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
-    // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}
   ]
+  // providers: [
+  //   I18n
+  //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
+  //   // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}
+  // ]
 })
 export class AceFormsModule {}

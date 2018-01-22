@@ -1,23 +1,15 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, Optional,
-  Self, ViewChild
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig} from 'ngx-bootstrap';
-import {AdminService} from '../../../admin/admin.service';
 
 @Component({
   selector: 'app-control-datepicker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-     <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label text-right"> Data </label>
-      <div class="col-sm-10">
-        <div class="input-group input-group mb-2">
-          <div class="input-group-prepend">
-            <div class="input-group-text"><i class="fa fa-calendar" aria-hidden="true"></i></div>
-          </div>
+      <app-form-layout [controlDir]="controlDir" [label]="label" [prepend]="'calendar'">
           <input class="form-control"
                type="text"
                #dp="bsDatepicker"
@@ -31,19 +23,16 @@ import {AdminService} from '../../../admin/admin.service';
                [disabled]="disabled"
                [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
           >
-        <div class="invalid-feedback">
-          {{ 'required' | translate }}
-        </div>
-       </div>
-       </div>
-    </div>
+      </app-form-layout>
   `
 })
 export class FormTemplateDatepickerComponent implements ControlValueAccessor, OnInit {
 
   @Input() disabled = false;
 
-  @Input() showValidation = false;
+  @Input() showValidation = true;
+
+  @Input() label = 'Data';
 
   colorTheme = 'theme-dark-blue';
 
@@ -64,12 +53,14 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   ngOnInit() {
     const control = this.controlDir.control;
-    const validators = control.validator
-      ? [control.validator, Validators.required]
-      : Validators.required;
+    const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
     control.setValidators(validators);
     control.updateValueAndValidity();
   }
+
+  /*
+  ControlValueAccess Impl.
+  */
 
   onChange(value: Date) {}
 
@@ -79,9 +70,6 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
     if (value) {
       this.bsValue = value;
       this.ref.detectChanges();
-      // this.input.nativeElement.value = this.formatDate(value);
-    } else {
-      // this.input.nativeElement.value = '';
     }
   }
 
@@ -89,15 +77,13 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
     this.onChange = fn;
   }
 
-  change(value: Date) {
-    // Angular does not know that the value has changed
-    // from our component, so we need to update her with the new value.
-    this.onChange(value);
-  }
-
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
+
+  /*
+     Utils.
+  */
 
   setDisabledState?(isDisabled: boolean): void {
     this.disabled = isDisabled;
@@ -113,6 +99,10 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
     return this.controlDir
       && this.showValidation
       && this.controlDir.control.touched && this.controlDir.control.valid;
+  }
+
+  change(value: Date) {
+    this.onChange(value);
   }
 }
 

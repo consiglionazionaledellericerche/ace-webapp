@@ -1,30 +1,15 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, Optional, Self,
-  ViewChild
+  Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
 } from '@angular/core';
 import {
-  AbstractControl,
-  AbstractControlDirective, ControlValueAccessor, FormGroup, NgControl, Validators
+  AbstractControlDirective, ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {ValidationHelper} from '../../validation/validation-helper';
 
-/**
- * Form field text.
- *
- * @Input() disabled disabilita il field
- *
- * Features:
- * 1) Rotellina in caso di field pending (in attesa di una validazione asincrona).
- * 2) Messaggi di validazione in caso di errore.
- *
- */
 @Component({
   selector: 'app-control-text',
   template:
      `
-   <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label text-right"> {{ label | translate }} </label>
-      <div class="col-sm-10">
+      <app-form-layout [controlDir]="controlDir" [label]="label" [prepend]="'italic'">
 
         <input class="form-control"
              #input
@@ -33,21 +18,11 @@ import {ValidationHelper} from '../../validation/validation-helper';
              [disabled]="disabled"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-
-          <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px'}">
-            <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
-          </div>
-
-        <div *ngIf=isInvalid() >
-          <div *ngFor="let error of errors()" class="text-danger">
-            <small>{{ error | translate }}</small>
-          </div>
+        <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
+          <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
         </div>
-        <!--<div class="valid-feedback">-->
-          <!--<i class="fa fa-check" aria-hidden="true"></i>-->
-        <!--</div>-->
-      </div>
-    </div>
+
+      </app-form-layout>
     `,
 })
 export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
@@ -81,19 +56,16 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
     const validators = control.validator;
     control.setValidators(validators);
     control.updateValueAndValidity();
+
   }
 
   /*
-  Call back da chiamare all'interno del controller se voglio forzare gli eventi di change e touched.
-   */
+    ControlValueAccess Impl.
+  */
 
   onChange = (value: string) => {};
 
   onTouched = () => {};
-
-  /*
-  ControlValueAccess Impl.
-   */
 
   writeValue(value: any): void {
     this.input.nativeElement.value = value;
@@ -110,6 +82,7 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   /*
   Utils.
    */
+
   isInvalid(): boolean {
     return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && !this.controlDir.control.valid;
@@ -118,10 +91,6 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   isValid(): boolean  {
     return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && this.controlDir.control.valid;
-  }
-
-  errors() {
-    return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 
 }

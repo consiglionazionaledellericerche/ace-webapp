@@ -35,7 +35,7 @@ export class RuoloCreateComponent extends CRUDCreateComponent<Ruolo> implements 
   public ngOnInit() {
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-      data: new FormControl('')
+      data: new FormControl('', [Validators.required])
     });
   }
 
