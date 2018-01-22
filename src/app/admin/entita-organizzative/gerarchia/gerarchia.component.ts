@@ -40,7 +40,7 @@ export class GerarchiaComponent implements OnInit {
       this.tipoGerarchiaservice.getAll().subscribe( (tipigerarchia) => {
         this.tipiGerarchia = tipigerarchia;
         this.form.patchValue({
-          tipoGerarchia: tipigerarchia[1].id,
+          tipoGerarchia: tipigerarchia[0].id,
           data: new Date()
         });
       });

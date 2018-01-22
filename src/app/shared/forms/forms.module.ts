@@ -13,9 +13,12 @@ import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonsComponent} from './buttons/buttons.component';
 import {RouterModule} from '@angular/router';
 import {FormTemplateSelectModelComponent} from './reactive/form-template-select-model.component';
+import {FormLayoutComponent} from './reactive/form-layout.component';
 
 @NgModule({
   declarations: [
+    FormLayoutComponent,
+
     FormTemplateTextComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,

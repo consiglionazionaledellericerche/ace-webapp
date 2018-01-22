@@ -7,66 +7,34 @@ import {
 import {ValidationHelper} from '../../validation/validation-helper';
 import {Base} from '../../../admin/common/base.model';
 
+// declare var jquery: any;   // not required
+declare var $: any;   // not required
 
-declare var jquery: any;   // not required
-// declare var $: any;   // not required
-
-/**
- * Form field text.
- *
- * @Input() disabled disabilita il field
- *
- * Features:
- * 1) Rotellina in caso di field pending (in attesa di una validazione asincrona).
- * 2) Messaggi di validazione in caso di errore.
- *
- */
 @Component({
   selector: 'app-control-select-model',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-    <div class="form-group row">
-      <label for="descrizione" class="col-sm-2 col-form-label text-right"> {{ label | translate }} </label>
-      <div class="col-sm-10">
-        <div class="input-group input-group mb-2">
-          <div class="input-group-prepend">
-            <div class="input-group-text"><i class="fa fa-university" aria-hidden="true"></i></div>
-          </div>
-          <select class="custom-select select2-single"
-                  [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
+    <app-form-layout [label]="label">
+
+          <select class="custom-select select2-single" [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
           </select>
-        </div>
-        <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px'}">
-          <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
-        </div>
 
-        <div *ngIf=isInvalid() >
-          <div *ngFor="let error of errors()" class="text-danger">
-            <small>{{ error | translate }}</small>
-          </div>
-        </div>
-        <div class="valid-feedback">
-          <i class="fa fa-check" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
+    </app-form-layout>
     `,
 })
 export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit {
 
   @Input() showValidation = false;
 
-  @Input() disabled = false;
-
   @Input() label = 'label';
 
   @Input() items: Base[];
 
-  @Input() selectedId;
+  selectedId;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -87,15 +55,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     control.setValidators(validators);
     control.updateValueAndValidity();
 
-    // this.controlDir.control.valueChanges.subscribe(value => this.triggerSelect(value));
-
-    jquery('.select2-single, .select2-multiple').select2( {
+    $('.select2-single, .select2-multiple').select2( {
       theme: 'bootstrap',
       width: null,
       containerCssClass: ':all:'
     } );
 
-    jquery('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+    $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
   }
 
   /**
@@ -120,6 +86,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   writeValue(value: any): void {
     this.selectedId = value;
+    this.ref.detectChanges();
   }
 
   registerOnChange(fn: (value: string) => void): void {
