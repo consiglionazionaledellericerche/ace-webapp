@@ -25,8 +25,8 @@ export class RuoloService extends CommonService<Ruolo> {
     return '/ruoli';
   }
 
-  public getByDescr(descr: string): Observable<Ruolo> {
-    return this.getEntity('/search', new HttpParams().set('descr', descr));
+  public getByDescr(descr: string, id: number): Observable<Ruolo> {
+    return this.getEntity('/search', new HttpParams().set('descr', descr).set('id', id ? id + '' : ''));
   }
 
 }

@@ -1,16 +1,19 @@
 {
   "nuovo.ruolo": "Nuovo Ruolo",
-
+  "edit.ruolo": "Modifica Ruolo",
 
   "cancel": "Annulla",
-  "create": "Crea",
+  "save": "Salva",
+  "back": "Indietro",
 
   "required": "Obbligatorio",
   "UniqueField": "Deve essere unico",
 
   "descr" : "Descrizione",
 
-  "tipoGerarchia": "Tipo Gerarchia"
+  "tipoGerarchia": "Tipo Gerarchia",
+
+  "no_item": "Non sono presenti elementi"
 
 
 }

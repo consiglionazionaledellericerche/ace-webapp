@@ -3,9 +3,9 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {EntitaOrganizzativeListComponent} from './entita-organizzative/list/entita-organizzative-list.component';
 import {EntitaOrganizzativeShowComponent} from './entita-organizzative/show/entita-organizzative-show.component';
-import {RuoloShowComponent} from './ruolo/show/ruolo-show.component';
-import {RuoloCreateComponent} from './ruolo/create/ruolo-create.component';
-import {RuoloListComponent} from './ruolo/list/ruolo-list.component';
+import {RuoloShowComponent} from './ruolo/ruolo-show.component';
+import {RuoloEditComponent} from './ruolo/ruolo-edit.component';
+import {RuoloListComponent} from './ruolo/ruolo-list.component';
 import {AdminRoutingModule} from './admin-routing.module';
 import {AdminService} from './admin.service';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
@@ -21,7 +21,7 @@ import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 @NgModule({
   declarations: [
     RuoloListComponent,
-    RuoloCreateComponent,
+    RuoloEditComponent,
     RuoloShowComponent,
 
     GerarchiaComponent,

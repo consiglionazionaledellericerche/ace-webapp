@@ -1,0 +1,25 @@
+import {Component, Input} from '@angular/core';
+
+/**
+ * Bottoni di una generica form.
+ *
+ * @Input disable disabilita il save-button.
+ *
+ * @Input backRout rotta percorsa dal cancel-button.
+ *
+ */
+@Component({
+  selector: 'app-buttons-layout',
+  template:
+      `
+    <div class="form-group row mt-4">
+      <div class="col-sm-2"></div>
+      <div class="col-sm-10">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  `})
+export class ButtonsLayoutComponent {
+
+}
+

@@ -5,7 +5,22 @@ import {TipoGerarchiaService} from '../tipo-gerarchia.service';
 
 @Component({
   selector: 'app-tipo-gerarchia-show',
-  templateUrl: './tipo-gerarchia-show.component.html'
+  template:
+    `
+    <div *ngIf="value">
+
+      <app-layout-title [title]="'Tipo Gerarchia ' + value.descr"></app-layout-title>
+
+
+      <app-show-text [label]="'descr'" [value]="value.descr"></app-show-text>
+
+      <app-buttons-layout>
+        <app-button-cancel [route]="'../..'"></app-button-cancel>
+        <!--<button class="btn btn-sm btn-danger" (click)="elimina()">Elimina</button>-->
+      </app-buttons-layout>
+
+    </div>
+  `
 })
 export class TipoGerarchiaShowComponent implements OnInit {
 

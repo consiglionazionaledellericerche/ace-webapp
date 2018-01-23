@@ -19,7 +19,7 @@ export class TipoGerarchiaCreateComponent {
       if (form.valid) {
 
         const entity = new TipoGerarchia(null, form.value.descrizione);
-        this.service.create(entity).subscribe(
+        this.service.save(entity).subscribe(
           (value) => {
             this.router.navigate(['../'], {relativeTo: this.route});
           },

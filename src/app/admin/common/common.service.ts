@@ -25,8 +25,8 @@ export abstract class CommonService<T extends Base> {
 
   public abstract buildInstance(json: any): T;
 
-  public createMessage(): string {
-    return 'Entity creata correttamente.';
+  public saveMessage(): string {
+    return 'Entity salvata correttamente.';
   }
 
   public deleteMessage(): string {
@@ -71,16 +71,16 @@ export abstract class CommonService<T extends Base> {
   }
 
   /**
-   * Create entity.
+   * Save entity.
    * @param entity
    * @returns {Observable<T>}
    */
-  public create(entity: any): Observable<T> {
+  public save(entity: any): Observable<T> {
 
-    return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/create', entity)
+    return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
       .map((result) => {
 
-      this.apiMessageService.sendMessage(MessageType.SUCCESS, this.createMessage());
+      this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
 
       return this._buildInstance(result);
 

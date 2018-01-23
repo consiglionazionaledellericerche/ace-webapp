@@ -18,7 +18,8 @@ import {
              [disabled]="disabled"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
-        <div *ngIf="controlDir.pending" [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
+        <div *ngIf="controlDir.dirty && controlDir.pending"
+             [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
           <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
         </div>
 

@@ -4,16 +4,16 @@
 
   <div class="card">
     <div class="card-body">
-    <app-show-text [name]="'Denominazione'" [value]="entitaOrganizzativa.denominazione"></app-show-text>
+    <app-show-text [label]="'Denominazione'" [value]="entitaOrganizzativa.denominazione"></app-show-text>
 
-    <app-show-text [name]="'Sigla'" [value]="entitaOrganizzativa.denominazionebreve"></app-show-text>
-    <app-show-text [name]="'Id Nsip'" [value]="entitaOrganizzativa.sigla"></app-show-text>
-    <app-show-text [name]="'Cdsuo'" [value]="entitaOrganizzativa.idnsip"></app-show-text>
-    <app-show-text [name]="'Inizio Validita'" [value]="entitaOrganizzativa.cdsuo"></app-show-text>
-    <app-show-text [name]="'Inizio Validita'" [value]="entitaOrganizzativa.iniziovalidita | date:'yyyy/MM/dd' "></app-show-text>
-    <app-show-text [name]="'Fine Validita'" [value]="entitaOrganizzativa.finevalidita | date:'yyyy/MM/dd'"></app-show-text>
-    <app-show-text [name]="'Carattere'" [value]="entitaOrganizzativa.carattere"></app-show-text>
-    <app-show-text [name]="'Tipologia'" [value]="entitaOrganizzativa.tipo.desc"></app-show-text>
+    <app-show-text [label]="'Sigla'" [value]="entitaOrganizzativa.denominazionebreve"></app-show-text>
+    <app-show-text [label]="'Id Nsip'" [value]="entitaOrganizzativa.sigla"></app-show-text>
+    <app-show-text [label]="'Cdsuo'" [value]="entitaOrganizzativa.idnsip"></app-show-text>
+    <app-show-text [label]="'Inizio Validita'" [value]="entitaOrganizzativa.cdsuo"></app-show-text>
+    <app-show-text [label]="'Inizio Validita'" [value]="entitaOrganizzativa.iniziovalidita | date:'yyyy/MM/dd' "></app-show-text>
+    <app-show-text [label]="'Fine Validita'" [value]="entitaOrganizzativa.finevalidita | date:'yyyy/MM/dd'"></app-show-text>
+    <app-show-text [label]="'Carattere'" [value]="entitaOrganizzativa.carattere"></app-show-text>
+    <app-show-text [label]="'Tipologia'" [value]="entitaOrganizzativa.tipo.desc"></app-show-text>
 
     </div>
   </div>
