@@ -1,10 +1,12 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, Optional, Self
 } from '@angular/core';
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {Base} from '../../../admin/common/base.model';
+import {CommonService} from '../../../admin/common/common.service';
+import {AuthService} from '../../../auth/auth.service';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -25,13 +27,17 @@ declare var $: any;   // not required
     </app-form-layout>
     `,
 })
-export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit {
+export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
 
   @Input() showValidation = false;
 
   @Input() label = 'label';
 
   @Input() items: Base[];
+
+  @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
+
+  @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
 
   selectedId;
 
@@ -40,7 +46,9 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    * che sia esattamente quello fornito dal parent.
    * @param {NgControl} controlDir
    */
-  constructor(@Optional() @Self() public controlDir: NgControl, private ref: ChangeDetectorRef) {
+  constructor(@Optional() @Self() public controlDir: NgControl,
+              private ref: ChangeDetectorRef,
+              private authService: AuthService) {
     controlDir.valueAccessor = this;
   }
 
@@ -54,13 +62,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     control.setValidators(validators);
     control.updateValueAndValidity();
 
-    $('.select2-single, .select2-multiple').select2( {
-      theme: 'bootstrap',
-      width: null,
-      containerCssClass: ':all:'
-    } );
-
-    $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+    this.initializeSelect2();
   }
 
   /**
@@ -73,6 +75,58 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     this.selectedId = data.id;
     this.onChange(data.id);
     this.ref.detectChanges();
+  }
+
+  /**
+   * Inizializza la select2.
+   *
+   * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
+   */
+  private initializeSelect2() {
+
+    const obj = {
+      theme: 'bootstrap',
+      width: null,
+      containerCssClass: ':all:'
+    };
+
+    if (this.path) {
+
+      console.log('Programmo la parte ajax');
+
+      const base = CommonService.BASE;
+
+      this.authService.getRefreshedToken().subscribe(
+
+        (token) => {
+          obj['ajax'] = {
+            'url': base + this.path + '?' + $.param(this.pathParams),
+            'delay': '600',
+            'headers': {
+              'Authorization': 'Bearer' + token.access_token
+            },
+            'dataType': 'json'
+          };
+
+          console.log(obj);
+
+          $('.select2-single, .select2-multiple').select2(obj);
+
+          $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+        }
+      );
+
+    } else {
+
+      $('.select2-single, .select2-multiple').select2(obj);
+
+      $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+    }
+  }
+
+  ngOnChanges() {
+    console.log('Ng on changes è stata chiamata');
+    this.initializeSelect2();
   }
 
   /*

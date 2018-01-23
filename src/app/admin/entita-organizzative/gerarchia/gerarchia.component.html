@@ -9,7 +9,9 @@
     <app-control-select-model
       label="tipoGerarchia"
       [items]="tipiGerarchia"
-      formControlName="tipoGerarchia">
+      [path]="'/tipigerarchia/select2'"
+      formControlName="tipoGerarchia"
+    >
     </app-control-select-model>
 
     <app-control-datepicker
