@@ -16,8 +16,13 @@ import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonBackComponent} from './buttons/button-back.component';
 import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {BsDatepickerModule, BsDropdownModule, CollapseModule} from 'ngx-bootstrap';
+import {
+  AlertModule, BsDatepickerModule, BsDropdownModule, BsModalService, CollapseModule,
+  ModalModule
+} from 'ngx-bootstrap';
 import {ListItemComponent} from './list/list-item.component';
+import {ButtonCrudComponent} from './buttons/button-crud.component';
+import {ButtonDeleteComponent} from './buttons/button-delete.component';
 
 @NgModule({
   declarations: [
@@ -39,6 +44,8 @@ import {ListItemComponent} from './list/list-item.component';
     ButtonSaveComponent,
     ButtonCancelComponent,
     ButtonBackComponent,
+    ButtonCrudComponent,
+    ButtonDeleteComponent,
 
     // Show
     ShowLayoutComponent,
@@ -58,13 +65,17 @@ import {ListItemComponent} from './list/list-item.component';
     TranslateModule.forChild(),
     BsDatepickerModule.forRoot(),
     BsDropdownModule.forRoot(),
-    CollapseModule.forRoot()
+    CollapseModule.forRoot(),
+    ModalModule.forRoot(),
+    AlertModule.forRoot(),
   ],
   exports: [
     TranslateModule,
     BsDatepickerModule,
     BsDropdownModule,
+    ModalModule,
     CollapseModule,
+    AlertModule,
 
     // Layout
     LayoutTitleComponent,
@@ -81,6 +92,8 @@ import {ListItemComponent} from './list/list-item.component';
     ButtonSaveComponent,
     ButtonCancelComponent,
     ButtonBackComponent,
+    ButtonCrudComponent,
+    ButtonDeleteComponent,
 
     // Show
     ShowTextComponent,
@@ -88,11 +101,12 @@ import {ListItemComponent} from './list/list-item.component';
     // List
     ListLayoutComponent,
     ListItemComponent
-  ]
-  // providers: [
+  ],
+  providers: [
+    BsModalService,
   //   I18n
   //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
   //   // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}
-  // ]
+   ]
 })
 export class AceTagsModule {}

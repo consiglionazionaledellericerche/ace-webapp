@@ -54,7 +54,14 @@ body {
   box-shadow: 0px 0px 5px #888888;
   background-color: #F5F5F5;
   min-height: 45em;
+}
 
+.simple-notification-wrapper {
+  z-index: 100000000 !important;
+  top: 80px !important;
+}
+.simple-notification.success {
+  background: $green !important;
 }
 
 // TODO: capire come integrare questi due files in angular cli.

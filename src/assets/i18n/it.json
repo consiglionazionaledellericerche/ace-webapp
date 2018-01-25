@@ -5,6 +5,8 @@
   "cancel": "Annulla",
   "save": "Salva",
   "back": "Indietro",
+  "new": "Nuovo",
+  "delete": "Elimina",
 
   "required": "Obbligatorio",
   "UniqueField": "Deve essere unico",

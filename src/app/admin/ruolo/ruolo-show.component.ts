@@ -23,17 +23,14 @@ import {RuoloService} from './ruolo.service';
 })
 export class RuoloShowComponent implements OnInit {
 
-  id: number;
   value: Ruolo;
 
   public constructor(private ruoloService: RuoloService,
-                     private route: ActivatedRoute,
-                     private router: Router) {}
+                     private route: ActivatedRoute) {}
 
   public ngOnInit() {
     this.route.params.subscribe((params) => {
-      this.id = params['id'];
-      this.ruoloService.getById(this.id).subscribe(
+      this.ruoloService.getById(params['id']).subscribe(
         (ruolo) => {
           this.value = ruolo;
         }

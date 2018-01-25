@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Base} from '../../../admin/common/base.model';
 
 @Component({
@@ -10,7 +10,12 @@ import {Base} from '../../../admin/common/base.model';
       <div class="btn-group float-right" role="group" aria-label="Basic example">
         <button class="btn btn-secondary btn-sm" [routerLink]="[showRoute + item.getId()]"><i class="fa fa-eye"></i></button>
         <button class="btn btn-primary btn-sm" [routerLink]="[editRoute + item.getId()]"><i class="fa fa-edit"></i></button>
-        <!--<button class="btn btn-danger btn-sm" [routerLink]="[deleteRoute + item.getId()]"><i class="fa fa-trash"></i></button>-->
+        <app-button-delete
+          [entity]="item"
+          [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
+          (confirm)="onDelete.emit()"
+          >
+        </app-button-delete>
       </div>
      </div>
     `,
@@ -24,6 +29,8 @@ export class ListItemComponent {
   @Input() editRoute = 'edit/';
 
   @Input() deleteRoute = 'delete/';
+
+  @Output() onDelete = new EventEmitter();
 
 }
 

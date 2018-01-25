@@ -5,13 +5,20 @@ import {Base} from './base.model';
 import {SpringError} from '../../shared/validation/spring-error.model';
 import {ValidationHelper} from '../../shared/validation/validation-helper';
 
-export abstract class CRUDEditComponent<T extends Base> {
+export abstract class CommonEditComponent<T extends Base> {
 
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
 
   public abstract buildInstance(): T;
 
   public abstract getForm(): FormGroup;
+
+  public getBack(): String {
+    if (this.getForm().value.id) {
+      return '../..';
+    }
+    return '..';
+  }
 
   /**
    * Handler del submit form save.

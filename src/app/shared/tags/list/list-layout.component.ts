@@ -5,7 +5,7 @@ import {Component, Input} from '@angular/core';
   template:
      `
     <div class="row">
-      <div class="container">
+      <div class="container mb-2">
         <app-button-new [route]="createRoute"></app-button-new>
       </div>
       <div class="container">

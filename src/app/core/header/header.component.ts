@@ -17,11 +17,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     public user: User = null;
     public spinner = false;
 
-    private notificationOptions = {
+    public notificationOptions = {
         timeOut: 5000,
         pauseOnHover: true,
         clickToClose: true,
-        showProgressBar: false
+        showProgressBar: false,
+        position: ['top', 'right']
     }
 
     constructor(private authService: AuthService,

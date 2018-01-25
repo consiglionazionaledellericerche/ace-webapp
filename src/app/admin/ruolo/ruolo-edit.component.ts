@@ -3,7 +3,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
-import {CRUDEditComponent} from '../common/crud-edit.component';
+import {CommonEditComponent} from '../common/common-edit.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
 import {ValidationHelper} from '../../shared/validation/validation-helper';
@@ -12,10 +12,14 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
   selector: 'app-ruoli-edit',
   template: `
 
-    <!-- Title -->
-    <app-layout-title *ngIf="!entity" [title]="'nuovo.ruolo'"></app-layout-title>
-
-    <app-layout-title *ngIf="entity" [title]="'edit.ruolo'" [subTitle]="entity.getLabel()"></app-layout-title>
+    <div *ngIf="!entity">
+      <app-layout-title [title]="'nuovo.ruolo'"></app-layout-title>
+      <alert type="info">Creazione di un nuovo <strong>Ruolo</strong>.</alert>
+    </div>
+    <div *ngIf="entity">
+      <app-layout-title [title]="'edit.ruolo'" [subTitle]="entity.getLabel()"></app-layout-title>
+      <alert type="info">Modifica ruolo <strong>{{ entity.getLabel() }}</strong>.</alert>
+    </div>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -24,24 +28,22 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
 
       <!--<app-control-datepicker formControlName="data"></app-control-datepicker>-->
 
-      <app-buttons-layout>
-        <app-button-cancel [route]="back"></app-button-cancel>
-        <app-button-save *ngIf="!entity" [disable]="!form.valid"></app-button-save>
-        <app-button-save *ngIf="entity" [disable]="!form.valid"></app-button-save>
-        <button *ngIf="entity" class="btn btn-sm btn-danger" (click)="onDelete()">Elimina</button>
-      </app-buttons-layout>
+      <app-button-crud
+        [valid]="form.valid"
+        [backRoute]="getBack()"
+        [entity]="entity"
+        (delete)="onDelete()"
+      ></app-button-crud>
 
     </form>
 
   `
 })
-export class RuoloEditComponent extends CRUDEditComponent<Ruolo> implements OnInit {
+export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements OnInit {
 
   public form: FormGroup;
 
   public entity: Ruolo;
-
-  public back = '..';
 
   public ngOnInit() {
 
@@ -52,7 +54,6 @@ export class RuoloEditComponent extends CRUDEditComponent<Ruolo> implements OnIn
         this.ruoloService.getById(id).subscribe(
           (entity: Ruolo) => {
             this.entity = entity;
-            this.back = '../..';
             this.form = new FormGroup({
               id: new FormControl(id),
               descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
@@ -84,7 +85,7 @@ export class RuoloEditComponent extends CRUDEditComponent<Ruolo> implements OnIn
   public descrUnique(control: FormControl) {
     return Observable.timer(600).switchMap(() => {
       const id = this.entity ? this.entity.id : null;
-      return this.ruoloService.getByDescr(control.value, id).map(result => {
+      return this.ruoloService.existing(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       });
     });

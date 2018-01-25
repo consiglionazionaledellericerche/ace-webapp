@@ -75,7 +75,35 @@ export abstract class CommonService<T extends Base> {
    * @param entity
    * @returns {Observable<T>}
    */
+  public create(entity: any): Observable<T> {
+
+    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
+      .map((result) => {
+
+        this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
+
+        return this._buildInstance(result);
+
+      }).catch((httpErrorResponse: HttpErrorResponse) => {
+
+        const springError = new SpringError(httpErrorResponse);
+
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+        return Observable.throw(springError);
+      });
+  }
+
+  /**
+   * Save entity.
+   * @param entity
+   * @returns {Observable<T>}
+   */
   public save(entity: any): Observable<T> {
+
+    if (entity.id === undefined) {
+      return this.create(entity);
+    }
 
     return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
       .map((result) => {

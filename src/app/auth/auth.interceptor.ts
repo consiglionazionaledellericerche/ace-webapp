@@ -23,7 +23,7 @@ export class AuthInterceptor implements HttpInterceptor {
     intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
         // Le richieste di token / refresh token non devono essere intercettate
-        if (req.url === '/auth/oauth/token') {
+        if(req.url.indexOf('/auth/oauth/token') >= 0) {
             return next.handle(req);
         }
 
