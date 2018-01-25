@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
 import {CommonListComponent} from '../common/common-list.component';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'app-ruoli',
@@ -10,7 +10,7 @@ import {ActivatedRoute, Router} from '@angular/router';
   `
     <app-layout-title [title]="'Ruoli'"></app-layout-title>
 
-    <app-list-layout [items]="items">
+    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" class="list-group-item">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           {{ item.getLabel() }}
@@ -21,18 +21,30 @@ import {ActivatedRoute, Router} from '@angular/router';
 })
 export class RuoloListComponent extends CommonListComponent<Ruolo> implements OnInit {
 
-    public items: Ruolo[] = [];
+  public items: Ruolo[] = [];
 
-    public constructor(protected ruoloService: RuoloService) {
-      super(ruoloService);
-    }
+  public page = 0;
 
-    public setItems(items: Ruolo[]) {
-      this.items = items;
-    }
+  public count = 0;
 
-    public ngOnInit() {
-      this.loadList();
-    }
+  public constructor(protected ruoloService: RuoloService, protected route: ActivatedRoute) {
+    super(ruoloService, route);
+  }
+
+  public setItems(items: Ruolo[]) {
+    this.items = items;
+  }
+
+  public setCount(count: number) {
+    this.count = count;
+  }
+
+  public setPage(page: number) {
+    this.page = page;
+  }
+
+  public getPage() {
+    return this.page;
+  }
 
 }

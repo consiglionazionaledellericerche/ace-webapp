@@ -7,8 +7,11 @@ import {Observable} from 'rxjs/Observable';
 import {environment} from '../../../environments/environment';
 import {SpringError} from '../../shared/validation/spring-error.model';
 import {Base} from './base.model';
+import {Page} from './page.model';
 
 export abstract class CommonService<T extends Base> {
+
+  static PAGE_OFFSET = 5;
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 
@@ -38,9 +41,28 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<T[]>}
    */
   public getAll(): Observable<T[]> {
-    return this.httpClient.get<T[]>(CommonService.BASE + this.getRequestMapping()).map(
-      (list) => {
-        return list.map( (item) => this._buildInstance(item));
+    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping()).map(
+      (result: Page<T>) => {
+        return result.items.map( (item) => this._buildInstance(item));
+      }
+    ).catch( (error: HttpErrorResponse) => {
+      this.apiMessageService.onLoad.next(false);
+      return Observable.throw(error.error);
+    });
+  }
+
+  /**
+   * Get Pageable.
+   * @param {number} page
+   * @returns {Observable<Page<T extends Base>>}
+   */
+  public getPageable(page: number): Observable<Page<T>> {
+    const params = new HttpParams().set('page', page + '').set('offset', CommonService.PAGE_OFFSET + '');
+    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params})
+      .map(
+      (result) => {
+        const items: T[] = result.items.map( (item) => this._buildInstance(item));
+        return new Page(items, result.count, result.offset, result.page);
       }
     ).catch( (error: HttpErrorResponse) => {
       this.apiMessageService.onLoad.next(false);

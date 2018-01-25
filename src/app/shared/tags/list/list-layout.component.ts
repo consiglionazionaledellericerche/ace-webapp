@@ -1,4 +1,5 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {CommonService} from '../../../admin/common/common.service';
 
 @Component({
   selector: 'app-list-layout',
@@ -17,6 +18,21 @@ import {Component, Input} from '@angular/core';
           </ul>
         </div>
 
+        <!-- Paging -->
+        <nav aria-label="Page navigation example" class="mt-3 text-center">
+          <ul class="pagination">
+            <li class="page-item" [ngClass]="{'disabled': !hasPrevious()}">
+              <a class="page-link" (click)="previous()">Previous</a>
+            </li>
+            <li class="page-item" [ngClass]="{'active': pageActive(i) }" *ngFor="let page of getPages(); let i = index">
+              <a class="page-link" (click)="select(i)">{{ i + 1 }}</a>
+            </li>
+            <li class="page-item" [ngClass]="{'disabled': !hasNext()}">
+              <a class="page-link" (click)="next()">Next</a>
+            </li>
+          </ul>
+        </nav>
+
         <ng-template #nessun_item> {{ 'no_item' | translate }}</ng-template>
 
       </div>
@@ -27,7 +43,53 @@ export class ListLayoutComponent {
 
   @Input() items = [];
 
+  @Input() page = 0;
+
+  @Input() count = 0;
+
   @Input() createRoute = 'create';
+
+  @Output() onChangePage = new EventEmitter();
+
+  public getPages() {
+    return Array(this.numPages()).fill(0).map((x, i) => i); // un fittizio array di 0 per iterare.
+  }
+
+  public pageActive(i: number) {
+    return i === this.page;
+  }
+
+  public next() {
+    this.onChangePage.emit(this.page + 1);
+  }
+
+  public hasNext() {
+    console.log(this.page);
+    console.log(this.numPages());
+    return this.page < this.numPages() - 1;
+  }
+
+  public previous() {
+    this.onChangePage.emit(this.page - 1);
+  }
+
+  public hasPrevious() {
+    return this.page > 0;
+  }
+
+  public select(i: number) {
+    this.onChangePage.emit(i);
+  }
+
+  public numPages(): number {
+    let remaining = this.count;
+    let numPages = 0;
+    while (remaining > 0) {
+      remaining = remaining - CommonService.PAGE_OFFSET;
+      numPages++;
+    }
+    return numPages;
+  }
 
 }
 

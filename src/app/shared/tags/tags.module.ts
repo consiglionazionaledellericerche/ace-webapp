@@ -18,7 +18,7 @@ import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   AlertModule, BsDatepickerModule, BsDropdownModule, BsModalService, CollapseModule,
-  ModalModule
+  ModalModule, PaginationModule
 } from 'ngx-bootstrap';
 import {ListItemComponent} from './list/list-item.component';
 import {ButtonCrudComponent} from './buttons/button-crud.component';
@@ -68,6 +68,7 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
     CollapseModule.forRoot(),
     ModalModule.forRoot(),
     AlertModule.forRoot(),
+    PaginationModule.forRoot()
   ],
   exports: [
     TranslateModule,
@@ -76,6 +77,7 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
     ModalModule,
     CollapseModule,
     AlertModule,
+    PaginationModule,
 
     // Layout
     LayoutTitleComponent,
