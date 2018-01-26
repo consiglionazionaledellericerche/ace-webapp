@@ -16,6 +16,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
 
   public abstract getPage();
 
+  public abstract getFilter(): {};
+
   public ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const page = params['page'];
@@ -28,7 +30,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   }
 
   public loadList(page) {
-    this.service.getPageable(page).subscribe(
+    this.service.getPageable(page, this.getFilter()).subscribe(
       (pageResult: Page<T>) => {
         this.setItems(pageResult.items);
         this.setCount(pageResult.count);

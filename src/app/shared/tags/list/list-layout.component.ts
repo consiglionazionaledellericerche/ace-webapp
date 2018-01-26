@@ -71,8 +71,6 @@ export class ListLayoutComponent {
   }
 
   public hasNext() {
-    console.log(this.page);
-    console.log(this.numPages());
     return this.page < this.numPages() - 1;
   }
 

@@ -10,6 +10,8 @@ import {ActivatedRoute} from '@angular/router';
   `
     <app-layout-title [title]="'Ruoli'"></app-layout-title>
 
+    <app-control-text formControlName="descr"></app-control-text>
+
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" class="list-group-item">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
@@ -26,6 +28,8 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
   public page = 0;
 
   public count = 0;
+
+  public descrizione = ''
 
   public constructor(protected ruoloService: RuoloService, protected route: ActivatedRoute) {
     super(ruoloService, route);
@@ -45,6 +49,12 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public getPage() {
     return this.page;
+  }
+
+  public getFilter() {
+    return {
+      'descr': this.descrizione
+    };
   }
 
 }

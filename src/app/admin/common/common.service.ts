@@ -56,8 +56,9 @@ export abstract class CommonService<T extends Base> {
    * @param {number} page
    * @returns {Observable<Page<T extends Base>>}
    */
-  public getPageable(page: number): Observable<Page<T>> {
-    const params = new HttpParams().set('page', page + '').set('offset', CommonService.PAGE_OFFSET + '');
+  public getPageable(page: number, filter: {}): Observable<Page<T>> {
+    let params = new HttpParams().set('page', page + '').set('offset', CommonService.PAGE_OFFSET + '');
+    params = this.appendToImmutableHttpParams(filter, params);
     return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params})
       .map(
       (result) => {
@@ -187,6 +188,22 @@ export abstract class CommonService<T extends Base> {
       return Observable.throw(responseError);
 
     });
+  }
+
+  /**
+   * Aggiunge i campi presenti in obj in httpParams.
+   * N.B. Crea una nuova istanza di HttpParams. Il chiamante deve riassegnare l'istanza.
+   * https://stackoverflow.com/questions/45210406/angular-4-3-httpclient-set-params
+   * @param {{}} obj
+   * @param {HttpParams} httpParams
+   * @returns {HttpParams}
+   */
+  public appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
+    Object.keys(obj).forEach((key) => {
+      httpParams = httpParams.append(key, obj[key]);
+      console.log(key);
+    });
+    return httpParams;
   }
 
 
