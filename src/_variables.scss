@@ -49,13 +49,14 @@ $my-btn-navbar-height:            3em;
   color:                  white;
 }
 
-
 .dropdown-item.dropdown-item-navbar:active {
   color: #fff;
   text-decoration: none;
   background-color: white;
 }
 
-.dropdown-menu-navbar {
+// La distanza del contenuto del drop down - deve arrivare sotto la navbar.
+.dropdown-menu-navbar-cnr {
   display: inherit !important;
+  margin-top: 1.8rem !important;
 }

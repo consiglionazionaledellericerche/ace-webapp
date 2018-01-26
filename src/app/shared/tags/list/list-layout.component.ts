@@ -19,19 +19,26 @@ import {CommonService} from '../../../admin/common/common.service';
         </div>
 
         <!-- Paging -->
-        <nav aria-label="Page navigation example" class="mt-3 text-center">
-          <ul class="pagination">
+        <nav aria-label="Page navigation example" class="mt-3 text-center d-inline-block">
+          <ul class="pagination pagination-sm">
             <li class="page-item" [ngClass]="{'disabled': !hasPrevious()}">
-              <a class="page-link" (click)="previous()">Previous</a>
+              <a class="page-link" (click)="previous()">{{ 'previous' | translate }}</a>
             </li>
             <li class="page-item" [ngClass]="{'active': pageActive(i) }" *ngFor="let page of getPages(); let i = index">
               <a class="page-link" (click)="select(i)">{{ i + 1 }}</a>
             </li>
             <li class="page-item" [ngClass]="{'disabled': !hasNext()}">
-              <a class="page-link" (click)="next()">Next</a>
+              <a class="page-link" (click)="next()">{{ 'next' | translate }}</a>
             </li>
           </ul>
         </nav>
+
+        <!-- Recap -->
+        <div class="d-inline-block float-right mt-3">
+          <small>
+          Presenti {{ count }} occorrenze. Mostrate dalla {{ showFrom() }} alla {{ showTo() }}.
+          </small>
+        </div>
 
         <ng-template #nessun_item> {{ 'no_item' | translate }}</ng-template>
 
@@ -89,6 +96,15 @@ export class ListLayoutComponent {
       numPages++;
     }
     return numPages;
+  }
+
+  public showFrom() {
+    return this.page * CommonService.PAGE_OFFSET + 1;
+  }
+
+  public showTo() {
+    const to = this.showFrom() + CommonService.PAGE_OFFSET;
+    return to > this.count ? this.count : to - 1;
   }
 
 }

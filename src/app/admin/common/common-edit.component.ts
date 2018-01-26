@@ -4,14 +4,39 @@ import {CommonService} from './common.service';
 import {Base} from './base.model';
 import {SpringError} from '../../shared/validation/spring-error.model';
 import {ValidationHelper} from '../../shared/validation/validation-helper';
+import {OnInit} from '@angular/core';
 
-export abstract class CommonEditComponent<T extends Base> {
+export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
+
+  public ngOnInit() {
+
+    this.route.params.subscribe((params) => {
+      const id = params['id'];
+      console.log(id);
+      if (id) {
+        this.service.getById(id).subscribe(
+          (entity: T) => {
+            this.setEntity(entity);
+            this.buildUpdateForm(id, entity);
+          }
+        );
+      } else {
+        this.buildCreateForm();
+      }
+    });
+  }
+
+  public abstract buildUpdateForm(id: number, entity: T);
+
+  public abstract buildCreateForm();
 
   public abstract buildInstance(): T;
 
   public abstract getForm(): FormGroup;
+
+  public abstract setEntity(entity: T);
 
   public getBack(): String {
     if (this.getForm().value.id) {

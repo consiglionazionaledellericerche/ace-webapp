@@ -2,8 +2,7 @@
 
     <!-- Brand -->
     <a class="navbar-brand" [routerLink]="['/']">
-        <!--<img src="../../assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">-->
-        Ace
+        <img src="../../assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">
         <!--<span class="d-sm-none">xs</span>-->
         <!--<span class="d-md-none">sm</span>-->
         <!--<span class="d-lg-none">md</span>-->
@@ -25,12 +24,14 @@
         <ul class="navbar-nav mr-auto">
 
            <div *ngSwitchCase="true">
-            <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Amministrazione">
+            <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Anagrafiche" [fa]="'table'">
+                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Persone</a>
+                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Gerarchie</a>
+             </app-dropdown-navbar>
 
-                <a class="dropdown-item" [routerLink]="['/admin/ruoli']" >Ruoli</a>
-                <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']">Tipi Gerarchia</a>
-                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Gerarchia</a>
-
+             <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">
+               <a class="dropdown-item" [routerLink]="['/admin/ruoli']" >Ruoli</a>
+               <a class="dropdown-item" [routerLink]="['/admin/tipigerarchia']">Tipi Gerarchia</a>
              </app-dropdown-navbar>
           </div>
 
@@ -39,8 +40,7 @@
 
         <!-- Right side -->
         <ul class="navbar-nav">
-
-            <app-dropdown-navbar dropdownTitle="Account" rightAlignment="true" [user]="user">
+            <app-dropdown-navbar dropdownTitle="Account" rightAlignment="true" [user]="user" [fa]="'user'">
                 <div *ngSwitchCase="false">
                     <a class="dropdown-item dropdown-item-navbar"
                        #rla="routerLinkActive"

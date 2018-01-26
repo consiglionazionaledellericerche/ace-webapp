@@ -8,6 +8,9 @@
   "new": "Nuovo",
   "delete": "Elimina",
 
+  "previous": "Indietro",
+  "next": "Avanti",
+
   "required": "Obbligatorio",
   "UniqueField": "Deve essere unico",
 

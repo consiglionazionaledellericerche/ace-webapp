@@ -3,13 +3,37 @@ import {RouterLinkActive} from '@angular/router';
 
 @Component({
     selector: 'app-dropdown-navbar',
-    templateUrl: './dropdown-navbar.component.html',
+    template: `
+    <div class="dropdown my-0 pt-0 pb-0 d-inline">
+    <button
+            class="btn btn-navbar py-0"
+            [ngClass]="{ 'active': isActive()}"
+            (click)="onDropdownClick()"
+            >
+
+      <i *ngIf="fa" class="fa fa-{{ fa }}" aria-hidden="true"></i>
+
+      <span class="d-none d-sm-inline" *ngIf="user">{{ user.username }}</span>
+
+      <div class="d-none d-sm-inline"> {{ getTitle() }} </div>
+      <!--<i class="fa fa-caret-down" aria-hidden="true"></i> -->
+
+    </button>
+
+    <div class="dropdown-menu dropdown-menu-navbar-cnr" [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}">
+      <ng-content></ng-content>
+    </div>
+    </div>
+
+    `
 })
 export class DropdownNavbarComponent implements AfterContentInit {
 
   @Input() dropdownTitle;
   @Input() rightAlignment;
   @Input() user;
+
+  @Input() fa;
 
   opened = false;
 

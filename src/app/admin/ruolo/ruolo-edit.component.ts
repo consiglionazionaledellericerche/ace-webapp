@@ -45,28 +45,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public entity: Ruolo;
 
-  public ngOnInit() {
-
-    this.route.params.subscribe((params) => {
-      const id = params['id'];
-      console.log(id);
-      if (id) {
-        this.ruoloService.getById(id).subscribe(
-          (entity: Ruolo) => {
-            this.entity = entity;
-            this.form = new FormGroup({
-              id: new FormControl(id),
-              descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
-            });
-          }
-        );
-      } else {
-        this.form = new FormGroup({
-          descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-        });
-      }
-    });
-  }
 
   public constructor(protected ruoloService: RuoloService,
                      protected router: Router,
@@ -74,12 +52,29 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     super(ruoloService, router, route);
   }
 
-  public buildInstance(): Ruolo {
-    return new Ruolo(this.form.value.id, this.form.value.descr);
+  public setEntity(entity: Ruolo) {
+    this.entity = entity;
   }
 
   public getForm(): FormGroup {
     return this.form;
+  }
+
+  public buildUpdateForm(id: number, entity: Ruolo) {
+    this.form = new FormGroup({
+      id: new FormControl(id),
+      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
+    });
+  }
+
+  public buildCreateForm() {
+    this.form = new FormGroup({
+      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
+    });
+  }
+
+  public buildInstance(): Ruolo {
+    return new Ruolo(this.form.value.id, this.form.value.descr);
   }
 
   public descrUnique(control: FormControl) {
