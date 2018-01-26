@@ -14,7 +14,7 @@ import {FormControl, FormGroup} from '@angular/forms';
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout [filterForm]="filterForm">
-        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm" (ngSubmit)="onFilterSubmit()">
+        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
           <app-control-text formControlName="descr"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>

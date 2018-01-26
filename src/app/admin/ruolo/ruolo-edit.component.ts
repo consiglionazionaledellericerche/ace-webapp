@@ -19,7 +19,7 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
-      <app-button-crud [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
 

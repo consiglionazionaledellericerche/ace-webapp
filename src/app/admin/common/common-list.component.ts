@@ -33,7 +33,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
     });
 
     this.filterForm.valueChanges.subscribe(() => {
-      console.log('Value filter firm has changed');
+      this.page = 0;
       this.loadList();
     });
   }
@@ -45,10 +45,6 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
         this.count = pageResult.count;
       }
     );
-  }
-
-  public onFilterSubmit() {
-    console.log('onFilterSubmit');
   }
 
   public onChangePage(page: number) {
