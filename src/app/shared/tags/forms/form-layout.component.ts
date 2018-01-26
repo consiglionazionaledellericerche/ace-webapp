@@ -11,7 +11,7 @@ import {ValidationHelper} from '../../validation/validation-helper';
       <label *ngIf="!noLabel" for="descrizione" class="col-sm-2 col-form-label text-sm-right text-xs-left">
         {{ label | translate }}
       </label>
-        
+
       <div [ngClass]="{ 'col-sm-10': showValidation, 'container': !showValidation, 'mr-2': !showValidation}">
         <div class="input-group input-group">
 
@@ -21,7 +21,6 @@ import {ValidationHelper} from '../../validation/validation-helper';
 
           <ng-content></ng-content>
         </div>
-
 
         <!-- validation -->
         <div *ngIf="showValidation">
@@ -48,13 +47,15 @@ export class FormLayoutComponent {
 
   @Input() showValidation = true;
 
-
   /*
     Utils. TODO: static
- */
+  */
   isInvalid(): boolean {
     return this.showValidation
-      && this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+      && this.controlDir
+      && !this.controlDir.pristine
+      && !this.controlDir.pending
+      // && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && !this.controlDir.control.valid;
   }
 

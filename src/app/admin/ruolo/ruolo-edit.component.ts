@@ -19,7 +19,7 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+      <app-button-crud [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
 
@@ -49,7 +49,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public buildCreateForm() {
     this.form = new FormGroup({
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
+      // descr: new FormControl('', {validators: [Validators.required], asyncValidators: [this.descrUnique.bind(this)], updateOn: 'blur'} ),
+      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)])
     });
   }
 
@@ -65,5 +66,4 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       });
     });
   }
-
 }

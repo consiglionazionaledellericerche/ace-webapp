@@ -11,7 +11,7 @@ import {FormTemplateTextComponent} from './forms/form-template-text.component';
 import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
 import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
 import {ButtonNewComponent} from './buttons/button-new.component';
-import {ButtonSaveComponent} from './buttons/button-create.component';
+import {ButtonSaveComponent} from './buttons/button-save.component';
 import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonBackComponent} from './buttons/button-back.component';
 import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';

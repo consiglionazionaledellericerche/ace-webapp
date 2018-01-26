@@ -92,7 +92,8 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   isInvalid(): boolean {
     return this.controlDir
       && this.showValidation
-      && this.controlDir.control.touched && !this.controlDir.control.valid;
+      && this.controlDir.control.touched
+      && !this.controlDir.control.valid;
   }
 
   isValid(): boolean  {
