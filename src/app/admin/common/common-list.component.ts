@@ -7,41 +7,42 @@ import {FormGroup} from '@angular/forms';
 
 export abstract class CommonListComponent<T extends Base> implements OnInit {
 
+  public page = 0;
+
+  public count = 0;
+
+  public filterForm: FormGroup;
+
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
   public abstract setItems(list: T[]);
 
-  public abstract setCount(count: number);
-
-  public abstract setPage(page: number);
-
-  public abstract getPage();
-
-  public abstract getFilter(): {};
-
-  public abstract getFilterForm(): FormGroup;
+  public abstract buildFilterForm(): FormGroup;
 
   public ngOnInit() {
+
+    this.filterForm = this.buildFilterForm();
+
     this.route.queryParams.subscribe((params) => {
       const page = params['page'];
       console.log('La page è ', page);
       if (page) {
-        this.setPage(page);
+        this.page = page;
       }
       this.loadList();
     });
 
-    this.getFilterForm().valueChanges.subscribe(() => {
+    this.filterForm.valueChanges.subscribe(() => {
       console.log('Value filter firm has changed');
       this.loadList();
     });
   }
 
   public loadList() {
-    this.service.getPageable(this.getPage(), this.getFilter()).subscribe(
+    this.service.getPageable(this.page, this.filterForm.value).subscribe(
       (pageResult: Page<T>) => {
         this.setItems(pageResult.items);
-        this.setCount(pageResult.count);
+        this.count = pageResult.count;
       }
     );
   }
@@ -51,7 +52,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   }
 
   public onChangePage(page: number) {
-    this.setPage(page);
+    this.page = page;
     this.loadList();
   }
 

@@ -11,7 +11,7 @@ import {Page} from './page.model';
 
 export abstract class CommonService<T extends Base> {
 
-  static PAGE_OFFSET = 15;
+  static PAGE_OFFSET = 5;
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 

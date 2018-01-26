@@ -19,22 +19,13 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
-      <!--<app-control-datepicker formControlName="data"></app-control-datepicker>-->
-
-      <app-button-crud
-        [valid]="form.valid"
-        [backRoute]="getBack()"
-        [entity]="entity"
-        (delete)="onDelete()"
-      ></app-button-crud>
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
 
   `
 })
 export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements OnInit {
-
-  public form: FormGroup;
 
   public entity: Ruolo;
 
@@ -47,10 +38,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public setEntity(entity: Ruolo) {
     this.entity = entity;
-  }
-
-  public getForm(): FormGroup {
-    return this.form;
   }
 
   public buildUpdateForm(id: number, entity: Ruolo) {

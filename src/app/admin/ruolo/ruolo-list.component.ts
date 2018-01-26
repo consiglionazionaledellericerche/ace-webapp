@@ -9,38 +9,19 @@ import {FormControl, FormGroup} from '@angular/forms';
   selector: 'app-ruoli',
   template:
   `
+    <!-- Title -->
     <app-layout-title [title]="'ruolo.list'"></app-layout-title>
 
+    <!-- Header : filtro e tasto new -->
     <app-list-header-layout [filterForm]="filterForm">
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm" (ngSubmit)="onFilterSubmit()">
-          <app-control-text
-                formControlName="descr"
-                [noLabel]="true"
-                [prepend]="'filter'"
-                [placeholder]="'descr'"
-                [showValidation]="false">
+          <app-control-text formControlName="descr"
+                            [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
         </form>
     </app-list-header-layout>
-    <!--<div class="d-flex mb-3">-->
-        <!--<div class="">-->
-            <!--<form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm" (ngSubmit)="onFilterSubmit()">-->
 
-                <!--<app-control-text-->
-                        <!--formControlName="descr"-->
-                        <!--[noLabel]="true"-->
-                        <!--[prepend]="'filter'"-->
-                        <!--[placeholder]="'descr'"-->
-                        <!--[showValidation]="false">-->
-                <!--</app-control-text>-->
-
-            <!--</form>-->
-        <!--</div>-->
-        <!--<div class="ml-auto mt-2">-->
-          <!--<app-button-new [route]="'create'"></app-button-new>-->
-        <!--</div>-->
-    <!--</div>-->
-
+    <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" class="list-group-item">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
@@ -54,14 +35,6 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public items: Ruolo[] = [];
 
-  public page = 0;
-
-  public count = 0;
-
-  public filterForm: FormGroup = new FormGroup({
-    descr: new FormControl('')
-  });
-
   public constructor(protected ruoloService: RuoloService, protected route: ActivatedRoute) {
     super(ruoloService, route);
   }
@@ -70,30 +43,10 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
     this.items = items;
   }
 
-  public setCount(count: number) {
-    this.count = count;
-  }
-
-  public setPage(page: number) {
-    this.page = page;
-  }
-
-  public getPage() {
-    return this.page;
-  }
-
-  public getFilterForm(): FormGroup {
-    return this.filterForm;
-  }
-
-  public getFilter() {
-    if (this.filterForm) {
-      return {
-        'descr': this.filterForm.value.descr
-      };
-    } else {
-      return {};
-    }
+  public buildFilterForm(): FormGroup {
+    return new FormGroup({
+      descr: new FormControl('')
+    });
   }
 
 }

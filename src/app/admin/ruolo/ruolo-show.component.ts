@@ -2,16 +2,17 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
+import {CommonShowComponent} from '../common/common-show.component';
 
 @Component({
   selector: 'app-ruoli-show',
   template:
     `
-    <div *ngIf="value">
+    <div *ngIf="entity">
 
-      <app-layout-title [title]="'ruolo.show'" [subTitle]="value.getLabel()"></app-layout-title>
+      <app-layout-title [title]="'ruolo.show'" [subTitle]="entity.getLabel()"></app-layout-title>
 
-      <app-show-text [label]="'descr'" [value]="value.descr"></app-show-text>
+      <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -20,20 +21,17 @@ import {RuoloService} from './ruolo.service';
     </div>
   `
 })
-export class RuoloShowComponent implements OnInit {
+export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements OnInit {
 
-  value: Ruolo;
+  entity: Ruolo;
 
-  public constructor(private ruoloService: RuoloService,
-                     private route: ActivatedRoute) {}
-
-  public ngOnInit() {
-    this.route.params.subscribe((params) => {
-      this.ruoloService.getById(params['id']).subscribe(
-        (ruolo) => {
-          this.value = ruolo;
-        }
-      );
-    });
+  public constructor(protected ruoloService: RuoloService,
+                     protected route: ActivatedRoute) {
+    super(ruoloService, route);
   }
+
+  public setEntity(entity: Ruolo) {
+    this.entity = entity;
+  }
+
 }

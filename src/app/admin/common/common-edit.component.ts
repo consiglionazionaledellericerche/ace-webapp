@@ -8,6 +8,8 @@ import {OnInit} from '@angular/core';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
+  public form: FormGroup;
+
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
 
   public ngOnInit() {
@@ -28,18 +30,16 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     });
   }
 
+  public abstract setEntity(entity: T);
+
   public abstract buildUpdateForm(id: number, entity: T);
 
   public abstract buildCreateForm();
 
   public abstract buildInstance(): T;
 
-  public abstract getForm(): FormGroup;
-
-  public abstract setEntity(entity: T);
-
   public getBack(): String {
-    if (this.getForm().value.id) {
+    if (this.form.value.id) {
       return '../..';
     }
     return '..';
@@ -52,9 +52,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
    */
   public onSubmit() {
 
-    const form = this.getForm();
-
-    if (form.valid) {
+    if (this.form.valid) {
 
       const entity = this.buildInstance();
 
@@ -62,7 +60,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
         // success
         (value) => {
-          if (form.value.id) {
+          if (this.form.value.id) {
             return this.router.navigate(['../../show/' + value.getId()], {relativeTo: this.route});
           } else {
             return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
@@ -70,13 +68,13 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
         },
 
         // error
-       (springError: SpringError) =>  ValidationHelper.formAddErrors(form, springError)
+       (springError: SpringError) =>  ValidationHelper.formAddErrors(this.form, springError)
         );
     }
   }
 
   public onDelete() {
-    this.service.delete(this.getForm().value.id).subscribe(
+    this.service.delete(this.form.value.id).subscribe(
       (response) => {
         this.router.navigate(['../..'], {relativeTo: this.route});
       }
