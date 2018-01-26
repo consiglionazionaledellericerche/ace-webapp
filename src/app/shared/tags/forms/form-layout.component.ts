@@ -7,10 +7,12 @@ import {ValidationHelper} from '../../validation/validation-helper';
   template:
      `
     <div class="form-group row mb-1">
-      <label for="descrizione" class="col-sm-2 col-form-label text-sm-right text-xs-left">
+
+      <label *ngIf="!noLabel" for="descrizione" class="col-sm-2 col-form-label text-sm-right text-xs-left">
         {{ label | translate }}
       </label>
-      <div class="col-sm-10">
+        
+      <div [ngClass]="{ 'col-sm-10': showValidation, 'container': !showValidation, 'mr-2': !showValidation}">
         <div class="input-group input-group">
 
           <div *ngIf="prepend" class="input-group-prepend">
@@ -19,27 +21,33 @@ import {ValidationHelper} from '../../validation/validation-helper';
 
           <ng-content></ng-content>
         </div>
-        <div *ngIf=isInvalid()>
-          <div *ngFor="let error of hasErrors()" class="text-danger">
-            <small>{{ error | translate }}</small>
+
+
+        <!-- validation -->
+        <div *ngIf="showValidation">
+          <div *ngIf=isInvalid()>
+            <div *ngFor="let error of hasErrors()" class="text-danger"><small>{{ error | translate }}</small></div>
           </div>
-        </div>
-        <div *ngIf=!isInvalid()>
-          &nbsp;
+          <div *ngIf=!isInvalid()>
+        &nbsp; </div>
         </div>
       </div>
     </div>
+
     `,
 })
 export class FormLayoutComponent {
 
   @Input() label = '';
 
+  @Input() noLabel = false;
+
   @Input() prepend = null;
 
   @Input() controlDir: NgControl = null;
 
   @Input() showValidation = true;
+
 
   /*
     Utils. TODO: static

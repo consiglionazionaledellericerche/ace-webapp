@@ -11,7 +11,7 @@ import {Page} from './page.model';
 
 export abstract class CommonService<T extends Base> {
 
-  static PAGE_OFFSET = 5;
+  static PAGE_OFFSET = 15;
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 
@@ -128,7 +128,7 @@ export abstract class CommonService<T extends Base> {
       return this.create(entity);
     }
 
-    return this.httpClient.post<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
+    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
       .map((result) => {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());

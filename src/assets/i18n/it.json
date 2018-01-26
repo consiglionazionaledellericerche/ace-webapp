@@ -1,6 +1,13 @@
 {
-  "nuovo.ruolo": "Nuovo Ruolo",
-  "edit.ruolo": "Modifica Ruolo",
+
+  "ruolo": "Ruolo",
+  "ruolo.create": "Nuovo Ruolo",
+  "ruolo.edit": "Modifica Ruolo",
+  "ruolo.show": "Ruolo",
+  "ruolo.list": "Elenco Ruoli",
+  "ruolo.create.info": "Creazione di un nuovo ",
+  "ruolo.edit.info": "Modifica ruolo ",
+
 
   "cancel": "Annulla",
   "save": "Salva",
@@ -18,7 +25,10 @@
 
   "tipoGerarchia": "Tipo Gerarchia",
 
-  "no_item": "Non sono presenti elementi"
-
+  "no_item": "Non sono presenti elementi.",
+  "present": "Presenti",
+  "shown_from": "Mostrate dalla",
+  "shown_to": "alla",
+  "occurrences": "occorrenze"
 
 }

@@ -9,8 +9,7 @@ import {RuoloService} from './ruolo.service';
     `
     <div *ngIf="value">
 
-      <app-layout-title [title]="'Ruolo ' + value.descr"></app-layout-title>
-
+      <app-layout-title [title]="'ruolo.show'" [subTitle]="value.getLabel()"></app-layout-title>
 
       <app-show-text [label]="'descr'" [value]="value.descr"></app-show-text>
 

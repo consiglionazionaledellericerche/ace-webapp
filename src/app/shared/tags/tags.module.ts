@@ -23,6 +23,8 @@ import {
 import {ListItemComponent} from './list/list-item.component';
 import {ButtonCrudComponent} from './buttons/button-crud.component';
 import {ButtonDeleteComponent} from './buttons/button-delete.component';
+import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
+import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +56,11 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
 
     // List
     ListLayoutComponent,
-    ListItemComponent
+    ListHeaderLayoutComponent,
+    ListItemComponent,
+
+    // Edit
+    EditHeaderLayoutComponent
 
   ],
   imports: [
@@ -102,7 +108,11 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
 
     // List
     ListLayoutComponent,
-    ListItemComponent
+    ListHeaderLayoutComponent,
+    ListItemComponent,
+
+    // Edit
+    EditHeaderLayoutComponent
   ],
   providers: [
     BsModalService,

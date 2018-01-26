@@ -6,9 +6,6 @@ import {CommonService} from '../../../admin/common/common.service';
   template:
      `
     <div class="row">
-      <div class="container mb-2">
-        <app-button-new [route]="createRoute"></app-button-new>
-      </div>
       <div class="container">
         <div *ngIf="items.length > 0; else nessun_item" >
           <ul class="list-group">
@@ -19,7 +16,7 @@ import {CommonService} from '../../../admin/common/common.service';
         </div>
 
         <!-- Paging -->
-        <nav aria-label="Page navigation example" class="mt-3 text-center d-inline-block">
+        <nav *ngIf="count > 0" aria-label="Page navigation example" class="mt-3 text-center d-inline-block">
           <ul class="pagination pagination-sm">
             <li class="page-item" [ngClass]="{'disabled': !hasPrevious()}">
               <a class="page-link" (click)="previous()">{{ 'previous' | translate }}</a>
@@ -34,9 +31,10 @@ import {CommonService} from '../../../admin/common/common.service';
         </nav>
 
         <!-- Recap -->
-        <div class="d-inline-block float-right mt-3">
+        <div *ngIf="count > 0" class="d-inline-block float-right mt-3">
           <small>
-          Presenti {{ count }} occorrenze. Mostrate dalla {{ showFrom() }} alla {{ showTo() }}.
+          {{ 'present' | translate }} {{ count }} {{ 'occurrences' | translate }}.
+              {{ 'shown_from' | translate }} {{ showFrom() }} {{ 'shown_to' | translate }} {{ showTo() }}.
           </small>
         </div>
 
@@ -53,8 +51,6 @@ export class ListLayoutComponent {
   @Input() page = 0;
 
   @Input() count = 0;
-
-  @Input() createRoute = 'create';
 
   @Output() onChangePage = new EventEmitter();
 

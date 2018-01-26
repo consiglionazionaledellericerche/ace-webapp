@@ -9,13 +9,20 @@ import {
   selector: 'app-control-text',
   template:
      `
-      <app-form-layout [controlDir]="controlDir" [label]="label" [prepend]="'italic'">
+      <app-form-layout
+              [controlDir]="controlDir"
+              [label]="label"
+              [prepend]="prepend"
+              [noLabel]="noLabel"
+              [showValidation]="showValidation"
+      >
 
         <input class="form-control"
              #input
              (input)="onChange($event.target.value)"
              (blur)="onTouched()"
              [disabled]="disabled"
+             placeholder="{{ placeholder | translate }}"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
         <div *ngIf="controlDir.dirty && controlDir.pending"
@@ -32,7 +39,19 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   @Input() label = null;
 
+  @Input() noLabel = false;
+
+  @Input() prepend = 'italic';
+
+  @Input() placeholder = '';
+
+  @Input() showValidation = true;
+
+  @Input() focus = false;
+
   @ViewChild('input') input: ElementRef;
+
+  // no-prepend o prepend (default italic)
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -57,6 +76,10 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
     const validators = control.validator;
     control.setValidators(validators);
     control.updateValueAndValidity();
+
+    if (this.focus) {
+      this.input.nativeElement.focus();
+    }
 
   }
 
@@ -85,12 +108,16 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
    */
 
   isInvalid(): boolean {
-    return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+    return this.showValidation
+      && this.controlDir
+      && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && !this.controlDir.control.valid;
   }
 
   isValid(): boolean  {
-    return this.controlDir && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
+    return this.showValidation
+      && this.controlDir
+      && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
       && this.controlDir.control.valid;
   }
 

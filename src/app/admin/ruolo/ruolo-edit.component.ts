@@ -11,20 +11,13 @@ import {ValidationHelper} from '../../shared/validation/validation-helper';
 @Component({
   selector: 'app-ruoli-edit',
   template: `
-
-    <div *ngIf="!entity">
-      <app-layout-title [title]="'nuovo.ruolo'"></app-layout-title>
-      <alert type="info">Creazione di un nuovo <strong>Ruolo</strong>.</alert>
-    </div>
-    <div *ngIf="entity">
-      <app-layout-title [title]="'edit.ruolo'" [subTitle]="entity.getLabel()"></app-layout-title>
-      <alert type="info">Modifica ruolo <strong>{{ entity.getLabel() }}</strong>.</alert>
-    </div>
+    <!-- Header -->
+    <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="descr"></app-control-text>
+      <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
       <!--<app-control-datepicker formControlName="data"></app-control-datepicker>-->
 
