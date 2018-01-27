@@ -1,5 +1,9 @@
 {
+  "home": "Home",
 
+  "configurazione": "Configurazione",
+
+  "ruoli": "Ruoli",
   "ruolo": "Ruolo",
   "ruolo.create": "Nuovo Ruolo",
   "ruolo.edit": "Modifica Ruolo",

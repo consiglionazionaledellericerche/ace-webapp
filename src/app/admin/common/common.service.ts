@@ -5,7 +5,7 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
 import {environment} from '../../../environments/environment';
-import {SpringError} from '../../shared/validation/spring-error.model';
+import {SpringError} from '../../shared/helpers/spring-error.model';
 import {Base} from './base.model';
 import {Page} from './page.model';
 

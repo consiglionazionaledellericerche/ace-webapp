@@ -7,6 +7,7 @@ import {
 import {Base} from '../../../admin/common/base.model';
 import {CommonService} from '../../../admin/common/common.service';
 import {AuthService} from '../../../auth/auth.service';
+import {ValidationHelper} from '../../helpers/validation-helper';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -156,28 +157,16 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   isInvalid(): boolean {
     console.log('IsInvalid was called');
-    return this.showValidation
-      && this.controlDir
-      && !this.controlDir.pending
-      && (this.controlDir.control.dirty || this.controlDir.control.touched)
-      && !this.controlDir.control.valid;
+    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
     console.log('IsValid was called');
-    return this.showValidation
-      && this.controlDir
-      && !this.controlDir.pending
-      && (this.controlDir.control.dirty || this.controlDir.control.touched)
-      && this.controlDir.control.valid;
+    return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
   isSelected(value: any) {
-    let selected = false;
-    if (this.selectedId) {
-      selected = this.selectedId === value;
-    }
-    return selected;
+    return this.selectedId ? this.selectedId === value : false;
   }
 
 }

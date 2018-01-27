@@ -111,6 +111,21 @@ export class ValidationHelper {
     return a;
   }
 
+  public static showInvalid(controlDir: NgControl, show: boolean) {
+    return show
+      && controlDir
+      && !controlDir.pristine
+      && !controlDir.pending // && (controlDir.control.dirty || controlDir.control.touched)
+      && !controlDir.control.valid;
+  }
+
+  public static showValid(controlDir: NgControl, show: boolean) {
+    return show
+      && controlDir
+      && !controlDir.pending && (controlDir.control.dirty || controlDir.control.touched)
+      && controlDir.control.valid;
+  }
+
 
 
 }

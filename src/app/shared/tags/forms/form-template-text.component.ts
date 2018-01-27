@@ -4,6 +4,7 @@ import {
 import {
   AbstractControlDirective, ControlValueAccessor, NgControl
 } from '@angular/forms';
+import {ValidationHelper} from '../../helpers/validation-helper';
 
 @Component({
   selector: 'app-control-text',
@@ -108,17 +109,11 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
    */
 
   isInvalid(): boolean {
-    return this.showValidation
-      && this.controlDir
-      && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
-      && !this.controlDir.control.valid;
+    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
-    return this.showValidation
-      && this.controlDir
-      && !this.controlDir.pending && (this.controlDir.control.dirty || this.controlDir.control.touched)
-      && this.controlDir.control.valid;
+    return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
 }

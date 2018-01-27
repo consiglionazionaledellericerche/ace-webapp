@@ -6,14 +6,14 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
 import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
-import {TipoGerarchia} from './tipo-gerarchia/tipo-gerarchia.model';
+import {TipoGerarchia} from '../configurazione/tipo-gerarchia/tipo-gerarchia.model';
 
 import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
-import {Ruolo} from './ruolo/ruolo.model';
-import {SpringError} from '../shared/validation/spring-error.model';
+import {Ruolo} from '../configurazione/ruolo/ruolo.model';
+import {SpringError} from '../shared/helpers/spring-error.model';
 
 @Injectable()
 export class AdminService {

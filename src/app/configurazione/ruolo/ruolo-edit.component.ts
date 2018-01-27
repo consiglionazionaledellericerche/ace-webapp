@@ -3,10 +3,10 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
-import {CommonEditComponent} from '../common/common-edit.component';
+import {CommonEditComponent} from '../../admin/common/common-edit.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
-import {ValidationHelper} from '../../shared/validation/validation-helper';
+import {ValidationHelper} from '../../shared/helpers/validation-helper';
 
 @Component({
   selector: 'app-ruoli-edit',

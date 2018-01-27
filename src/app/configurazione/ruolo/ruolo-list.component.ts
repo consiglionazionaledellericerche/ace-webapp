@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
-import {CommonListComponent} from '../common/common-list.component';
+import {CommonListComponent} from '../../admin/common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 

@@ -1,12 +1,13 @@
 import {NgModule} from '@angular/core';
-import {Routes, RouterModule, PreloadAllModules} from '@angular/router';
+import {Routes, RouterModule} from '@angular/router';
 import {HomeComponent} from './core/home/home.component';
 
 
 const appRoutes: Routes = [
 
   { path: '', component: HomeComponent },
-  { path: 'admin', loadChildren: './admin/admin.module#AdminModule'}
+  { path: 'admin', loadChildren: './admin/admin.module#AdminModule'},
+  { path: 'configurazione', loadChildren: './configurazione/configurazione.module#ConfigurazioneModule'}
 
 ];
 

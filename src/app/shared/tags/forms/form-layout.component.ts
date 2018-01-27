@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
-import {ValidationHelper} from '../../validation/validation-helper';
+import {ValidationHelper} from '../../helpers/validation-helper';
 
 @Component({
   selector: 'app-form-layout',
@@ -48,15 +48,10 @@ export class FormLayoutComponent {
   @Input() showValidation = true;
 
   /*
-    Utils. TODO: static
+    Utils.
   */
   isInvalid(): boolean {
-    return this.showValidation
-      && this.controlDir
-      && !this.controlDir.pristine
-      && !this.controlDir.pending
-      // && (this.controlDir.control.dirty || this.controlDir.control.touched)
-      && !this.controlDir.control.valid;
+    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   hasErrors() {

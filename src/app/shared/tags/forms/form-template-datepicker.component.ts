@@ -3,6 +3,7 @@ import {
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig} from 'ngx-bootstrap';
+import {ValidationHelper} from '../../helpers/validation-helper';
 
 @Component({
   selector: 'app-control-datepicker',
@@ -90,16 +91,11 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   }
 
   isInvalid(): boolean {
-    return this.controlDir
-      && this.showValidation
-      && this.controlDir.control.touched
-      && !this.controlDir.control.valid;
+    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
-    return this.controlDir
-      && this.showValidation
-      && this.controlDir.control.touched && this.controlDir.control.valid;
+    return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
   change(value: Date) {

@@ -1,11 +1,11 @@
 import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
-import {TipoGerarchia} from '../../tipo-gerarchia/tipo-gerarchia.model';
+import {TipoGerarchia} from '../../../configurazione/tipo-gerarchia/tipo-gerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
 import {AdminService} from '../../admin.service';
-import {TipoGerarchiaService} from '../../tipo-gerarchia/tipo-gerarchia.service';
+import {TipoGerarchiaService} from '../../../configurazione/tipo-gerarchia/tipo-gerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 @Component({
