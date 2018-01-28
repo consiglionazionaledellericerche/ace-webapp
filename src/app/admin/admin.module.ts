@@ -11,7 +11,7 @@ import {AdminService} from './admin.service';
 import {GerarchiaComponent} from './entita-organizzative/gerarchia/gerarchia.component';
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../configurazione/ruolo/ruolo.service';
-import {TipoGerarchiaService} from '../configurazione/tipo-gerarchia/tipo-gerarchia.service';
+import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
 import {NgTreeViewModule} from 'ng-treeview';
 
 @NgModule({

@@ -6,7 +6,7 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 
 @Component({
-  selector: 'app-ruoli',
+  selector: 'app-ruolo',
   template:
   `
     <!-- Title -->
@@ -35,8 +35,8 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public items: Ruolo[] = [];
 
-  public constructor(protected ruoloService: RuoloService, protected route: ActivatedRoute) {
-    super(ruoloService, route);
+  public constructor(protected service: RuoloService, protected route: ActivatedRoute) {
+    super(service, route);
   }
 
   public setItems(items: Ruolo[]) {

@@ -1,12 +1,13 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../admin/common/common.service';
 
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
-import {TipoGerarchia} from './tipo-gerarchia.model';
+import {TipoGerarchia} from './tipogerarchia.model';
+import {Observable} from 'rxjs/Observable';
 
 @Injectable()
 export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
@@ -22,6 +23,12 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
   public getRequestMapping(): string {
     return '/tipigerarchia';
+  }
+
+  public existing(descr: string, id: number): Observable<TipoGerarchia> {
+    return this.getEntity('/existing', new HttpParams()
+      .set('descr', descr)
+      .set('id', id ? id + '' : ''));
   }
 
 }

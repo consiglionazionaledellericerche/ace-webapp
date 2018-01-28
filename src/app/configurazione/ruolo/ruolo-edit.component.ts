@@ -9,7 +9,7 @@ import 'rxjs/add/observable/timer';
 import {ValidationHelper} from '../../shared/helpers/validation-helper';
 
 @Component({
-  selector: 'app-ruoli-edit',
+  selector: 'app-ruolo-edit',
   template: `
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
@@ -30,10 +30,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public entity: Ruolo;
 
 
-  public constructor(protected ruoloService: RuoloService,
+  public constructor(protected service: RuoloService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
-    super(ruoloService, router, route);
+    super(service, router, route);
   }
 
   public setEntity(entity: Ruolo) {
@@ -61,7 +61,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public descrUnique(control: FormControl) {
     return Observable.timer(600).switchMap(() => {
       const id = this.entity ? this.entity.id : null;
-      return this.ruoloService.existing(control.value, id).map(result => {
+      return this.service.existing(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       });
     });

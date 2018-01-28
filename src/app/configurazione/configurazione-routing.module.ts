@@ -3,10 +3,10 @@ import {Routes, RouterModule} from '@angular/router';
 import {RuoloListComponent} from './ruolo/ruolo-list.component';
 import {RuoloEditComponent} from './ruolo/ruolo-edit.component';
 import {RuoloShowComponent} from './ruolo/ruolo-show.component';
-import {TipoGerarchiaListComponent} from './tipo-gerarchia/list/tipo-gerarchia-list.component';
-import {TipoGerarchiaCreateComponent} from './tipo-gerarchia/create/tipo-gerarchia-create.component';
-import {TipoGerarchiaShowComponent} from './tipo-gerarchia/show/tipo-gerarchia-show.component';
 import {ConfigurazioneComponent} from './configurazione.component';
+import {TipoGerarchiaEditComponent} from './tipogerarchia/tipogerarchia-edit.component';
+import {TipoGerarchiaListComponent} from './tipogerarchia/tipogerarchia-list.component';
+import {TipoGerarchiaShowComponent} from './tipogerarchia/tipogerarchia-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -18,7 +18,8 @@ const configurazioneRoutes: Routes = [
   { path: 'ruoli/show/:id', component: RuoloShowComponent },
 
   { path: 'tipigerarchia', component: TipoGerarchiaListComponent },
-  { path: 'tipigerarchia/save', component: TipoGerarchiaCreateComponent },
+  { path: 'tipigerarchia/create', component: TipoGerarchiaEditComponent },
+  { path: 'tipigerarchia/edit/:id', component: TipoGerarchiaEditComponent },
   { path: 'tipigerarchia/show/:id', component: TipoGerarchiaShowComponent },
 
 ];

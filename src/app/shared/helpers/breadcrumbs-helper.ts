@@ -8,6 +8,7 @@ export class BCHelper {
   private static ROUTE_HOME = '/';
   private static ROUTE_CONFIGURAZIONE = '/configurazione';
   private static ROUTE_RUOLI = '/configurazione/ruoli';
+  private static ROUTE_TIPIGERARCHIA = '/configurazione/tipigerarchia';
 
   private static HOME = [new Breadcrumb('Home', BCHelper.ROUTE_HOME)];
   private static CONFIGURAZIONE =  [...BCHelper.HOME, new Breadcrumb('Configurazione', BCHelper.ROUTE_CONFIGURAZIONE)];
@@ -17,6 +18,11 @@ export class BCHelper {
   private static RUOLO_EDIT = [...BCHelper.RUOLI_LIST, new Breadcrumb('ruolo.edit', BCHelper.ROUTE_RUOLI + '/edit')];
   private static RUOLO_SHOW = [...BCHelper.RUOLI_LIST, new Breadcrumb('ruolo.show', BCHelper.ROUTE_RUOLI + '/show')];
 
+  private static TIPIGERARCHIA_LIST = [...BCHelper.CONFIGURAZIONE, new Breadcrumb('tipogerarchia.list', BCHelper.ROUTE_TIPIGERARCHIA)];
+  private static TIPIGERARCHIA_CREATE = [...BCHelper.TIPIGERARCHIA_LIST, new Breadcrumb('tipogerarchia.create', BCHelper.ROUTE_TIPIGERARCHIA + '/create')];
+  private static TIPIGERARCHIA_EDIT = [...BCHelper.TIPIGERARCHIA_LIST, new Breadcrumb('tipogerarchia.edit', BCHelper.ROUTE_TIPIGERARCHIA + '/edit')];
+  private static TIPIGERARCHIA_SHOW = [...BCHelper.TIPIGERARCHIA_LIST, new Breadcrumb('tipogerarchia.show', BCHelper.ROUTE_TIPIGERARCHIA + '/show')];
+
   private static REGISTRY = {
 
     'configurazione': BCHelper.CONFIGURAZIONE,
@@ -24,7 +30,12 @@ export class BCHelper {
     'ruolo.list' : BCHelper.RUOLI_LIST,
     'ruolo.create': BCHelper.RUOLO_CREATE,
     'ruolo.edit': BCHelper.RUOLO_EDIT,
-    'ruolo.show': BCHelper.RUOLO_SHOW
+    'ruolo.show': BCHelper.RUOLO_SHOW,
+
+    'tipogerarchia.list' : BCHelper.TIPIGERARCHIA_LIST,
+    'tipogerarchia.create': BCHelper.TIPIGERARCHIA_CREATE,
+    'tipogerarchia.edit': BCHelper.TIPIGERARCHIA_EDIT,
+    'tipogerarchia.show': BCHelper.TIPIGERARCHIA_SHOW
   }
 
   public static getBreadcrumbs(title: string): Breadcrumb[] {

@@ -5,7 +5,7 @@ import {RuoloService} from './ruolo.service';
 import {CommonShowComponent} from '../../admin/common/common-show.component';
 
 @Component({
-  selector: 'app-ruoli-show',
+  selector: 'app-ruolo-show',
   template:
     `
     <div *ngIf="entity">
@@ -25,9 +25,9 @@ export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements On
 
   entity: Ruolo;
 
-  public constructor(protected ruoloService: RuoloService,
+  public constructor(protected service: RuoloService,
                      protected route: ActivatedRoute) {
-    super(ruoloService, route);
+    super(service, route);
   }
 
   public setEntity(entity: Ruolo) {

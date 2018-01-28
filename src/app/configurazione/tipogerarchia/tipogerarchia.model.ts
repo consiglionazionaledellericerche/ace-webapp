@@ -9,8 +9,4 @@ export class TipoGerarchia extends Base {
   public getLabel() {
     return this.descr;
   }
-
-  public puttana() {
-    return 'puttana';
-  }
 }

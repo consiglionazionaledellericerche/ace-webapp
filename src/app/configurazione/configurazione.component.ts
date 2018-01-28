@@ -1,5 +1,9 @@
-import {Component} from '@angular/core';
-import {BCHelper} from '../shared/helpers/breadcrumbs-helper';
+import {Component, OnInit} from '@angular/core';
+import {RuoloService} from './ruolo/ruolo.service';
+import {Ruolo} from './ruolo/ruolo.model';
+import {Page} from '../admin/common/page.model';
+import {TipoGerarchiaService} from './tipogerarchia/tipogerarchia.service';
+import {TipoGerarchia} from './tipogerarchia/tipogerarchia.model';
 
 @Component({
   selector: 'app-configurazione',
@@ -7,11 +11,32 @@ import {BCHelper} from '../shared/helpers/breadcrumbs-helper';
       `
       <app-layout-title [title]="'configurazione'"></app-layout-title>
 
-      <p>Riepilogo delle configurazioni.</p>
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-3">
+          <app-configurazione-item [count]="ruoli" [label]="'ruoli'"
+                                   [route]="'ruoli'" [icon]="'graduation-cap'"></app-configurazione-item>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3">
+          <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"
+                                   [route]="'tipigerarchia'" [icon]="'sitemap'"></app-configurazione-item>
+        </div>
+      </div>
   `
 })
-export class ConfigurazioneComponent {
+export class ConfigurazioneComponent implements OnInit {
 
-  // breadCrumbs = BCHelper.BREADCRUMBS_CONFIGURAZIONE;
+  public ruoli: number;
+  public tipiGerarchia: number;
+
+  constructor(protected ruoloService: RuoloService, protected tipoGerarchiaService: TipoGerarchiaService) {}
+
+  ngOnInit() {
+    this.ruoloService.getPageable(0, '').subscribe( (result: Page<Ruolo>) => {
+      this.ruoli = result.count;
+    });
+    this.tipoGerarchiaService.getPageable(0, '').subscribe( (result: Page<TipoGerarchia>) => {
+      this.tipiGerarchia = result.count;
+    });
+  }
 
 }

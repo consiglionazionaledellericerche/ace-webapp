@@ -9,7 +9,7 @@ import {BCHelper} from '../../helpers/breadcrumbs-helper';
       <nav *ngIf="getBreadcrumbs()" aria-label="breadcrumb">
           <ol class="breadcrumb bg-light mb-0">
               <li *ngFor="let breadcrumb of getBreadcrumbs()" class="breadcrumb-item" [ngClass]="{ 'active': breadcrumb.active }">
-                  <span *ngIf="breadcrumb.active" class="text-s"><small>{{ breadcrumb.label | translate }}</small></span>
+                  <span *ngIf="breadcrumb.active"><small>{{ breadcrumb.label | translate }}</small></span>
                   <a *ngIf="!breadcrumb.active" [routerLink]="breadcrumb.route"><small>{{ breadcrumb.label | translate }}</small></a>
               </li>
           </ol>

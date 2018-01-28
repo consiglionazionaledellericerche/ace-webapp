@@ -6,7 +6,7 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
 import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
-import {TipoGerarchia} from '../configurazione/tipo-gerarchia/tipo-gerarchia.model';
+import {TipoGerarchia} from '../configurazione/tipogerarchia/tipogerarchia.model';
 
 import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';

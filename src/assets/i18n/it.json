@@ -2,6 +2,7 @@
   "home": "Home",
 
   "configurazione": "Configurazione",
+  "presents": "Sono presenti",
 
   "ruoli": "Ruoli",
   "ruolo": "Ruolo",
@@ -11,6 +12,15 @@
   "ruolo.list": "Elenco Ruoli",
   "ruolo.create.info": "Creazione di un nuovo ",
   "ruolo.edit.info": "Modifica ruolo ",
+
+  "tipigerarchia": "Tipi Gerarchia",
+  "tipogerarchia": "Tipo Gerarchia",
+  "tipogerarchia.create": "Nuovo Tipo Gerarchia",
+  "tipogerarchia.edit": "Modifica Tipo Gerarchia",
+  "tipogerarchia.show": "Tipo Gerarchia",
+  "tipogerarchia.list": "Elenco Tipi Gerarchia",
+  "tipogerarchia.create.info": "Creazione di un nuovo ",
+  "tipogerarchia.edit.info": "Modifica tipo gerarchia",
 
 
   "cancel": "Annulla",
@@ -27,7 +37,7 @@
 
   "descr" : "Descrizione",
 
-  "tipoGerarchia": "Tipo Gerarchia",
+
 
   "no_item": "Non sono presenti elementi.",
   "present": "Presenti",
