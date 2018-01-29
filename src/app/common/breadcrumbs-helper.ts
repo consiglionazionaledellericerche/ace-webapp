@@ -1,7 +1,9 @@
 import {Breadcrumb} from './breadcrumb.model';
-import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
-import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
-import {ROUTE_CONFIGURAZIONE} from '../../app-routing.module';
+import {RuoloService} from '../configurazione/ruolo/ruolo.service';
+import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
+import {ROUTE_ANAGRAFICA, ROUTE_CONFIGURAZIONE} from '../app-routing.module';
+import {PersonaService} from '../anagrafica/persona/persona.service';
+import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -12,10 +14,17 @@ export class BCHelper {
 
   private static HOME = [new Breadcrumb('home', '/')];
 
+  private static ROUTE_ANAGRAFICA = '/' + ROUTE_ANAGRAFICA;
+  private static ANAGRAFICA =  [...BCHelper.HOME, new Breadcrumb('anagrafica', BCHelper.ROUTE_ANAGRAFICA)];
+
   private static ROUTE_CONFIGURAZIONE = '/' + ROUTE_CONFIGURAZIONE;
   private static CONFIGURAZIONE =  [...BCHelper.HOME, new Breadcrumb('configurazione', BCHelper.ROUTE_CONFIGURAZIONE)];
 
   private static REGISTRY: Map<string, Breadcrumb[]> = undefined;
+
+  private static mapPersone(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapAnagraficaItem(PersonaService.ROUTE, map);
+  }
 
   private static mapRuoli(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
     return BCHelper.mapConfigurationItem(RuoloService.ROUTE, map);
@@ -25,13 +34,22 @@ export class BCHelper {
     return BCHelper.mapConfigurationItem(TipoGerarchiaService.ROUTE, map);
   }
 
+  private static mapTipiEntitaOrganizzativa(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapConfigurationItem(TipoEntitaOrganizzativaService.ROUTE, map);
+  }
+
   public static getBreadcrumbs(key: string): Breadcrumb[] {
 
     if (BCHelper.REGISTRY === undefined) {
+
       BCHelper.REGISTRY = new Map();
+      BCHelper.REGISTRY.set('anagrafica', BCHelper.ANAGRAFICA);
+      BCHelper.mapPersone(BCHelper.REGISTRY);
+
       BCHelper.REGISTRY.set('configurazione', BCHelper.CONFIGURAZIONE);
       BCHelper.mapRuoli(BCHelper.REGISTRY);
       BCHelper.mapTipiGerarchia(BCHelper.REGISTRY);
+      BCHelper.mapTipiEntitaOrganizzativa(BCHelper.REGISTRY);
     }
 
     const breadcrumbs = BCHelper.REGISTRY.get(key);
@@ -86,6 +104,16 @@ export class BCHelper {
   private static mapConfigurationItem(route: string, map: Map<string, Breadcrumb[]>) {
     const _fullRoute = BCHelper.ROUTE_CONFIGURAZIONE + '/' + route;
     const _list = [...BCHelper.CONFIGURAZIONE, BCHelper.listBreadcrumb(route, _fullRoute)];
+    map.set(BCHelper.listKey(route), _list);
+    map.set(BCHelper.createKey(route), [..._list, BCHelper.createBreadcrumb(route, _fullRoute)]);
+    map.set(BCHelper.editKey(route), [..._list, BCHelper.editBreadcrumb(route, _fullRoute)]);
+    map.set(BCHelper.showKey(route), [..._list, BCHelper.showBreadcrumb(route, _fullRoute)]);
+    return map;
+  }
+
+  private static mapAnagraficaItem(route: string, map: Map<string, Breadcrumb[]>) {
+    const _fullRoute = BCHelper.ROUTE_ANAGRAFICA + '/' + route;
+    const _list = [...BCHelper.ANAGRAFICA, BCHelper.listBreadcrumb(route, _fullRoute)];
     map.set(BCHelper.listKey(route), _list);
     map.set(BCHelper.createKey(route), [..._list, BCHelper.createBreadcrumb(route, _fullRoute)]);
     map.set(BCHelper.editKey(route), [..._list, BCHelper.editBreadcrumb(route, _fullRoute)]);

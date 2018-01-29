@@ -1,7 +1,7 @@
 import {Component, Input} from '@angular/core';
-import {Breadcrumb} from '../../helpers/breadcrumb.model';
+import {Breadcrumb} from '../../../common/breadcrumb.model';
 import 'rxjs/add/operator/distinctUntilChanged';
-import {BCHelper} from '../../helpers/breadcrumbs-helper';
+import {BCHelper} from '../../../common/breadcrumbs-helper';
 
 @Component({
   selector: 'app-layout-title',

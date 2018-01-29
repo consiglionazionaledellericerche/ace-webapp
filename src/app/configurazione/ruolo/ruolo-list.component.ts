@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
-import {CommonListComponent} from '../../admin/common/common-list.component';
+import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 
@@ -13,7 +13,7 @@ import {FormControl, FormGroup} from '@angular/forms';
     <app-layout-title [title]="'ruolo.list'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
-    <app-list-header-layout [filterForm]="filterForm">
+    <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
           <app-control-text formControlName="descr"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">

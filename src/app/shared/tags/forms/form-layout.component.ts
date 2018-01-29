@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
-import {ValidationHelper} from '../../helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation-helper';
 
 @Component({
   selector: 'app-form-layout',
@@ -12,7 +12,7 @@ import {ValidationHelper} from '../../helpers/validation-helper';
         {{ label | translate }}
       </label>
 
-      <div [ngClass]="{ 'col-sm-10': showValidation, 'container': !showValidation, 'mr-2': !showValidation}">
+      <div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">
         <div class="input-group input-group">
 
           <div *ngIf="prepend" class="input-group-prepend">
@@ -47,6 +47,8 @@ export class FormLayoutComponent {
 
   @Input() showValidation = true;
 
+  @Input() minWidth;
+
   /*
     Utils.
   */
@@ -56,6 +58,20 @@ export class FormLayoutComponent {
 
   hasErrors() {
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
+  }
+
+  contentClasses() {
+    if (this.noLabel) {
+      return { 'container' : true, 'mr-4' : true};
+    }
+    return { 'col-sm-10': !this.showValidation, 'container': !this.showValidation, 'mr-2': !this.showValidation};
+  }
+
+  contentStyles() {
+    if (this.minWidth) {
+      return { 'min-width' : this.minWidth };
+    }
+    return {};
   }
 }
 

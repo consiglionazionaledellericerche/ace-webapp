@@ -12,6 +12,10 @@ import {ConfigurazioneItemComponent} from './configurazione-item.component';
 import {TipoGerarchiaListComponent} from './tipogerarchia/tipogerarchia-list.component';
 import {TipoGerarchiaEditComponent} from './tipogerarchia/tipogerarchia-edit.component';
 import {TipoGerarchiaShowComponent} from './tipogerarchia/tipogerarchia-show.component';
+import {TipoEntitaOrganizzativaListComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-list.component';
+import {TipoEntitaOrganizzativaEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-edit.component';
+import {TipoEntitaOrganizzativaShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-show.component';
+import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @NgModule({
   declarations: [
@@ -24,7 +28,11 @@ import {TipoGerarchiaShowComponent} from './tipogerarchia/tipogerarchia-show.com
 
     TipoGerarchiaListComponent,
     TipoGerarchiaEditComponent,
-    TipoGerarchiaShowComponent
+    TipoGerarchiaShowComponent,
+
+    TipoEntitaOrganizzativaListComponent,
+    TipoEntitaOrganizzativaEditComponent,
+    TipoEntitaOrganizzativaShowComponent
 
   ],
   imports: [
@@ -38,7 +46,8 @@ import {TipoGerarchiaShowComponent} from './tipogerarchia/tipogerarchia-show.com
   providers: [
     // Servizi necessari solo al ConfigurazioneModule.
     TipoGerarchiaService,
-    RuoloService
+    RuoloService,
+    TipoEntitaOrganizzativaService
   ]
 
 })

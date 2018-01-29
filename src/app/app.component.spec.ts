@@ -5,7 +5,7 @@ import {AppRoutingModule} from './app-routing.module';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {HttpClientModule} from '@angular/common/http';
 import {ApiMessageService} from './core/api-message.service';
-import {AdminService} from './admin/admin.service';
+import {AdminService} from './anagrafica/anagrafica.service';
 import {NotificationsService} from 'angular2-notifications';
 import {RouterTestingModule} from '@angular/router/testing';
 import {SharedModule} from './shared/shared.module';

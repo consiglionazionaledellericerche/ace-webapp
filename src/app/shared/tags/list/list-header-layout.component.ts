@@ -1,5 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {CommonService} from '../../../admin/common/common.service';
+import {Component, Input} from '@angular/core';
 
 @Component({
   selector: 'app-list-header-layout',
@@ -10,20 +9,14 @@ import {CommonService} from '../../../admin/common/common.service';
                   <ng-content></ng-content>
           </div>
           <div class="ml-auto mt-2">
-              <app-button-new [route]="'create'"></app-button-new>
+              <app-button-new *ngIf="!noEdit" [route]="'create'"></app-button-new>
           </div>
       </div>
     `,
 })
 export class ListHeaderLayoutComponent {
 
-  @Input() filterForm;
-
-  @Output() onFilterSubmit = new EventEmitter();
-
-  public submit() {
-    console.log('Submit at list header layout component');
-  }
+  @Input() noEdit = false;
 
 }
 

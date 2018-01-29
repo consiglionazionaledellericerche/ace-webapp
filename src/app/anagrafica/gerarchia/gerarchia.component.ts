@@ -1,11 +1,11 @@
 import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
-import {TipoGerarchia} from '../../../configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
-import {AdminService} from '../../admin.service';
-import {TipoGerarchiaService} from '../../../configurazione/tipogerarchia/tipogerarchia.service';
+import {AdminService} from '../anagrafica.service';
+import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 @Component({
@@ -28,7 +28,7 @@ export class GerarchiaComponent implements OnInit {
    * Constructor.
    */
   public constructor(private aceService: AdminService,
-                     private tipoGerarchiaservice: TipoGerarchiaService,
+                     private tipoGerarchiaService: TipoGerarchiaService,
                      private route: ActivatedRoute) {}
 
   /**
@@ -36,7 +36,7 @@ export class GerarchiaComponent implements OnInit {
    */
   public ngOnInit() {
 
-    this.tipoGerarchiaservice.getAll().subscribe( (tipigerarchia) => {
+    this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
       this.tipiGerarchia = tipigerarchia;
       this.form.patchValue({
         tipoGerarchia: tipigerarchia[0].id,

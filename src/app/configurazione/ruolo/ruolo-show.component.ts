@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
-import {CommonShowComponent} from '../../admin/common/common-show.component';
+import {CommonShowComponent} from '../../common/common-show.component';
 
 @Component({
   selector: 'app-ruolo-show',

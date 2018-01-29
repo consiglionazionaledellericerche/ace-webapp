@@ -4,20 +4,22 @@
 
 <div *ngIf="form">
 
-  <form [formGroup]="form" (ngSubmit)="update()">
 
-    <app-control-select-model
-      label="tipoGerarchia"
-      [items]="tipiGerarchia"
-      [path]="'/tipigerarchia/select2'"
-      formControlName="tipoGerarchia"
-    >
-    </app-control-select-model>
+  <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
 
-    <app-control-datepicker
+      <app-control-select-model
+        label="tipogerarchia"
+        [noLabel]="true"
+        [items]="tipiGerarchia"
+        formControlName="tipoGerarchia"
+      >
+      </app-control-select-model>
+
+      <app-control-datepicker
       formControlName="data"
+      [noLabel]="true"
       [showValidation]="false"
-    >
+      >
     </app-control-datepicker>
 
   </form>
@@ -26,23 +28,6 @@
 
 
 <hr>
-
-<!--<form>-->
-
-    <!--<app-datepicker-->
-      <!--[currentDate]="dataRif"-->
-      <!--[placeholder]="'Data Riferimento'"-->
-      <!--(selected)="changeDateRif($event)"-->
-    <!--&gt;</app-datepicker>-->
-
-    <!--<app-typeahead-->
-        <!--[values]="tipiGerarchia"-->
-        <!--[currentValue]="tipoGerarchia"-->
-        <!--[placeholder]="'Tipo gerarchia'"-->
-        <!--(selected)="changeTipoGerarchia($event)"-->
-    <!--&gt;</app-typeahead>-->
-
-<!--</form>-->
 
 <ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
 

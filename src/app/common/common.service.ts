@@ -2,16 +2,16 @@ import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
-import {ApiMessageService, MessageType} from '../../core/api-message.service';
+import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
-import {environment} from '../../../environments/environment';
-import {SpringError} from '../../shared/helpers/spring-error.model';
+import {environment} from '../../environments/environment';
+import {SpringError} from './spring-error.model';
 import {Base} from './base.model';
 import {Page} from './page.model';
 
 export abstract class CommonService<T extends Base> {
 
-  static PAGE_OFFSET = 5;
+  static PAGE_OFFSET = 10;
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 

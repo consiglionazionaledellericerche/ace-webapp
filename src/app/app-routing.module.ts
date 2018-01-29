@@ -2,13 +2,13 @@ import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {HomeComponent} from './core/home/home.component';
 
-export const ROUTE_ADMIN = 'admin';
+export const ROUTE_ANAGRAFICA = 'anagrafica';
 export const ROUTE_CONFIGURAZIONE = 'configurazione';
 
 const appRoutes: Routes = [
 
   { path: '', component: HomeComponent },
-  { path: ROUTE_ADMIN, loadChildren: './admin/admin.module#AdminModule'},
+  { path: ROUTE_ANAGRAFICA, loadChildren: './anagrafica/anagrafica.module#AnagraficaModule'},
   { path: ROUTE_CONFIGURAZIONE, loadChildren: './configurazione/configurazione.module#ConfigurazioneModule'}
 
 ];

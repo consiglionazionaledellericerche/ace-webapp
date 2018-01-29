@@ -5,22 +5,19 @@ import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
-import {EntitaOrganizzativa} from './entita-organizzative/entitaorganizzative.model';
-import {TipoGerarchia} from '../configurazione/tipogerarchia/tipogerarchia.model';
+import {EntitaOrganizzativa} from './entitaorganizzativa/entitaorganizzativa.model';
 
 import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
-import {Ruolo} from '../configurazione/ruolo/ruolo.model';
-import {SpringError} from '../shared/helpers/spring-error.model';
 
 @Injectable()
 export class AdminService {
 
     // Urls
     static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzative';
-    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchie/tree';
+    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchia/tree';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
@@ -72,8 +69,8 @@ export class AdminService {
         node.setChildren(item.children.map( child =>
             AdminService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
 
-        node.setShowRoute('/admin/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
-        node.setEditRoute('/admin/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
+        node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
+        node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
 
         node.setFiltered(true);
 
@@ -104,7 +101,7 @@ export class AdminService {
         this.apiMessageService.onLoad.next(true);
         return this.httpClient.get<EntitaOrganizzativa[]>(AdminService.URL_ENTITA_ORGANIZZATIVE).map(
             (entitaorganizzative) => {
-                // this.entitaOrganizzative = entita-organizzative;
+                // this.entitaOrganizzative = entitaorganizzativa;
                 this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
                 this.apiMessageService.onLoad.next(false);
                 // return this.entitaOrganizzative;

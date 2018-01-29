@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {CommonShowComponent} from '../../admin/common/common-show.component';
+import {CommonShowComponent} from '../../common/common-show.component';
 import {TipoGerarchia} from './tipogerarchia.model';
 import {TipoGerarchiaService} from './tipogerarchia.service';
 

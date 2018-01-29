@@ -9,6 +9,10 @@ import {TipoGerarchiaListComponent} from './tipogerarchia/tipogerarchia-list.com
 import {TipoGerarchiaShowComponent} from './tipogerarchia/tipogerarchia-show.component';
 import {RuoloService} from './ruolo/ruolo.service';
 import {TipoGerarchiaService} from './tipogerarchia/tipogerarchia.service';
+import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaOrganizzativaListComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-list.component';
+import {TipoEntitaOrganizzativaEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-edit.component';
+import {TipoEntitaOrganizzativaShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -23,6 +27,11 @@ const configurazioneRoutes: Routes = [
   { path: TipoGerarchiaService.ROUTE + '/create', component: TipoGerarchiaEditComponent },
   { path: TipoGerarchiaService.ROUTE + '/edit/:id', component: TipoGerarchiaEditComponent },
   { path: TipoGerarchiaService.ROUTE + '/show/:id', component: TipoGerarchiaShowComponent },
+
+  { path: TipoEntitaOrganizzativaService.ROUTE, component: TipoEntitaOrganizzativaListComponent },
+  { path: TipoEntitaOrganizzativaService.ROUTE + '/create', component: TipoEntitaOrganizzativaEditComponent },
+  { path: TipoEntitaOrganizzativaService.ROUTE + '/edit/:id', component: TipoEntitaOrganizzativaEditComponent },
+  { path: TipoEntitaOrganizzativaService.ROUTE + '/show/:id', component: TipoEntitaOrganizzativaShowComponent }
 
 ];
 

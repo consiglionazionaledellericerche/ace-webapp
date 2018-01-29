@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {CommonService} from '../../../admin/common/common.service';
+import {CommonService} from '../../../common/common.service';
 
 @Component({
   selector: 'app-list-layout',
@@ -16,16 +16,16 @@ import {CommonService} from '../../../admin/common/common.service';
         </div>
 
         <!-- Paging -->
-        <nav *ngIf="count > 0" aria-label="Page navigation example" class="mt-3 text-center d-inline-block">
+        <nav *ngIf="count > 0" class="mt-3 text-center d-inline-block">
           <ul class="pagination pagination-sm">
             <li class="page-item" [ngClass]="{'disabled': !hasPrevious()}">
-              <a class="page-link" (click)="previous()">{{ 'previous' | translate }}</a>
+              <a class="page-link" (click)="previous()">{{ '&laquo;' | translate }}</a>
             </li>
-            <li class="page-item" [ngClass]="{'active': pageActive(i) }" *ngFor="let page of getPages(); let i = index">
-              <a class="page-link" (click)="select(i)">{{ i + 1 }}</a>
+            <li class="page-item" [ngClass]="{'active': pageActive(p) }" *ngFor="let p of getPages()">
+              <a class="page-link" (click)="select(p)">{{ p + 1 }}</a>
             </li>
             <li class="page-item" [ngClass]="{'disabled': !hasNext()}">
-              <a class="page-link" (click)="next()">{{ 'next' | translate }}</a>
+              <a class="page-link" (click)="next()">{{ '&raquo;' | translate }}</a>
             </li>
           </ul>
         </nav>
@@ -46,6 +46,8 @@ import {CommonService} from '../../../admin/common/common.service';
 })
 export class ListLayoutComponent {
 
+  public static ROUND = 2;
+
   @Input() items = [];
 
   @Input() page = 0;
@@ -55,7 +57,46 @@ export class ListLayoutComponent {
   @Output() onChangePage = new EventEmitter();
 
   public getPages() {
-    return Array(this.numPages()).fill(0).map((x, i) => i); // un fittizio array di 0 per iterare.
+
+    // previous 1 << 10 11 12 13 14 >> ultima next
+
+    // count -> totali
+
+    // numPages() -> numero di pagine totali
+
+    // 1) costruire l'array con l'intorno della pagina corrente
+
+    const totalIndex = this.numPages() - 1;
+
+    console.log(this.page);
+    let minViz = this.page - ListLayoutComponent.ROUND;
+    let maxViz = this.page + ListLayoutComponent.ROUND;
+
+    const toDisplay = ListLayoutComponent.ROUND + ListLayoutComponent.ROUND + 1;
+
+    // normal bound
+    if (minViz < 0) {
+      minViz = 0;
+    }
+    if (maxViz > totalIndex) {
+      maxViz = totalIndex;
+    }
+
+    // cover
+    const visualized = maxViz - minViz + 1;
+    if (visualized < toDisplay) {
+      maxViz = maxViz + toDisplay - visualized;
+    }
+    if (maxViz > totalIndex) {
+      maxViz = totalIndex;
+    }
+
+    const list = [];
+    for (let i = minViz; i <= maxViz; i++) {
+      list.push(i);
+    }
+
+    return list;
   }
 
   public pageActive(i: number) {

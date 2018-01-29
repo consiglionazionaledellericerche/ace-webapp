@@ -4,10 +4,10 @@ import {
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {Base} from '../../../admin/common/base.model';
-import {CommonService} from '../../../admin/common/common.service';
+import {Base} from '../../../common/base.model';
+import {CommonService} from '../../../common/common.service';
 import {AuthService} from '../../../auth/auth.service';
-import {ValidationHelper} from '../../helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation-helper';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -17,7 +17,7 @@ declare var $: any;   // not required
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-      <app-form-layout [label]="label" [prepend]="'university'">
+      <app-form-layout [label]="label" [noLabel]="noLabel" [prepend]="'university'" [minWidth]="'350px'">
 
           <select class="custom-select select2-single" [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
@@ -33,6 +33,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   @Input() showValidation = false;
 
   @Input() label = 'label';
+
+  @Input() noLabel = false;
 
   @Input() items: Base[];
 

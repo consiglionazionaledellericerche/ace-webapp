@@ -25,15 +25,17 @@
 
            <div *ngSwitchCase="true">
             <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Anagrafiche" [fa]="'table'">
-                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Persone</a>
-                <a class="dropdown-item" [routerLink]="['/admin/entitaorganizzative/gerarchia']" >Gerarchie</a>
+                <a class="dropdown-item" [routerLink]="['/anagrafica/persona']" ><i class="fa fa-users" aria-hidden="true"></i> Persone</a>
+              <a class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzativa']" ><i class="fa fa-building" aria-hidden="true"></i> Entita Organizzative</a>
+                <a class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzative/gerarchia']" >Gerarchie</a>
              </app-dropdown-navbar>
 
              <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">
                <a class="dropdown-item" [routerLink]="['/configurazione']"><i class="fa fa-th-list" aria-hidden="true"></i> Tutte</a>
                <div class="dropdown-divider"></div>
-               <a class="dropdown-item" [routerLink]="['/configurazione/ruolo']"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Ruoli</a>
-               <a class="dropdown-item" [routerLink]="['/configurazione/tipogerarchia']"><i class="fa fa-sitemap" aria-hidden="true"></i> Tipi Gerarchia</a>
+               <a class="dropdown-item" [routerLink]="['/configurazione/ruolo']"><i class="fa fa-graduation-cap" aria-hidden="true"></i> {{ 'ruoli' | translate }}</a>
+               <a class="dropdown-item" [routerLink]="['/configurazione/tipoentitaorganizzativa']"><i class="fa fa-university" aria-hidden="true"></i>  {{ 'tipientitaorganizzativa' | translate }}</a>
+               <a class="dropdown-item" [routerLink]="['/configurazione/tipogerarchia']"><i class="fa fa-sitemap" aria-hidden="true"></i> {{ 'tipigerarchia' | translate }}</a>
              </app-dropdown-navbar>
           </div>
 

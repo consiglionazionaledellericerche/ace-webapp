@@ -3,14 +3,14 @@ import {
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig} from 'ngx-bootstrap';
-import {ValidationHelper} from '../../helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation-helper';
 
 @Component({
   selector: 'app-control-datepicker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-      <app-form-layout [controlDir]="controlDir" [label]="label" [prepend]="'calendar'">
+      <app-form-layout [controlDir]="controlDir" [noLabel]="noLabel" [label]="label" [prepend]="'calendar'">
           <input class="form-control"
                type="text"
                #dp="bsDatepicker"
@@ -34,6 +34,8 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   @Input() showValidation = true;
 
   @Input() label = 'Data';
+
+  @Input() noLabel = false;
 
   colorTheme = 'theme-dark-blue';
 

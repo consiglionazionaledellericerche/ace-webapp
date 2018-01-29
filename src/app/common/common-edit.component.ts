@@ -2,8 +2,8 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
 import {Base} from './base.model';
-import {SpringError} from '../../shared/helpers/spring-error.model';
-import {ValidationHelper} from '../../shared/helpers/validation-helper';
+import {SpringError} from './spring-error.model';
+import {ValidationHelper} from './validation-helper';
 import {OnInit} from '@angular/core';
 import {Observable} from 'rxjs/Observable';
 
