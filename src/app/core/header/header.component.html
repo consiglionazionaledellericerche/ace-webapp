@@ -30,8 +30,10 @@
              </app-dropdown-navbar>
 
              <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">
-               <a class="dropdown-item" [routerLink]="['/configurazione/ruoli']" >Ruoli</a>
-               <a class="dropdown-item" [routerLink]="['/configurazione/tipigerarchia']">Tipi Gerarchia</a>
+               <a class="dropdown-item" [routerLink]="['/configurazione']"><i class="fa fa-th-list" aria-hidden="true"></i> Tutte</a>
+               <div class="dropdown-divider"></div>
+               <a class="dropdown-item" [routerLink]="['/configurazione/ruolo']"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Ruoli</a>
+               <a class="dropdown-item" [routerLink]="['/configurazione/tipogerarchia']"><i class="fa fa-sitemap" aria-hidden="true"></i> Tipi Gerarchia</a>
              </app-dropdown-navbar>
           </div>
 

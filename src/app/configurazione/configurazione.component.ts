@@ -14,11 +14,11 @@ import {TipoGerarchia} from './tipogerarchia/tipogerarchia.model';
       <div class="row">
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="ruoli" [label]="'ruoli'"
-                                   [route]="'ruoli'" [icon]="'graduation-cap'"></app-configurazione-item>
+                                   [route]="'ruolo'" [icon]="'graduation-cap'"></app-configurazione-item>
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"
-                                   [route]="'tipigerarchia'" [icon]="'sitemap'"></app-configurazione-item>
+                                   [route]="'tipogerarchia'" [icon]="'sitemap'"></app-configurazione-item>
         </div>
       </div>
   `

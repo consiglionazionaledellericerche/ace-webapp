@@ -19,6 +19,8 @@ export abstract class CommonService<T extends Base> {
 
   abstract getRequestMapping(): string;
 
+  abstract getRoute(): string;
+
   private _buildInstance(json: any): T {
     if (json) {
       return this.buildInstance(json);

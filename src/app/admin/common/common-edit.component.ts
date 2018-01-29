@@ -1,10 +1,11 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormGroup} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
 import {Base} from './base.model';
 import {SpringError} from '../../shared/helpers/spring-error.model';
 import {ValidationHelper} from '../../shared/helpers/validation-helper';
 import {OnInit} from '@angular/core';
+import {Observable} from 'rxjs/Observable';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
@@ -80,8 +81,5 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       }
     );
   }
-
-
-
 
 }

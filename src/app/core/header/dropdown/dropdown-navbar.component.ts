@@ -20,7 +20,9 @@ import {RouterLinkActive} from '@angular/router';
 
     </button>
 
-    <div class="dropdown-menu dropdown-menu-navbar-cnr" [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}">
+    <div class="dropdown-menu dropdown-menu-navbar-cnr"
+         [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}"
+         [ngStyle]="{'min-width': width}">
       <ng-content></ng-content>
     </div>
     </div>
@@ -28,6 +30,8 @@ import {RouterLinkActive} from '@angular/router';
     `
 })
 export class DropdownNavbarComponent implements AfterContentInit {
+
+  @Input() width = '10rem';
 
   @Input() dropdownTitle;
   @Input() rightAlignment;

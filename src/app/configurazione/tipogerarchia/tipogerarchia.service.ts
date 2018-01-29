@@ -12,6 +12,8 @@ import {Observable} from 'rxjs/Observable';
 @Injectable()
 export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
+  public static ROUTE = 'tipogerarchia';
+
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
     super(httpClient, apiMessageService);
@@ -22,7 +24,11 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
   }
 
   public getRequestMapping(): string {
-    return '/tipigerarchia';
+    return '/' + TipoGerarchiaService.ROUTE;
+  }
+
+  public getRoute(): string {
+    return TipoGerarchiaService.ROUTE;
   }
 
   public existing(descr: string, id: number): Observable<TipoGerarchia> {

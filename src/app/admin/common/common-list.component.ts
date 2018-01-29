@@ -25,7 +25,6 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
 
     this.route.queryParams.subscribe((params) => {
       const page = params['page'];
-      console.log('La page è ', page);
       if (page) {
         this.page = page;
       }

@@ -12,6 +12,8 @@ import {Observable} from 'rxjs/Observable';
 @Injectable()
 export class RuoloService extends CommonService<Ruolo> {
 
+  public static ROUTE = 'ruolo';
+
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
     super(httpClient, apiMessageService);
@@ -22,7 +24,11 @@ export class RuoloService extends CommonService<Ruolo> {
   }
 
   public getRequestMapping(): string {
-    return '/ruoli';
+    return '/' + RuoloService.ROUTE;
+  }
+
+  public getRoute(): string {
+    return RuoloService.ROUTE;
   }
 
   public existing(descr: string, id: number): Observable<Ruolo> {

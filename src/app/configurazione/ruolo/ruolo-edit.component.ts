@@ -29,7 +29,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public entity: Ruolo;
 
-
   public constructor(protected service: RuoloService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
