@@ -1,21 +1,26 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AceTagsModule} from './tags/tags.module';
-import {AceFormsModule} from './forms/forms.module';
+import {TranslateModule} from '@ngx-translate/core';
+import {CapitalizeFirstPipe} from './pipes/capitalizefirst.pipe';
+import {GenderPipe} from './pipes/gender.pipe';
 
 @NgModule({
   declarations: [
     // DropdownDirective
+    CapitalizeFirstPipe,
+    GenderPipe
   ],
   imports: [
     AceTagsModule,
-    AceFormsModule
+    TranslateModule.forChild()
   ],
   exports: [
     CommonModule,
     AceTagsModule,
-    AceFormsModule
     // DropdownDirective
+    CapitalizeFirstPipe,
+    GenderPipe
   ],
   providers: [
   ]

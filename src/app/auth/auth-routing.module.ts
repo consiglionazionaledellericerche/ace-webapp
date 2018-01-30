@@ -5,7 +5,7 @@ import {SigninComponent} from './signin/signin.component';
 import {FormsModule} from '@angular/forms';
 
 const authRoutes: Routes = [
-  { path: 'signin', component: SigninComponent },
+  { path: 'auth/signin', component: SigninComponent },
 ];
 
 @NgModule({

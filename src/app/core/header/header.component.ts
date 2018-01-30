@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
-import { User } from '../../shared/model/user.model';
+import { User } from '../../auth/model/user.model';
 import { Subscription } from 'rxjs/Subscription';
 import {ApiMessage, ApiMessageService, MessageType} from '../api-message.service';
 import {NotificationsService} from 'angular2-notifications';
@@ -16,13 +16,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     public user: User = null;
     public spinner = false;
-    public navbarCollapsed = true;
 
-    private notificationOptions = {
+    public notificationOptions = {
         timeOut: 5000,
         pauseOnHover: true,
         clickToClose: true,
-        showProgressBar: false
+        showProgressBar: false,
+        position: ['top', 'right']
     }
 
     constructor(private authService: AuthService,
@@ -55,21 +55,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
 
     public onLogout() {
-        this.collapseNavbar();
         this.authService.logout();
         this.notificationService.success('Success', 'Logout effettuato');
     }
 
     public isAuthenticated() {
         return this.authService.isAuthenticated();
-    }
-
-    public toggleNavbar() {
-        this.navbarCollapsed = !this.navbarCollapsed;
-    }
-
-    public collapseNavbar() {
-        this.navbarCollapsed = true;
     }
 
     public ngOnDestroy() {

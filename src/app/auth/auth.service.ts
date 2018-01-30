@@ -1,15 +1,16 @@
 import { Router } from '@angular/router';
-import { Injectable } from '@angular/core';
-import { Token } from '../shared/model/token.model';
+import { Token } from './model/token.model';
 import { Subject } from 'rxjs/Subject';
-import { User } from '../shared/model/user.model';
-import { Authority } from '../shared/model/authority.model';
+import { User } from './model/user.model';
+import { Authority } from './model/authority.model';
 import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import { environment } from '../../environments/environment';
+import {Injectable} from '@angular/core';
 
 
 @Injectable()

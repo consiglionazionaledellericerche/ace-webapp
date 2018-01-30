@@ -6,6 +6,7 @@ import {AppRoutingModule} from '../app-routing.module';
 import {SharedModule} from '../shared/shared.module';
 import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
 import {ApiMessageService} from './api-message.service';
+import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.component';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -19,6 +20,7 @@ import {ApiMessageService} from './api-message.service';
 
   declarations: [
     HeaderComponent,
+    DropdownNavbarComponent,
     HomeComponent
   ],
 

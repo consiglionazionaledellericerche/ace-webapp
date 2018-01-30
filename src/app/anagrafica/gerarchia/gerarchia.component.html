@@ -1,0 +1,97 @@
+<app-layout-title [title]="'Gerarchia'"></app-layout-title>
+
+<!-- Form -->
+
+<div *ngIf="form">
+
+
+  <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
+
+      <app-control-select-model
+        label="tipogerarchia"
+        [noLabel]="true"
+        [items]="tipiGerarchia"
+        formControlName="tipoGerarchia"
+      >
+      </app-control-select-model>
+
+      <app-control-datepicker
+      formControlName="data"
+      [noLabel]="true"
+      [showValidation]="false"
+      >
+    </app-control-datepicker>
+
+  </form>
+
+</div>
+
+
+<hr>
+
+<ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
+
+<!-- Custom Template Definition-->
+<ng-template #customTemplate
+             let-node="node"
+             let-focusId="focusId">
+
+    <div *ngIf="node.isFiltered()"
+         class="list-group-item"
+         id="n{{ node.getId() }}"
+         [ngClass]="node.classes(focusId)">
+
+        <div class="row">
+            <div class="col-xs-10 col-sm-10 col-md-8">
+                <div [ngStyle]="node.styles(node.getLevel())">
+                    <i *ngIf="node.getChildren().length > 0 && !node.isExpanded()"
+                       class="fa fa-plus text-primary"
+                       (click)="node.toggle()"></i>
+                    <i *ngIf="node.getChildren().length > 0 && node.isExpanded()"
+                       class="fa fa-minus text-primary"
+                       (click)="node.toggle()"></i>
+                    <i *ngIf="node.getChildren().length === 0"
+                       class="fa fa-circle-thin text-primary" ></i>
+                    {{ node.title}} {{ node.description }}
+                </div>
+            </div>
+            <div class="col-1 d-none d-md-block">
+                {{ node.code1 }}
+            </div>
+            <div class="col-1 d-none d-md-block">
+                {{ node.code2 }}
+            </div>
+
+            <div class="d-none d-sm-block col-2">
+                <div class="btn-group btn-group-sm pull-right" role="group">
+                    <button *ngIf="node.getShowRoute()"
+                            type="button"
+                            class="btn btn-secondary"
+                            [routerLink]="[node.getShowRoute()]">
+                        <i class="fa fa-eye"></i>
+                    </button>
+                    <button *ngIf="node.getEditRoute()"
+                            type="button"
+                            class="btn btn-secondary"
+                            [routerLink]="[node.getEditRoute()]">
+                        <i class="fa fa-pencil-square-o"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div  *ngIf="node.isExpanded()" >
+        <div *ngFor="let child of node.getChildren()">
+            <ng-tree-view-node
+                    [treeViewNodeTemplate]="customTemplate"
+                    [node]="child"
+                    [focusId]="focusId"
+            ></ng-tree-view-node>
+        </div>
+    </div>
+
+
+
+</ng-template>
+

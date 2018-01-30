@@ -1,17 +1,127 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {ShowTextComponent} from './show-text.component';
-import {LayoutTitleComponent} from './layout-title.component';
+import {ShowTextComponent} from './show/show-text.component';
+import {LayoutTitleComponent} from './layout/layout-title.component';
+import {TranslateModule} from '@ngx-translate/core';
+import {RouterModule} from '@angular/router';
+import {ShowLayoutComponent} from './show/show-layout.component';
+import {ListLayoutComponent} from './list/list-layout.component';
+import {FormLayoutComponent} from './forms/form-layout.component';
+import {FormTemplateTextComponent} from './forms/form-template-text.component';
+import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
+import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
+import {ButtonNewComponent} from './buttons/button-new.component';
+import {ButtonSaveComponent} from './buttons/button-save.component';
+import {ButtonCancelComponent} from './buttons/button-cancel.component';
+import {ButtonBackComponent} from './buttons/button-back.component';
+import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {
+  AlertModule, BsDropdownModule, BsModalService, CollapseModule,
+  ModalModule, PaginationModule, TooltipModule
+} from 'ngx-bootstrap';
+import { BsDatepickerModule } from 'ngx-bootstrap';
+import {ListItemComponent} from './list/list-item.component';
+import {ButtonCrudComponent} from './buttons/button-crud.component';
+import {ButtonDeleteComponent} from './buttons/button-delete.component';
+import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
+import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 
 @NgModule({
   declarations: [
+
+    // Layout
+    LayoutTitleComponent,
+
+    // Form
+    FormLayoutComponent,
+
+    FormTemplateTextComponent,
+    FormTemplateDatepickerComponent,
+    FormTemplateSelectModelComponent,
+
+    // Buttons
+    ButtonsLayoutComponent,
+
+    ButtonNewComponent,
+    ButtonSaveComponent,
+    ButtonCancelComponent,
+    ButtonBackComponent,
+    ButtonCrudComponent,
+    ButtonDeleteComponent,
+
+    // Show
+    ShowLayoutComponent,
+
     ShowTextComponent,
-    LayoutTitleComponent
+
+    // List
+    ListLayoutComponent,
+    ListHeaderLayoutComponent,
+    ListItemComponent,
+
+    // Edit
+    EditHeaderLayoutComponent
+
   ],
-  imports: [CommonModule],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    RouterModule,
+    TranslateModule.forChild(),
+    BsDatepickerModule.forRoot(),
+    BsDropdownModule.forRoot(),
+    CollapseModule.forRoot(),
+    ModalModule.forRoot(),
+    AlertModule.forRoot(),
+    PaginationModule.forRoot(),
+    TooltipModule.forRoot()
+  ],
   exports: [
+    TranslateModule,
+    BsDatepickerModule,
+    BsDropdownModule,
+    ModalModule,
+    CollapseModule,
+    AlertModule,
+    PaginationModule,
+    TooltipModule,
+
+    // Layout
+    LayoutTitleComponent,
+
+    // Form
+    FormTemplateTextComponent,
+    FormTemplateDatepickerComponent,
+    FormTemplateSelectModelComponent,
+
+    // Buttons
+    ButtonsLayoutComponent,
+
+    ButtonNewComponent,
+    ButtonSaveComponent,
+    ButtonCancelComponent,
+    ButtonBackComponent,
+    ButtonCrudComponent,
+    ButtonDeleteComponent,
+
+    // Show
     ShowTextComponent,
-    LayoutTitleComponent
-  ]
+
+    // List
+    ListLayoutComponent,
+    ListHeaderLayoutComponent,
+    ListItemComponent,
+
+    // Edit
+    EditHeaderLayoutComponent
+  ],
+  providers: [
+    BsModalService,
+  //   I18n
+  //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
+  //   // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}
+   ]
 })
 export class AceTagsModule {}

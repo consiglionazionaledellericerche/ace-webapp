@@ -1,0 +1,71 @@
+{
+  "home": "Home",
+
+  "configurazione": "Configurazione",
+  "presents": "Sono presenti",
+
+  "ruoli": "Ruoli",
+  "ruolo": "Ruolo",
+  "ruolo.create": "Nuovo Ruolo",
+  "ruolo.edit": "Modifica Ruolo",
+  "ruolo.show": "Ruolo",
+  "ruolo.list": "Ruoli",
+  "ruolo.create.info": "Creazione di un nuovo ",
+  "ruolo.edit.info": "Modifica ruolo ",
+
+  "tipigerarchia": "Tipi Gerarchia",
+  "tipogerarchia": "Tipo Gerarchia",
+  "tipogerarchia.create": "Nuovo Tipo Gerarchia",
+  "tipogerarchia.edit": "Modifica Tipo Gerarchia",
+  "tipogerarchia.show": "Tipo Gerarchia",
+  "tipogerarchia.list": "Tipi Gerarchia",
+  "tipogerarchia.create.info": "Creazione di un nuovo ",
+  "tipogerarchia.edit.info": "Modifica tipo gerarchia",
+
+  "tipientitaorganizzativa": "Tipi Entita Organizzativa",
+  "tipoentitaorganizzativa": "Tipo Entita Organizzativa",
+  "tipoentitaorganizzativa.create": "Nuovo Tipo Entita Organizzativa",
+  "tipoentitaorganizzativa.edit": "Modifica Tipo Entita Organizzativa",
+  "tipoentitaorganizzativa.show": "Tipo Entita Organizzativa",
+  "tipoentitaorganizzativa.list": "Tipi Entita Organizzativa",
+  "tipoentitaorganizzativa.create.info": "Creazione di un nuovo ",
+  "tipoentitaorganizzativa.edit.info": "Modifica tipo entita organizzativa",
+
+  "persone": "Persone",
+  "persona": "Persona",
+  "persona.create": "Nuova Persona",
+  "persona.edit": "Modifica Persona",
+  "persona.show": "Persona",
+  "persona.list": "Elenco Persone",
+  "persona.create.info": "Creazione di una nuova persona ",
+  "persona.edit.info": "Modifica persona ",
+
+  "cancel": "Annulla",
+  "save": "Salva",
+  "back": "Indietro",
+  "new": "Nuovo",
+  "delete": "Elimina",
+
+  "previous": "Indietro",
+  "next": "Avanti",
+
+  "required": "Obbligatorio",
+  "UniqueField": "Deve essere unico",
+
+  "descr" : "Descrizione",
+  "nome": "Nome",
+  "cognome":"Cognome",
+  "sesso": "Genere",
+  "matricola": "Matricola",
+  "datanascita": "Data Nascita",
+  "codicefiscale": "Codice Fiscale",
+  "username": "Username",
+
+  "no_item": "Non sono presenti elementi.",
+  "present": "Presenti",
+  "shown_from": "Mostrate dalla",
+  "shown_to": "alla",
+  "occurrences": "occorrenze",
+  "search": "Cerca"
+
+}

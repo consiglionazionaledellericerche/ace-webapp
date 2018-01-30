@@ -1,0 +1,41 @@
+
+export class Helpers {
+
+  public static capitalizeName(value: string) {
+    let result = '';
+    const terms = value.split(' ');
+    if (terms) {
+      terms.forEach( (term) => {
+        if (term.indexOf('\'') > 0) {
+          const a = term.split('\'')[0];
+          const b = term.split('\'')[1];
+          result = result + Helpers.capitalizeWord(a) + '\'' + Helpers.capitalizeWord(b);
+        } else {
+          result = result + term.charAt(0).toUpperCase() + term.slice(1).toLowerCase();
+        }
+        result = result + ' ';
+      });
+    }
+    return result;
+  }
+
+  private static capitalizeWord(word: string) {
+    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+  }
+
+  public static formatDate(date: Date): string {
+    let month = '' + (date.getMonth() + 1);
+    let day = '' + date.getDate();
+    const year = date.getFullYear();
+
+    if (month.length < 2) {
+      month = '0' + month;
+    }
+    if (day.length < 2) {
+      day = '0' + day;
+    }
+    return [year, month, day].join('-');
+  }
+
+}
+

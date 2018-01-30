@@ -1,0 +1,37 @@
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+import {CommonShowComponent} from '../../common/common-show.component';
+import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
+import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
+
+@Component({
+  selector: 'app-tipoentitaorganizzativa-show',
+  template:
+    `
+    <div *ngIf="entity">
+
+      <app-layout-title [title]="'tipoentitaorganizzativa.show'" [subTitle]="entity.getLabel()"></app-layout-title>
+
+      <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
+
+      <app-buttons-layout>
+        <app-button-back [route]="'../..'"></app-button-back>
+      </app-buttons-layout>
+
+    </div>
+  `
+})
+export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<TipoEntitaOrganizzativa> implements OnInit {
+
+  entity: TipoEntitaOrganizzativa;
+
+  public constructor(protected service: TipoEntitaOrganizzativaService,
+                     protected route: ActivatedRoute) {
+    super(service, route);
+  }
+
+  public setEntity(entity: TipoEntitaOrganizzativa) {
+    this.entity = entity;
+  }
+
+}

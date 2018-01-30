@@ -1,0 +1,62 @@
+import {CommonService} from './common.service';
+import {Base} from './base.model';
+import {Page} from './page.model';
+import {ActivatedRoute} from '@angular/router';
+import {OnInit} from '@angular/core';
+import {FormGroup} from '@angular/forms';
+
+export abstract class CommonListComponent<T extends Base> implements OnInit {
+
+  public page = 0;
+
+  public count = 0;
+
+  public filterForm: FormGroup;
+
+  public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
+
+  public abstract setItems(list: T[]);
+
+  public abstract buildFilterForm(): FormGroup;
+
+  public ngOnInit() {
+
+    this.filterForm = this.buildFilterForm();
+
+    this.route.queryParams.subscribe((params) => {
+      const page = params['page'];
+      if (page) {
+        this.page = page;
+      }
+      this.loadList();
+    });
+
+    this.filterForm.valueChanges.subscribe(() => {
+      this.page = 0;
+      this.loadList();
+    });
+  }
+
+  public loadList() {
+    this.service.getPageable(this.page, this.filterForm.value).subscribe(
+      (pageResult: Page<T>) => {
+        this.setItems(pageResult.items);
+        this.count = pageResult.count;
+      }
+    );
+  }
+
+  public onChangePage(page: number) {
+    this.page = page;
+    this.loadList();
+  }
+
+  public onDelete(id: number) {
+    this.service.delete(id).subscribe(
+      (response) => {
+        this.loadList();
+      }
+    );
+  }
+
+}
