@@ -20,7 +20,7 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
   }
 
   public buildInstance(json: any): TipoEntitaOrganizzativa {
-    return new TipoEntitaOrganizzativa(json.id, json.descr);
+    return new TipoEntitaOrganizzativa(json.id, json.descr, json.iniziovalidita, json.finevalidita);
   }
 
   public getRequestMapping(): string {

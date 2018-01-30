@@ -53,10 +53,13 @@ export class FormLayoutComponent {
     Utils.
   */
   isInvalid(): boolean {
-    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
+    return this.controlDir.control && ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   hasErrors() {
+    if (this.controlDir.control === undefined) {
+      return;
+    }
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 

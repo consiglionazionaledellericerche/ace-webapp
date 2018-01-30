@@ -7,10 +7,14 @@ import {ValidationHelper} from '../../../common/validation-helper';
 
 @Component({
   selector: 'app-control-datepicker',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  // changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-      <app-form-layout [controlDir]="controlDir" [noLabel]="noLabel" [label]="label" [prepend]="'calendar'">
+      <app-form-layout [controlDir]="controlDir"
+                       [noLabel]="noLabel"
+                       [label]="label"
+                       [prepend]="'calendar'"
+                       [showValidation]="showValidation">
           <input class="form-control"
                type="text"
                #dp="bsDatepicker"
@@ -93,11 +97,11 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   }
 
   isInvalid(): boolean {
-    return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
+    return this.controlDir.control && ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
-    return ValidationHelper.showValid(this.controlDir, this.showValidation);
+    return this.controlDir.control && ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
   change(value: Date) {

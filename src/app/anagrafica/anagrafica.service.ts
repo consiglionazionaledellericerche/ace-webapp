@@ -11,6 +11,7 @@ import {TreeView} from 'ng-treeview';
 import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
+import {Helpers} from '../common/helpers';
 
 @Injectable()
 export class AdminService {
@@ -23,21 +24,6 @@ export class AdminService {
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
 
     public constructor(private httpClient: HttpClient, private apiMessageService: ApiMessageService) {}
-
-    static formatDate(date) {
-      let month = '' + (date.getMonth() + 1);
-      let day = '' + date.getDate();
-      const year = date.getFullYear();
-
-      if (month.length < 2) {
-        month = '0' + month;
-      }
-      if (day.length < 2) {
-        day = '0' + day;
-      }
-
-      return [year, month, day].join('-');
-    }
 
     /**
      * Trasformazione da dto a gerarchia utilizzata nel tree-view.
@@ -115,28 +101,6 @@ export class AdminService {
     }
 
     /**
-     * Entita organizzativa.
-     * @param {number} id
-     * @returns {Observable<EntitaOrganizzativa>}
-     */
-    public getEntitaOrganizzativa(id: number): Observable<EntitaOrganizzativa> {
-
-        this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<EntitaOrganizzativa>(AdminService.URL_ENTITA_ORGANIZZATIVE + '/' + id).map(
-            (entitaorganizzativa) => {
-                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
-                this.apiMessageService.onLoad.next(false);
-                return entitaorganizzativa;
-            }
-        );
-        //   .catch( (error: HttpErrorResponse) => {
-        //     this.apiMessageService.onLoad.next(false);
-        //     // se decido di cachare posso restituire la copia cachata
-        // });
-
-    }
-
-    /**
      * La gerarchia delle entità organizzative. Più che un albero è una foresta!.
      * @param tipoGerarchiaId
      * @param forcenpm
@@ -146,7 +110,7 @@ export class AdminService {
     public getTree(tipoGerarchiaId: number, dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
         let params = new HttpParams();
         if (tipoGerarchiaId) {
-            params = new HttpParams().set('dateRif', AdminService.formatDate(dataRif));
+            params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
         }
         this.apiMessageService.onLoad.next(true);
         return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })

@@ -4,6 +4,7 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service'
 import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
+import {Helpers} from '../../common/helpers';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa',
@@ -15,9 +16,13 @@ import {FormControl, FormGroup} from '@angular/forms';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
+
           <app-control-text formControlName="descr"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
+
+          <app-control-datepicker formControlName="data" [noLabel]="true" [showValidation]="false"></app-control-datepicker>
+
         </form>
     </app-list-header-layout>
 
@@ -45,7 +50,8 @@ export class TipoEntitaOrganizzativaListComponent extends CommonListComponent<Ti
 
   public buildFilterForm(): FormGroup {
     return new FormGroup({
-      descr: new FormControl('')
+      descr: new FormControl(''),
+      data: new FormControl(new Date())
     });
   }
 

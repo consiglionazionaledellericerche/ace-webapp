@@ -8,6 +8,7 @@ import {environment} from '../../environments/environment';
 import {SpringError} from './spring-error.model';
 import {Base} from './base.model';
 import {Page} from './page.model';
+import {Helpers} from './helpers';
 
 export abstract class CommonService<T extends Base> {
 
@@ -202,8 +203,11 @@ export abstract class CommonService<T extends Base> {
    */
   public appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
     Object.keys(obj).forEach((key) => {
-      httpParams = httpParams.append(key, obj[key]);
-      console.log(key);
+      let value = obj[key];
+      if (value instanceof Date) {
+        value = Helpers.formatDate(value);
+      }
+      httpParams = httpParams.append(key, value);
     });
     return httpParams;
   }

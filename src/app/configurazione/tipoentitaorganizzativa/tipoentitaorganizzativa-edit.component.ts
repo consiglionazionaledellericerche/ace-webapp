@@ -43,19 +43,23 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
   public buildUpdateForm(id: number, entity: TipoEntitaOrganizzativa) {
     this.form = new FormGroup({
       id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
+      iniziovalidita: new FormControl(entity.iniziovalidita),
+      finevalidita: new FormControl(entity.finevalidita)
     });
   }
 
   public buildCreateForm() {
     this.form = new FormGroup({
-      // descr: new FormControl('', {validators: [Validators.required], asyncValidators: [this.descrUnique.bind(this)], updateOn: 'blur'} ),
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
+      iniziovalidita: new FormControl(''),
+      finevalidita: new FormControl('')
     });
   }
 
   public buildInstance(): TipoEntitaOrganizzativa {
-    return new TipoEntitaOrganizzativa(this.form.value.id, this.form.value.descr);
+    return new TipoEntitaOrganizzativa(this.form.value.id, this.form.value.descr, this.form.value.iniziovalidita,
+      this.form.value.finevalidita);
   }
 
   public descrUnique(control: FormControl) {
