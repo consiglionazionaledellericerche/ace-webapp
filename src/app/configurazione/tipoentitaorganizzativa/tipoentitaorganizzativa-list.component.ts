@@ -16,16 +16,13 @@ import {Helpers} from '../../common/helpers';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-
           <app-control-text formControlName="descr"
-                            [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
+                            [inline]="true" [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
-
-          <app-control-datepicker formControlName="data" [noLabel]="true" [showValidation]="false"></app-control-datepicker>
-
+          <app-control-datepicker formControlName="data"
+                                  [inline]="true" [noLabel]="true" [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
         </form>
     </app-list-header-layout>
-
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" class="list-group-item">

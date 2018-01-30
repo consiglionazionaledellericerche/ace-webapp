@@ -2,19 +2,22 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
-import {BsDatepickerConfig} from 'ngx-bootstrap';
+import {BsDatepickerConfig, BsLocaleService, defineLocale, it} from 'ngx-bootstrap';
 import {ValidationHelper} from '../../../common/validation-helper';
+defineLocale('it', it);
 
 @Component({
   selector: 'app-control-datepicker',
-  // changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
       <app-form-layout [controlDir]="controlDir"
+                       [inline]="inline"
                        [noLabel]="noLabel"
                        [label]="label"
                        [prepend]="'calendar'"
-                       [showValidation]="showValidation">
+                       [showValidation]="showValidation"
+                       [ttip]="ttip">
           <input class="form-control"
                type="text"
                #dp="bsDatepicker"
@@ -35,11 +38,15 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   @Input() disabled = false;
 
+  @Input() inline = false;
+
   @Input() showValidation = true;
 
   @Input() label = 'Data';
 
   @Input() noLabel = false;
+
+  @Input() ttip;
 
   colorTheme = 'theme-dark-blue';
 
@@ -54,7 +61,9 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
    * Optional https://stackoverflow.com/questions/47886424/error-in-no-provider-for-ngcontrol-angular-aot/48156981#48156981
    * @param {NgControl} controlDir
    */
-  constructor(@Optional() @Self() public controlDir: NgControl, private ref: ChangeDetectorRef) {
+  constructor(@Optional() @Self() public controlDir: NgControl, private ref: ChangeDetectorRef,
+              private _localeService: BsLocaleService) {
+    this._localeService.use('it');
     controlDir.valueAccessor = this;
   }
 

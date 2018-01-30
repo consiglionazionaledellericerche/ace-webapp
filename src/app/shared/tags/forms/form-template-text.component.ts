@@ -12,6 +12,7 @@ import {ValidationHelper} from '../../../common/validation-helper';
      `
       <app-form-layout
               [controlDir]="controlDir"
+              [inline]="inline"
               [label]="label"
               [prepend]="prepend"
               [noLabel]="noLabel"
@@ -37,6 +38,8 @@ import {ValidationHelper} from '../../../common/validation-helper';
 export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   @Input() disabled = false;
+
+  @Input() inline = false;
 
   @Input() label = null;
 

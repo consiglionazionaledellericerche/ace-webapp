@@ -6,16 +6,16 @@ import {ValidationHelper} from '../../../common/validation-helper';
   selector: 'app-form-layout',
   template:
      `
-    <div class="form-group row mb-1">
+    <div class="form-group mb-1" [ngClass]="{ 'row': !inline}" >
 
-      <label *ngIf="!noLabel" for="descrizione" class="col-sm-2 col-form-label text-sm-right text-xs-left">
+      <label *ngIf="!noLabel" for="descrizione" [ngClass]="labelClasses()">
         {{ label | translate }}
       </label>
 
       <div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">
         <div class="input-group input-group">
 
-          <div *ngIf="prepend" class="input-group-prepend">
+          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip }}">
             <div class="input-group-text"><i class="fa fa-{{ prepend }}" aria-hidden="true"></i></div>
           </div>
 
@@ -37,6 +37,8 @@ import {ValidationHelper} from '../../../common/validation-helper';
 })
 export class FormLayoutComponent {
 
+  @Input() inline = false;
+
   @Input() label = '';
 
   @Input() noLabel = false;
@@ -46,6 +48,8 @@ export class FormLayoutComponent {
   @Input() controlDir: NgControl = null;
 
   @Input() showValidation = true;
+
+  @Input() ttip;
 
   @Input() minWidth;
 
@@ -63,11 +67,24 @@ export class FormLayoutComponent {
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
   }
 
+  labelClasses() {
+    return {
+      'col-sm-2': true,
+      'col-form-label': true,
+      'text-sm-right': true,
+      'text-xs-left': true
+    };
+  }
+
   contentClasses() {
     if (this.noLabel) {
-      return { 'container' : true, 'mr-4' : true};
+      return {
+        'mr-2' : true
+      };
     }
-    return { 'col-sm-10': !this.showValidation, 'container': !this.showValidation, 'mr-2': !this.showValidation};
+    return {
+      'col-sm-10': true
+    };
   }
 
   contentStyles() {
