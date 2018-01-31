@@ -22,9 +22,10 @@ import {Helpers} from '../../../common/helpers';
 
           <ng-content></ng-content>
 
-          <div *ngIf="append" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
+          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
 						<div class="input-group-text">
               <i class="fa fa-{{ append }}" aria-hidden="true"></i>
+              {{ appendText }}
             </div>
 					</div>
 
@@ -54,6 +55,8 @@ export class FormLayoutComponent {
   @Input() prepend = null;
 
   @Input() append = null;
+
+  @Input() appendText = null;
 
   @Input() controlDir: NgControl = null;
 

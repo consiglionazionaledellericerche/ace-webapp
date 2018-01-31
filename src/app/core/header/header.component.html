@@ -26,8 +26,9 @@
            <div *ngSwitchCase="true">
             <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Anagrafiche" [fa]="'table'">
                 <a class="dropdown-item" [routerLink]="['/anagrafica/persona']" ><i class="fa fa-users" aria-hidden="true"></i> Persone</a>
-              <a class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzativa']" ><i class="fa fa-building" aria-hidden="true"></i> Entita Organizzative</a>
-                <a class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzative/gerarchia']" ><i class="fa fa-sitemap" aria-hidden="true"></i> Gerarchia</a>
+                <a class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzativa']" ><i class="fa fa-building" aria-hidden="true"></i> Entita Organizzative</a>
+                <a class="dropdown-item" [routerLink]="['/anagrafica/gerarchia']" ><i class="fa fa-code-fork" aria-hidden="true"></i> Rami Gerarchia</a>
+                <a class="dropdown-item" [routerLink]="['/anagrafica/gerarchia-tree']" ><i class="fa fa-sitemap" aria-hidden="true"></i> Gerarchia</a>
              </app-dropdown-navbar>
 
              <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">

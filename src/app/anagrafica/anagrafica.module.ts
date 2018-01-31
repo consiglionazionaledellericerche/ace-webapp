@@ -3,7 +3,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {AnagraficaRoutingModule} from './anagrafica-routing.module';
 import {AdminService} from './anagrafica.service';
-import {GerarchiaComponent} from './gerarchia/gerarchia.component';
+import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component';
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../configurazione/ruolo/ruolo.service';
 import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
@@ -16,6 +16,10 @@ import {EntitaOrganizzativaEditComponent} from './entitaorganizzativa/entitaorga
 import {EntitaOrganizzativaShowComponent} from './entitaorganizzativa/entitaorganizzativa-show.component';
 import {EntitaOrganizzativaService} from './entitaorganizzativa/entitaorganizzativa.service';
 import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
+import {GerarchiaService} from './gerarchia/gerarchia.service';
+import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
+import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 
 @NgModule({
   declarations: [
@@ -23,11 +27,15 @@ import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorgani
     PersonaListComponent,
     PersonaShowComponent,
 
-    GerarchiaComponent,
+    GerarchiaTreeComponent,
 
     EntitaOrganizzativaListComponent,
     EntitaOrganizzativaEditComponent,
-    EntitaOrganizzativaShowComponent
+    EntitaOrganizzativaShowComponent,
+
+    GerarchiaListComponent,
+    GerarchiaEditComponent,
+    GerarchiaShowComponent
   ],
   imports: [
     FormsModule,
@@ -44,6 +52,7 @@ import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorgani
     PersonaService,
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
+    GerarchiaService,
     TipoGerarchiaService, // capire se sono usati
     RuoloService          // capire se sono usati
   ]

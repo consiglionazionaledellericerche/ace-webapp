@@ -50,9 +50,11 @@ export abstract class CommonService<T extends Base> {
       (result: Page<T>) => {
         return result.items.map( (item) => this._buildInstance(item));
       }
-    ).catch( (error: HttpErrorResponse) => {
+    ).catch( (httpErrorResponse: HttpErrorResponse) => {
       this.apiMessageService.onLoad.next(false);
-      return Observable.throw(error.error);
+      const springError = new SpringError(httpErrorResponse);
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.httpErrorResponse.message);
+      return Observable.throw(springError);
     });
   }
 
@@ -71,6 +73,7 @@ export abstract class CommonService<T extends Base> {
         return new Page(items, result.count, result.offset, result.page);
       }
     ).catch( (error: HttpErrorResponse) => {
+      debugger;
       this.apiMessageService.onLoad.next(false);
       return Observable.throw(error.error);
     });
@@ -209,6 +212,13 @@ export abstract class CommonService<T extends Base> {
     }
     Object.keys(obj).forEach((key) => {
       let value = obj[key];
+      if (value === null) {
+        return;
+      }
+      if (value instanceof Base) {
+        value = value.getId();
+        obj[key] = value;
+      }
       if (value instanceof Date) {
         value = Helpers.formatDate(value);
       }
@@ -221,11 +231,13 @@ export abstract class CommonService<T extends Base> {
     const obj = {};
     Object.keys(params).forEach((key) => {
       let value = params[key];
-      if (value instanceof Date) {
-        value = Helpers.formatDate(value);
-      }
       if (value instanceof Base) {
         value = value.getId();
+        obj[key + 'Id'] = value;
+        return;
+      }
+      if (value instanceof Date) {
+        value = Helpers.formatDate(value);
       }
       obj[key] = value;
     });

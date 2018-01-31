@@ -18,7 +18,7 @@ export class EntitaOrganizzativa extends Period {
   }
 
   public getLabel() {
-    return this.denominazione;
+    return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
   }
 }
 

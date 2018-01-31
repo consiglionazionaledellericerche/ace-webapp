@@ -23,19 +23,23 @@ declare var $: any;   // not required
                        [prepend]="prepend"
                        [ttip]="ttip"
                        [append]="append"
+                       [appendText]="appendText"
                        [ttipAppend]="ttipAppend"
                        [showValidation]="showValidation"
                        [minWidth]="minWidth">
 
-          <select class="custom-select select2-single" [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
+          <select class="custom-select select2-single"
+                  [ngClass]="selectClasses()">
+            <option *ngIf="allowClear"></option>
             <option *ngIf="all" [value]='all' [selected]="selected === null">Tutte</option>
+            <!--<option *ngIf="allowClear" [value]="'clear'" [selected]="selected === null">Nessun valore</option>-->
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
           </select>
 
     </app-form-layout>
-    `,
+    `
 })
 export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
 
@@ -45,13 +49,15 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() allowClear = false;
 
-  @Input() placeholder = 'Tipo';
+  @Input() placeholder;
 
   @Input() prepend;
 
   @Input() ttip;
 
   @Input() append;
+
+  @Input() appendText;
 
   @Input() ttipAppend;
 
@@ -70,6 +76,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
 
   selected;
+
+  id = 'select' + this.randomId();
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -100,17 +108,38 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    * @param e
    */
   private select(e) {
-    console.log(e.params.data);
     const data = e.params.data;
+
     if (e.params.data.text === 'Tutte') {
+
+      // caso all selected
       this.selected = null;
       this.onChange( undefined);
       this.ref.detectChanges();
-    } else if (this.selected.getId() !== data.id) {
+
+    } else if (this.selected === null) {
+
+      // caso nessun elemento selezionato
       this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
       this.onChange(this.selected);
       this.ref.detectChanges();
+
+    } else if (this.selected.getId() !== +data.id) {
+
+      // caso elemento diverso dal precedente
+      this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+      this.onChange(this.selected);
+      this.ref.detectChanges();
+
     }
+  }
+
+  /**
+   * Callback richiamata quando la select2 cambia valore.
+   * @param e
+   */
+  private close() {
+    $(this.cssSelector()).select2('close');
   }
 
   /**
@@ -119,14 +148,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
    */
   private initializeSelect2() {
-
-    const obj = {
+   const obj = {
       theme: 'bootstrap',
       width: null,
       allowClear: this.allowClear,
       placeholder: this.placeholder,
-      containerCssClass: ':all:'
-    };
+      containerCssClass: ':all:',
+    }
 
     if (this.path) {
 
@@ -148,17 +176,15 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
           console.log(obj);
 
-          $('.select2-single, .select2-multiple').select2(obj);
-
-          $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+          $(this.cssSelector()).select2(obj);
+          $(this.cssSelector()).on('select2:select', this.select.bind(this));
         }
       );
 
     } else {
-
-      $('.select2-single, .select2-multiple').select2(obj);
-
-      $('.select2-single, .select2-multiple').on('select2:select', this.select.bind(this));
+      $(this.cssSelector()).select2(obj);
+      $(this.cssSelector()).on('select2:select', this.select.bind(this));
+      // $(this.cssSelector()).on('select2:unselect', this.close.bind(this));
     }
   }
 
@@ -204,6 +230,23 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   isSelected(value: any) {
     return this.selected ? this.selected.getId() === value : false;
+  }
+
+  randomId() {
+    return Math.floor(Math.random() * (1000 - 1 + 1)) + 1;
+  }
+
+  public cssSelector() {
+    return '.' + this.id;
+  }
+
+  selectClasses() {
+    const classes = {
+      'is-valid': this.isValid(),
+      'is-invalid': this.isInvalid(),
+    };
+    classes[this.id] = true;
+    return classes;
   }
 
 }

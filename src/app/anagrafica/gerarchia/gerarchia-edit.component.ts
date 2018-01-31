@@ -1,0 +1,126 @@
+import {Component, OnInit} from '@angular/core';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {ActivatedRoute, Router} from '@angular/router';
+import {GerarchiaService} from './gerarchia.service';
+import {Gerarchia} from './gerarchia.model';
+import {CommonEditComponent} from '../../common/common-edit.component';
+import 'rxjs/add/observable/timer';
+import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
+import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+
+@Component({
+  selector: 'app-gerarchia-edit',
+  template: `
+    <!-- Header -->
+    <app-edit-header-layout [entity]="entity" [translationPrefix]="'gerarchia'"></app-edit-header-layout>
+
+    <!-- Form -->
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!--<app-control-text formControlName="figlioguida" [focus]="true"></app-control-text>-->
+
+      <app-control-select-model
+        [label]="'Tipo Gerarchia'"
+        [items]="tipi"
+        [minWidth]="'314px'"
+        [appendText]="'*'"
+        [ttipAppend]="'required' | translate"
+        formControlName="tipo"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+        [label]="'Padre'"
+        [items]="entitaorganizzative"
+        [minWidth]="'314px'"
+        formControlName="padre"
+        [allowClear]="true"
+        [placeholder]="'Nessun padre selezionato'"
+        [append]="'info'"
+        [ttipAppend]="'Se non si seleziona alcun padre il ramo rappresenterà una radice della gerarchia'"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+        [label]="'Figlio'"
+        [items]="entitaorganizzative"
+        [minWidth]="'314px'"
+        [appendText]="'*'"
+        [ttipAppend]="'required' | translate"
+        formControlName="figlio"
+      >
+      </app-control-select-model>
+
+      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+
+      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
+
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+
+    </form>
+  `
+})
+export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> implements OnInit {
+
+  public entity: Gerarchia;
+
+  public entitaorganizzative: EntitaOrganizzativa[];
+
+  public tipi: TipoGerarchia[];
+
+  public constructor(protected service: GerarchiaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
+                     protected tipoService: TipoGerarchiaService,
+                     protected router: Router,
+                     protected route: ActivatedRoute) {
+    super(service, router, route);
+    entitaOrganizzativaService.getAll().subscribe( (result) => {
+      this.entitaorganizzative = result;
+    });
+    tipoService.getAll().subscribe( (result) => {
+      this.tipi = result;
+    });
+  }
+
+  public setEntity(entity: Gerarchia) {
+    this.entity = entity;
+  }
+
+  public buildUpdateForm(id: number, entity: Gerarchia) {
+      this.form = new FormGroup({
+        id: new FormControl(id),
+        figlioguida: new FormControl(entity.figlioguida),
+        tipo: new FormControl(entity.tipo),
+        padre: new FormControl(entity.padre),
+        figlio: new FormControl(entity.figlio),
+        iniziovalidita: new FormControl(entity.getInizio()),
+        finevalidita: new FormControl(entity.getFine()),
+      });
+  }
+
+  public buildCreateForm() {
+    this.form = new FormGroup({
+      id: new FormControl(''),
+      figlioguida: new FormControl(''),
+      tipo: new FormControl(''),
+      padre: new FormControl(null),
+      figlio: new FormControl(''),
+      iniziovalidita: new FormControl(''),
+      finevalidita: new FormControl('')
+    });
+  }
+
+  public buildInstance(): Gerarchia {
+    return new Gerarchia(this.form.value.id,
+      this.form.value.figlioguida,
+      this.form.value.padre,
+      this.form.value.figlio,
+      this.form.value.tipo,
+      this.form.value.iniziovalidita,
+      this.form.value.finevalidita
+    );
+  }
+
+}

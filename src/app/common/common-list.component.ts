@@ -37,7 +37,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   }
 
   public loadList() {
-    this.service.getPageable(this.page, this.filterForm.value).subscribe(
+    this.service.getPageable(this.page, this.filterFormValue()).subscribe(
       (pageResult: Page<T>) => {
         this.setItems(pageResult.items);
         this.count = pageResult.count;
@@ -61,6 +61,10 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   public filterFormOnChange() {
     this.page = 0;
     this.loadList();
+  }
+
+  public filterFormValue() {
+    return this.filterForm.value;
   }
 
   /*

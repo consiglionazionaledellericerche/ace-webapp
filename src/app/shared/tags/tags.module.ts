@@ -18,7 +18,7 @@ import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   AlertModule, BsDropdownModule, BsModalService, CollapseModule,
-  ModalModule, PaginationModule, TooltipModule
+  ModalModule, PaginationModule, PopoverModule, TooltipModule
 } from 'ngx-bootstrap';
 import { BsDatepickerModule } from 'ngx-bootstrap';
 import {ListItemComponent} from './list/list-item.component';
@@ -76,7 +76,8 @@ import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
     ModalModule.forRoot(),
     AlertModule.forRoot(),
     PaginationModule.forRoot(),
-    TooltipModule.forRoot()
+    TooltipModule.forRoot(),
+    PopoverModule.forRoot()
   ],
   exports: [
     TranslateModule,
@@ -87,6 +88,7 @@ import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
     AlertModule,
     PaginationModule,
     TooltipModule,
+    PopoverModule,
 
     // Layout
     LayoutTitleComponent,

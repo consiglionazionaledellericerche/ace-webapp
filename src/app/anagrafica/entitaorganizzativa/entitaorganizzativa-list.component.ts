@@ -73,7 +73,7 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
     const fg = new FormGroup({
       term: new FormControl(''),
       data: new FormControl(new Date()),
-      tipo: new FormControl('')
+      tipo: new FormControl(null)
     });
 
     // fg.controls['data'].valueChanges.subscribe( () => {
@@ -83,11 +83,6 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
     //   }
     // );
     return fg;
-  }
-
-  public filterFormOnChange() {
-    this.page = 0;
-    this.loadList();
   }
 
 }

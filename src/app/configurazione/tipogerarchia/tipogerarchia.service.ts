@@ -14,13 +14,16 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
   public static ROUTE = 'tipogerarchia';
 
+  public static buildFromJson(json): TipoGerarchia {
+    return new TipoGerarchia(json.id, json.descr);
+  }
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
     super(httpClient, apiMessageService);
   }
 
   public buildInstance(json: any): TipoGerarchia {
-    return new TipoGerarchia(json.id, json.descr);
+    return TipoGerarchiaService.buildFromJson(json);
   }
 
   public getRequestMapping(): string {

@@ -26,7 +26,7 @@ export class AdminService {
     public constructor(private httpClient: HttpClient, private apiMessageService: ApiMessageService) {}
 
     /**
-     * Trasformazione da dto a gerarchia utilizzata nel tree-view.
+     * Trasformazione da dto a gerarchia-tree utilizzata nel tree-view.
      * @param item
      * @param level
      * @param focusedId
@@ -101,7 +101,7 @@ export class AdminService {
     }
 
     /**
-     * La gerarchia delle entità organizzative. Più che un albero è una foresta!.
+     * La gerarchia-tree delle entità organizzative. Più che un albero è una foresta!.
      * @param tipoGerarchiaId
      * @param forcenpm
      * @param id

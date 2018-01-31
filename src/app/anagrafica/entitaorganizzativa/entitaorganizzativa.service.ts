@@ -14,23 +14,30 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
 
   public static ROUTE = 'entitaorganizzativa';
 
+  public static buildFromJson(json): EntitaOrganizzativa {
+    if (json === null) {
+      return null;
+    }
+    return new EntitaOrganizzativa(json.id,
+      json.denominazione,
+      json.denominazionebreve,
+      json.sigla,
+      json.idnsip,
+      json.cdsuo,
+      json.iniziovalidita,
+      json.finevalidita,
+      json.carattere,
+      new TipoEntitaOrganizzativa(json.tipo.id,
+        json.tipo.descr, json.tipo.iniziovalidita, json.tipo.finevalidita));
+  }
+
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
     super(httpClient, apiMessageService);
   }
 
   public buildInstance(json: any): EntitaOrganizzativa {
-    return new EntitaOrganizzativa(json.id,
-      json.denominazione,
-      json.denominazionebreve,
-        json.sigla,
-        json.idnsip,
-        json.cdsuo,
-        json.iniziovalidita,
-        json.finevalidita,
-        json.carattere,
-        new TipoEntitaOrganizzativa(json.tipo.id,
-          json.tipo.descr, json.tipo.iniziovalidita, json.tipo.finevalidita));
+    return EntitaOrganizzativaService.buildFromJson(json);
   }
 
   public getRequestMapping(): string {

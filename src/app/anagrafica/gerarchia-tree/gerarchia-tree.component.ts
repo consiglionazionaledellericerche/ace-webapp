@@ -9,10 +9,10 @@ import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerar
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 @Component({
-  selector: 'app-gerarchia',
-  templateUrl: './gerarchia.component.html'
+  selector: 'app-gerarchia-tree',
+  templateUrl: './gerarchia-tree.component.html'
 })
-export class GerarchiaComponent implements OnInit {
+export class GerarchiaTreeComponent implements OnInit {
 
   tree: TreeView;
   tipiGerarchia: TipoGerarchia[] = [];
@@ -38,7 +38,7 @@ export class GerarchiaComponent implements OnInit {
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
       this.tipiGerarchia = tipigerarchia;
       this.form.patchValue({
-        tipoGerarchia: tipigerarchia[0].id,
+        tipoGerarchia: tipigerarchia[0],
         data: new Date()
       });
     });
@@ -55,7 +55,7 @@ export class GerarchiaComponent implements OnInit {
 
   private update() {
     console.log('Chiamo update');
-    const id = this.form.value.tipoGerarchia;
+    const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
       this.aceService
