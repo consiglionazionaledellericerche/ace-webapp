@@ -4,6 +4,8 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
+import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -15,17 +17,34 @@ import {FormControl, FormGroup} from '@angular/forms';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-          <app-control-text formControlName="term"
+
+          <app-control-select-model
+            [all]="true"
+            [inline]="true"
+            [noLabel]="true"
+            [items]="tipientitaorganizzativa"
+            [showValidation]="false"
+            [minWidth]="'314px'"
+            formControlName="tipo"
+          >
+          </app-control-select-model>
+
+          <app-control-datepicker formControlName="data"
+                                  [inline]="true" [noLabel]="true" [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
+
+          <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
+
+
         </form>
     </app-list-header-layout>
 
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" class="list-group-item">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          {{ item.getLabel() }}
+          <div class="col">{{ item.getLabel() }}</div>
         </app-list-item>
       </li>
     </app-list-layout>
@@ -35,8 +54,15 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
 
   public items: EntitaOrganizzativa[] = [];
 
-  public constructor(protected service: EntitaOrganizzativaService, protected route: ActivatedRoute) {
+  public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
+
+  public constructor(protected service: EntitaOrganizzativaService, protected route: ActivatedRoute,
+                     private tipoService: TipoEntitaOrganizzativaService) {
     super(service, route);
+
+    this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
+      this.tipientitaorganizzativa = items;
+    });
   }
 
   public setItems(items: EntitaOrganizzativa[]) {
@@ -44,9 +70,24 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
   }
 
   public buildFilterForm(): FormGroup {
-    return new FormGroup({
-      term: new FormControl('')
+    const fg = new FormGroup({
+      term: new FormControl(''),
+      data: new FormControl(new Date()),
+      tipo: new FormControl('')
     });
+
+    // fg.controls['data'].valueChanges.subscribe( () => {
+    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
+    //       this.tipientitaorganizzativa = items;
+    //     });
+    //   }
+    // );
+    return fg;
+  }
+
+  public filterFormOnChange() {
+    this.page = 0;
+    this.loadList();
   }
 
 }

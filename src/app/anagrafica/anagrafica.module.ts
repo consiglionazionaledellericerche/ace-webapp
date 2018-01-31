@@ -15,6 +15,7 @@ import {EntitaOrganizzativaListComponent} from './entitaorganizzativa/entitaorga
 import {EntitaOrganizzativaEditComponent} from './entitaorganizzativa/entitaorganizzativa-edit.component';
 import {EntitaOrganizzativaShowComponent} from './entitaorganizzativa/entitaorganizzativa-show.component';
 import {EntitaOrganizzativaService} from './entitaorganizzativa/entitaorganizzativa.service';
+import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa/entitaorganizzat
     AdminService,
     PersonaService,
     EntitaOrganizzativaService,
+    TipoEntitaOrganizzativaService,
     TipoGerarchiaService, // capire se sono usati
     RuoloService          // capire se sono usati
   ]

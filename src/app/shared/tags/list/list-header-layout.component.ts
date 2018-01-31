@@ -6,11 +6,11 @@ import {Component, Input} from '@angular/core';
      `
     <div class="container">
       <div class="row align-items-end">
-        <div class="col-sm-11 pl-0">
+        <div class="pl-0" [ngClass]="contentClasses()">
           <ng-content></ng-content>
         </div>
-        <div class="col-sm-1 text-right align-items-end mb-1 mr-0 pr-0">
-          <app-button-new *ngIf="!noEdit" [route]="'create'"></app-button-new>
+        <div *ngIf="!noEdit"  class="col-sm-1 text-rightmb-1 mr-0 pr-0 mb-1">
+          <app-button-new [route]="'create'"></app-button-new>
         </div>
       </div>
     </div>
@@ -19,6 +19,12 @@ import {Component, Input} from '@angular/core';
 export class ListHeaderLayoutComponent {
 
   @Input() noEdit = false;
+
+  contentClasses() {
+    return {
+      'col-sm-11' : !this.noEdit
+    };
+  }
 
 }
 

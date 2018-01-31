@@ -25,9 +25,9 @@ import {Helpers} from '../../common/helpers';
     </app-list-header-layout>
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" class="list-group-item">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          {{ item.getLabel() }}
+          <div class="col">{{ item.getLabel() }}</div>
         </app-list-item>
       </li>
     </app-list-layout>

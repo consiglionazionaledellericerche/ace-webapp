@@ -68,10 +68,10 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   }
 
   ngOnInit() {
-    const control = this.controlDir.control;
-    const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
-    control.setValidators(validators);
-    control.updateValueAndValidity();
+    // const control = this.controlDir.control;
+    // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
+    // control.setValidators(validators);
+    // control.updateValueAndValidity();
   }
 
   /*

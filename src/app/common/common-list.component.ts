@@ -31,9 +31,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
       this.loadList();
     });
 
-    this.filterForm.valueChanges.subscribe(() => {
-      this.page = 0;
-      this.loadList();
+    this.filterForm.valueChanges.subscribe((changes) => {
+      this.filterFormOnChange();
     });
   }
 
@@ -57,6 +56,24 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
         this.loadList();
       }
     );
+  }
+
+  public filterFormOnChange() {
+    this.page = 0;
+    this.loadList();
+  }
+
+  /*
+  Styles.
+  */
+
+  public listItemClasses() {
+    return {
+      'list-group-item': true,
+      'list-group-item-action': true,
+      'pt-0': true,
+      'pb-0': true
+    };
   }
 
 }

@@ -18,8 +18,7 @@ import {Base} from '../../../common/base.model';
 
       <div *ngIf="entity">
 
-          <app-layout-title [title]="translationPrefix + '.edit'"
-                            [subTitle]="entity.getLabel()">
+          <app-layout-title [title]="translationPrefix + '.edit'"> <!-- [subTitle]="entity.getLabel()"> -->
           </app-layout-title>
 
           <alert type="info"> {{ translationPrefix + '.edit.info' | translate }}

@@ -1,12 +1,12 @@
-import {Base} from '../../common/base.model';
+import {Period} from '../../common/period.model';
 
-export class TipoEntitaOrganizzativa extends Base {
+export class TipoEntitaOrganizzativa extends Period {
 
   constructor(public id: number,
               public descr: string,
-              public iniziovalidita: string,
-              public finevalidita: string) {
-    super(id);
+              public iniziovalidita: Date,
+              public finevalidita: Date) {
+    super(id, iniziovalidita, finevalidita);
   }
 
   public getLabel() {

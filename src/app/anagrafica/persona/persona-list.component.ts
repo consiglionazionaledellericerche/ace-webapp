@@ -15,7 +15,7 @@ import {CommonListComponent} from '../../common/common-list.component';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout [noEdit]="true">
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-          <app-control-text formControlName="term"
+          <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
         </form>
@@ -23,9 +23,17 @@ import {CommonListComponent} from '../../common/common-list.component';
 
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" class="list-group-item">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="true">
+          <div class="col-sm">
+            <em>{{ item.matricola }}</em>
+          </div>
+          <div class="col-sm-6">
           {{ item.getLabel() }}
+          </div>
+            <div class="col-sm">
+              {{ item.username }}
+            </div>
         </app-list-item>
       </li>
     </app-list-layout>

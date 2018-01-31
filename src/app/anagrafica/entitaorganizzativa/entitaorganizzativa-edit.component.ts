@@ -5,6 +5,8 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
+import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -15,22 +17,56 @@ import 'rxjs/add/observable/timer';
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="denominazione" [focus]="true"></app-control-text>
+      <app-control-text formControlName="denominazione" [focus]="true"
+                        [append]="'asterisk'" [ttipAppend]="'required' | translate"
+      ></app-control-text>
+
+      <app-control-text formControlName="denominazionebreve"></app-control-text>
+
+      <app-control-select-model
+        [label]="'Tipo'"
+        [items]="tipi"
+        [minWidth]="'314px'"
+        [append]="'asterisk'" [ttipAppend]="'required' | translate"
+        formControlName="tipo"
+      >
+      </app-control-select-model>
+
+      <app-control-text formControlName="sigla"></app-control-text>
+
+      <app-control-text formControlName="idnsip"
+                        [append]="'info'" [ttipAppend]="'nsip.info' | translate"
+      ></app-control-text>
+
+      <app-control-text formControlName="cdsuo"
+                        [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
+      ></app-control-text>
+
+      <app-control-text formControlName="carattere"></app-control-text>
+
+      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+
+      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
-
   `
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
 
   public entity: EntitaOrganizzativa;
 
+  public tipi: TipoEntitaOrganizzativa[];
+
   public constructor(protected service: EntitaOrganizzativaService,
+                     protected tipoService: TipoEntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
+    tipoService.getAll().subscribe( (result) => {
+      this.tipi = result;
+    });
   }
 
   public setEntity(entity: EntitaOrganizzativa) {
@@ -38,18 +74,18 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
-    this.form = new FormGroup({
-      id: new FormControl(id),
-      denominazione: new FormControl(entity.denominazione, [Validators.required]),
-      denominazionebreve: new FormControl(entity.denominazionebreve),
-      sigla: new FormControl(entity.sigla),
-      idnsip: new FormControl(entity.idnsip),
-      cdsuo: new FormControl(entity.cdsuo),
-      iniziovalidita: new FormControl(entity.iniziovalidita),
-      finevalidita: new FormControl(entity.finevalidita),
-      carattere: new FormControl(entity.carattere),
-      tipoid: new FormControl(entity.tipo.getId())
-    });
+      this.form = new FormGroup({
+        id: new FormControl(id),
+        denominazione: new FormControl(entity.denominazione, [Validators.required]),
+        denominazionebreve: new FormControl(entity.denominazionebreve),
+        sigla: new FormControl(entity.sigla),
+        idnsip: new FormControl(entity.idnsip, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]),
+        cdsuo: new FormControl(entity.cdsuo, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]),
+        iniziovalidita: new FormControl(entity.getInizio()),
+        finevalidita: new FormControl(entity.getFine()),
+        carattere: new FormControl(entity.carattere),
+        tipo: new FormControl(entity.tipo)
+      });
   }
 
   public buildCreateForm() {
@@ -57,12 +93,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       denominazione: new FormControl('', [Validators.required]),
       denominazionebreve: new FormControl(''),
       sigla: new FormControl(''),
-      idnsip: new FormControl(''),
-      cdsuo: new FormControl(''),
+      idnsip: new FormControl('', [Validators.minLength(6), Validators.maxLength(6)]),
+      cdsuo: new FormControl('',  [Validators.minLength(6), Validators.maxLength(6)]),
       iniziovalidita: new FormControl(''),
       finevalidita: new FormControl(''),
       carattere: new FormControl(''),
-      tipoid: new FormControl('')
+      tipo: new FormControl('')
     });
   }
 
@@ -76,7 +112,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.iniziovalidita,
       this.form.value.finevalidita,
       this.form.value.carattere,
-      this.form.value.tipoid
+      this.form.value.tipo
     );
   }
 

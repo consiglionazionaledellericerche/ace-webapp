@@ -1,4 +1,6 @@
 
+import {AbstractControlDirective, NgControl} from '@angular/forms';
+
 export class Helpers {
 
   public static capitalizeName(value: string) {
@@ -37,5 +39,13 @@ export class Helpers {
     return [year, month, day].join('-');
   }
 
+  public static getLabelFromControl(label: string, controlDir: NgControl): string {
+    if (label == null) {
+      const abstractControl = (<AbstractControlDirective>controlDir).control;
+      const formGroup = abstractControl.parent.controls;
+      return Object.keys(formGroup).find(name => abstractControl === formGroup[name]) || null;
+    }
+    return label;
+  }
 }
 

@@ -68,7 +68,7 @@ export class ListLayoutComponent {
 
     const totalIndex = this.numPages() - 1;
 
-    console.log(this.page);
+    // console.log(this.page);
     let minViz = this.page - ListLayoutComponent.ROUND;
     let maxViz = this.page + ListLayoutComponent.ROUND;
 

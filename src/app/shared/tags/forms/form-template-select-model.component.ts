@@ -17,9 +17,18 @@ declare var $: any;   // not required
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-      <app-form-layout [label]="label" [noLabel]="noLabel" [prepend]="'university'" [minWidth]="'350px'">
+      <app-form-layout [inline]="inline"
+                       [label]="label"
+                       [noLabel]="noLabel"
+                       [prepend]="prepend"
+                       [ttip]="ttip"
+                       [append]="append"
+                       [ttipAppend]="ttipAppend"
+                       [showValidation]="showValidation"
+                       [minWidth]="minWidth">
 
           <select class="custom-select select2-single" [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}">
+            <option *ngIf="all" [value]='all' [selected]="selected === null">Tutte</option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
@@ -30,11 +39,29 @@ declare var $: any;   // not required
 })
 export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
 
-  @Input() showValidation = false;
+  @Input() inline = false;
 
-  @Input() label = 'label';
+  @Input() all = false;
+
+  @Input() allowClear = false;
+
+  @Input() placeholder = 'Tipo';
+
+  @Input() prepend;
+
+  @Input() ttip;
+
+  @Input() append;
+
+  @Input() ttipAppend;
+
+  @Input() showValidation = true;
+
+  @Input() label = null;
 
   @Input() noLabel = false;
+
+  @Input() minWidth; //  = '350px';
 
   @Input() items: Base[];
 
@@ -42,7 +69,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
 
-  selectedId;
+  selected;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -73,11 +100,17 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    * @param e
    */
   private select(e) {
-    // console.log(data);
+    console.log(e.params.data);
     const data = e.params.data;
-    this.selectedId = data.id;
-    this.onChange(data.id);
-    this.ref.detectChanges();
+    if (e.params.data.text === 'Tutte') {
+      this.selected = null;
+      this.onChange( undefined);
+      this.ref.detectChanges();
+    } else if (this.selected.getId() !== data.id) {
+      this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+      this.onChange(this.selected);
+      this.ref.detectChanges();
+    }
   }
 
   /**
@@ -90,6 +123,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     const obj = {
       theme: 'bootstrap',
       width: null,
+      allowClear: this.allowClear,
+      placeholder: this.placeholder,
       containerCssClass: ':all:'
     };
 
@@ -136,16 +171,16 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   ControlValueAccess Impl.
    */
 
-  onChange(value: string) {}
+  onChange(value: Base) {}
 
   onTouched = () => {};
 
   writeValue(value: any): void {
-    this.selectedId = value;
+    this.selected = value;
     this.ref.detectChanges();
   }
 
-  registerOnChange(fn: (value: string) => void): void {
+  registerOnChange(fn: (value: Base) => void): void {
     this.onChange = fn;
   }
 
@@ -168,7 +203,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   isSelected(value: any) {
-    return this.selectedId ? this.selectedId === value : false;
+    return this.selected ? this.selected.getId() === value : false;
   }
 
 }

@@ -1,6 +1,7 @@
 import {Component, Input} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation-helper';
+import {Helpers} from '../../../common/helpers';
 
 @Component({
   selector: 'app-form-layout',
@@ -9,7 +10,7 @@ import {ValidationHelper} from '../../../common/validation-helper';
     <div class="form-group mb-1" [ngClass]="{ 'row': !inline}" >
 
       <label *ngIf="!noLabel" for="descrizione" [ngClass]="labelClasses()">
-        {{ label | translate }}
+        {{ getLabel() | translate }}
       </label>
 
       <div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">
@@ -20,6 +21,13 @@ import {ValidationHelper} from '../../../common/validation-helper';
           </div>
 
           <ng-content></ng-content>
+
+          <div *ngIf="append" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
+						<div class="input-group-text">
+              <i class="fa fa-{{ append }}" aria-hidden="true"></i>
+            </div>
+					</div>
+
         </div>
 
         <!-- validation -->
@@ -39,11 +47,13 @@ export class FormLayoutComponent {
 
   @Input() inline = false;
 
-  @Input() label = '';
+  @Input() label;
 
   @Input() noLabel = false;
 
   @Input() prepend = null;
+
+  @Input() append = null;
 
   @Input() controlDir: NgControl = null;
 
@@ -51,17 +61,19 @@ export class FormLayoutComponent {
 
   @Input() ttip;
 
+  @Input() ttipAppend;
+
   @Input() minWidth;
 
   /*
     Utils.
   */
   isInvalid(): boolean {
-    return this.controlDir.control && ValidationHelper.showInvalid(this.controlDir, this.showValidation);
+    return this.controlDir && this.controlDir.control && ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   hasErrors() {
-    if (this.controlDir.control === undefined) {
+    if (this.controlDir === undefined || this.controlDir.control === undefined) {
       return;
     }
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);
@@ -92,6 +104,15 @@ export class FormLayoutComponent {
       return { 'min-width' : this.minWidth };
     }
     return {};
+  }
+
+  getLabel() {
+    if (this.label) {
+      return this.label;
+    }
+    if (this.controlDir) {
+      return Helpers.getLabelFromControl(this.label, this.controlDir);
+    }
   }
 }
 

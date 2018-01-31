@@ -43,8 +43,10 @@ export abstract class CommonService<T extends Base> {
    * Get All.
    * @returns {Observable<T[]>}
    */
-  public getAll(): Observable<T[]> {
-    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping()).map(
+  public getAll(filter?: {}): Observable<T[]> {
+    let params = new HttpParams();
+    params = this.appendToImmutableHttpParams(filter, params);
+    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params}).map(
       (result: Page<T>) => {
         return result.items.map( (item) => this._buildInstance(item));
       }
@@ -131,7 +133,7 @@ export abstract class CommonService<T extends Base> {
       return this.create(entity);
     }
 
-    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
+    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toParams(entity))
       .map((result) => {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -201,7 +203,10 @@ export abstract class CommonService<T extends Base> {
    * @param {HttpParams} httpParams
    * @returns {HttpParams}
    */
-  public appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
+  private appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
+    if (obj === undefined) {
+      return httpParams;
+    }
     Object.keys(obj).forEach((key) => {
       let value = obj[key];
       if (value instanceof Date) {
@@ -210,6 +215,21 @@ export abstract class CommonService<T extends Base> {
       httpParams = httpParams.append(key, value);
     });
     return httpParams;
+  }
+
+  private toParams(params): {} {
+    const obj = {};
+    Object.keys(params).forEach((key) => {
+      let value = params[key];
+      if (value instanceof Date) {
+        value = Helpers.formatDate(value);
+      }
+      if (value instanceof Base) {
+        value = value.getId();
+      }
+      obj[key] = value;
+    });
+    return obj;
   }
 
 

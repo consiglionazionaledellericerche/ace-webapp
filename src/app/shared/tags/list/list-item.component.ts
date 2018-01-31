@@ -6,19 +6,30 @@ import {Base} from '../../../common/base.model';
   template:
      `
      <div *ngIf="item">
-      <ng-content></ng-content>
-      <div class="btn-group float-right" role="group" aria-label="Basic example">
-        <button class="btn btn-secondary btn-sm" [routerLink]="[showRoute + item.getId()]"><i class="fa fa-eye"></i></button>
-        <button *ngIf="!noEdit" class="btn btn-primary btn-sm" [routerLink]="[editRoute + item.getId()]"><i class="fa fa-edit"></i></button>
-        <app-button-delete *ngIf="!noEdit"
-                           [entity]="item"
-                           [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
-                           (confirm)="onDelete.emit()"
-          >
-        </app-button-delete>
-      </div>
-     </div>
+         <div class="row pt-2 pb-2">
+           <ng-content></ng-content>
+
+           <div class="ddd">
+             <div class="btn-group" [ngStyle]="buttonStyle()">
+               <button class="btn btn-secondary btn-sm" [routerLink]="[showRoute + item.getId()]"><i class="fa fa-eye"></i></button>
+               <button class="btn btn-primary btn-sm" [disabled]="noEdit" [routerLink]="[editRoute + item.getId()]">
+               <i class="fa fa-edit"></i></button>
+               <app-button-delete [disable]="noEdit"
+                                  [entity]="item"
+               [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
+               (confirm)="onDelete.emit()"
+               >
+               </app-button-delete>
+             </div>
+           </div>
+         </div>
+    </div>
     `,
+  styles:
+      [
+        'div.ddd { display: none; }',
+        'div.row:hover div.ddd { display: block; }'
+      ]
 })
 export class ListItemComponent {
 
@@ -33,6 +44,20 @@ export class ListItemComponent {
   @Input() noEdit = false;
 
   @Output() onDelete = new EventEmitter();
+
+  buttonStyle() {
+    return {
+      'position': 'absolute',
+      'top': '-2px',
+      'left': '90%',
+      'z-index': '100000'
+      // 'position': 'absolute',
+      // 'top': '0',
+      // 'left': '0',
+      // 'width': '100%',
+      // 'height': '100%'
+    };
+  }
 
 }
 

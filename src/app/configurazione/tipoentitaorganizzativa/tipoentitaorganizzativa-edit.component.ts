@@ -19,6 +19,10 @@ import {ValidationHelper} from '../../common/validation-helper';
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
+      <app-control-datepicker formControlName="iniziovalidita"></app-control-datepicker>
+
+      <app-control-datepicker formControlName="finevalidita"></app-control-datepicker>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -44,8 +48,8 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      iniziovalidita: new FormControl(entity.iniziovalidita),
-      finevalidita: new FormControl(entity.finevalidita)
+      iniziovalidita: new FormControl(entity.getInizio()),
+      finevalidita: new FormControl(entity.getFine())
     });
   }
 

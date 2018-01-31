@@ -10,8 +10,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-gerarchia',
-  templateUrl: './gerarchia.component.html',
-  styleUrls: ['./gerarchia.component.scss'],
+  templateUrl: './gerarchia.component.html'
 })
 export class GerarchiaComponent implements OnInit {
 

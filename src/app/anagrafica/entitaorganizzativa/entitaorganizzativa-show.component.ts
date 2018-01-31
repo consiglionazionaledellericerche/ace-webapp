@@ -14,6 +14,22 @@ import {CommonShowComponent} from '../../common/common-show.component';
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
+      <app-show-text [label]="'denominazionebreve'" [value]="entity.denominazionebreve"></app-show-text>
+
+      <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+
+      <app-show-text [label]="'idnsip'" [value]="entity.idnsip"></app-show-text>
+
+      <app-show-text [label]="'cdsuo'" [value]="entity.cdsuo"></app-show-text>
+
+      <app-show-text [label]="'carattere'" [value]="entity.carattere"></app-show-text>
+
+      <app-show-text [label]="'tipoentitaorganizzativa'" [value]="entity.tipo.getLabel()"></app-show-text>
+
+      <app-show-text [label]="'iniziovalidita'" [value]="entity.iniziovalidita | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <app-show-text [label]="'finevalidita'" [value]="entity.finevalidita | date: 'dd/MM/yyyy'"></app-show-text>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

@@ -7,6 +7,7 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
+import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 
 @Injectable()
 export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativa> {
@@ -28,7 +29,8 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
         json.iniziovalidita,
         json.finevalidita,
         json.carattere,
-        json.tipo.id);
+        new TipoEntitaOrganizzativa(json.tipo.id,
+          json.tipo.descr, json.tipo.iniziovalidita, json.tipo.finevalidita));
   }
 
   public getRequestMapping(): string {

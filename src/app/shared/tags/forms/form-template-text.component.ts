@@ -5,6 +5,7 @@ import {
   AbstractControlDirective, ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation-helper';
+import {Helpers} from '../../../common/helpers';
 
 @Component({
   selector: 'app-control-text',
@@ -15,6 +16,9 @@ import {ValidationHelper} from '../../../common/validation-helper';
               [inline]="inline"
               [label]="label"
               [prepend]="prepend"
+              [ttip]="ttip"
+              [append]="append"
+              [ttipAppend]="ttipAppend"
               [noLabel]="noLabel"
               [showValidation]="showValidation"
       >
@@ -45,7 +49,13 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   @Input() noLabel = false;
 
-  @Input() prepend = 'italic';
+  @Input() prepend;
+
+  @Input() ttip;
+
+  @Input() append;
+
+  @Input() ttipAppend;
 
   @Input() placeholder = '';
 
@@ -68,12 +78,6 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   ngOnInit() {
     const control = this.controlDir.control;
-
-    if (this.label == null) {
-      const abstractControl = (<AbstractControlDirective>this.controlDir).control;
-      const formGroup = abstractControl.parent.controls;
-      this.label = Object.keys(formGroup).find(name => abstractControl === formGroup[name]) || null;
-    }
 
     // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
     // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;

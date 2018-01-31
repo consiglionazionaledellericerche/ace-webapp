@@ -15,7 +15,7 @@ import {FormControl, FormGroup} from '@angular/forms';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-          <app-control-text formControlName="descr"
+          <app-control-text formControlName="descr" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
         </form>
@@ -23,9 +23,9 @@ import {FormControl, FormGroup} from '@angular/forms';
 
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" class="list-group-item">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          {{ item.getLabel() }}
+          <div class="col">{{ item.getLabel() }}</div>
         </app-list-item>
       </li>
     </app-list-layout>

@@ -1,7 +1,7 @@
-import {Base} from '../../common/base.model';
 import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {Period} from '../../common/period.model';
 
-export class EntitaOrganizzativa extends Base {
+export class EntitaOrganizzativa extends Period {
 
   constructor(public id: number,
                 public denominazione: string,
@@ -14,8 +14,7 @@ export class EntitaOrganizzativa extends Base {
                 public carattere: string,
                 public tipo: TipoEntitaOrganizzativa
   ) {
-    super(id);
-    this.tipo = new TipoEntitaOrganizzativa(tipo.id, tipo.descr, tipo.iniziovalidita, tipo.finevalidita);
+    super(id, iniziovalidita, finevalidita);
   }
 
   public getLabel() {
