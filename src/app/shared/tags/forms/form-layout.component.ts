@@ -68,6 +68,8 @@ export class FormLayoutComponent {
 
   @Input() minWidth;
 
+  @Input() checkbox = false;
+
   /*
     Utils.
   */
@@ -87,7 +89,8 @@ export class FormLayoutComponent {
       'col-sm-2': true,
       'col-form-label': true,
       'text-sm-right': true,
-      'text-xs-left': true
+      'text-xs-left': true,
+      'pt-0' : this.checkbox
     };
   }
 
@@ -113,7 +116,7 @@ export class FormLayoutComponent {
     if (this.label) {
       return this.label;
     }
-    if (this.controlDir) {
+    if (this.controlDir && this.controlDir.control) {
       return Helpers.getLabelFromControl(this.label, this.controlDir);
     }
   }

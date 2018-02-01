@@ -19,8 +19,6 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <!--<app-control-text formControlName="figlioguida" [focus]="true"></app-control-text>-->
-
       <app-control-select-model
         [label]="'Tipo Gerarchia'"
         [items]="tipi"
@@ -57,6 +55,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
       <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
 
+      <!--<app-control-checkbox formControlName="figlioguida"></app-control-checkbox>-->
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -76,12 +76,6 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
-    entitaOrganizzativaService.getAll().subscribe( (result) => {
-      this.entitaorganizzative = result;
-    });
-    tipoService.getAll().subscribe( (result) => {
-      this.tipi = result;
-    });
   }
 
   public setEntity(entity: Gerarchia) {
@@ -89,26 +83,38 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {
-      this.form = new FormGroup({
-        id: new FormControl(id),
-        figlioguida: new FormControl(entity.figlioguida),
-        tipo: new FormControl(entity.tipo),
-        padre: new FormControl(entity.padre),
-        figlio: new FormControl(entity.figlio),
-        iniziovalidita: new FormControl(entity.getInizio()),
-        finevalidita: new FormControl(entity.getFine()),
+    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
+      this.entitaorganizzative = result;
+      this.tipoService.getAll().subscribe( (result2) => {
+        this.tipi = result2;
+        this.form = new FormGroup({
+          id: new FormControl(id),
+          figlioguida: new FormControl(entity.figlioguida),
+          tipo: new FormControl(entity.tipo),
+          padre: new FormControl(entity.padre),
+          figlio: new FormControl(entity.figlio),
+          iniziovalidita: new FormControl(entity.getInizio()),
+          finevalidita: new FormControl(entity.getFine()),
+        });
       });
+    });
   }
 
   public buildCreateForm() {
-    this.form = new FormGroup({
-      id: new FormControl(''),
-      figlioguida: new FormControl(''),
-      tipo: new FormControl(''),
-      padre: new FormControl(null),
-      figlio: new FormControl(''),
-      iniziovalidita: new FormControl(''),
-      finevalidita: new FormControl('')
+    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
+      this.entitaorganizzative = result;
+      this.tipoService.getAll().subscribe( (result2) => {
+        this.tipi = result2;
+        this.form = new FormGroup({
+          id: new FormControl(''),
+          figlioguida: new FormControl(null),
+          tipo: new FormControl(this.tipi[0]),
+          padre: new FormControl(null),
+          figlio: new FormControl(this.entitaorganizzative[0]),
+          iniziovalidita: new FormControl(''),
+          finevalidita: new FormControl('')
+        });
+      });
     });
   }
 

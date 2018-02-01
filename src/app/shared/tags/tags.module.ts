@@ -26,6 +26,7 @@ import {ButtonCrudComponent} from './buttons/button-crud.component';
 import {ButtonDeleteComponent} from './buttons/button-delete.component';
 import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
 import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
+import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
     FormLayoutComponent,
 
     FormTemplateTextComponent,
+    FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
 
@@ -95,6 +97,7 @@ import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 
     // Form
     FormTemplateTextComponent,
+    FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
 

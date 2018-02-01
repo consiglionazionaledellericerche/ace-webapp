@@ -1,0 +1,105 @@
+import {
+  Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
+} from '@angular/core';
+import {
+  AbstractControlDirective, ControlValueAccessor, NgControl
+} from '@angular/forms';
+import {ValidationHelper} from '../../../common/validation-helper';
+import {Helpers} from '../../../common/helpers';
+
+@Component({
+  selector: 'app-control-checkbox',
+  template:
+     `
+      <app-form-layout
+              [controlDir]="controlDir"
+              [inline]="inline"
+              [label]="label"
+              [prepend]="prepend"
+              [ttip]="ttip"
+              [append]="append"
+              [ttipAppend]="ttipAppend"
+              [noLabel]="noLabel"
+              [showValidation]="showValidation"
+              [checkbox]="true"
+      >
+
+          <div class="form-check">
+              <input #input class="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1" checked>
+              <label class="form-check-label" for="gridRadios1">
+                  First radio
+              </label>
+          </div>
+        <div *ngIf="controlDir.dirty && controlDir.pending"
+             [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
+          <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
+        </div>
+
+      </app-form-layout>
+    `,
+})
+export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnInit {
+
+  @Input() inline = false;
+
+  @Input() label = null;
+
+  @Input() noLabel = false;
+
+  @Input() prepend;
+
+  @Input() ttip;
+
+  @Input() append;
+
+  @Input() ttipAppend;
+
+  @Input() placeholder = '';
+
+  @Input() showValidation = true;
+
+  @ViewChild('input') input: ElementRef;
+
+  // no-prepend o prepend (default italic)
+
+  /**
+   * Self permette di poter innestare form controls... ci assicuriamo
+   * che sia esattamente quello fornito dal parent.
+   * @param {NgControl} controlDir
+   */
+  constructor(@Optional() @Self() public controlDir: NgControl) {
+    controlDir.valueAccessor = this;
+  }
+
+  ngOnInit() {
+    const control = this.controlDir.control;
+
+    // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
+    // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
+    const validators = control.validator;
+    control.setValidators(validators);
+    control.updateValueAndValidity();
+  }
+
+  /*
+    ControlValueAccess Impl.
+  */
+
+  onChange = (value: string) => {};
+
+  onTouched = () => {};
+
+  writeValue(value: any): void {
+    this.input.nativeElement.value = value;
+  }
+
+  registerOnChange(fn: (value: string) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.onTouched = fn;
+  }
+
+}
+
