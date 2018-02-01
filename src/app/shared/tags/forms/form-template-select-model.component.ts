@@ -236,7 +236,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return Math.floor(Math.random() * (1000 - 1 + 1)) + 1;
   }
 
-  public cssSelector() {
+  cssSelector() {
     return '.' + this.id;
   }
 

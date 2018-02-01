@@ -6,6 +6,7 @@ import {
 } from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation-helper';
 import {Helpers} from '../../../common/helpers';
+import {CheckboxModel} from '../../../common/checkbox.model';
 
 @Component({
   selector: 'app-control-checkbox',
@@ -24,12 +25,24 @@ import {Helpers} from '../../../common/helpers';
               [checkbox]="true"
       >
 
-          <div class="form-check">
-              <input #input class="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1" checked>
-              <label class="form-check-label" for="gridRadios1">
-                  First radio
+        <div class="form-check">
+          <div #checkbox>
+
+            <div class="d-inline" *ngFor="let option of options">
+              <input class="form-check-input"
+                     [disabled]="disabled"
+                     type="checkbox"
+                     value="{{ option.value }}"
+                     (change)="change($event.target.checked, option)"
+                     id="defaultCheck1{{ option.id }}">
+              <label class="form-check-label" for="{{ option.id }}">
+                {{ option.label | translate }}
               </label>
+            </div>
+
           </div>
+        </div>
+
         <div *ngIf="controlDir.dirty && controlDir.pending"
              [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
           <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
@@ -39,6 +52,8 @@ import {Helpers} from '../../../common/helpers';
     `,
 })
 export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnInit {
+
+  @Input() disabled = false;
 
   @Input() inline = false;
 
@@ -60,7 +75,11 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
 
   @ViewChild('input') input: ElementRef;
 
-  // no-prepend o prepend (default italic)
+  @Input() options: CheckboxModel[];
+
+  @Input() booleanBoxDisabled = false;
+
+  booleanBox = false;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -81,19 +100,44 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
     control.updateValueAndValidity();
   }
 
+  change(checked: boolean, option: CheckboxModel) {
+    // console.log(checked);
+    // console.log(option);
+    option.selected = checked;
+
+    if (this.booleanBox) {
+      // nel caso di boolean box ritorno il valore.
+      // console.log(option.selected);
+      this.onChange(option.selected);
+      return;
+    }
+
+    // altrimenti ritorno la lista di valori
+    // console.log(this.options);
+    this.onChange(this.options);
+  }
+
   /*
     ControlValueAccess Impl.
   */
 
-  onChange = (value: string) => {};
+  onChange = (value: any) => {};
 
   onTouched = () => {};
 
   writeValue(value: any): void {
-    this.input.nativeElement.value = value;
+    if (typeof(value) === 'boolean'){
+      // trasformo il valore boolean nella checkbox
+      this.booleanBox = true;
+      this.options = CheckboxModel.booleanBox(value, this.booleanBoxDisabled);
+      return;
+    }
+    if (value) {
+      this.options = value;
+    }
   }
 
-  registerOnChange(fn: (value: string) => void): void {
+  registerOnChange(fn: (value: any) => void): void {
     this.onChange = fn;
   }
 

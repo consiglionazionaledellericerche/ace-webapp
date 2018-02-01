@@ -2,12 +2,6 @@ import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {Base} from '../../../common/base.model';
 
-/**
- * Bottone per la creazione di una entity.
- *
- * @Input disable disabilita il save-button.
- *
- */
 @Component({
   selector: 'app-button-delete',
   template: `

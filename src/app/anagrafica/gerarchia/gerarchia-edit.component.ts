@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GerarchiaService} from './gerarchia.service';
 import {Gerarchia} from './gerarchia.model';
@@ -55,7 +55,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
       <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
 
-      <!--<app-control-checkbox formControlName="figlioguida"></app-control-checkbox>-->
+      <app-control-checkbox formControlName="figlioguida"
+                            [label]="'figlioguida'"></app-control-checkbox>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -107,7 +108,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
         this.tipi = result2;
         this.form = new FormGroup({
           id: new FormControl(''),
-          figlioguida: new FormControl(null),
+          figlioguida: new FormControl(false),
           tipo: new FormControl(this.tipi[0]),
           padre: new FormControl(null),
           figlio: new FormControl(this.entitaorganizzative[0]),

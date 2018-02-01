@@ -1,11 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 
-/**
- * Bottone per tornare indietro.
- *
- * @Input route rotta percorsa dal back-button.
- *
- */
 @Component({
   selector: 'app-button-crud',
   template: `
