@@ -20,7 +20,7 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa/tipoentitaorgan
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiEntitaOrganizzativa" [label]="'tipientitaorganizzativa'"
-                                   [route]="'tipoentitaorganizzativa'" [icon]="'university'"></app-configurazione-item>
+                                   [route]="'tipoentitaorganizzativa'" [icon]="'cubes'"></app-configurazione-item>
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"

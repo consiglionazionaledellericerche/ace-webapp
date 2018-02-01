@@ -17,7 +17,8 @@ declare var $: any;   // not required
   changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
-      <app-form-layout [inline]="inline"
+      <app-form-layout [controlDir]="controlDir"
+                       [inline]="inline"
                        [label]="label"
                        [noLabel]="noLabel"
                        [prepend]="prepend"
@@ -97,6 +98,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
     // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
     const validators = control.validator;
+    console.log('I validatori sono', validators);
     control.setValidators(validators);
     control.updateValueAndValidity();
 
@@ -119,7 +121,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
     } else if (this.selected === null) {
 
-      // caso nessun elemento selezionato
+      // caso nessun elemento precedente selezionato
       this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
       this.onChange(this.selected);
       this.ref.detectChanges();
@@ -132,6 +134,16 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       this.ref.detectChanges();
 
     }
+  }
+
+  private unselect(e) {
+    // in una single select è ovvio che si svuota tutto
+    this.selected = null;
+    this.controlDir.control.updateValueAndValidity();
+    // console.log(ValidationHelper.getValidationCodes(this.controlDir.control));
+    // console.log(ValidationHelper.showInvalid(this.controlDir, this.showValidation));
+    this.onChange(null);
+    this.ref.detectChanges();
   }
 
   /**
@@ -178,13 +190,14 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
           $(this.cssSelector()).select2(obj);
           $(this.cssSelector()).on('select2:select', this.select.bind(this));
+          $(this.cssSelector()).on('select2:unselecting', this.unselect.bind(this));
         }
       );
 
     } else {
       $(this.cssSelector()).select2(obj);
       $(this.cssSelector()).on('select2:select', this.select.bind(this));
-      // $(this.cssSelector()).on('select2:unselect', this.close.bind(this));
+      $(this.cssSelector()).on('select2:unselecting', this.unselect.bind(this));
     }
   }
 
@@ -219,12 +232,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    */
 
   isInvalid(): boolean {
-    console.log('IsInvalid was called');
+    // console.log('IsInvalid was called');
+    // console.log('IsInvalid is ', ValidationHelper.showInvalid(this.controlDir, this.showValidation))
     return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
-    console.log('IsValid was called');
+    // console.log('IsValid was called');
     return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 

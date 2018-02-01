@@ -48,13 +48,13 @@ export class GerarchiaTreeComponent implements OnInit {
     );
 
     this.form.valueChanges.subscribe(val => {
-      console.log('Value changes.');
+      // console.log('Value changes.');
       this.update();
     });
   }
 
   private update() {
-    console.log('Chiamo update');
+    // console.log('Chiamo update');
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {

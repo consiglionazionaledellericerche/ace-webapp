@@ -17,7 +17,6 @@ import {Helpers} from '../common/helpers';
 export class AdminService {
 
     // Urls
-    static URL_ENTITA_ORGANIZZATIVE = environment.zuul_uri + '/api/ace/v1/entitaorganizzative';
     static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchia/tree';
 
     // Data
@@ -74,33 +73,6 @@ export class AdminService {
     }
 
     /**
-     * Le entità organizzative.
-     * @param force forza lo scarico dei valori eventualmente in cache.
-     * @returns {any}
-     */
-    public getEntitaOrganizzative(force: Boolean = false): Observable<EntitaOrganizzativa[]> {
-
-        if (this.entitaOrganizzative != null && !force) {
-            return Observable.of(this.entitaOrganizzative);
-        }
-
-        this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<EntitaOrganizzativa[]>(AdminService.URL_ENTITA_ORGANIZZATIVE).map(
-            (entitaorganizzative) => {
-                // this.entitaOrganizzative = entitaorganizzativa;
-                this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
-                this.apiMessageService.onLoad.next(false);
-                // return this.entitaOrganizzative;
-                return entitaorganizzative;
-            }
-        ).catch( (error: HttpErrorResponse) => {
-            this.apiMessageService.onLoad.next(false);
-            return Observable.of(this.entitaOrganizzative);
-        });
-
-    }
-
-    /**
      * La gerarchia-tree delle entità organizzative. Più che un albero è una foresta!.
      * @param tipoGerarchiaId
      * @param forcenpm
@@ -112,7 +84,7 @@ export class AdminService {
         if (tipoGerarchiaId) {
             params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
         }
-        this.apiMessageService.onLoad.next(true);
+        // this.apiMessageService.onLoad.next(true);
         return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
                 // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');

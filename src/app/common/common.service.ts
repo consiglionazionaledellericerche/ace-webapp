@@ -51,7 +51,7 @@ export abstract class CommonService<T extends Base> {
         return result.items.map( (item) => this._buildInstance(item));
       }
     ).catch( (httpErrorResponse: HttpErrorResponse) => {
-      this.apiMessageService.onLoad.next(false);
+      // this.apiMessageService.onLoad.next(false);
       const springError = new SpringError(httpErrorResponse);
       this.apiMessageService.sendMessage(MessageType.ERROR, springError.httpErrorResponse.message);
       return Observable.throw(springError);
@@ -73,8 +73,7 @@ export abstract class CommonService<T extends Base> {
         return new Page(items, result.count, result.offset, result.page);
       }
     ).catch( (error: HttpErrorResponse) => {
-      debugger;
-      this.apiMessageService.onLoad.next(false);
+      // this.apiMessageService.onLoad.next(false);
       return Observable.throw(error.error);
     });
   }
@@ -86,15 +85,15 @@ export abstract class CommonService<T extends Base> {
    */
   public getById(id: number): Observable<T> {
 
-    this.apiMessageService.onLoad.next(true);
+    // this.apiMessageService.onLoad.next(true);
     return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + '/' + id).map(
       (item) => {
-        this.apiMessageService.onLoad.next(false);
+        // this.apiMessageService.onLoad.next(false);
         return this._buildInstance(item);
       },
     )
     .catch( (error: HttpErrorResponse) => {
-         this.apiMessageService.onLoad.next(false);
+         // this.apiMessageService.onLoad.next(false);
          // se decido di cachare posso restituire la copia cachata
          return Observable.throw(error.error);
     });
@@ -163,7 +162,7 @@ export abstract class CommonService<T extends Base> {
     return this.httpClient.delete<any>(CommonService.BASE + this.getRequestMapping() + '/delete/' + id).map(
       (deletedEntity) => {
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
-        this.apiMessageService.onLoad.next(false);
+        // this.apiMessageService.onLoad.next(false);
         return this._buildInstance(deletedEntity);
       }
     ).catch((httpErrorResponse: HttpErrorResponse) => {

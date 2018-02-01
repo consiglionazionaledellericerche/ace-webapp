@@ -17,14 +17,16 @@ import {Helpers} from '../../../common/helpers';
         <div class="input-group input-group">
 
           <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip }}">
-            <div class="input-group-text"><i class="fa fa-{{ prepend }}" aria-hidden="true"></i></div>
+            <div class="input-group-text">
+              <i class="fa fa-{{ prepend }}" aria-hidden="true"></i>
+            </div>
           </div>
 
           <ng-content></ng-content>
 
           <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
 						<div class="input-group-text">
-              <i class="fa fa-{{ append }}" aria-hidden="true"></i>
+              <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
               {{ appendText }}
             </div>
 					</div>
@@ -32,6 +34,12 @@ import {Helpers} from '../../../common/helpers';
         </div>
 
         <!-- validation -->
+        <!--showValidation {{ showValidation }}<br>-->
+
+        <!--invalid {{ isInvalid() }}<br>-->
+
+        <!--hasErrors {{ hasErrors() }}<br>-->
+
         <div *ngIf="showValidation">
           <div *ngIf=isInvalid()>
             <div *ngFor="let error of hasErrors()" class="text-danger"><small>{{ error | translate }}</small></div>
@@ -78,7 +86,7 @@ export class FormLayoutComponent {
   }
 
   hasErrors() {
-    if (this.controlDir === undefined || this.controlDir.control === undefined) {
+    if (!this.controlDir || !this.controlDir.control) {
       return;
     }
     return ValidationHelper.getValidationCodes((<AbstractControlDirective>this.controlDir).control);

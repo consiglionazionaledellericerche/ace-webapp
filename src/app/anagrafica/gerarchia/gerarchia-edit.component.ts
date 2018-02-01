@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GerarchiaService} from './gerarchia.service';
 import {Gerarchia} from './gerarchia.model';
@@ -67,7 +67,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public entity: Gerarchia;
 
-  public entitaorganizzative: EntitaOrganizzativa[];
+   public entitaorganizzative: EntitaOrganizzativa[];
 
   public tipi: TipoGerarchia[];
 
@@ -91,9 +91,9 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
         this.form = new FormGroup({
           id: new FormControl(id),
           figlioguida: new FormControl(entity.figlioguida),
-          tipo: new FormControl(entity.tipo),
+          tipo: new FormControl(entity.tipo, [Validators.required]),
           padre: new FormControl(entity.padre),
-          figlio: new FormControl(entity.figlio),
+          figlio: new FormControl(entity.figlio, [Validators.required]),
           iniziovalidita: new FormControl(entity.getInizio()),
           finevalidita: new FormControl(entity.getFine()),
         });
@@ -109,7 +109,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
         this.form = new FormGroup({
           id: new FormControl(''),
           figlioguida: new FormControl(false),
-          tipo: new FormControl(this.tipi[0]),
+          tipo: new FormControl(this.tipi[0], [Validators.required]),
           padre: new FormControl(null),
           figlio: new FormControl(this.entitaorganizzative[0]),
           iniziovalidita: new FormControl(''),

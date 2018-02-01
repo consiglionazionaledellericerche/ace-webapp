@@ -18,7 +18,8 @@ import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzat
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
       <app-control-text formControlName="denominazione" [focus]="true"
-                        [append]="'asterisk'" [ttipAppend]="'required' | translate"
+                        [appendText]="'*'"
+                        [ttipAppend]="'required' | translate"
       ></app-control-text>
 
       <app-control-text formControlName="denominazionebreve"></app-control-text>
@@ -27,7 +28,8 @@ import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzat
         [label]="'Tipo'"
         [items]="tipi"
         [minWidth]="'314px'"
-        [append]="'asterisk'" [ttipAppend]="'required' | translate"
+        [appendText]="'*'"
+        [ttipAppend]="'required' | translate"
         formControlName="tipo"
       >
       </app-control-select-model>
