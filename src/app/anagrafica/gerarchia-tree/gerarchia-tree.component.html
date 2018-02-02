@@ -51,11 +51,11 @@
                 <div [ngStyle]="node.styles(node.getLevel())">
                     <div *ngIf="node.getChildren().length > 0 && !node.isExpanded()"
                        (click)="node.toggle()" class="d-inline">
-                      <i class="fas fa-plus text-primary"></i>
+                      <i class="fa fa-plus text-primary"></i>
                     </div>
                     <div *ngIf="node.getChildren().length > 0 && node.isExpanded()"
                        (click)="node.toggle()" class="d-inline">
-                      <i class="fas fa-minus text-primary"></i>
+                      <i class="fa fa-minus text-primary"></i>
                     </div>
                     <div *ngIf="node.getChildren().length === 0">
 
