@@ -37,4 +37,5 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
       .set('id', id ? id + '' : ''));
   }
 
+
 }

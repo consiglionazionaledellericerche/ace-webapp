@@ -8,6 +8,7 @@ import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.mo
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {Legend} from '../../common/legend.model';
 
 @Component({
   selector: 'app-gerarchia',
@@ -18,7 +19,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout [legend]="getLegend()">
-        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
+        <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-control-select-model
             [all]="true"
@@ -40,6 +41,8 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
 
+          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+
         </form>
     </app-list-header-layout>
 
@@ -47,25 +50,25 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="col-5">
+
+          <!-- Padre -->
+          <div class="col-sm-5 lello">
             <div  *ngIf="item.padre">
-              <small
-                tooltip="{{ item.padre.tipo.getLabel() }}"
-                placement="right"
-                triggers="mouseenter:mouseleave"
-              >{{ item.padre.getLabel()}}</small>
+                <app-layout-legend [legend]="item.padre.tipo.getLegend()" [showText]="false"></app-layout-legend>
+                {{ item.padre.getLabel()}}
             </div>
           </div>
-          <div class="col-1">
-            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+
+          <div class="col-sm-1">
+            <i class="fa fa-chevron-right" aria-hidden="true"></i>
           </div>
-          <div class="col-6">
-            <small
-              tooltip="{{ item.figlio.tipo.getLabel() }}"
-              placement="left"
-              triggers="mouseenter:mouseleave"
-            >{{ item.figlio.getLabel()}}</small>
+
+          <!-- Figlio -->
+          <div class="col-sm-6 lello">
+              <app-layout-legend [legend]="item.figlio.tipo.getLegend()" [showText]="false"></app-layout-legend>
+              {{ item.figlio.getLabel()}}
           </div>
+
         </app-list-item>
       </li>
     </app-list-layout>
@@ -106,7 +109,8 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
   }
 
   public getLegend() {
-    return this.service.buildLegend(this.items);
+    const legends = Legend.tipoEoForGerarchia(this.items)
+    return legends;
   }
 
 

@@ -81,6 +81,16 @@ body {
 .custom-select { background-size: 0px 0px};
 
 
+/**
+  Personalizzazione input form e select 2.
+ */
+
+// 1) Form Inline:
+// I tag introdotti da angular tra l'elemento form-inline e l'input-group romponono la propagazione della size
+// del field per il viewport ridotto. Ridefinito per ogni tag.
+// Valori ricopiati dal div input-group a schermo ridotto.
+// Vengono selezionati tutti i tag elencati contenuti in un element con classe .form-inline.
+.my-form-layout-row,
 .form-inline app-control-text,
 .form-inline app-form-layout,
 .form-inline app-control-datepicker,
@@ -97,6 +107,9 @@ body {
   width: 100%;
 }
 
+// Override per la regola precedente che ripristina il funzionamento per gli altri view port (cioè width: auto).
+// Anche in questo caso il css è copiato dal valore di default del div input-group. Si applica una ulteriore modifica
+// per alcuni tipi di input, ad esempio per la data soli 150px.
 @media (min-width: 576px) {
 
   .form-inline app-control-text, .form-inline app-form-layout, .form-inline app-control-datepicker, .form-inline app-control-select-model {
@@ -116,3 +129,20 @@ body {
   }
 
 }
+
+
+// 3) Utilizzare questa regola per ridefinire l'altezza e il font-size delle select2 in caso si voglia modificare
+// le dimensioni globali del font bootstrap 4.
+
+.select2-selection {
+  font-size: 0.9rem !important;
+  height: 35px !important;
+}
+
+//.lello {
+//
+//  border: solid;
+//  border-width: 1px;
+//  border-radius: 15px;
+//  border-color: darkgrey;
+//}

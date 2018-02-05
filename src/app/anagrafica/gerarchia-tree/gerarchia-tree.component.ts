@@ -55,7 +55,7 @@ export class GerarchiaTreeComponent implements OnInit {
 
   private update() {
     // console.log('Chiamo update');
-    debugger;
+    // debugger;
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
