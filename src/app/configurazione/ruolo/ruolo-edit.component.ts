@@ -59,7 +59,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public descrUnique(control: FormControl) {
     return Observable.timer(600).switchMap(() => {
-      const id = this.entity ? this.entity.id : null;
+      const id = this.entity ? this.entity.getId() : null;
       return this.service.existing(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       });

@@ -1,9 +1,13 @@
 export abstract class Base {
 
-  constructor(public id: number) {}
+  constructor(protected id: number) {}
 
   public getId() {
     return this.id;
+  }
+
+  public hasId() {
+    return this.id !== undefined && this.id !== null;
   }
 
   public abstract getLabel();

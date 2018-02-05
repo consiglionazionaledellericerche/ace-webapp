@@ -8,22 +8,22 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {TipoGerarchia} from './tipogerarchia.model';
 import {Observable} from 'rxjs/Observable';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Injectable()
 export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
   public static ROUTE = 'tipogerarchia';
 
-  public static buildFromJson(json): TipoGerarchia {
-    return new TipoGerarchia(json.id, json.descr);
-  }
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): TipoGerarchia {
-    return TipoGerarchiaService.buildFromJson(json);
+    return JsonBaseBuilder.jsonToTipoGerarchia(json);
   }
 
   public getRequestMapping(): string {

@@ -8,6 +8,8 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Ruolo} from './ruolo.model';
 import {Observable} from 'rxjs/Observable';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Injectable()
 export class RuoloService extends CommonService<Ruolo> {
@@ -15,12 +17,13 @@ export class RuoloService extends CommonService<Ruolo> {
   public static ROUTE = 'ruolo';
 
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): Ruolo {
-    return new Ruolo(json.id, json.descr);
+    return JsonBaseBuilder.jsonToRuolo(json);
   }
 
   public getRequestMapping(): string {

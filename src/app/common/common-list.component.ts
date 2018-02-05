@@ -13,6 +13,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
 
   public filterForm: FormGroup;
 
+  public previousValues: {};
+
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
   public abstract setItems(list: T[]);
@@ -26,13 +28,18 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
     this.route.queryParams.subscribe((params) => {
       const page = params['page'];
       if (page) {
-        this.page = page;
+        this.page = +page;
       }
       this.loadList();
     });
 
     this.filterForm.valueChanges.subscribe((changes) => {
-      this.filterFormOnChange();
+      if (this.previousValues) {
+        this.previousValues = this.filterForm.value;
+        this.filterFormOnChange();
+      } else {
+        this.previousValues = this.filterForm.value;
+      }
     });
   }
 

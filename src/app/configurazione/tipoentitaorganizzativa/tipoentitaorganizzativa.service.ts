@@ -8,6 +8,8 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {Observable} from 'rxjs/Observable';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Injectable()
 export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrganizzativa> {
@@ -15,12 +17,13 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
   public static ROUTE = 'tipoentitaorganizzativa';
 
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): TipoEntitaOrganizzativa {
-    return new TipoEntitaOrganizzativa(json.id, json.descr, json.iniziovalidita, json.finevalidita);
+    return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json);
   }
 
   public getRequestMapping(): string {

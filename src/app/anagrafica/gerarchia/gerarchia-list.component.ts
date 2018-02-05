@@ -108,10 +108,10 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
     if (entita === null) {
       return 'dark';
     }
-    if (entita.tipo.id === 21) {
+    if (entita.tipo.getId() === 21) {
       return 'info';
     }
-    if (entita.tipo.id === 23 || entita.tipo.id === 24) {
+    if (entita.tipo.getId() === 23 || entita.tipo.getId() === 24) {
       return 'secondary';
     }
     return 'dark';

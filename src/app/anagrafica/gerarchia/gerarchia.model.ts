@@ -4,7 +4,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 
 export class Gerarchia extends Period {
 
-  constructor(public id: number,
+  constructor(protected id: number,
                 public figlioguida: boolean,
                 public padre: EntitaOrganizzativa,
                 public figlio: EntitaOrganizzativa,

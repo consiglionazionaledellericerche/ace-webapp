@@ -7,8 +7,8 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Gerarchia} from './gerarchia.model';
-import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
-import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Injectable()
 export class GerarchiaService extends CommonService<Gerarchia> {
@@ -16,18 +16,13 @@ export class GerarchiaService extends CommonService<Gerarchia> {
   public static ROUTE = 'gerarchia';
 
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): Gerarchia {
-    return new Gerarchia(json.id,
-      json.figlioguida,
-      EntitaOrganizzativaService.buildFromJson(json.padre),
-      EntitaOrganizzativaService.buildFromJson(json.figlio),
-      TipoGerarchiaService.buildFromJson(json.tipo),
-      json.iniziovalidita,
-      json.finevalidita);
+    return JsonBaseBuilder.jsonToGerarchia(json);
   }
 
   public getRequestMapping(): string {

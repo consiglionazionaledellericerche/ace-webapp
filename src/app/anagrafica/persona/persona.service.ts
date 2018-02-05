@@ -7,6 +7,8 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {CommonService} from '../../common/common.service';
 import {Persona} from './persona.model';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Injectable()
 export class PersonaService extends CommonService<Persona> {
@@ -14,19 +16,13 @@ export class PersonaService extends CommonService<Persona> {
   public static ROUTE = 'persona';
 
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): Persona {
-    return new Persona(json.id,
-      json.nome,
-      json.cognome,
-      json.matricola,
-      json.sesso,
-      json.dataNascita,
-      json.codiceFiscale,
-      json.username);
+    return JsonBaseBuilder.jsonToPersona(json);
   }
 
   public getRequestMapping(): string {

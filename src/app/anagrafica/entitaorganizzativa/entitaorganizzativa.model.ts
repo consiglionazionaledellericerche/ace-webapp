@@ -3,7 +3,7 @@ import {Period} from '../../common/period.model';
 
 export class EntitaOrganizzativa extends Period {
 
-  constructor(public id: number,
+  constructor(protected id: number,
                 public denominazione: string,
                 public denominazionebreve: string,
                 public sigla: string,

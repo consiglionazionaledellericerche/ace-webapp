@@ -6,7 +6,7 @@ import {ActivatedRoute} from '@angular/router';
 import {TreeView} from 'ng-treeview';
 import {AdminService} from '../anagrafica.service';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -18,10 +18,7 @@ export class GerarchiaTreeComponent implements OnInit {
   tipiGerarchia: TipoGerarchia[] = [];
   fragment;
 
-  form: FormGroup = new FormGroup({
-    data: new FormControl('', [Validators.required]),
-    tipoGerarchia: new FormControl('', [Validators.required])
-  });
+  form: FormGroup;
 
   /**
    * Constructor.
@@ -34,12 +31,15 @@ export class GerarchiaTreeComponent implements OnInit {
    * OnInit.
    */
   public ngOnInit() {
-
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
       this.tipiGerarchia = tipigerarchia;
-      this.form.patchValue({
-        tipoGerarchia: tipigerarchia[0],
-        data: new Date()
+      this.form = new FormGroup({
+        data: new FormControl(new Date(), [Validators.required]),
+        tipoGerarchia: new FormControl(tipigerarchia[0], [Validators.required])
+      });
+      this.update();
+      this.form.valueChanges.subscribe(val => {
+        this.update();
       });
     });
 
@@ -47,21 +47,17 @@ export class GerarchiaTreeComponent implements OnInit {
        fragment => this.fragment = fragment
     );
 
-    this.form.valueChanges.subscribe(val => {
-      // console.log('Value changes.');
-      this.update();
-    });
   }
 
   private update() {
     // console.log('Chiamo update');
-    debugger;
-    const id = this.form.value.tipoGerarchia.id;
+    const id = this.form.value.tipoGerarchia.getId();
     const data = this.form.value.data;
     if (id && data) {
       this.aceService
         .getTree(id, data, true, null).subscribe(tree => {
-        this.tree = tree;
+          console.log(tree);
+          this.tree = tree;
       });
     }
   }

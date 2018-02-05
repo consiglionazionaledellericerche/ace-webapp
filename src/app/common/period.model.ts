@@ -2,7 +2,7 @@ import {Base} from './base.model';
 
 export abstract class Period extends Base {
 
-  constructor(public id: number, public iniziovalidita, public finevalidita) {
+  constructor(protected id: number, public iniziovalidita, public finevalidita) {
     super(id);
     this.iniziovalidita = iniziovalidita ? new Date(iniziovalidita) : null;
     this.finevalidita = finevalidita ? new Date(finevalidita) : null;
