@@ -17,7 +17,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
     <app-layout-title [title]="'gerarchia.list'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-list-header-layout [legend]="getLegend()">
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
 
           <app-control-select-model
@@ -33,12 +33,12 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
           </app-control-select-model>
 
           <app-control-datepicker formControlName="data"
-                                  [inline]="true" [noLabel]="true" [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
+                                  [inline]="true" [noLabel]="true" [showValidation]="false"
+                                  [ttip]="'validità'"></app-control-datepicker>
 
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
-
 
         </form>
     </app-list-header-layout>
@@ -49,21 +49,22 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col-5">
             <div  *ngIf="item.padre">
-              <i class="fa fa-university text-{{ entitaOrganizzativaColor(item.padre)}}"
-                 tooltip="{{ item.padre.tipo.getLabel() }}"
-                 placement="right"
-                 triggers="mouseenter:mouseleave">
-              </i>
-              <small>{{ item.padre.getLabel()}}</small>
+              <small
+                tooltip="{{ item.padre.tipo.getLabel() }}"
+                placement="right"
+                triggers="mouseenter:mouseleave"
+              >{{ item.padre.getLabel()}}</small>
             </div>
           </div>
-          <div class="col-7">
-            <i class="fa fa-university text-{{ entitaOrganizzativaColor(item.figlio)}}"
-               tooltip="{{ item.figlio.tipo.getLabel() }}"
-               placement="right"
-               triggers="mouseenter:mouseleave">
-            </i>
-            <small>{{ item.figlio.getLabel()}}</small>
+          <div class="col-1">
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+          </div>
+          <div class="col-6">
+            <small
+              tooltip="{{ item.figlio.tipo.getLabel() }}"
+              placement="left"
+              triggers="mouseenter:mouseleave"
+            >{{ item.figlio.getLabel()}}</small>
           </div>
         </app-list-item>
       </li>
@@ -104,16 +105,9 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
     return fg;
   }
 
-  entitaOrganizzativaColor(entita: EntitaOrganizzativa) {
-    if (entita === null) {
-      return 'dark';
-    }
-    if (entita.tipo.id === 21) {
-      return 'info';
-    }
-    if (entita.tipo.id === 23 || entita.tipo.id === 24) {
-      return 'secondary';
-    }
-    return 'dark';
+  public getLegend() {
+    return this.service.buildLegend(this.items);
   }
+
+
 }

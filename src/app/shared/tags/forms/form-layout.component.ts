@@ -7,13 +7,13 @@ import {Helpers} from '../../../common/helpers';
   selector: 'app-form-layout',
   template:
      `
-    <div class="form-group mb-1" [ngClass]="{ 'row': !inline}" >
+    <!--<div class="mb-1" [ngClass]="{ 'row': !inline}" >-->
 
       <label *ngIf="!noLabel" for="descrizione" [ngClass]="labelClasses()">
         {{ getLabel() | translate }}
       </label>
 
-      <div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">
+      <!--<div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">-->
         <div class="input-group input-group">
 
           <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip }}">
@@ -47,8 +47,8 @@ import {Helpers} from '../../../common/helpers';
           <div *ngIf=!isInvalid()>
         &nbsp; </div>
         </div>
-      </div>
-    </div>
+      <!--</div>-->
+    <!--</div>-->
 
     `,
 })
@@ -105,7 +105,7 @@ export class FormLayoutComponent {
   contentClasses() {
     if (this.noLabel) {
       return {
-        'mr-2' : true
+        'mraa-2' : true
       };
     }
     return {
