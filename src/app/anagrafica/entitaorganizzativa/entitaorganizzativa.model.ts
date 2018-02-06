@@ -21,5 +21,9 @@ export class EntitaOrganizzativa extends Period {
     return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
   }
 
+  public anotherLabel() {
+    return this.idnsip + ' - ' + this.sigla + '<br>';
+  }
+
 }
 

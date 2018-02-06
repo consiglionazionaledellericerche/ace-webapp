@@ -1,8 +1,10 @@
 import {TreeViewNode} from 'ng-treeview';
+import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
 
 export class TreeViewNodeAce extends TreeViewNode {
 
     // custom fields
+    public entity: EntitaOrganizzativa;
     public description: string;
     public code1: string;
     public code2: string;

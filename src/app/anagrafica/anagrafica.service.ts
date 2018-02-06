@@ -33,7 +33,10 @@ export class AdminService {
      */
     public static buildForEntitaorganizzativa(item, level, focusedId): TreeViewNodeAce {
 
+
         const node = new TreeViewNodeAce();
+
+        node.entity = JSONitem.entitaOrganizzativa;
 
         node.setId(item.entitaOrganizzativa.id);
 

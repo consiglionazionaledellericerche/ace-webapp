@@ -20,6 +20,7 @@ import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
+import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
     EntitaOrganizzativaListComponent,
     EntitaOrganizzativaEditComponent,
     EntitaOrganizzativaShowComponent,
+    EntitaOrganizzativaLabelComponent,
 
     GerarchiaListComponent,
     GerarchiaEditComponent,

@@ -57,10 +57,7 @@ import {Legend} from '../../common/legend.model';
           <!-- Padre -->
           <div class="col-sm-5 lello">
             <div  *ngIf="item.padre">
-                <app-layout-legend [legend]="item.padre.tipo.getLegend()" [showText]="false"></app-layout-legend>
-                <!--<span class="badge badge-pill badge-{{ item.padre.tipo.getLegend().color }}">{{item.padre.idnsip }}</span>-->
-                {{item.padre.idnsip }}<br>
-                {{ item.padre.denominazione }}
+              <app-entitaorganizzativa-label [entity]="item.padre"></app-entitaorganizzativa-label>
             </div>
           </div>
 
@@ -70,10 +67,7 @@ import {Legend} from '../../common/legend.model';
 
           <!-- Figlio -->
           <div class="col-sm-6 lello">
-              <app-layout-legend [legend]="item.figlio.tipo.getLegend()" [showText]="false"></app-layout-legend>
-              <!--{{ item.figlio.getLabel()}}-->
-              {{item.figlio.idnsip }}<br>
-              {{ item.figlio.denominazione }}
+              <app-entitaorganizzativa-label [entity]="item.figlio"></app-entitaorganizzativa-label>
           </div>
 
         </app-list-item>

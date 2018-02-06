@@ -4,6 +4,8 @@ import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchi
 import {ROUTE_ANAGRAFICA, ROUTE_CONFIGURAZIONE} from '../app-routing.module';
 import {PersonaService} from '../anagrafica/persona/persona.service';
 import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {EntitaOrganizzativaService} from '../anagrafica/entitaorganizzativa/entitaorganizzativa.service';
+import {GerarchiaService} from '../anagrafica/gerarchia/gerarchia.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -26,6 +28,14 @@ export class BCHelper {
     return BCHelper.mapAnagraficaItem(PersonaService.ROUTE, map);
   }
 
+  private static mapEntitaOrganizzative(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapAnagraficaItem(EntitaOrganizzativaService.ROUTE, map);
+  }
+
+  private static mapGerarchie(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapAnagraficaItem(GerarchiaService.ROUTE, map);
+  }
+
   private static mapRuoli(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
     return BCHelper.mapConfigurationItem(RuoloService.ROUTE, map);
   }
@@ -45,6 +55,8 @@ export class BCHelper {
       BCHelper.REGISTRY = new Map();
       BCHelper.REGISTRY.set('anagrafica', BCHelper.ANAGRAFICA);
       BCHelper.mapPersone(BCHelper.REGISTRY);
+      BCHelper.mapEntitaOrganizzative(BCHelper.REGISTRY);
+      BCHelper.mapGerarchie(BCHelper.REGISTRY);
 
       BCHelper.REGISTRY.set('configurazione', BCHelper.CONFIGURAZIONE);
       BCHelper.mapRuoli(BCHelper.REGISTRY);
