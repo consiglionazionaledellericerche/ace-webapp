@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 
 @Component({
@@ -7,7 +7,7 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
     `
     <div class="d-sm-flex align-items-start">
       <div class="mr-1">
-        <app-layout-legend [legend]="entity.tipo.getLegend()" [showText]="false"></app-layout-legend>
+        <app-layout-legend [legend]="entity.tipo.getLegend()" [showText]="false" (onClickIcon)="onClickIcon.emit()"></app-layout-legend>
       </div>
       <div>
         <!--{{ item.figlio.getLabel()}}-->
@@ -22,6 +22,8 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 export class EntitaOrganizzativaLabelComponent {
 
   @Input() entity: EntitaOrganizzativa;
+
+  @Output() onClickIcon = new EventEmitter();
 
   public constructor() {}
 

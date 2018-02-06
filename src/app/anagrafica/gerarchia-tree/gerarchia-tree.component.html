@@ -47,47 +47,31 @@
          [ngClass]="node.classes(focusId)">
 
         <div class="row">
-            <div class="col-xs-10 col-sm-10 col-md-8">
-                <div [ngStyle]="node.styles(node.getLevel())">
-                    <div *ngIf="node.getChildren().length > 0 && !node.isExpanded()"
-                       (click)="node.toggle()" class="d-inline">
-                      <i class="fa fa-plus text-primary"></i>
-                    </div>
-                    <div *ngIf="node.getChildren().length > 0 && node.isExpanded()"
-                       (click)="node.toggle()" class="d-inline">
-                      <i class="fa fa-minus text-primary"></i>
-                    </div>
-                    <div *ngIf="node.getChildren().length === 0">
-
-
-                    </div>
-                    <app-entitaorganizzativa-label [entity]="node.entity"></app-entitaorganizzativa-label>
-                </div>
+            <div [ngStyle]="node.styles(node.getLevel())"  class="d-flex align-items-start ml-3">
+              <!--<div *ngIf="node.getChildren().length > 0 && !node.isExpanded()" (click)="node.toggle()">-->
+                <!--<i class="fa fa-plus text-primary"></i>-->
+              <!--</div>-->
+              <!--<div *ngIf="node.getChildren().length > 0 && node.isExpanded()" (click)="node.toggle()">-->
+                <!--<i class="fa fa-minus text-primary"></i>-->
+              <!--</div>-->
+              <!--<div *ngIf="node.getChildren().length === 0">-->
+              <!--</div>-->
+              <app-entitaorganizzativa-label [entity]="node.entity" (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
             </div>
-            <div class="col-1 d-none d-md-block">
-                {{ node.code1 }}
-            </div>
-            <div class="col-1 d-none d-md-block">
-                {{ node.code2 }}
-            </div>
+                <!--<div [ngStyle]="node.styles(node.getLevel())">-->
+                    <!--<div *ngIf="node.getChildren().length > 0 && !node.isExpanded()" class="d-inline"-->
+                       <!--(click)="node.toggle()" class="d-inline">-->
+                      <!--<i class="fa fa-plus text-primary"></i>-->
+                    <!--</div>-->
+                    <!--<div *ngIf="node.getChildren().length > 0 && node.isExpanded()" class="d-inline"-->
+                       <!--(click)="node.toggle()" class="d-inline">-->
+                      <!--<i class="fa fa-minus text-primary"></i>-->
+                    <!--</div>-->
+                    <!--<div *ngIf="node.getChildren().length === 0" class="d-inline">-->
 
-            <div class="d-none d-sm-block col-2">
-                <!--<div class="btn-group btn-group-sm pull-right" role="group">-->
-                    <!--<button *ngIf="node.getShowRoute()"-->
-                            <!--type="button"-->
-                            <!--class="btn btn-secondary"-->
-                            <!--[routerLink]="[node.getShowRoute()]">-->
-                        <!--<i class="fa fa-eye"></i>-->
-                    <!--</button>-->
-                    <!--<button *ngIf="node.getEditRoute()"-->
-                            <!--type="button"-->
-                            <!--class="btn btn-secondary"-->
-                            <!--[routerLink]="[node.getEditRoute()]">-->
-                        <!--<i class="fa fa-pencil-square-o"></i>-->
-                    <!--</button>-->
+                    <!--</div>-->
+                    <!--<app-entitaorganizzativa-label [entity]="node.entity"></app-entitaorganizzativa-label>-->
                 <!--</div>-->
-            </div>
-
         </div>
     </div>
     <div  *ngIf="node.isExpanded()" >
