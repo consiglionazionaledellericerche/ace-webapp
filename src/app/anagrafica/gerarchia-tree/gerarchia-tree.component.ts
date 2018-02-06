@@ -4,7 +4,7 @@ import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {TreeView, TreeViewNode} from 'ng-treeview';
-import {AdminService} from '../anagrafica.service';
+import {GerarchiaTreeService} from './gerarchia-tree.service';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Legend} from '../../common/legend.model';
@@ -27,7 +27,7 @@ export class GerarchiaTreeComponent implements OnInit {
   /**
    * Constructor.
    */
-  public constructor(private aceService: AdminService,
+  public constructor(private aceService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
                      private route: ActivatedRoute) {}
 

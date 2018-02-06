@@ -23,7 +23,7 @@ import {Legend} from '../../common/legend.model';
             [all]="true"
             [inline]="true"
             [noLabel]="true"
-            [prepend]="'university'"
+            [prepend]="'sitemap'"
             [items]="tipigerarchia"
             [showValidation]="false"
             [minWidth]="'314px'"

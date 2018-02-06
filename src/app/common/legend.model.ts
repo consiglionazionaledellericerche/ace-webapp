@@ -2,7 +2,7 @@ import {TipoEntitaOrganizzativa} from '../configurazione/tipoentitaorganizzativa
 import {Gerarchia} from '../anagrafica/gerarchia/gerarchia.model';
 import {TreeView, TreeViewNode, TreeViewNodeModel} from 'ng-treeview';
 import {EntitaOrganizzativa} from '../anagrafica/entitaorganizzativa/entitaorganizzativa.model';
-import {TreeViewNodeAce} from '../anagrafica/modules/ng-treeview/tree-view-node-ace.model';
+import {TreeViewNodeAce} from '../anagrafica/gerarchia-tree/tree-view-node-ace.model';
 
 
 export class Legend {

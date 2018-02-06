@@ -1,5 +1,5 @@
 import {TreeViewNode} from 'ng-treeview';
-import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 export class TreeViewNodeAce extends TreeViewNode {
 

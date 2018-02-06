@@ -27,14 +27,12 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
 import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
 import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.component';
-import {LayoutLegendComponent} from './layout/layout-legend.component';
 
 @NgModule({
   declarations: [
 
     // Layout
     LayoutTitleComponent,
-    LayoutLegendComponent,
 
     // Form
     FormLayoutComponent,
@@ -96,7 +94,6 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
 
     // Layout
     LayoutTitleComponent,
-    LayoutLegendComponent,
 
     // Form
     FormTemplateTextComponent,

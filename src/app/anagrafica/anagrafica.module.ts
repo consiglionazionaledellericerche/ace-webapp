@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {AnagraficaRoutingModule} from './anagrafica-routing.module';
-import {AdminService} from './anagrafica.service';
+import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component';
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../configurazione/ruolo/ruolo.service';
@@ -21,7 +21,7 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
-import {TreeViewConfigAce} from './modules/ng-treeview/TreeViewConfigAce';
+import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
 
 @NgModule({
   declarations: [
@@ -51,7 +51,7 @@ import {TreeViewConfigAce} from './modules/ng-treeview/TreeViewConfigAce';
   ],
   providers: [
     // Servizi necessari solo al AdminModule.
-    AdminService,
+    GerarchiaTreeService,
     PersonaService,
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
