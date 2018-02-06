@@ -54,6 +54,9 @@
   "persona.create.info": "Creazione di una nuova persona ",
   "persona.edit.info": "Modifica persona ",
 
+  "gerarchia.validita": "Validità Ramo",
+  "gerarchia.ricerca": "Ricerca per codici o denominazioni",
+
   "descr" : "Descrizione",
   "nome": "Nome",
   "cognome":"Cognome",

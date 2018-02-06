@@ -7,16 +7,16 @@ import {Helpers} from '../../../common/helpers';
   selector: 'app-form-layout',
   template:
      `
-    <div class="form-group mb-1" [ngClass]="{ 'row': !inline}" >
+    <div class="mb-1 my-form-layout-row" [ngClass]="{ 'row': !inline}" >
 
       <label *ngIf="!noLabel" for="descrizione" [ngClass]="labelClasses()">
         {{ getLabel() | translate }}
       </label>
 
-      <div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">
-        <div class="input-group input-group">
+      <!--<div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">-->
+        <div class="input-group align-items-center" [ngClass]="contentClasses()">
 
-          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip }}">
+          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip | translate }}">
             <div class="input-group-text">
               <i class="fa fa-{{ prepend }}" aria-hidden="true"></i>
             </div>
@@ -24,7 +24,7 @@ import {Helpers} from '../../../common/helpers';
 
           <ng-content></ng-content>
 
-          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
+          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
 						<div class="input-group-text">
               <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
               {{ appendText }}
@@ -47,7 +47,7 @@ import {Helpers} from '../../../common/helpers';
           <div *ngIf=!isInvalid()>
         &nbsp; </div>
         </div>
-      </div>
+      <!--</div>-->
     </div>
 
     `,
@@ -94,8 +94,8 @@ export class FormLayoutComponent {
 
   labelClasses() {
     return {
-      'col-sm-2': true,
-      'col-form-label': true,
+      'col-sm-2': !this.inline,
+      'col-form-label': !this.inline,
       'text-sm-right': true,
       'text-xs-left': true,
       'pt-0' : this.checkbox
@@ -103,21 +103,9 @@ export class FormLayoutComponent {
   }
 
   contentClasses() {
-    if (this.noLabel) {
-      return {
-        'mr-2' : true
-      };
-    }
     return {
-      'col-sm-10': true
+      'col-sm-10': !this.inline
     };
-  }
-
-  contentStyles() {
-    if (this.minWidth) {
-      return { 'min-width' : this.minWidth };
-    }
-    return {};
   }
 
   getLabel() {

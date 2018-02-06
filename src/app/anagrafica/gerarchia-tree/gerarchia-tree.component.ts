@@ -3,10 +3,11 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
-import {TreeView} from 'ng-treeview';
-import {AdminService} from '../anagrafica.service';
+import {TreeView, TreeViewNode} from 'ng-treeview';
+import {GerarchiaTreeService} from './gerarchia-tree.service';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
-import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {Legend} from '../../common/legend.model';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -18,12 +19,15 @@ export class GerarchiaTreeComponent implements OnInit {
   tipiGerarchia: TipoGerarchia[] = [];
   fragment;
 
-  form: FormGroup;
+  form: FormGroup = new FormGroup({
+    data: new FormControl('', [Validators.required]),
+    tipoGerarchia: new FormControl('', [Validators.required])
+  });
 
   /**
    * Constructor.
    */
-  public constructor(private aceService: AdminService,
+  public constructor(private aceService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
                      private route: ActivatedRoute) {}
 
@@ -33,13 +37,9 @@ export class GerarchiaTreeComponent implements OnInit {
   public ngOnInit() {
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
       this.tipiGerarchia = tipigerarchia;
-      this.form = new FormGroup({
-        data: new FormControl(new Date(), [Validators.required]),
-        tipoGerarchia: new FormControl(tipigerarchia[0], [Validators.required])
-      });
-      this.update();
-      this.form.valueChanges.subscribe(val => {
-        this.update();
+      this.form.patchValue({
+        tipoGerarchia: tipigerarchia[0],
+        data: new Date()
       });
     });
 
@@ -47,18 +47,29 @@ export class GerarchiaTreeComponent implements OnInit {
        fragment => this.fragment = fragment
     );
 
+    this.form.valueChanges.subscribe(val => {
+      // console.log('Value changes.');
+      this.update();
+    });
   }
 
   private update() {
     // console.log('Chiamo update');
-    const id = this.form.value.tipoGerarchia.getId();
+    // debugger;
+    const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
       this.aceService
         .getTree(id, data, true, null).subscribe(tree => {
-          console.log(tree);
-          this.tree = tree;
+        this.tree = tree;
       });
+    }
+  }
+
+  public getLegend() {
+    if (this.tree) {
+      const legends = Legend.tipoEoForTree(this.tree);
+      return legends;
     }
   }
 

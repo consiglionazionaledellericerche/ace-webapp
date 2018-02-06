@@ -18,6 +18,9 @@ import {FormControl, FormGroup} from '@angular/forms';
           <app-control-text formControlName="descr"  [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
+
+          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+
         </form>
     </app-list-header-layout>
 

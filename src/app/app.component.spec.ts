@@ -5,7 +5,7 @@ import {AppRoutingModule} from './app-routing.module';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {HttpClientModule} from '@angular/common/http';
 import {ApiMessageService} from './core/api-message.service';
-import {AdminService} from './anagrafica/anagrafica.service';
+import {GerarchiaTreeService} from './anagrafica/gerarchia-tree/gerarchia-tree.service';
 import {NotificationsService} from 'angular2-notifications';
 import {RouterTestingModule} from '@angular/router/testing';
 import {SharedModule} from './shared/shared.module';
@@ -30,7 +30,7 @@ describe('AppComponent', () => {
       providers: [
         AuthService,
         ApiMessageService,
-        AdminService,
+        GerarchiaTreeService,
         NotificationsService
       ],
       declarations: [

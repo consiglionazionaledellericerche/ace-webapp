@@ -1,6 +1,7 @@
 import {Period} from '../../common/period.model';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {Legend} from '../../common/legend.model';
 
 export class Gerarchia extends Period {
 
@@ -18,5 +19,6 @@ export class Gerarchia extends Period {
   public getLabel() {
     return 'Gerarchia ' + this.id;
   }
+
 }
 

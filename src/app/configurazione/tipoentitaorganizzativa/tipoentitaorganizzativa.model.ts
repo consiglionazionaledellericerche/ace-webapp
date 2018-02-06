@@ -1,4 +1,5 @@
 import {Period} from '../../common/period.model';
+import {Legend} from '../../common/legend.model';
 
 export class TipoEntitaOrganizzativa extends Period {
 
@@ -11,5 +12,9 @@ export class TipoEntitaOrganizzativa extends Period {
 
   public getLabel() {
     return this.descr;
+  }
+
+  public getLegend(): Legend {
+    return Legend.tipoEoLegend(this);
   }
 }

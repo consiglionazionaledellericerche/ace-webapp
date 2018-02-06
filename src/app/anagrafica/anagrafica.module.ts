@@ -2,12 +2,12 @@ import {NgModule} from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 import {AnagraficaRoutingModule} from './anagrafica-routing.module';
-import {AdminService} from './anagrafica.service';
+import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component';
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../configurazione/ruolo/ruolo.service';
 import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
-import {NgTreeViewModule} from 'ng-treeview';
+import {NgTreeViewModule, TreeViewConfig} from 'ng-treeview';
 import {PersonaService} from './persona/persona.service';
 import {PersonaListComponent} from './persona/persona-list.component';
 import {PersonaShowComponent} from './persona/persona-show.component';
@@ -20,6 +20,8 @@ import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
+import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
+import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
 
 @NgModule({
   declarations: [
@@ -32,6 +34,7 @@ import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
     EntitaOrganizzativaListComponent,
     EntitaOrganizzativaEditComponent,
     EntitaOrganizzativaShowComponent,
+    EntitaOrganizzativaLabelComponent,
 
     GerarchiaListComponent,
     GerarchiaEditComponent,
@@ -48,13 +51,14 @@ import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
   ],
   providers: [
     // Servizi necessari solo al AdminModule.
-    AdminService,
+    GerarchiaTreeService,
     PersonaService,
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
     GerarchiaService,
     TipoGerarchiaService, // capire se sono usati
-    RuoloService          // capire se sono usati
+    RuoloService,          // capire se sono usati
+    {provide: TreeViewConfig, useClass: TreeViewConfigAce},
   ]
 
 })

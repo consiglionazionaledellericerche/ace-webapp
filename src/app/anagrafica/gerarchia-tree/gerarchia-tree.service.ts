@@ -5,16 +5,17 @@ import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
-import {EntitaOrganizzativa} from './entitaorganizzativa/entitaorganizzativa.model';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 import {TreeView} from 'ng-treeview';
-import {environment} from '../../environments/environment';
-import {ApiMessageService, MessageType} from '../core/api-message.service';
-import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
-import {Helpers} from '../common/helpers';
+import {environment} from '../../../environments/environment';
+import {ApiMessageService} from '../../core/api-message.service';
+import {Helpers} from '../../common/helpers';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {TreeViewNodeAce} from './tree-view-node-ace.model';
 
 @Injectable()
-export class AdminService {
+export class GerarchiaTreeService {
 
     // Urls
     static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchia/tree';
@@ -33,7 +34,10 @@ export class AdminService {
      */
     public static buildForEntitaorganizzativa(item, level, focusedId): TreeViewNodeAce {
 
+
         const node = new TreeViewNodeAce();
+
+        node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
         node.setId(item.entitaOrganizzativa.id);
 
@@ -52,7 +56,7 @@ export class AdminService {
         node.date2 = item.entitaOrganizzativa.finevalidita;
 
         node.setChildren(item.children.map( child =>
-            AdminService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
+            GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
 
         node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
         node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
@@ -84,23 +88,12 @@ export class AdminService {
         if (tipoGerarchiaId) {
             params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
         }
-        // this.apiMessageService.onLoad.next(true);
-        return this.httpClient.get<Node[]>(AdminService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
-            .map( (rootsDto) => {
-                // this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Dati ricevuti correttamente');
-                this.apiMessageService.onLoad.next(false);
-                return rootsDto;
-            })
+        return this.httpClient.get<Node[]>(GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
                 const tree = new TreeView();
-                tree.withNodes(rootsDto.map(root => AdminService.buildForEntitaorganizzativa(root, 0, selectedId)));
+                tree.withNodes(rootsDto.map(root => GerarchiaTreeService.buildForEntitaorganizzativa(root, 0, selectedId)));
                 return tree;
             });
-            // .catch( (error: HttpErrorResponse) => {
-            // this.apiMessageService.onLoad.next(false);
-            // // return Observable.of([]);
-            // });
-
     }
 
 

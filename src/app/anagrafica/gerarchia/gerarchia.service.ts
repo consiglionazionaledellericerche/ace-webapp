@@ -32,4 +32,5 @@ export class GerarchiaService extends CommonService<Gerarchia> {
   public getRoute(): string {
     return GerarchiaService.ROUTE;
   }
+
 }
