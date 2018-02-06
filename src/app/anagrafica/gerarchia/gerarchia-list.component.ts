@@ -6,8 +6,6 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
-import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {Legend} from '../../common/legend.model';
 
 @Component({
@@ -113,6 +111,4 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
     const legends = Legend.tipoEoForGerarchia(this.items)
     return legends;
   }
-
-
 }

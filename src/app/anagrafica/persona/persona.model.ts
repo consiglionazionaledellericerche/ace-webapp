@@ -3,7 +3,7 @@ import {Helpers} from '../../common/helpers';
 
 export class Persona extends Base {
 
-  constructor(public id: number,
+  constructor(protected id: number,
               public nome: string,
               public cognome: string,
               public matricola: number,

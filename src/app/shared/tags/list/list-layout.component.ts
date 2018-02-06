@@ -50,7 +50,7 @@ export class ListLayoutComponent {
 
   @Input() items = [];
 
-  @Input() page = 0;
+  @Input() page: 0;
 
   @Input() count = 0;
 
@@ -69,8 +69,8 @@ export class ListLayoutComponent {
     const totalIndex = this.numPages() - 1;
 
     // console.log(this.page);
-    let minViz = this.page - ListLayoutComponent.ROUND;
-    let maxViz = this.page + ListLayoutComponent.ROUND;
+    let minViz = +this.page - ListLayoutComponent.ROUND;
+    let maxViz = +this.page + ListLayoutComponent.ROUND;
 
     const toDisplay = ListLayoutComponent.ROUND + ListLayoutComponent.ROUND + 1;
 

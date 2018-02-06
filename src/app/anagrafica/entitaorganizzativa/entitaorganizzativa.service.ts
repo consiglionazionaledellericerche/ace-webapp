@@ -7,37 +7,23 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
-import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
+
 
 @Injectable()
 export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativa> {
 
   public static ROUTE = 'entitaorganizzativa';
 
-  public static buildFromJson(json): EntitaOrganizzativa {
-    if (json === null) {
-      return null;
-    }
-    return new EntitaOrganizzativa(json.id,
-      json.denominazione,
-      json.denominazionebreve,
-      json.sigla,
-      json.idnsip,
-      json.cdsuo,
-      json.iniziovalidita,
-      json.finevalidita,
-      json.carattere,
-      new TipoEntitaOrganizzativa(json.tipo.id,
-        json.tipo.descr, json.tipo.iniziovalidita, json.tipo.finevalidita));
-  }
-
   public constructor(protected httpClient: HttpClient,
-                     protected apiMessageService: ApiMessageService) {
-    super(httpClient, apiMessageService);
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {
+    super(httpClient, apiMessageService, router);
   }
 
   public buildInstance(json: any): EntitaOrganizzativa {
-    return EntitaOrganizzativaService.buildFromJson(json);
+    return JsonBaseBuilder.jsonToEntitaOrganizzativa(json);
   }
 
   public getRequestMapping(): string {

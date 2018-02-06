@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Base} from '../../../common/base.model';
+import {ActivatedRoute, Router} from '@angular/router';
 
 @Component({
   selector: 'app-list-item',
@@ -11,10 +12,11 @@ import {Base} from '../../../common/base.model';
 
            <div class="ddd">
              <div class="btn-group" [ngStyle]="buttonStyle()">
-               <button class="btn btn-secondary btn-sm" [routerLink]="[showRoute + item.getId()]"><i class="fa fa-eye"></i></button>
-               <button class="btn btn-primary btn-sm" [disabled]="noEdit" [routerLink]="[editRoute + item.getId()]">
+               <button class="btn btn-secondary btn-sm" [disabled]="!item.hasId()"
+                      (click)="navigateShow()"><i class="fa fa-eye"></i></button>
+               <button class="btn btn-primary btn-sm" [disabled]="!item.hasId() || noEdit" [routerLink]="[editRoute + item.getId()]">
                <i class="fa fa-edit"></i></button>
-               <app-button-delete [disable]="noEdit"
+               <app-button-delete [disable]="!item.hasId() || noEdit"
                                   [entity]="item"
                [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
                (confirm)="onDelete.emit()"
@@ -33,6 +35,8 @@ import {Base} from '../../../common/base.model';
 })
 export class ListItemComponent {
 
+  constructor(private router: Router, private route: ActivatedRoute) {}
+
   @Input() item: Base = null;
 
   @Input() showRoute = 'show/';
@@ -44,6 +48,18 @@ export class ListItemComponent {
   @Input() noEdit = false;
 
   @Output() onDelete = new EventEmitter();
+
+  @Input() filterForm;
+
+  @Input() page;
+
+  public navigateShow() {
+    this.router.navigate([this.showRoute + this.item.getId()],
+      {
+        relativeTo: this.route,
+        queryParams: { page: 'puppa'}
+      });
+  }
 
   buttonStyle() {
     return {
@@ -58,6 +74,5 @@ export class ListItemComponent {
       // 'height': '100%'
     };
   }
-
 }
 

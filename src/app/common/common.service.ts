@@ -9,22 +9,30 @@ import {SpringError} from './spring-error.model';
 import {Base} from './base.model';
 import {Page} from './page.model';
 import {Helpers} from './helpers';
+import {Router} from '@angular/router';
 
 export abstract class CommonService<T extends Base> {
+
+  // this.apiMessageService.onLoad.next(false);
+  // this.apiMessageService.onLoad.next(true);
 
   static PAGE_OFFSET = 10;
 
   static BASE = environment.zuul_uri + '/api/ace/v1';
 
-  public constructor(protected httpClient: HttpClient, protected  apiMessageService: ApiMessageService) {}
+  public constructor(protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router) {}
 
   abstract getRequestMapping(): string;
 
-  abstract getRoute(): string;
-
   private _buildInstance(json: any): T {
     if (json) {
-      return this.buildInstance(json);
+      const instance: T = this.buildInstance(json);
+      if (!instance.hasId()) {
+        throw new TypeError('Errore interno all\'applicazione codice 1');
+      }
+      return instance;
     }
     return null;
   }
@@ -44,17 +52,39 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<T[]>}
    */
   public getAll(filter?: {}): Observable<T[]> {
+
     let params = new HttpParams();
+
     params = this.appendToImmutableHttpParams(filter, params);
+
     return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params}).map(
       (result: Page<T>) => {
-        return result.items.map( (item) => this._buildInstance(item));
-      }
-    ).catch( (httpErrorResponse: HttpErrorResponse) => {
-      // this.apiMessageService.onLoad.next(false);
+
+        try {
+          const items: T[] = result.items.map((item) => {
+            const instance: T = this._buildInstance(item);
+            return instance;
+          });
+
+          return items;
+
+        } catch (ex) {
+
+          console.log(ex);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
+
+          Observable.throw(ex);
+        }
+
+    }).catch( (httpErrorResponse: HttpErrorResponse) => {
+
       const springError = new SpringError(httpErrorResponse);
+
       this.apiMessageService.sendMessage(MessageType.ERROR, springError.httpErrorResponse.message);
+
       return Observable.throw(springError);
+
     });
   }
 
@@ -64,17 +94,35 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<Page<T extends Base>>}
    */
   public getPageable(page: number, filter: {}): Observable<Page<T>> {
+
     let params = new HttpParams().set('page', page + '').set('offset', CommonService.PAGE_OFFSET + '');
+
     params = this.appendToImmutableHttpParams(filter, params);
+
     return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params})
-      .map(
-      (result) => {
-        const items: T[] = result.items.map( (item) => this._buildInstance(item));
-        return new Page(items, result.count, result.offset, result.page);
-      }
-    ).catch( (error: HttpErrorResponse) => {
-      // this.apiMessageService.onLoad.next(false);
+      .map((result) => {
+
+        try {
+          const items: T[] = result.items.map((item) => {
+            const instance: T = this._buildInstance(item);
+            return instance;
+          });
+
+          return new Page(items, result.count, result.offset, result.page);
+
+        } catch (ex) {
+
+          console.log(ex);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
+
+          Observable.throw(ex);
+        }
+
+    }).catch( (error: HttpErrorResponse) => {
+
       return Observable.throw(error.error);
+
     });
   }
 
@@ -85,17 +133,36 @@ export abstract class CommonService<T extends Base> {
    */
   public getById(id: number): Observable<T> {
 
-    // this.apiMessageService.onLoad.next(true);
+    if (!id) {
+      this.apiMessageService.sendMessage(MessageType.ERROR, 'Id richiesta mancante');
+      Observable.throw(null);
+    }
+
     return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + '/' + id).map(
+
       (item) => {
-        // this.apiMessageService.onLoad.next(false);
-        return this._buildInstance(item);
-      },
-    )
-    .catch( (error: HttpErrorResponse) => {
-         // this.apiMessageService.onLoad.next(false);
-         // se decido di cachare posso restituire la copia cachata
-         return Observable.throw(error.error);
+
+        try {
+          const instance: T = this._buildInstance(item);
+          return instance;
+
+        } catch (ex) {
+
+          console.log(ex);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, ex);
+
+          Observable.throw(ex);
+        }
+
+    }).catch( (httpErrorResponse: HttpErrorResponse) => {
+
+      const springError = new SpringError(httpErrorResponse);
+
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+      return Observable.throw(springError);
+
     });
 
   }
@@ -105,9 +172,9 @@ export abstract class CommonService<T extends Base> {
    * @param entity
    * @returns {Observable<T>}
    */
-  public create(entity: any): Observable<T> {
+  public create(entity: T): Observable<T> {
 
-    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', entity)
+    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toJson(entity))
       .map((result) => {
 
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -129,13 +196,13 @@ export abstract class CommonService<T extends Base> {
    * @param entity
    * @returns {Observable<T>}
    */
-  public save(entity: any): Observable<T> {
+  public save(entity: T): Observable<T> {
 
-    if (entity.id === undefined) {
+    if (entity.getId() === undefined) {
       return this.create(entity);
     }
 
-    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toParams(entity))
+    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toJson(entity))
       .map((result) => {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -161,11 +228,12 @@ export abstract class CommonService<T extends Base> {
 
     return this.httpClient.delete<any>(CommonService.BASE + this.getRequestMapping() + '/delete/' + id).map(
       (deletedEntity) => {
+
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
-        // this.apiMessageService.onLoad.next(false);
+
         return this._buildInstance(deletedEntity);
-      }
-    ).catch((httpErrorResponse: HttpErrorResponse) => {
+
+     }).catch((httpErrorResponse: HttpErrorResponse) => {
 
       const springError = new SpringError(httpErrorResponse);
 
@@ -182,16 +250,23 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<any>}
    */
   public getEntity(relativePath: string, params: HttpParams): Observable<T> {
+
     return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
-      return this._buildInstance(result);
+
+        const instance: T = this._buildInstance(result);
+
+        return instance;
+
     }).catch((responseError: HttpErrorResponse) => {
-      if (responseError.status === 204) {
-        console.log('No content');
+
+      if (responseError.status === 204) {  // No Content
         return Observable.of(null);
       }
-      console.log('Error:');
+
+      console.log('Error:');        // Error
       console.log(responseError);
+
       return Observable.throw(responseError);
 
     });
@@ -199,8 +274,12 @@ export abstract class CommonService<T extends Base> {
 
   /**
    * Aggiunge i campi presenti in obj in httpParams.
+   *
    * N.B. Crea una nuova istanza di HttpParams. Il chiamante deve riassegnare l'istanza.
    * https://stackoverflow.com/questions/45210406/angular-4-3-httpclient-set-params
+   *
+   * Per le entity Base assegna come valore l'id.
+   *
    * @param {{}} obj
    * @param {HttpParams} httpParams
    * @returns {HttpParams}
@@ -226,10 +305,20 @@ export abstract class CommonService<T extends Base> {
     return httpParams;
   }
 
-  private toParams(params): {} {
+  /**
+   * Converte in json l'entity di tipo T, compatibile con il suo DTO.
+   *
+   * La chiave che relaziona un altra entity viene costruita appendendo Id.
+   *
+   * ex tipo = 1 => tipoId = 1
+   *
+   * @param params
+   * @returns {{}}
+   */
+  private toJson(entity: T): {} {
     const obj = {};
-    Object.keys(params).forEach((key) => {
-      let value = params[key];
+    Object.keys(entity).forEach((key) => {
+      let value = entity[key];
       if (value instanceof Base) {
         value = value.getId();
         obj[key + 'Id'] = value;

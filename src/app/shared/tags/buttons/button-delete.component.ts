@@ -5,7 +5,8 @@ import {Base} from '../../../common/base.model';
 @Component({
   selector: 'app-button-delete',
   template: `
-    <button class="btn btn-danger btn-sm" [ngClass]="classes"
+    <button type="button"
+            class="btn btn-danger btn-sm" [ngClass]="classes"
             [disabled]="disable"
             (click)="openModal(template)"
             [ngStyle]="style"
@@ -57,6 +58,7 @@ export class ButtonDeleteComponent {
   }
 
   onConfirm() {
+    debugger;
     this.confirm.emit();
     this.modalRef.hide();
   }

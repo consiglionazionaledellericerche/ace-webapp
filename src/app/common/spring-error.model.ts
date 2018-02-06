@@ -8,11 +8,15 @@ import {ValidationHelper} from './validation-helper';
  */
 export class SpringError {
 
-  public constructor(public httpErrorResponse: HttpErrorResponse) {}
+  public restError: SpringRestError;
 
-  private getRestError(): SpringRestError {
-    return new SpringRestError(this.httpErrorResponse.error.timestamp,
+  public constructor(public httpErrorResponse: HttpErrorResponse) {
+    this.restError = new SpringRestError(this.httpErrorResponse.error.timestamp,
       this.httpErrorResponse.error.error, this.httpErrorResponse.error.path, this.httpErrorResponse.error.errors);
+  }
+
+  public getRestError(): SpringRestError {
+    return this.restError;
   }
 
   /**
@@ -68,7 +72,7 @@ export class SpringError {
  */
 class SpringRestError {
 
-    constructor(private timestamp: string,
+    constructor(public timestamp: string,
                 private message: string,
                 private path: string,
                 private errors: SpringValidationError[]
@@ -76,6 +80,10 @@ class SpringRestError {
 
     public getMessage() {
       return this.message;
+    }
+
+    public getPath() {
+      return this.path;
     }
 
     public getValidationErrors(): SpringValidationError[] {

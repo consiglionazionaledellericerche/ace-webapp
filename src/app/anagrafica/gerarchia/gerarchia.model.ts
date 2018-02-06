@@ -5,7 +5,7 @@ import {Legend} from '../../common/legend.model';
 
 export class Gerarchia extends Period {
 
-  constructor(public id: number,
+  constructor(protected id: number,
                 public figlioguida: boolean,
                 public padre: EntitaOrganizzativa,
                 public figlio: EntitaOrganizzativa,

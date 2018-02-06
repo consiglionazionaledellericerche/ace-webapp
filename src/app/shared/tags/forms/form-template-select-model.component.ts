@@ -92,7 +92,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   ngOnInit() {
-
     const control = this.controlDir.control;
 
     // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
@@ -168,6 +167,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       containerCssClass: ':all:',
     }
 
+    const selector = this.cssSelector();
+
     if (this.path) {
 
       console.log('Programmo la parte ajax');
@@ -188,21 +189,20 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
           console.log(obj);
 
-          $(this.cssSelector()).select2(obj);
-          $(this.cssSelector()).on('select2:select', this.select.bind(this));
-          $(this.cssSelector()).on('select2:unselecting', this.unselect.bind(this));
+          $(selector).select2(obj);
+          $(selector).on('select2:select', this.select.bind(this));
+          $(selector).on('select2:unselecting', this.unselect.bind(this));
         }
       );
 
     } else {
-      $(this.cssSelector()).select2(obj);
-      $(this.cssSelector()).on('select2:select', this.select.bind(this));
-      $(this.cssSelector()).on('select2:unselecting', this.unselect.bind(this));
+      $(selector).select2(obj);
+      $(selector).on('select2:select', this.select.bind(this));
+      $(selector).on('select2:unselecting', this.unselect.bind(this));
     }
   }
 
   ngOnChanges() {
-    console.log('Ng on changes è stata chiamata');
     this.initializeSelect2();
   }
 
@@ -232,13 +232,10 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    */
 
   isInvalid(): boolean {
-    // console.log('IsInvalid was called');
-    // console.log('IsInvalid is ', ValidationHelper.showInvalid(this.controlDir, this.showValidation))
     return ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
   isValid(): boolean  {
-    // console.log('IsValid was called');
     return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 

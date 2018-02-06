@@ -2,7 +2,7 @@ import {Base} from '../../common/base.model';
 
 export class Ruolo extends Base {
 
-  constructor(public id: number, public descr: string) {
+  constructor(protected id: number, public descr: string) {
     super(id);
   }
 

@@ -12,6 +12,7 @@ import {environment} from '../../environments/environment';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {TreeViewNodeAce} from './modules/ng-treeview/tree-view-node-ace.model';
 import {Helpers} from '../common/helpers';
+import {JsonBaseBuilder} from '../common/json-base-builder';
 
 @Injectable()
 export class AdminService {
@@ -36,7 +37,7 @@ export class AdminService {
 
         const node = new TreeViewNodeAce();
 
-        node.entity = JSONitem.entitaOrganizzativa;
+        node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
         node.setId(item.entitaOrganizzativa.id);
 

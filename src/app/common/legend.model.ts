@@ -12,8 +12,8 @@ export class Legend {
     .set(24, 'info');
 
   public static tipoEoColor(tipo: TipoEntitaOrganizzativa) {
-    return Legend.TIPO_EO_COLORS.get(tipo.id) ?
-      Legend.TIPO_EO_COLORS.get(tipo.id) : 'dark';
+    return Legend.TIPO_EO_COLORS.get(tipo.getId()) ?
+      Legend.TIPO_EO_COLORS.get(tipo.getId()) : 'dark';
   }
 
   /**

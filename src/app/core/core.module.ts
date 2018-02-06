@@ -7,6 +7,7 @@ import {SharedModule} from '../shared/shared.module';
 import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
 import {ApiMessageService} from './api-message.service';
 import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.component';
+import {BadRequestComponent} from './badrequest/badrequest.component';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -21,7 +22,8 @@ import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.compone
   declarations: [
     HeaderComponent,
     DropdownNavbarComponent,
-    HomeComponent
+    HomeComponent,
+    BadRequestComponent
   ],
 
   imports: [
@@ -35,7 +37,8 @@ import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.compone
     SharedModule,
 
     HomeComponent,
-    HeaderComponent
+    HeaderComponent,
+    BadRequestComponent
   ],
 
   providers: [

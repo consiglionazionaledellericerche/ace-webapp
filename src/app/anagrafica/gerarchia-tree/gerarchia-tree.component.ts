@@ -34,7 +34,6 @@ export class GerarchiaTreeComponent implements OnInit {
    * OnInit.
    */
   public ngOnInit() {
-
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
       this.tipiGerarchia = tipigerarchia;
       this.form.patchValue({
