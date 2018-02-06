@@ -4,6 +4,7 @@ import {Gerarchia} from '../anagrafica/gerarchia/gerarchia.model';
 import {TipoGerarchia} from '../configurazione/tipogerarchia/tipogerarchia.model';
 import {Ruolo} from '../configurazione/ruolo/ruolo.model';
 import {Persona} from '../anagrafica/persona/persona.model';
+import {AssegnazioneRuoloPersona} from '../anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.model';
 
 export class JsonBaseBuilder {
 
@@ -66,6 +67,19 @@ export class JsonBaseBuilder {
       json.dataNascita,
       json.codiceFiscale,
       json.username);
+  }
+
+  public static jsonToAssegnazioneRuoloPersona(json: any): AssegnazioneRuoloPersona {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new AssegnazioneRuoloPersona(json.id,
+      JsonBaseBuilder.jsonToPersona(json.persona),
+      JsonBaseBuilder.jsonToRuolo(json.ruolo),
+      JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
+      json.note,
+      json.provvedimento,
+      json.admin,
+      json.iniziovalidita,
+      json.finevalidita);
   }
 
 }

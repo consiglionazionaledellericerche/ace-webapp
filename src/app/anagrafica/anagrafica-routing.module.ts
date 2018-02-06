@@ -13,6 +13,10 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
+import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegnazioneruolopersona.service';
+import {AssegnazioneRuoloPersonaListComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-list.component';
+import {AssegnazioneRuoloPersonaEditComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-edit.component';
+import {AssegnazioneRuoloPersonaShowComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-show.component';
 
 const adminRoutes: Routes = [
 
@@ -28,6 +32,11 @@ const adminRoutes: Routes = [
   { path: GerarchiaService.ROUTE + '/create', component: GerarchiaEditComponent },
   { path: GerarchiaService.ROUTE + '/edit/:id', component: GerarchiaEditComponent },
   { path: GerarchiaService.ROUTE + '/show/:id', component: GerarchiaShowComponent },
+
+  { path: AssegnazioneRuoloPersonaService.ROUTE, component: AssegnazioneRuoloPersonaListComponent },
+  { path: AssegnazioneRuoloPersonaService.ROUTE + '/create', component: AssegnazioneRuoloPersonaEditComponent },
+  { path: AssegnazioneRuoloPersonaService.ROUTE + '/edit/:id', component: AssegnazioneRuoloPersonaEditComponent },
+  { path: AssegnazioneRuoloPersonaService.ROUTE + '/show/:id', component: AssegnazioneRuoloPersonaShowComponent },
 
   { path: 'gerarchia-tree', component: GerarchiaTreeComponent },
 

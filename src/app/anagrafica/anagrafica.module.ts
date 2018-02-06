@@ -22,6 +22,10 @@ import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
 import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
+import {AssegnazioneRuoloPersonaEditComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-edit.component';
+import {AssegnazioneRuoloPersonaListComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-list.component';
+import {AssegnazioneRuoloPersonaShowComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-show.component';
+import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegnazioneruolopersona.service';
 
 @NgModule({
   declarations: [
@@ -38,7 +42,12 @@ import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
 
     GerarchiaListComponent,
     GerarchiaEditComponent,
-    GerarchiaShowComponent
+    GerarchiaShowComponent,
+
+    AssegnazioneRuoloPersonaListComponent,
+    AssegnazioneRuoloPersonaEditComponent,
+    AssegnazioneRuoloPersonaShowComponent
+
   ],
   imports: [
     FormsModule,
@@ -56,6 +65,7 @@ import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
     GerarchiaService,
+    AssegnazioneRuoloPersonaService,
     TipoGerarchiaService, // capire se sono usati
     RuoloService,          // capire se sono usati
     {provide: TreeViewConfig, useClass: TreeViewConfigAce},
