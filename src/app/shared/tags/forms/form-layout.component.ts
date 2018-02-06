@@ -16,7 +16,7 @@ import {Helpers} from '../../../common/helpers';
       <!--<div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">-->
         <div class="input-group align-items-center" [ngClass]="contentClasses()">
 
-          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip }}">
+          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip | translate }}">
             <div class="input-group-text">
               <i class="fa fa-{{ prepend }}" aria-hidden="true"></i>
             </div>
@@ -24,7 +24,7 @@ import {Helpers} from '../../../common/helpers';
 
           <ng-content></ng-content>
 
-          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend }}" placement="left">
+          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
 						<div class="input-group-text">
               <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
               {{ appendText }}

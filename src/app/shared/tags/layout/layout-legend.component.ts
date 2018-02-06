@@ -5,13 +5,13 @@ import {Legend} from '../../../common/legend.model';
 @Component({
   selector: 'app-layout-legend',
   template: `
-    <small
+    <span
       tooltip="{{ legend.text }}"
       placement="right"
       triggers="mouseenter:mouseleave">
       <i class="fa fa-{{ legend.icon }} text-{{ legend.color }}" aria-hidden="true"></i>
       <em *ngIf="showText">{{ legend.text }}</em>
-    </small>
+    </span>
   `
 })
 export class LayoutLegendComponent {

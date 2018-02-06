@@ -29,16 +29,19 @@ import {Legend} from '../../common/legend.model';
             [items]="tipigerarchia"
             [showValidation]="false"
             [minWidth]="'314px'"
+            [ttip]="'tipogerarchia'"
             formControlName="tipo"
           >
           </app-control-select-model>
 
           <app-control-datepicker formControlName="data"
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
-                                  [ttip]="'validità'"></app-control-datepicker>
+                                  [ttip]="'gerarchia.validita'"></app-control-datepicker>
 
           <app-control-text formControlName="term" [inline]="true"
-                            [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
+                            [noLabel]="true" [prepend]="'search'" [placeholder]="'search'"
+                            [showValidation]="false"
+                            [ttip]="'gerarchia.ricerca'">
           </app-control-text>
 
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
@@ -55,7 +58,9 @@ import {Legend} from '../../common/legend.model';
           <div class="col-sm-5 lello">
             <div  *ngIf="item.padre">
                 <app-layout-legend [legend]="item.padre.tipo.getLegend()" [showText]="false"></app-layout-legend>
-                {{ item.padre.getLabel()}}
+                <!--<span class="badge badge-pill badge-{{ item.padre.tipo.getLegend().color }}">{{item.padre.idnsip }}</span>-->
+                {{item.padre.idnsip }}<br>
+                {{ item.padre.denominazione }}
             </div>
           </div>
 
@@ -66,7 +71,9 @@ import {Legend} from '../../common/legend.model';
           <!-- Figlio -->
           <div class="col-sm-6 lello">
               <app-layout-legend [legend]="item.figlio.tipo.getLegend()" [showText]="false"></app-layout-legend>
-              {{ item.figlio.getLabel()}}
+              <!--{{ item.figlio.getLabel()}}-->
+              {{item.figlio.idnsip }}<br>
+              {{ item.figlio.denominazione }}
           </div>
 
         </app-list-item>

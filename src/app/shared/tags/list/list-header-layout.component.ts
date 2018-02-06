@@ -14,7 +14,7 @@ import {Legend} from '../../../common/legend.model';
       </div>
       <div *ngIf="legend" class="row">
         <div class="col-12 mt-1 mb-1 mr-0 pr-0 float-right">
-          <span *ngFor="let leg of legend">
+          <span *ngFor="let leg of legend" class="d-inline-block mb-2">
             <app-layout-legend [legend]="leg" class="mr-2"></app-layout-legend>
           </span>
         </div>
