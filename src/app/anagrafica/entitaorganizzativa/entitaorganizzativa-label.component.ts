@@ -5,14 +5,16 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
   selector: 'app-entitaorganizzativa-label',
   template:
     `
-    <div class="d-sm-flex align-items-start">
-      <div class="mr-1">
-        <app-layout-legend [legend]="entity.tipo.getLegend()" [showText]="false" (onClickIcon)="onClickIcon.emit()"></app-layout-legend>
+    <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
+      <div class="mr-1"
+           tooltip="{{ entity.tipo.getLabel() }}"
+           placement="right"
+           triggers="mouseenter:mouseleave">
+        <i class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>
       </div>
       <div>
-        <!--{{ item.figlio.getLabel()}}-->
-        <span *ngIf="entity.idnsip"> {{entity.idnsip}} </span>
         <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
+        <span *ngIf="entity.idnsip"> {{entity.idnsip}} </span>
         <br *ngIf="hasCode()">
         <span><small>{{entity.denominazione }}</small></span>
       </div>
@@ -23,6 +25,14 @@ export class EntitaOrganizzativaLabelComponent {
 
   @Input() entity: EntitaOrganizzativa;
 
+  @Input() defaultIcon = 'cube';
+
+  @Input() tree = false;
+
+  @Input() expanded: false;
+
+  @Input() hasChildren: false;
+
   @Output() onClickIcon = new EventEmitter();
 
   public constructor() {}
@@ -31,5 +41,11 @@ export class EntitaOrganizzativaLabelComponent {
     return this.entity.sigla || this.entity.idnsip;
   }
 
+  public icon() {
+    if (this.tree) {
+      return this.expanded || !this.hasChildren ? 'cube' : 'cubes';
+    }
+    return this.defaultIcon;
+  }
 
 }

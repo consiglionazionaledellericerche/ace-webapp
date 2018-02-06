@@ -14,8 +14,17 @@ import {Legend} from '../../../common/legend.model';
       </div>
       <div *ngIf="legend" class="row">
         <div class="col-12 mt-1 mb-1 mr-0 pr-0 float-right">
+          <!-- Legend items -->
           <span *ngFor="let leg of legend" class="d-inline-block mb-2">
-            <app-layout-legend [legend]="leg" class="mr-2"></app-layout-legend>
+            <span *ngIf="!leg.other" class="mr-2">
+              <i class="fa fa-{{ leg.icon }} text-{{ leg.color }}" aria-hidden="true"></i>
+                <em>{{ leg.text }}</em>
+            </span>
+          </span>
+          <!-- Other item -->
+          <span *ngIf="getOther()" class="mr-2">
+            <i class="fa fa-{{ other.icon }} text-{{ other.color }}" aria-hidden="true"></i>
+              <em> Altri </em>
           </span>
         </div>
       </div>
@@ -28,10 +37,25 @@ export class ListHeaderLayoutComponent {
 
   @Input() legend: Legend[];
 
+  other: Legend = null;
+
   contentClasses() {
     return {
       'col-12' : !this.noEdit
     };
+  }
+
+  getOther(): Legend {
+    if (this.other) {
+      return this.other;
+    }
+    this.legend.forEach( (legend) => {
+        if (legend.other) {
+          this.other = legend;
+        }
+      }
+    );
+    return this.other;
   }
 
 }

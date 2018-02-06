@@ -3,10 +3,11 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
-import {TreeView} from 'ng-treeview';
+import {TreeView, TreeViewNode} from 'ng-treeview';
 import {AdminService} from '../anagrafica.service';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {Legend} from '../../common/legend.model';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -62,6 +63,13 @@ export class GerarchiaTreeComponent implements OnInit {
         .getTree(id, data, true, null).subscribe(tree => {
         this.tree = tree;
       });
+    }
+  }
+
+  public getLegend() {
+    if (this.tree) {
+      const legends = Legend.tipoEoForTree(this.tree);
+      return legends;
     }
   }
 

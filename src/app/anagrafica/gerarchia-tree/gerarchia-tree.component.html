@@ -11,7 +11,8 @@
         [inline]="true"
         label="tipogerarchia"
         [noLabel]="true"
-        [prepend]="'cubes'"
+        [prepend]="'sitemap'"
+        [ttip]="'tipogerarchia'"
         [items]="tipiGerarchia"
         [showValidation]="false"
         [minWidth]="'314px'"
@@ -22,6 +23,7 @@
       <app-control-datepicker
         [inline]="true"
         [noLabel]="true"
+        [ttip]="'validita'"
         [showValidation]="false"
         formControlName="data"
       >
@@ -32,7 +34,9 @@
 
 </div>
 
-<hr>
+<app-list-header-layout [legend]="getLegend()">
+</app-list-header-layout>
+
 
 <ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
 
@@ -56,7 +60,11 @@
               <!--</div>-->
               <!--<div *ngIf="node.getChildren().length === 0">-->
               <!--</div>-->
-              <app-entitaorganizzativa-label [entity]="node.entity" (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
+                <app-entitaorganizzativa-label [entity]="node.entity"
+                                               [tree]="true"
+                                               [expanded]="node.isExpanded()"
+                                               [hasChildren]="node.getChildren().length > 0"
+                                               (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
             </div>
                 <!--<div [ngStyle]="node.styles(node.getLevel())">-->
                     <!--<div *ngIf="node.getChildren().length > 0 && !node.isExpanded()" class="d-inline"-->

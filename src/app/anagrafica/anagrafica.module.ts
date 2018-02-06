@@ -7,7 +7,7 @@ import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component'
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../configurazione/ruolo/ruolo.service';
 import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
-import {NgTreeViewModule} from 'ng-treeview';
+import {NgTreeViewModule, TreeViewConfig} from 'ng-treeview';
 import {PersonaService} from './persona/persona.service';
 import {PersonaListComponent} from './persona/persona-list.component';
 import {PersonaShowComponent} from './persona/persona-show.component';
@@ -21,6 +21,7 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
+import {TreeViewConfigAce} from './modules/ng-treeview/TreeViewConfigAce';
 
 @NgModule({
   declarations: [
@@ -56,7 +57,8 @@ import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorg
     TipoEntitaOrganizzativaService,
     GerarchiaService,
     TipoGerarchiaService, // capire se sono usati
-    RuoloService          // capire se sono usati
+    RuoloService,          // capire se sono usati
+    {provide: TreeViewConfig, useClass: TreeViewConfigAce},
   ]
 
 })
