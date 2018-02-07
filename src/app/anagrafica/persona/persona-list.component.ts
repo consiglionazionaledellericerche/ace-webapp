@@ -28,7 +28,9 @@ import {CommonListComponent} from '../../common/common-list.component';
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
           <div class="col-sm">
-            <em>{{ item.matricola }}</em>
+            <em tooltip="{{ 'matricola' | translate }}"
+                placement="right"
+                triggers="mouseenter:mouseleave">{{ item.matricola }}</em>
           </div>
           <div class="col-sm-6">
           {{ item.getLabel() }}

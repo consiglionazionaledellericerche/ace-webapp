@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
@@ -15,13 +15,20 @@ import {Persona} from '../persona/persona.model';
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="nome"></app-control-text>
+      <app-control-text formControlName="nome"
+                        [appendText]="'*'"
+                        [ttipAppend]="'required' | translate"
+      ></app-control-text>
 
-      <app-control-text formControlName="cognome"></app-control-text>
+      <app-control-text formControlName="cognome"
+                        [appendText]="'*'"
+                        [ttipAppend]="'required' | translate"
+      ></app-control-text>
 
       <app-control-text formControlName="matricola"></app-control-text>
 
-      <app-control-text formControlName="sesso"></app-control-text>
+      <app-control-text formControlName="sesso"
+                        [append]="'info'" [ttipAppend]="'Digitare M/F'"></app-control-text>
 
       <app-control-datepicker formControlName="dataNascita"></app-control-datepicker>
 
@@ -51,8 +58,8 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
   public buildUpdateForm(id: number, entity: Persona) {
           this.form = new FormGroup({
             id: new FormControl(id),
-            nome: new FormControl(entity.nome),
-            cognome: new FormControl(entity.cognome),
+            nome: new FormControl(entity.nome, [Validators.required]),
+            cognome: new FormControl(entity.cognome, [Validators.required]),
             matricola: new FormControl(entity.matricola),
             sesso: new FormControl(entity.sesso),
             dataNascita: new FormControl(entity.dataNascita),
@@ -64,8 +71,8 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
   public buildCreateForm() {
           this.form = new FormGroup({
             id: new FormControl(null),
-            nome: new FormControl(null),
-            cognome: new FormControl(null),
+            nome: new FormControl(null, [Validators.required]),
+            cognome: new FormControl(null, [Validators.required]),
             matricola: new FormControl(null),
             sesso: new FormControl(null),
             dataNascita: new FormControl(null),
