@@ -1,0 +1,90 @@
+import {Component, OnInit} from '@angular/core';
+import {FormControl, FormGroup} from '@angular/forms';
+import {ActivatedRoute, Router} from '@angular/router';
+import {CommonEditComponent} from '../../common/common-edit.component';
+import 'rxjs/add/observable/timer';
+import {PersonaService} from '../persona/persona.service';
+import {Persona} from '../persona/persona.model';
+
+@Component({
+  selector: 'app-persona-edit',
+  template: `
+    <!-- Header -->
+    <app-edit-header-layout [entity]="entity" [translationPrefix]="'assegnazioneruolopersona'"></app-edit-header-layout>
+
+    <!-- Form -->
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <app-control-text formControlName="nome"></app-control-text>
+
+      <app-control-text formControlName="cognome"></app-control-text>
+
+      <app-control-text formControlName="matricola"></app-control-text>
+
+      <app-control-text formControlName="sesso"></app-control-text>
+
+      <app-control-datepicker formControlName="dataNascita"></app-control-datepicker>
+
+      <app-control-text formControlName="codiceFiscale"></app-control-text>
+
+      <app-control-text formControlName="username"></app-control-text>
+
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+
+    </form>
+  `
+})
+export class PersonaEditComponent extends CommonEditComponent<Persona> implements OnInit {
+
+  public entity: Persona;
+
+  public constructor(protected service: PersonaService,
+                     protected router: Router,
+                     protected route: ActivatedRoute) {
+    super(service, router, route);
+  }
+
+  public setEntity(entity: Persona) {
+    this.entity = entity;
+  }
+
+  public buildUpdateForm(id: number, entity: Persona) {
+          this.form = new FormGroup({
+            id: new FormControl(id),
+            nome: new FormControl(entity.nome),
+            cognome: new FormControl(entity.cognome),
+            matricola: new FormControl(entity.matricola),
+            sesso: new FormControl(entity.sesso),
+            dataNascita: new FormControl(entity.dataNascita),
+            codiceFiscale: new FormControl(entity.codiceFiscale),
+            username: new FormControl(entity.username)
+          });
+  }
+
+  public buildCreateForm() {
+          this.form = new FormGroup({
+            id: new FormControl(null),
+            nome: new FormControl(null),
+            cognome: new FormControl(null),
+            matricola: new FormControl(null),
+            sesso: new FormControl(null),
+            dataNascita: new FormControl(null),
+            codiceFiscale: new FormControl(null),
+            username: new FormControl(null)
+          });
+  }
+
+  public buildInstance(): Persona {
+    return new Persona(
+      this.form.value.id,
+      this.form.value.nome,
+      this.form.value.cognome,
+      this.form.value.matricola,
+      this.form.value.sesso,
+      this.form.value.dataNascita,
+      this.form.value.codiceFiscale,
+      this.form.value.username
+    );
+  }
+
+}

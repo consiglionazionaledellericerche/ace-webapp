@@ -30,11 +30,13 @@ import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {PersonaEditComponent} from './persona/persona-edit.component';
 
 @NgModule({
   declarations: [
 
     PersonaListComponent,
+    PersonaEditComponent,
     PersonaShowComponent,
 
     GerarchiaTreeComponent,

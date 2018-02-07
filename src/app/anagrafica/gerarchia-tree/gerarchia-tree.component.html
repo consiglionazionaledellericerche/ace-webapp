@@ -4,7 +4,7 @@
 
 <div *ngIf="form">
 
-  <app-list-header-layout [noEdit]="true">
+  <app-list-header-layout>
   <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
 
       <app-control-select-model

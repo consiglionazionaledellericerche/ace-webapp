@@ -13,18 +13,20 @@ import {CommonListComponent} from '../../common/common-list.component';
     <app-layout-title [title]="'persona.list'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
-    <app-list-header-layout [noEdit]="true">
+    <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
+
+          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
 
     <!-- List -->
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="true">
+        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
           <div class="col-sm">
             <em>{{ item.matricola }}</em>
           </div>

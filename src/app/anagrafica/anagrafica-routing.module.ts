@@ -21,10 +21,13 @@ import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {PersonaEditComponent} from './persona/persona-edit.component';
 
 const adminRoutes: Routes = [
 
   { path: PersonaService.ROUTE, component: PersonaListComponent },
+  { path: PersonaService.ROUTE + '/create', component: PersonaEditComponent },
+  { path: PersonaService.ROUTE + '/edit/:id', component: PersonaEditComponent },
   { path: PersonaService.ROUTE + '/show/:id', component: PersonaShowComponent },
 
   { path: EntitaOrganizzativaService.ROUTE, component: EntitaOrganizzativaListComponent },

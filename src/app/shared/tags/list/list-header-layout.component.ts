@@ -33,15 +33,13 @@ import {Legend} from '../../../common/legend.model';
 })
 export class ListHeaderLayoutComponent {
 
-  @Input() noEdit = false;
-
   @Input() legend: Legend[];
 
   other: Legend = null;
 
   contentClasses() {
     return {
-      'col-12' : !this.noEdit
+      'col-12' : true
     };
   }
 
