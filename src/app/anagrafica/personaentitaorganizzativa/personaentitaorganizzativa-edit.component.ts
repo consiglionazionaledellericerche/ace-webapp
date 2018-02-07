@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.service';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
@@ -41,7 +41,10 @@ import {Persona} from '../persona/persona.model';
 
       <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"
+                              [appendText]="'*'"
+                              [ttipAppend]="'required' | translate"
+      ></app-control-datepicker>
 
       <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
 
@@ -82,7 +85,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
             tiporelazione: new FormControl(entity.tipoRelazione),
-            iniziovalidita: new FormControl(entity.getInizio()),
+            iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
             finevalidita: new FormControl(entity.getFine()),
           });
         });
@@ -101,7 +104,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             note: new FormControl(''),
             provvedimento: new FormControl(''),
             tipoRelazione: new FormControl(null),
-            iniziovalidita: new FormControl(''),
+            iniziovalidita: new FormControl(null, [Validators.required]),
             finevalidita: new FormControl('')
           });
         });

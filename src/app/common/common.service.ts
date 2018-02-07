@@ -224,14 +224,14 @@ export abstract class CommonService<T extends Base> {
    * @param {number} id
    * @returns {any}
    */
-  public delete(id: number): Observable<T> {
+  public delete(id: number) {
 
     return this.httpClient.delete<any>(CommonService.BASE + this.getRequestMapping() + '/delete/' + id).map(
       (deletedEntity) => {
 
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
 
-        return this._buildInstance(deletedEntity);
+        // return this._buildInstance(deletedEntity);
 
      }).catch((httpErrorResponse: HttpErrorResponse) => {
 

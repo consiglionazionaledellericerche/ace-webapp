@@ -17,6 +17,8 @@ defineLocale('it', it);
                        [label]="label"
                        [prepend]="'calendar'"
                        [showValidation]="showValidation"
+                       [appendText]="appendText"
+                       [ttipAppend]="ttipAppend"
                        [ttip]="ttip">
           <input class="form-control"
                type="text"
@@ -47,6 +49,10 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
   @Input() noLabel = false;
 
   @Input() ttip;
+
+  @Input() appendText;
+
+  @Input() ttipAppend;
 
   colorTheme = 'theme-dark-blue';
 

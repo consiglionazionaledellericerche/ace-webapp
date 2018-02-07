@@ -17,9 +17,15 @@ import {ValidationHelper} from '../../common/validation-helper';
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="descr" [focus]="true"></app-control-text>
+      <app-control-text formControlName="descr" [focus]="true"
+                        [appendText]="'*'"
+                        [ttipAppend]="'required' | translate"
+      ></app-control-text>
 
-      <app-control-datepicker formControlName="iniziovalidita"></app-control-datepicker>
+      <app-control-datepicker formControlName="iniziovalidita"
+                              [appendText]="'*'"
+                              [ttipAppend]="'required' | translate"
+      ></app-control-datepicker>
 
       <app-control-datepicker formControlName="finevalidita"></app-control-datepicker>
 
@@ -48,7 +54,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      iniziovalidita: new FormControl(entity.getInizio()),
+      iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
       finevalidita: new FormControl(entity.getFine())
     });
   }
@@ -56,8 +62,8 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
   public buildCreateForm() {
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-      iniziovalidita: new FormControl(''),
-      finevalidita: new FormControl('')
+      iniziovalidita: new FormControl(null, [Validators.required]),
+      finevalidita: new FormControl(null)
     });
   }
 

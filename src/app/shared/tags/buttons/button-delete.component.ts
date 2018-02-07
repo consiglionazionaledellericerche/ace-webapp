@@ -58,7 +58,6 @@ export class ButtonDeleteComponent {
   }
 
   onConfirm() {
-    debugger;
     this.confirm.emit();
     this.modalRef.hide();
   }

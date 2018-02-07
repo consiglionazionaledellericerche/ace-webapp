@@ -51,7 +51,10 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
       >
       </app-control-select-model>
 
-      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"
+                              [appendText]="'*'"
+                              [ttipAppend]="'required' | translate"
+      ></app-control-datepicker>
 
       <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
 
@@ -94,7 +97,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
           tipo: new FormControl(entity.tipo, [Validators.required]),
           padre: new FormControl(entity.padre),
           figlio: new FormControl(entity.figlio, [Validators.required]),
-          iniziovalidita: new FormControl(entity.getInizio()),
+          iniziovalidita: new FormControl(entity.getInizio(),  [Validators.required]),
           finevalidita: new FormControl(entity.getFine()),
         });
       });
@@ -112,8 +115,8 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
           tipo: new FormControl(this.tipi[0], [Validators.required]),
           padre: new FormControl(null),
           figlio: new FormControl(this.entitaorganizzative[0]),
-          iniziovalidita: new FormControl(''),
-          finevalidita: new FormControl('')
+          iniziovalidita: new FormControl(null, [Validators.required]),
+          finevalidita: new FormControl(null)
         });
       });
     });
