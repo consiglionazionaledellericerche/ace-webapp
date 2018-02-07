@@ -52,8 +52,8 @@ export class GerarchiaTreeService {
             node.code2 = item.entitaOrganizzativa.idnsip;
         }
 
-        node.date1 = item.entitaOrganizzativa.iniziovalidita;
-        node.date2 = item.entitaOrganizzativa.finevalidita;
+        node.date1 = item.entitaOrganizzativa.inizioValidita;
+        node.date2 = item.entitaOrganizzativa.fineValidita;
 
         node.setChildren(item.children.map( child =>
             GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId)));

@@ -1,7 +1,6 @@
 import {Period} from '../../common/period.model';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
-import {Legend} from '../../common/legend.model';
 
 export class Gerarchia extends Period {
 
@@ -10,10 +9,10 @@ export class Gerarchia extends Period {
                 public padre: EntitaOrganizzativa,
                 public figlio: EntitaOrganizzativa,
                 public tipo: TipoGerarchia,
-                public iniziovalidita: string,
-                public finevalidita: string
+                public inizioValidita: string,
+                public fineValidita: string
   ) {
-    super(id, iniziovalidita, finevalidita);
+    super(id, inizioValidita, fineValidita);
   }
 
   public getLabel() {

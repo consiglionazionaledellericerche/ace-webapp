@@ -10,25 +10,23 @@ import {CommonShowComponent} from '../../common/common-show.component';
     `
     <div *ngIf="entity">
 
-      <app-layout-title [title]="'assegnazioneruolopersona.show'" [subTitle]="entity.getLabel()"></app-layout-title>
+      <app-layout-title [title]="'assegnazioneruolopersona.show'"></app-layout-title>
 
-      <!--<app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>-->
+      <app-show-text [label]="'persona'" [value]="entity.persona.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'denominazionebreve'" [value]="entity.denominazionebreve"></app-show-text>-->
+      <app-show-text [label]="'ruolo'" [value]="entity.ruolo.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>-->
+      <app-show-text [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'idnsip'" [value]="entity.idnsip"></app-show-text>-->
+      <app-show-text [label]="'provvedimento'" [value]="entity.provvedimento"></app-show-text>
 
-      <!--<app-show-text [label]="'cdsuo'" [value]="entity.cdsuo"></app-show-text>-->
+      <app-show-text [label]="'note'" [value]="entity.note"></app-show-text>
 
-      <!--<app-show-text [label]="'carattere'" [value]="entity.carattere"></app-show-text>-->
+      <app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <!--<app-show-text [label]="'tipoassegnazioneruolopersona'" [value]="entity.tipo.getLabel()"></app-show-text>-->
+      <app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <!--<app-show-text [label]="'iniziovalidita'" [value]="entity.iniziovalidita | date: 'dd/MM/yyyy'"></app-show-text>-->
-
-      <!--<app-show-text [label]="'finevalidita'" [value]="entity.finevalidita | date: 'dd/MM/yyyy'"></app-show-text>-->
+      <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>

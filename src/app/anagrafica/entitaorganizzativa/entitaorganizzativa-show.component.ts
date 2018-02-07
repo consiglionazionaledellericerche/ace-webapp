@@ -10,7 +10,7 @@ import {CommonShowComponent} from '../../common/common-show.component';
     `
     <div *ngIf="entity">
 
-      <app-layout-title [title]="'entitaorganizzativa.show'" [subTitle]="entity.getLabel()"></app-layout-title>
+      <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
@@ -26,9 +26,9 @@ import {CommonShowComponent} from '../../common/common-show.component';
 
       <app-show-text [label]="'tipoentitaorganizzativa'" [value]="entity.tipo.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'iniziovalidita'" [value]="entity.iniziovalidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <app-show-text [label]="'finevalidita'" [value]="entity.finevalidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>

@@ -66,9 +66,6 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
-    tipoService.getAll().subscribe( (result) => {
-      this.tipi = result;
-    });
   }
 
   public setEntity(entity: EntitaOrganizzativa) {
@@ -76,6 +73,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
+    this.tipoService.getAll().subscribe( (result) => {
+      this.tipi = result;
       this.form = new FormGroup({
         id: new FormControl(id),
         denominazione: new FormControl(entity.denominazione, [Validators.required]),
@@ -88,19 +87,23 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         carattere: new FormControl(entity.carattere),
         tipo: new FormControl(entity.tipo)
       });
+    });
   }
 
   public buildCreateForm() {
-    this.form = new FormGroup({
-      denominazione: new FormControl('', [Validators.required]),
-      denominazionebreve: new FormControl(''),
-      sigla: new FormControl(''),
-      idnsip: new FormControl('', [Validators.minLength(6), Validators.maxLength(6)]),
-      cdsuo: new FormControl('',  [Validators.minLength(6), Validators.maxLength(6)]),
-      iniziovalidita: new FormControl(''),
-      finevalidita: new FormControl(''),
-      carattere: new FormControl(''),
-      tipo: new FormControl('')
+    this.tipoService.getAll().subscribe( (result) => {
+      this.tipi = result;
+      this.form = new FormGroup({
+        denominazione: new FormControl('', [Validators.required]),
+        denominazionebreve: new FormControl(''),
+        sigla: new FormControl(''),
+        idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+        cdsuo: new FormControl(null,  [Validators.minLength(6), Validators.maxLength(6)]),
+        iniziovalidita: new FormControl(''),
+        finevalidita: new FormControl(''),
+        carattere: new FormControl(''),
+        tipo: new FormControl(this.tipi[0])
+      });
     });
   }
 

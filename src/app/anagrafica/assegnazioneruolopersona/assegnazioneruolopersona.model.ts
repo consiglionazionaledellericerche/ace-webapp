@@ -12,10 +12,10 @@ export class AssegnazioneRuoloPersona extends Period {
                 public note: string,
                 public provvedimento: string,
                 public admin: boolean,
-                public iniziovalidita: string,
-                public finevalidita: string
+                public inizioValidita: string,
+                public fineValidita: string
   ) {
-    super(id, iniziovalidita, finevalidita);
+    super(id, inizioValidita, fineValidita);
   }
 
   public getLabel() {

@@ -43,18 +43,22 @@ import {Persona} from '../persona/persona.model';
                 [items]="entitaorganizzative"
                 [minWidth]="'314px'"
                 [appendText]="'*'"
+                [allowClear]="true"
+                [placeholder]="'Tutte le entita'"
                 [ttipAppend]="'required' | translate"
-                formControlName="entitaorganizzative"
+                formControlName="entitaorganizzativa"
         >
         </app-control-select-model>
 
+      <app-control-text formControlName="provvedimento"></app-control-text>
 
-      <!--<app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>-->
+      <app-control-text formControlName="note"></app-control-text>
 
-      <!--<app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>-->
+      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
 
-      <!--<app-control-checkbox formControlName="figlioguida"-->
-                            <!--[label]="'figlioguida'"></app-control-checkbox>-->
+      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
+
+      <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -95,7 +99,7 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
             id: new FormControl(id),
             persona: new FormControl(entity.persona),
             ruolo: new FormControl(entity.ruolo),
-            entitaOrganizzativa: new FormControl(entity.entitaOrganizzativa),
+            entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
             admin: new FormControl(entity.admin),

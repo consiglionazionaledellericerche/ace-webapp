@@ -5,9 +5,9 @@ export class TipoEntitaOrganizzativa extends Period {
 
   constructor(protected id: number,
               public descr: string,
-              public iniziovalidita: Date,
-              public finevalidita: Date) {
-    super(id, iniziovalidita, finevalidita);
+              public inizioValidita: Date,
+              public fineValidita: Date) {
+    super(id, inizioValidita, fineValidita);
   }
 
   public getLabel() {

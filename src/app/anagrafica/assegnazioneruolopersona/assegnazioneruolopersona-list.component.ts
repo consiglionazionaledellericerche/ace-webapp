@@ -21,26 +21,29 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-control-select-model
-            [all]="true"
             [inline]="true"
             [noLabel]="true"
-            [prepend]="'sitemap'"
+            [prepend]="'graduation-cap'"
             [items]="ruoli"
             [showValidation]="false"
             [minWidth]="'314px'"
+            [allowClear]="true"
+            [placeholder]="'Tutte i ruoli'"
+            [ttip]="'entitaorganizzativa'"
             [ttip]="'ruolo'"
             formControlName="ruolo"
           >
           </app-control-select-model>
 
           <app-control-select-model
-                  [all]="true"
                   [inline]="true"
                   [noLabel]="true"
-                  [prepend]="'sitemap'"
+                  [prepend]="'cube'"
                   [items]="entitaorganizzative"
                   [showValidation]="false"
                   [minWidth]="'314px'"
+                  [allowClear]="true"
+                  [placeholder]="'Tutte le entità organizzative'"
                   [ttip]="'entitaorganizzativa'"
                   formControlName="entitaorganizzativa"
           >
@@ -60,7 +63,15 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
-          {{ item.getLabel() }}
+          <div class="col-sm">
+            {{ item.persona.getLabel() }}
+          </div>
+          <div class="col-sm">
+            {{ item.ruolo.getLabel() }}
+          </div>
+          <div class="col-sm-6">
+            <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
+          </div>
 
         </app-list-item>
       </li>

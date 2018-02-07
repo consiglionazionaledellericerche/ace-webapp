@@ -26,6 +26,10 @@ import {AssegnazioneRuoloPersonaEditComponent} from './assegnazioneruolopersona/
 import {AssegnazioneRuoloPersonaListComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-list.component';
 import {AssegnazioneRuoloPersonaShowComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-show.component';
 import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegnazioneruolopersona.service';
+import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-list.component';
+import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
+import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
+import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
 
 @NgModule({
   declarations: [
@@ -46,7 +50,11 @@ import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegn
 
     AssegnazioneRuoloPersonaListComponent,
     AssegnazioneRuoloPersonaEditComponent,
-    AssegnazioneRuoloPersonaShowComponent
+    AssegnazioneRuoloPersonaShowComponent,
+
+    PersonaEntitaOrganizzativaListComponent,
+    PersonaEntitaOrganizzativaEditComponent,
+    PersonaEntitaOrganizzativaShowComponent
 
   ],
   imports: [
@@ -66,6 +74,7 @@ import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegn
     TipoEntitaOrganizzativaService,
     GerarchiaService,
     AssegnazioneRuoloPersonaService,
+    PersonaEntitaOrganizzativaService,
     TipoGerarchiaService, // capire se sono usati
     RuoloService,          // capire se sono usati
     {provide: TreeViewConfig, useClass: TreeViewConfigAce},

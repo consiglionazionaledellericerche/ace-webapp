@@ -6,6 +6,8 @@ import {PersonaService} from '../anagrafica/persona/persona.service';
 import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {EntitaOrganizzativaService} from '../anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {GerarchiaService} from '../anagrafica/gerarchia/gerarchia.service';
+import {AssegnazioneRuoloPersonaService} from '../anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.service';
+import {PersonaEntitaOrganizzativaService} from '../anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -17,7 +19,7 @@ export class BCHelper {
   private static HOME = [new Breadcrumb('home', '/')];
 
   private static ROUTE_ANAGRAFICA = '/' + ROUTE_ANAGRAFICA;
-  private static ANAGRAFICA =  [...BCHelper.HOME, new Breadcrumb('anagrafica', BCHelper.ROUTE_ANAGRAFICA)];
+  private static ANAGRAFICA =  [...BCHelper.HOME]; // , new Breadcrumb('anagrafica', BCHelper.ROUTE_ANAGRAFICA)];
 
   private static ROUTE_CONFIGURAZIONE = '/' + ROUTE_CONFIGURAZIONE;
   private static CONFIGURAZIONE =  [...BCHelper.HOME, new Breadcrumb('configurazione', BCHelper.ROUTE_CONFIGURAZIONE)];
@@ -28,8 +30,16 @@ export class BCHelper {
     return BCHelper.mapAnagraficaItem(PersonaService.ROUTE, map);
   }
 
+  private static mapAssegnazioneRuoloPersona(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapAnagraficaItem(AssegnazioneRuoloPersonaService.ROUTE, map);
+  }
+
   private static mapEntitaOrganizzative(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
     return BCHelper.mapAnagraficaItem(EntitaOrganizzativaService.ROUTE, map);
+  }
+
+  private static mapPersonaEntitaOrganizzativa(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapAnagraficaItem(PersonaEntitaOrganizzativaService.ROUTE, map);
   }
 
   private static mapGerarchie(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
@@ -55,7 +65,9 @@ export class BCHelper {
       BCHelper.REGISTRY = new Map();
       BCHelper.REGISTRY.set('anagrafica', BCHelper.ANAGRAFICA);
       BCHelper.mapPersone(BCHelper.REGISTRY);
+      BCHelper.mapAssegnazioneRuoloPersona(BCHelper.REGISTRY);
       BCHelper.mapEntitaOrganizzative(BCHelper.REGISTRY);
+      BCHelper.mapPersonaEntitaOrganizzativa(BCHelper.REGISTRY);
       BCHelper.mapGerarchie(BCHelper.REGISTRY);
 
       BCHelper.REGISTRY.set('configurazione', BCHelper.CONFIGURAZIONE);

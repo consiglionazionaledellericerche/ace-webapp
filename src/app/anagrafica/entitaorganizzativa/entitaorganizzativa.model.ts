@@ -9,12 +9,12 @@ export class EntitaOrganizzativa extends Period {
                 public sigla: string,
                 public idnsip: string,
                 public cdsuo: string,
-                public iniziovalidita: string,
-                public finevalidita: string,
+                public inizioValidita: string,
+                public fineValidita: string,
                 public carattere: string,
                 public tipo: TipoEntitaOrganizzativa
   ) {
-    super(id, iniziovalidita, finevalidita);
+    super(id, inizioValidita, fineValidita);
   }
 
   public getLabel() {

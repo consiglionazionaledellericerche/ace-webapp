@@ -5,6 +5,7 @@ import {TipoGerarchia} from '../configurazione/tipogerarchia/tipogerarchia.model
 import {Ruolo} from '../configurazione/ruolo/ruolo.model';
 import {Persona} from '../anagrafica/persona/persona.model';
 import {AssegnazioneRuoloPersona} from '../anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.model';
+import {PersonaEntitaOrganizzativa} from '../anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
 
 export class JsonBaseBuilder {
 
@@ -22,8 +23,8 @@ export class JsonBaseBuilder {
         json.sigla,
         json.idnsip,
         json.cdsuo,
-        json.iniziovalidita,
-        json.finevalidita,
+        json.inizioValidita,
+        json.fineValidita,
         json.carattere,
         JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo));
     }
@@ -32,8 +33,8 @@ export class JsonBaseBuilder {
     JsonBaseBuilder.jsonRequirements(json);
     return new TipoEntitaOrganizzativa(json.id,
       json.descr,
-      json.iniziovalidita,
-      json.finevalidita);
+      json.inizioValidita,
+      json.fineValidita);
   }
 
   public static jsonToTipoGerarchia(json): TipoGerarchia {
@@ -45,11 +46,11 @@ export class JsonBaseBuilder {
     JsonBaseBuilder.jsonRequirements(json);
     return new Gerarchia(json.id,
       json.figlioguida,
-      JsonBaseBuilder.jsonToEntitaOrganizzativa(json.padre),
+      json.padre ? JsonBaseBuilder.jsonToEntitaOrganizzativa(json.padre) : null,
       JsonBaseBuilder.jsonToEntitaOrganizzativa(json.figlio),
       JsonBaseBuilder.jsonToTipoGerarchia(json.tipo),
-      json.iniziovalidita,
-      json.finevalidita);
+      json.inizioValidita,
+      json.fineValidita);
   }
 
   public static jsonToRuolo(json: any): Ruolo {
@@ -78,8 +79,20 @@ export class JsonBaseBuilder {
       json.note,
       json.provvedimento,
       json.admin,
-      json.iniziovalidita,
-      json.finevalidita);
+      json.inizioValidita,
+      json.fineValidita);
+  }
+
+  public static jsonToPersonaEntitaOrganizzativa(json: any): PersonaEntitaOrganizzativa {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new PersonaEntitaOrganizzativa(json.id,
+      JsonBaseBuilder.jsonToPersona(json.persona),
+      JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
+      json.note,
+      json.provvedimento,
+      json.tipoRelazione,
+      json.inizioValidita,
+      json.fineValidita);
   }
 
 }

@@ -17,6 +17,10 @@ import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegn
 import {AssegnazioneRuoloPersonaListComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-list.component';
 import {AssegnazioneRuoloPersonaEditComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-edit.component';
 import {AssegnazioneRuoloPersonaShowComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-show.component';
+import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-list.component';
+import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
+import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
+import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
 
 const adminRoutes: Routes = [
 
@@ -37,6 +41,11 @@ const adminRoutes: Routes = [
   { path: AssegnazioneRuoloPersonaService.ROUTE + '/create', component: AssegnazioneRuoloPersonaEditComponent },
   { path: AssegnazioneRuoloPersonaService.ROUTE + '/edit/:id', component: AssegnazioneRuoloPersonaEditComponent },
   { path: AssegnazioneRuoloPersonaService.ROUTE + '/show/:id', component: AssegnazioneRuoloPersonaShowComponent },
+
+  { path: PersonaEntitaOrganizzativaService.ROUTE, component: PersonaEntitaOrganizzativaListComponent },
+  { path: PersonaEntitaOrganizzativaService.ROUTE + '/create', component: PersonaEntitaOrganizzativaEditComponent },
+  { path: PersonaEntitaOrganizzativaService.ROUTE + '/edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
+  { path: PersonaEntitaOrganizzativaService.ROUTE + '/show/:id', component: PersonaEntitaOrganizzativaShowComponent },
 
   { path: 'gerarchia-tree', component: GerarchiaTreeComponent },
 

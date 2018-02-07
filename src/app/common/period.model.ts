@@ -2,10 +2,10 @@ import {Base} from './base.model';
 
 export abstract class Period extends Base {
 
-  constructor(protected id: number, public iniziovalidita, public finevalidita) {
+  constructor(protected id: number, public inizioValidita, public fineValidita) {
     super(id);
-    this.iniziovalidita = iniziovalidita ? new Date(iniziovalidita) : null;
-    this.finevalidita = finevalidita ? new Date(finevalidita) : null;
+    this.inizioValidita = inizioValidita ? new Date(inizioValidita) : null;
+    this.fineValidita = fineValidita ? new Date(fineValidita) : null;
   }
 
   /**
@@ -13,11 +13,11 @@ export abstract class Period extends Base {
    * @returns {Date}
    */
   getInizio() {
-    return this.iniziovalidita ? new Date(this.iniziovalidita) : null;
+    return this.inizioValidita ? new Date(this.inizioValidita) : null;
   }
 
   getFine() {
-    return this.finevalidita ? new Date(this.finevalidita) : null;
+    return this.fineValidita ? new Date(this.fineValidita) : null;
   }
 
 }

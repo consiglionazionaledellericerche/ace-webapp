@@ -5,12 +5,12 @@ import {GerarchiaService} from './gerarchia.service';
 import {CommonShowComponent} from '../../common/common-show.component';
 
 @Component({
-  selector: 'app-entitaorganizzativa-show',
+  selector: 'app-gerarchia-show',
   template:
     `
     <div *ngIf="entity">
 
-      <app-layout-title [title]="'entitaorganizzativa.show'" [subTitle]="entity.getLabel()"></app-layout-title>
+      <app-layout-title [title]="'gerarchia.show'" [subTitle]="entity.getLabel()"></app-layout-title>
 
       <!--<app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>-->
 
