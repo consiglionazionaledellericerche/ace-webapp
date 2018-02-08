@@ -8,6 +8,8 @@ import {Base} from '../../../common/base.model';
 import {CommonService} from '../../../common/common.service';
 import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
+import {forEach} from '@angular/router/src/utils/collection';
+import {Legend} from '../../../common/legend.model';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -189,8 +191,24 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
               'Authorization': 'Bearer' + token.access_token
             },
             'dataType': 'json',
+            'processResults': function (data) {
+              // Tranforms the top-level key of the response object from 'items' to 'results'
+              data.results.map(item => {
+                item.html = this.html(item.entity);
+              })
+              return data;
+            }.bind(this)
           };
           obj['minimumInputLength'] = 2;
+          obj['escapeMarkup'] = function(markup) {
+            return markup;
+          };
+          obj['templateResult'] = function(data) {
+            return data.html;
+          },
+          obj['templateSelection'] = function(data) {
+            return data.text;
+          }
 
           // console.log(obj);
 
@@ -263,6 +281,23 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     };
     classes[this.id] = true;
     return classes;
+  }
+
+  private html(entity) {
+    const color = Legend.tipoEoLegend(entity.tipo.id, entity.tipo.descr).color;
+    let html = '<div class=\"d-sm-flex align-items-start\"><div class=\"mr-1\">' +
+      '<i class=\"fa fa-cube text-' + color + ' aria-hidden=\"true\"></i></div><div>';
+    if (entity.sigla) {
+      html = html + '<span> ' + entity.sigla + '</span>';
+    }
+    if (entity.idnsip) {
+      html = html + '<span> ' + entity.idnsip + '</span>';
+    }
+    if (entity.sigla || entity.idnsip) {
+      html = html + '<br>';
+    }
+    html = html + '<span><small> ' + entity.denominazione + '</small></span></div></div>';
+    return html;
   }
 
   private language() {

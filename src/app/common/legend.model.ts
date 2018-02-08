@@ -18,9 +18,9 @@ export class Legend {
 
   private static OTHER = 'dark'
 
-  public static tipoEoColor(tipo: TipoEntitaOrganizzativa) {
-    return Legend.TIPO_EO_COLORS.get(tipo.getId()) ?
-      Legend.TIPO_EO_COLORS.get(tipo.getId()) : this.OTHER;
+  public static tipoEoColor(tipoId: number) {
+    return Legend.TIPO_EO_COLORS.get(tipoId) ?
+      Legend.TIPO_EO_COLORS.get(tipoId) : this.OTHER;
   }
 
   /**
@@ -28,9 +28,9 @@ export class Legend {
    * @param {TipoEntitaOrganizzativa} tipo
    * @returns {Legend}
    */
-  public static tipoEoLegend(tipo: TipoEntitaOrganizzativa): Legend {
-    const color = this.tipoEoColor(tipo);
-    return new Legend('cube', this.tipoEoColor(tipo), tipo.getLabel(), color === this.OTHER);
+  public static tipoEoLegend(tipoId: number, tipoLabel: string): Legend {
+    const color = this.tipoEoColor(tipoId);
+    return new Legend('cube', this.tipoEoColor(tipoId), tipoLabel, color === this.OTHER);
   }
 
   /**
@@ -44,11 +44,11 @@ export class Legend {
     list.forEach( (item) => {
 
       if (item.padre && !map.get(item.padre.tipo.getId())) {
-        map.set(item.padre.tipo.getId(), this.tipoEoLegend(item.padre.tipo));
+        map.set(item.padre.tipo.getId(), this.tipoEoLegend(item.padre.tipo.getId(), item.padre.tipo.getLabel()));
       }
 
       if (item.figlio && !map.get(item.figlio.tipo.getId())) {
-        map.set(item.figlio.tipo.getId(), this.tipoEoLegend(item.figlio.tipo));
+        map.set(item.figlio.tipo.getId(), this.tipoEoLegend(item.figlio.tipo.getId(), item.figlio.tipo.getLabel()));
       }
 
     });
@@ -72,7 +72,7 @@ export class Legend {
     const map: Map<number, Legend> = new Map();
     list.forEach( (item) => {
       if (!map.get(item.tipo.getId())) {
-        map.set(item.tipo.getId(), this.tipoEoLegend(item.tipo));
+        map.set(item.tipo.getId(), this.tipoEoLegend(item.tipo.getId(), item.tipo.getLabel()));
       }
     })
 
