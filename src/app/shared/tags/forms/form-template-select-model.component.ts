@@ -37,6 +37,7 @@ declare var $: any;   // not required
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
+            <option *ngIf="path && selected" [value]="selected.id"> {{ selected.getLabel() }}</option>
           </select>
 
     </app-form-layout>
@@ -97,7 +98,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     // se volessi aggiungere dei validatori di default al tag, nell'esempio required.
     // const validators = control.validator ? [control.validator, Validators.required] : Validators.required;
     const validators = control.validator;
-    console.log('I validatori sono', validators);
+    // console.log('I validatori sono', validators);
     control.setValidators(validators);
     control.updateValueAndValidity();
 
@@ -118,17 +119,19 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       this.onChange( undefined);
       this.ref.detectChanges();
 
-    } else if (this.selected === null) {
+    } else if (this.selected === null || this.selected.getId() !== +data.id) {
 
-      // caso nessun elemento precedente selezionato
-      this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
-      this.onChange(this.selected);
-      this.ref.detectChanges();
-
-    } else if (this.selected.getId() !== +data.id) {
-
-      // caso elemento diverso dal precedente
-      this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+      if (this.path) {
+        this.selected = {
+          'id': +data.id,
+          'getLabel': () => +data.text,
+          'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
+        };
+        // console.log(this.selected.getId());
+        // console.log(this.selected.getLabel());
+      } else {
+        this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+      }
       this.onChange(this.selected);
       this.ref.detectChanges();
 
@@ -165,13 +168,14 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       allowClear: this.allowClear,
       placeholder: this.placeholder,
       containerCssClass: ':all:',
+      language: this.language()
     }
 
     const selector = this.cssSelector();
 
     if (this.path) {
 
-      console.log('Programmo la parte ajax');
+      // console.log('Programmo la parte ajax');
 
       const base = CommonService.BASE;
 
@@ -184,10 +188,11 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
             'headers': {
               'Authorization': 'Bearer' + token.access_token
             },
-            'dataType': 'json'
+            'dataType': 'json',
           };
+          obj['minimumInputLength'] = 2;
 
-          console.log(obj);
+          // console.log(obj);
 
           $(selector).select2(obj);
           $(selector).on('select2:select', this.select.bind(this));
@@ -260,5 +265,53 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return classes;
   }
 
+  private language() {
+    // Italian
+    return {
+      errorLoading: function () {
+        return 'I risultati non possono essere caricati.';
+      },
+      inputTooLong: function (args) {
+        const overChars = args.input.length - args.maximum;
+
+        let message = 'Per favore cancella ' + overChars + ' caratter';
+
+        if (overChars !== 1) {
+          message += 'i';
+        } else {
+          message += 'e';
+        }
+
+        return message;
+      },
+      inputTooShort: function (args) {
+        const remainingChars = args.minimum - args.input.length;
+
+        const message = 'Per favore inserisci ' + remainingChars + ' o più caratteri';
+
+        return message;
+      },
+      loadingMore: function () {
+        return 'Caricando più risultati…';
+      },
+      maximumSelected: function (args) {
+        let message = 'Puoi selezionare solo ' + args.maximum + ' element';
+
+        if (args.maximum !== 1) {
+          message += 'i';
+        } else {
+          message += 'o';
+        }
+
+        return message;
+      },
+      noResults: function () {
+        return 'Nessun risultato trovato';
+      },
+      searching: function () {
+        return 'Sto cercando…';
+      }
+    };
+  }
 }
 

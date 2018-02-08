@@ -28,8 +28,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
             [showValidation]="false"
             [minWidth]="'314px'"
             [allowClear]="true"
-            [placeholder]="'Tutte i ruoli'"
-            [ttip]="'entitaorganizzativa'"
+            [placeholder]="'Tutti i ruoli'"
             [ttip]="'ruolo'"
             formControlName="ruolo"
           >

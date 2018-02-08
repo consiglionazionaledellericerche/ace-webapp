@@ -308,9 +308,10 @@ export abstract class CommonService<T extends Base> {
   /**
    * Converte in json l'entity di tipo T, compatibile con il suo DTO.
    *
-   * La chiave che relaziona un altra entity viene costruita appendendo Id.
+   * La chiave che relaziona una Base (più genericamente con una proprietà getId) viene costruita appendendo 'Id'.
    *
-   * ex tipo = 1 => tipoId = 1
+   * N.B. Verificare la presenza di getId si rende necessario per convertire oggetti recuperati dalle chiamate
+   * ajax della select2.
    *
    * @param params
    * @returns {{}}
@@ -319,7 +320,10 @@ export abstract class CommonService<T extends Base> {
     const obj = {};
     Object.keys(entity).forEach((key) => {
       let value = entity[key];
-      if (value instanceof Base) {
+      if (value === null) {
+        return;
+      }
+      if (value.getId) {
         value = value.getId();
         obj[key + 'Id'] = value;
         return;

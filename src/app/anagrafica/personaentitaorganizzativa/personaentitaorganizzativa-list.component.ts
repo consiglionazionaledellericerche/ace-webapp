@@ -26,7 +26,7 @@ import {PersonaService} from '../persona/persona.service';
             [inline]="true"
             [noLabel]="true"
             [prepend]="'user'"
-            [items]="persone"
+            [path]="'/persona/select2'"
             [showValidation]="false"
             [minWidth]="'314px'"
             [allowClear]="true"
@@ -80,20 +80,15 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
 
   public items: PersonaEntitaOrganizzativa[] = [];
 
-  public persone: Persona[];
-
   public entitaorganizzative: EntitaOrganizzativa[];
 
   public constructor(protected service: PersonaEntitaOrganizzativaService, protected route: ActivatedRoute,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService) {
     super(service, route);
-    this.personaService.getAll().subscribe((items) => {
-      this.persone = items;
       this.entitaOrganizzativaService.getAll().subscribe( (items2) => {
         this.entitaorganizzative = items2;
       });
-    });
   }
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {

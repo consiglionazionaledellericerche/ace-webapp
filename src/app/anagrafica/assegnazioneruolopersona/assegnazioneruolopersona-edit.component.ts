@@ -5,12 +5,10 @@ import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.servic
 import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
-import {Persona} from '../persona/persona.model';
 
 @Component({
   selector: 'app-assegnazioneruolopersona-edit',
@@ -22,33 +20,33 @@ import {Persona} from '../persona/persona.model';
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
       <app-control-select-model
-        [items]="persone"
+        [path]="'/persona/select2'"
         [minWidth]="'314px'"
         [appendText]="'*'"
+        [placeholder]="'Seleziona persona'"
         [ttipAppend]="'required' | translate"
         formControlName="persona"
       >
       </app-control-select-model>
 
-        <app-control-select-model
+      <app-control-select-model
                 [items]="ruoli"
                 [minWidth]="'314px'"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 formControlName="ruolo"
-        >
-        </app-control-select-model>
+      >
+      </app-control-select-model>
 
-        <app-control-select-model
-                [items]="entitaorganizzative"
+      <app-control-select-model
+                [path]="'/entitaorganizzativa/select2'"
                 [minWidth]="'314px'"
                 [appendText]="'*'"
-                [allowClear]="true"
-                [placeholder]="'Tutte le entita'"
+                [placeholder]="'Seleziona entita organizzativa'"
                 [ttipAppend]="'required' | translate"
                 formControlName="entitaorganizzativa"
-        >
-        </app-control-select-model>
+      >
+      </app-control-select-model>
 
       <app-control-text formControlName="provvedimento"></app-control-text>
 
@@ -69,16 +67,10 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
 
   public entity: AssegnazioneRuoloPersona;
 
-  public entitaorganizzative: EntitaOrganizzativa[];
-
   public ruoli: Ruolo[];
 
-  public persone: Persona[];
-
   public constructor(protected service: AssegnazioneRuoloPersonaService,
-                     protected personaService: PersonaService,
                      protected ruoloService: RuoloService,
-                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
@@ -89,12 +81,8 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
   }
 
   public buildUpdateForm(id: number, entity: AssegnazioneRuoloPersona) {
-    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
-      this.entitaorganizzative = result;
       this.ruoloService.getAll().subscribe( (result2) => {
         this.ruoli = result2;
-        this.personaService.getAll().subscribe( (result3) => {
-          this.persone = result3;
           this.form = new FormGroup({
             id: new FormControl(id),
             persona: new FormControl(entity.persona),
@@ -105,31 +93,23 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
             admin: new FormControl(entity.admin),
             iniziovalidita: new FormControl(entity.getInizio()),
             finevalidita: new FormControl(entity.getFine()),
-          });
-        });
       });
     });
   }
 
   public buildCreateForm() {
-    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
-      this.entitaorganizzative = result;
       this.ruoloService.getAll().subscribe( (result2) => {
         this.ruoli = result2;
-        this.personaService.getAll().subscribe( (result3) => {
-          this.persone = result3;
           this.form = new FormGroup({
             id: new FormControl(''),
-            persona: new FormControl(this.persone[0]),
+            persona: new FormControl(null),
             ruolo: new FormControl(this.ruoli[0]),
-            entitaorganizzativa: new FormControl(this.entitaorganizzative[0]),
+            entitaorganizzativa: new FormControl(null),
             note: new FormControl(''),
             provvedimento: new FormControl(''),
             admin: new FormControl(false),
             iniziovalidita: new FormControl(''),
             finevalidita: new FormControl('')
-          });
-        });
       });
     });
   }

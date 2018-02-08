@@ -19,12 +19,15 @@ import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorg
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
 
           <app-control-select-model
-            [all]="true"
+            [allowClear]="true"
             [inline]="true"
             [noLabel]="true"
+            [prepend]="'cubes'"
             [items]="tipientitaorganizzativa"
+            [placeholder]="'Tutte le tipologie'"
             [showValidation]="false"
             [minWidth]="'314px'"
+            [ttip]="'tipoentitaorganizzativa'"
             formControlName="tipo"
           >
           </app-control-select-model>
@@ -61,7 +64,8 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
                      private tipoService: TipoEntitaOrganizzativaService) {
     super(service, route);
 
-    this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
+    // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
+    this.tipoService.getAll().subscribe((items) => {
       this.tipientitaorganizzativa = items;
     });
   }

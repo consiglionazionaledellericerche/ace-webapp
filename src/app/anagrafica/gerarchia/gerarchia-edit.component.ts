@@ -7,8 +7,6 @@ import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
-import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -31,7 +29,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
       <app-control-select-model
         [label]="'Padre'"
-        [items]="entitaorganizzative"
+        [path]="'/entitaorganizzativa/select2'"
         [minWidth]="'314px'"
         formControlName="padre"
         [allowClear]="true"
@@ -43,7 +41,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
       <app-control-select-model
         [label]="'Figlio'"
-        [items]="entitaorganizzative"
+        [path]="'/entitaorganizzativa/select2'"
+        [placeholder]="'Seleziona figlio'"
         [minWidth]="'314px'"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
@@ -70,12 +69,9 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public entity: Gerarchia;
 
-   public entitaorganizzative: EntitaOrganizzativa[];
-
   public tipi: TipoGerarchia[];
 
   public constructor(protected service: GerarchiaService,
-                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected tipoService: TipoGerarchiaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
@@ -87,8 +83,6 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {
-    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
-      this.entitaorganizzative = result;
       this.tipoService.getAll().subscribe( (result2) => {
         this.tipi = result2;
         this.form = new FormGroup({
@@ -101,12 +95,9 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
           finevalidita: new FormControl(entity.getFine()),
         });
       });
-    });
   }
 
   public buildCreateForm() {
-    this.entitaOrganizzativaService.getAll().subscribe( (result) => {
-      this.entitaorganizzative = result;
       this.tipoService.getAll().subscribe( (result2) => {
         this.tipi = result2;
         this.form = new FormGroup({
@@ -114,12 +105,11 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
           figlioguida: new FormControl(false),
           tipo: new FormControl(this.tipi[0], [Validators.required]),
           padre: new FormControl(null),
-          figlio: new FormControl(this.entitaorganizzative[0]),
+          figlio: new FormControl(null),
           iniziovalidita: new FormControl(null, [Validators.required]),
           finevalidita: new FormControl(null)
         });
       });
-    });
   }
 
   public buildInstance(): Gerarchia {
