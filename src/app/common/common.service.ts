@@ -290,7 +290,7 @@ export abstract class CommonService<T extends Base> {
     }
     Object.keys(obj).forEach((key) => {
       let value = obj[key];
-      if (value === null) {
+      if (value === null || value === undefined) {
         return;
       }
       if (value instanceof Base) {
@@ -320,7 +320,7 @@ export abstract class CommonService<T extends Base> {
     const obj = {};
     Object.keys(entity).forEach((key) => {
       let value = entity[key];
-      if (value === null) {
+      if (value === null || value === undefined) {
         return;
       }
       if (value.getId) {
