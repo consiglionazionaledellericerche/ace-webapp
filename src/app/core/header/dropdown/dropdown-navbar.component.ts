@@ -48,8 +48,11 @@ export class DropdownNavbarComponent implements AfterContentInit {
     if (!targetElement) {
       return;
     }
+    // console.log(targetElement);
+    // console.log(this._eref.nativeElement);
+    // console.log(targetElement.hasAttribute('href'));
     const clickedInside = this._eref.nativeElement.contains(targetElement);
-    const clickRouting = targetElement.hasAttribute('ng-reflect-router-link');
+    const clickRouting = targetElement.hasAttribute('href');
     if (!clickedInside || clickRouting) {
       this.opened = false;
     }
