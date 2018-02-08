@@ -293,7 +293,7 @@ export abstract class CommonService<T extends Base> {
       if (value === null || value === undefined) {
         return;
       }
-      if (value instanceof Base) {
+      if (value.getId) {
         value = value.getId();
         obj[key] = value;
       }
