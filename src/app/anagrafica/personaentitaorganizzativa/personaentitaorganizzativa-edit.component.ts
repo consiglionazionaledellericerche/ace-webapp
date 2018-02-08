@@ -5,7 +5,7 @@ import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.se
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',
@@ -19,7 +19,6 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
         <app-control-select-model
           [path]="'/persona/select2'"
           [placeholder]="'Seleziona persona'"
-          [minWidth]="'314px'"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
           formControlName="persona"
@@ -28,7 +27,7 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
 
         <app-control-select-model
                 [path]="'/entitaorganizzativa/select2'"
-                [minWidth]="'314px'"
+                [template]="entitaOrganizzativaSelect2"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 [placeholder]="'Seleziona entita organizzativa'"
@@ -55,6 +54,8 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
 export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent<PersonaEntitaOrganizzativa> implements OnInit {
 
   public entity: PersonaEntitaOrganizzativa;
+
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
   public constructor(protected service: PersonaEntitaOrganizzativaService,
                      protected router: Router,

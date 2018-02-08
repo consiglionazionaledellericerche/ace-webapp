@@ -139,10 +139,13 @@ body {
   height: 35px !important;
 }
 
-//.lello {
-//
-//  border: solid;
-//  border-width: 1px;
-//  border-radius: 15px;
-//  border-color: darkgrey;
-//}
+.select2-container--bootstrap .select2-results__option, .select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
+  border-bottom: solid;
+  border-bottom-color: #f0f0f0;
+  border-bottom-width: 1px;
+}
+
+.select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
+  background-color: #f0f0f0;
+  color: black;
+}

@@ -4,12 +4,7 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.service';
-import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
-import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
-import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
-import {Persona} from '../persona/persona.model';
-import {PersonaService} from '../persona/persona.service';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
@@ -28,7 +23,6 @@ import {PersonaService} from '../persona/persona.service';
             [prepend]="'user'"
             [path]="'/persona/select2'"
             [showValidation]="false"
-            [minWidth]="'314px'"
             [allowClear]="true"
             [placeholder]="'Tutte le persone'"
             [ttip]="'persona'"
@@ -37,12 +31,12 @@ import {PersonaService} from '../persona/persona.service';
           </app-control-select-model>
 
           <app-control-select-model
+                  [path]="'/entitaorganizzativa/select2'"
+                  [template]="entitaOrganizzativaSelect2"
                   [inline]="true"
                   [noLabel]="true"
                   [prepend]="'cube'"
-                  [items]="entitaorganizzative"
                   [showValidation]="false"
-                  [minWidth]="'314px'"
                   [allowClear]="true"
                   [placeholder]="'Tutte le entità organizzative'"
                   [ttip]="'entitaorganizzativa'"
@@ -80,15 +74,10 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
 
   public items: PersonaEntitaOrganizzativa[] = [];
 
-  public entitaorganizzative: EntitaOrganizzativa[];
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
-  public constructor(protected service: PersonaEntitaOrganizzativaService, protected route: ActivatedRoute,
-                     protected personaService: PersonaService,
-                     protected entitaOrganizzativaService: EntitaOrganizzativaService) {
+  public constructor(protected service: PersonaEntitaOrganizzativaService, protected route: ActivatedRoute) {
     super(service, route);
-      this.entitaOrganizzativaService.getAll().subscribe( (items2) => {
-        this.entitaorganizzative = items2;
-      });
   }
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {

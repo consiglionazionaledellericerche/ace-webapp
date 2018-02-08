@@ -8,7 +8,6 @@ import {Base} from '../../../common/base.model';
 import {CommonService} from '../../../common/common.service';
 import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
-import {forEach} from '@angular/router/src/utils/collection';
 import {Legend} from '../../../common/legend.model';
 
 // declare var jquery: any;   // not required
@@ -39,7 +38,7 @@ declare var $: any;   // not required
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
-            <option *ngIf="path && selected" [value]="selected.id"> {{ selected.getLabel() }}</option>
+            <option *ngIf="path && selected" [value]="selected"> {{ selected.getLabel() }}</option>
           </select>
 
     </app-form-layout>
@@ -78,6 +77,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
+
+  @Input() template;
 
   selected;
 
@@ -126,6 +127,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       if (this.path) {
         this.selected = {
           'id': +data.id,
+          'entity': data.entity,
           'getLabel': () => +data.text,
           'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
         };
@@ -151,14 +153,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   /**
-   * Callback richiamata quando la select2 cambia valore.
-   * @param e
-   */
-  private close() {
-    $(this.cssSelector()).select2('close');
-  }
-
-  /**
    * Inizializza la select2.
    *
    * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
@@ -171,6 +165,29 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       placeholder: this.placeholder,
       containerCssClass: ':all:',
       language: this.language()
+    }
+
+    if (this.template) {
+      obj['escapeMarkup'] = function(markup) {
+        return markup;
+      };
+      obj['templateResult'] = function(data) {
+        if (data.entity) {
+          return this.template(data.entity);
+        }
+        if (data instanceof Base) {
+          return this.template(data); // TODO: verificarlo nel caso di not async.
+        }
+      }.bind(this);
+      obj['templateSelection'] = function(data) {
+        if (!this.selected) {
+          return this.placeholder;
+        }
+        if (this.selected.entity) {
+          return this.template(this.selected.entity, true);
+        }
+        return this.template(this.selected, true);
+      }.bind(this);
     }
 
     const selector = this.cssSelector();
@@ -191,24 +208,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
               'Authorization': 'Bearer' + token.access_token
             },
             'dataType': 'json',
-            'processResults': function (data) {
-              // Tranforms the top-level key of the response object from 'items' to 'results'
-              data.results.map(item => {
-                item.html = this.html(item.entity);
-              })
-              return data;
-            }.bind(this)
           };
           obj['minimumInputLength'] = 2;
-          obj['escapeMarkup'] = function(markup) {
-            return markup;
-          };
-          obj['templateResult'] = function(data) {
-            return data.html;
-          },
-          obj['templateSelection'] = function(data) {
-            return data.text;
-          }
 
           // console.log(obj);
 
@@ -300,6 +301,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return html;
   }
 
+  /**
+   * FIXME: integrare la traduzione select2.
+   *
+   * Questa traduzione è copiata dalla dist di select2.
+   *
+   * @returns
+   */
   private language() {
     // Italian
     return {
