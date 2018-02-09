@@ -32,22 +32,18 @@ import {Helpers} from '../../../common/helpers';
 					</div>
 
         </div>
-
-        <!-- validation -->
-        <!--showValidation {{ showValidation }}<br>-->
-
-        <!--invalid {{ isInvalid() }}<br>-->
-
-        <!--hasErrors {{ hasErrors() }}<br>-->
-
-        <div *ngIf="showValidation">
-          <div *ngIf=isInvalid()>
-            <div *ngFor="let error of hasErrors()" class="text-danger"><small>{{ error | translate }}</small></div>
-          </div>
-          <div *ngIf=!isInvalid()>
-        &nbsp; </div>
-        </div>
       <!--</div>-->
+    </div>
+    <div *ngIf="showValidation">
+      <div *ngIf=isInvalid()>
+        <div class="row">
+          <div class="offset-sm-2 pl-3">
+            <div *ngFor="let error of hasErrors()" class="text-danger"><small class="align-top">{{ error | translate }}</small></div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf=!isInvalid()>
+        &nbsp; </div>
     </div>
 
     `,

@@ -34,8 +34,8 @@ export class RuoloService extends CommonService<Ruolo> {
     return RuoloService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<Ruolo> {
-    return this.getEntity('/existing', new HttpParams()
+  public existing(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existing', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }

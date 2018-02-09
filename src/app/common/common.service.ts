@@ -274,6 +274,22 @@ export abstract class CommonService<T extends Base> {
   }
 
   /**
+   * Get programmabile. Fornire il path relativo e i queryParams.
+   * @param {string} relativePath
+   * @param {HttpParams} params
+   * @returns {Observable<any>}
+   */
+  public getBoolean(relativePath: string, params: HttpParams): Observable<boolean> {
+    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
+      {params: params}).map( (result) => {
+      return result;
+    }).catch((responseError: HttpErrorResponse) => {
+      console.log(responseError);
+      return Observable.throw(responseError);
+    });
+  }
+
+  /**
    * Aggiunge i campi presenti in obj in httpParams.
    *
    * N.B. Crea una nuova istanza di HttpParams. Il chiamante deve riassegnare l'istanza.

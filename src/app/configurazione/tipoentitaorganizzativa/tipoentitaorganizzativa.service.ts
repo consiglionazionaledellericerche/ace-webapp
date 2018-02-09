@@ -34,8 +34,8 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
     return TipoEntitaOrganizzativaService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<TipoEntitaOrganizzativa> {
-    return this.getEntity('/existing', new HttpParams()
+  public existing(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existing', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }
