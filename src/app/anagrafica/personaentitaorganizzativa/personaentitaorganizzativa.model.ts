@@ -1,6 +1,7 @@
 import {Period} from '../../common/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {Persona} from '../persona/persona.model';
+import {TipoRelazione} from './tiporelazione.enum';
 
 export class PersonaEntitaOrganizzativa extends Period {
 
@@ -9,7 +10,7 @@ export class PersonaEntitaOrganizzativa extends Period {
                 public entitaOrganizzativa: EntitaOrganizzativa,
                 public note: string,
                 public provvedimento: string,
-                public tipoRelazione: string,
+                public tipoRelazione: TipoRelazione,
                 public inizioValidita: string,
                 public fineValidita: string
   ) {

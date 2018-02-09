@@ -6,6 +6,8 @@ import {Ruolo} from '../configurazione/ruolo/ruolo.model';
 import {Persona} from '../anagrafica/persona/persona.model';
 import {AssegnazioneRuoloPersona} from '../anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.model';
 import {PersonaEntitaOrganizzativa} from '../anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
+import {Genere} from '../anagrafica/persona/genere.enum';
+import {TipoRelazione} from '../anagrafica/personaentitaorganizzativa/tiporelazione.enum';
 
 export class JsonBaseBuilder {
 
@@ -64,7 +66,7 @@ export class JsonBaseBuilder {
       json.nome,
       json.cognome,
       json.matricola,
-      json.sesso,
+      json.sesso ? new Genere(json.sesso) : null,
       json.dataNascita,
       json.codiceFiscale,
       json.username);
@@ -90,7 +92,7 @@ export class JsonBaseBuilder {
       JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
       json.note,
       json.provvedimento,
-      json.tipoRelazione,
+      json.tipoRelazione ? new TipoRelazione(json.tipoRelazione) : null,
       json.inizioValidita,
       json.fineValidita);
   }

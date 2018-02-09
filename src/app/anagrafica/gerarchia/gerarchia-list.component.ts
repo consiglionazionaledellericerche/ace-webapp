@@ -20,13 +20,13 @@ import {Legend} from '../../common/legend.model';
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-control-select-model
-            [all]="true"
+            [allowClear]="true"
+            [placeholder]="'Tutte le tipologie'"
             [inline]="true"
             [noLabel]="true"
             [prepend]="'sitemap'"
             [items]="tipigerarchia"
             [showValidation]="false"
-            [minWidth]="'314px'"
             [ttip]="'tipogerarchia'"
             formControlName="tipo"
           >

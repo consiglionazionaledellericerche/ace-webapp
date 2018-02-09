@@ -10,6 +10,7 @@ import {Base} from './base.model';
 import {Page} from './page.model';
 import {Helpers} from './helpers';
 import {Router} from '@angular/router';
+import {Enum} from './enum.model';
 
 export abstract class CommonService<T extends Base> {
 
@@ -278,7 +279,8 @@ export abstract class CommonService<T extends Base> {
    * N.B. Crea una nuova istanza di HttpParams. Il chiamante deve riassegnare l'istanza.
    * https://stackoverflow.com/questions/45210406/angular-4-3-httpclient-set-params
    *
-   * Per le entity Base assegna come valore l'id.
+   * Per le entity Base assegna come valore getId().
+   * Per le entity Enum assegna come valore getEnumValue().
    *
    * @param {{}} obj
    * @param {HttpParams} httpParams
@@ -289,16 +291,21 @@ export abstract class CommonService<T extends Base> {
       return httpParams;
     }
     Object.keys(obj).forEach((key) => {
-      let value = obj[key];
+      const value = obj[key];
       if (value === null || value === undefined) {
         return;
       }
-      if (value.getId) {
-        value = value.getId();
-        obj[key] = value;
+      if (this.isBase(value)) {
+        httpParams = httpParams.append(key, value.getId());
+        return;
+      }
+      if (this.isEnum(value)) {
+        httpParams = httpParams.append(key, value.getEnumValue());
+        return;
       }
       if (value instanceof Date) {
-        value = Helpers.formatDate(value);
+        httpParams = httpParams.append(key, Helpers.formatDate(value));
+        return;
       }
       httpParams = httpParams.append(key, value);
     });
@@ -308,33 +315,64 @@ export abstract class CommonService<T extends Base> {
   /**
    * Converte in json l'entity di tipo T, compatibile con il suo DTO.
    *
-   * La chiave che relaziona una Base (più genericamente con una proprietà getId) viene costruita appendendo 'Id'.
-   *
-   * N.B. Verificare la presenza di getId si rende necessario per convertire oggetti recuperati dalle chiamate
-   * ajax della select2.
+   * La chiave che relaziona una Base viene costruita appendendo 'Id'.
    *
    * @param params
    * @returns {{}}
    */
   private toJson(entity: T): {} {
+    console.log(entity);
     const obj = {};
     Object.keys(entity).forEach((key) => {
-      let value = entity[key];
+      const value = entity[key];
       if (value === null || value === undefined) {
         return;
       }
-      if (value.getId) {
-        value = value.getId();
-        obj[key + 'Id'] = value;
+      if (this.isBase(value)) {
+        obj[key + 'Id'] = value.getId();
+        return;
+      }
+      if (this.isEnum(value)) {
+        obj[key] = value.getEnumValue();
         return;
       }
       if (value instanceof Date) {
-        value = Helpers.formatDate(value);
+        obj[key] = Helpers.formatDate(value);
+        return;
       }
       obj[key] = value;
     });
     return obj;
   }
 
+  /**
+   * N.B. Verificare la presenza di getId si rende necessario per convertire oggetti recuperati dalle chiamate
+   * ajax della select2, che non sono veri e propri Base.
+   * @param obj
+   * @returns {boolean}
+   */
+  private isBase(obj): boolean {
+    if (obj instanceof Base) {
+      return true;
+    }
+    if (obj.getId) {
+      return true;
+    }
+    return false;
+  }
 
+  /**
+   * Stesso discorso per gli enum.
+   * @param obj
+   * @returns {boolean}
+   */
+  private isEnum(obj): boolean {
+    if (obj instanceof Enum) {
+      return true;
+    }
+    if (obj.getEnumValue) {
+      return true;
+    }
+    return false;
+  }
 }

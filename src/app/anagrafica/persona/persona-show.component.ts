@@ -16,7 +16,7 @@ import {CommonShowComponent} from '../../common/common-show.component';
       <app-show-text [label]="'cognome'" [value]="entity.cognome | capitalizeFirst"></app-show-text>
       <app-show-text [label]="'nome'" [value]="entity.nome | capitalizeFirst"></app-show-text>
 
-      <app-show-text [label]="'sesso'" [value]="entity.sesso | gender | capitalizeFirst"></app-show-text>
+      <app-show-enum [label]="'sesso'" [enumerate]="entity.sesso"></app-show-enum>
 
       <app-show-text [label]="'matricola'" [value]="entity.matricola"></app-show-text>
 

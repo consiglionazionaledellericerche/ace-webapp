@@ -20,7 +20,7 @@ import {CommonShowComponent} from '../../common/common-show.component';
 
       <app-show-text [label]="'note'" [value]="entity.note"></app-show-text>
 
-      <app-show-text [label]="'tiporelazione'" [value]="entity.tipoRelazione"></app-show-text>
+      <app-show-enum [label]="'tipoRelazione'" [enumerate]="entity.tipoRelazione"></app-show-enum>
 
       <app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 

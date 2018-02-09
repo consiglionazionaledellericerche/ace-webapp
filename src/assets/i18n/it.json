@@ -95,6 +95,13 @@
   "provvedimento": "Provvedimento",
   "note": "Note",
   "admin": "Admin",
+  "tipoRelazione": "Tipo Relazione",
+
+  "M": "Uomo",
+  "F": "Donna",
+  "SEDE": "Sede",
+  "AFFERENZA_UO": "Afferenza UO",
+  "not_assigned": "Non assegnato",
 
   "cancel": "Annulla",
   "save": "Salva",
