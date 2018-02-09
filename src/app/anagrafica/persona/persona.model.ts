@@ -1,5 +1,6 @@
 import {Base} from '../../common/base.model';
 import {Helpers} from '../../common/helpers';
+import {Genere} from './genere.enum';
 
 export class Persona extends Base {
 
@@ -7,7 +8,7 @@ export class Persona extends Base {
               public nome: string,
               public cognome: string,
               public matricola: number,
-              public sesso: string,
+              public sesso: Genere,
               public dataNascita: string,
               public codiceFiscale: string,
               public username: string) {

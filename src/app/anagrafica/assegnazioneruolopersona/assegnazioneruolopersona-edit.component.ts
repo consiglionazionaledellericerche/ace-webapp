@@ -9,6 +9,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-assegnazioneruolopersona-edit',
@@ -21,7 +22,6 @@ import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
 
       <app-control-select-model
         [path]="'/persona/select2'"
-        [minWidth]="'314px'"
         [appendText]="'*'"
         [placeholder]="'Seleziona persona'"
         [ttipAppend]="'required' | translate"
@@ -31,7 +31,6 @@ import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
 
       <app-control-select-model
                 [items]="ruoli"
-                [minWidth]="'314px'"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 formControlName="ruolo"
@@ -40,7 +39,7 @@ import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
 
       <app-control-select-model
                 [path]="'/entitaorganizzativa/select2'"
-                [minWidth]="'314px'"
+                [template]="entitaOrganizzativaSelect2"
                 [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
                 [ttipAppend]="'required' | translate"
@@ -68,6 +67,8 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
   public entity: AssegnazioneRuoloPersona;
 
   public ruoli: Ruolo[];
+
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
   public constructor(protected service: AssegnazioneRuoloPersonaService,
                      protected ruoloService: RuoloService,

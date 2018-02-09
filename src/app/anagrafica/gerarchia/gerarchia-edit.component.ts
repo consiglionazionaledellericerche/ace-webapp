@@ -7,6 +7,7 @@ import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -20,7 +21,6 @@ import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.mo
       <app-control-select-model
         [label]="'Tipo Gerarchia'"
         [items]="tipi"
-        [minWidth]="'314px'"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         formControlName="tipo"
@@ -30,7 +30,7 @@ import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.mo
       <app-control-select-model
         [label]="'Padre'"
         [path]="'/entitaorganizzativa/select2'"
-        [minWidth]="'314px'"
+        [template]="entitaOrganizzativaSelect2"
         formControlName="padre"
         [allowClear]="true"
         [placeholder]="'Nessun padre selezionato'"
@@ -42,8 +42,8 @@ import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.mo
       <app-control-select-model
         [label]="'Figlio'"
         [path]="'/entitaorganizzativa/select2'"
+        [template]="entitaOrganizzativaSelect2"
         [placeholder]="'Seleziona figlio'"
-        [minWidth]="'314px'"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         formControlName="figlio"
@@ -70,6 +70,8 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   public entity: Gerarchia;
 
   public tipi: TipoGerarchia[];
+
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
   public constructor(protected service: GerarchiaService,
                      protected tipoService: TipoGerarchiaService,

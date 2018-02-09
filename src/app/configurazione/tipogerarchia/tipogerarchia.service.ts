@@ -34,8 +34,8 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
     return TipoGerarchiaService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<TipoGerarchia> {
-    return this.getEntity('/existing', new HttpParams()
+  public existing(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existing', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }

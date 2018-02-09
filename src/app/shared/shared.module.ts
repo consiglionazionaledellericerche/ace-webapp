@@ -3,13 +3,11 @@ import {CommonModule} from '@angular/common';
 import {AceTagsModule} from './tags/tags.module';
 import {TranslateModule} from '@ngx-translate/core';
 import {CapitalizeFirstPipe} from './pipes/capitalizefirst.pipe';
-import {GenderPipe} from './pipes/gender.pipe';
 
 @NgModule({
   declarations: [
     // DropdownDirective
-    CapitalizeFirstPipe,
-    GenderPipe
+    CapitalizeFirstPipe
   ],
   imports: [
     AceTagsModule,
@@ -19,8 +17,7 @@ import {GenderPipe} from './pipes/gender.pipe';
     CommonModule,
     AceTagsModule,
     // DropdownDirective
-    CapitalizeFirstPipe,
-    GenderPipe
+    CapitalizeFirstPipe
   ],
   providers: [
   ]

@@ -5,9 +5,8 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
 import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.service';
 import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
-import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-assegnazioneruolopersona',
@@ -26,7 +25,6 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
             [prepend]="'graduation-cap'"
             [items]="ruoli"
             [showValidation]="false"
-            [minWidth]="'314px'"
             [allowClear]="true"
             [placeholder]="'Tutti i ruoli'"
             [ttip]="'ruolo'"
@@ -35,12 +33,12 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
           </app-control-select-model>
 
           <app-control-select-model
+                  [path]="'/entitaorganizzativa/select2'"
+                  [template]="entitaOrganizzativaSelect2"
                   [inline]="true"
                   [noLabel]="true"
                   [prepend]="'cube'"
-                  [items]="entitaorganizzative"
                   [showValidation]="false"
-                  [minWidth]="'314px'"
                   [allowClear]="true"
                   [placeholder]="'Tutte le entità organizzative'"
                   [ttip]="'entitaorganizzativa'"
@@ -83,17 +81,13 @@ export class AssegnazioneRuoloPersonaListComponent extends CommonListComponent<A
 
   public ruoli: Ruolo[];
 
-  public entitaorganizzative: EntitaOrganizzativa[];
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
   public constructor(protected service: AssegnazioneRuoloPersonaService, protected route: ActivatedRoute,
-                     protected ruoloService: RuoloService,
-                     protected entitaOrganizzativaService: EntitaOrganizzativaService) {
+                     protected ruoloService: RuoloService) {
     super(service, route);
     this.ruoloService.getAll().subscribe((items) => {
       this.ruoli = items;
-      this.entitaOrganizzativaService.getAll().subscribe( (items2) => {
-        this.entitaorganizzative = items2;
-      });
     });
   }
 

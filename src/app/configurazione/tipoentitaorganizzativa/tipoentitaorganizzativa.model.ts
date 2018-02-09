@@ -15,6 +15,6 @@ export class TipoEntitaOrganizzativa extends Period {
   }
 
   public getLegend(): Legend {
-    return Legend.tipoEoLegend(this);
+    return Legend.tipoEoLegend(this.getId(), this.getLabel());
   }
 }

@@ -27,6 +27,7 @@ import {ButtonDeleteComponent} from './buttons/button-delete.component';
 import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
 import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.component';
+import {ShowEnumComponent} from './show/show-enum.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +55,7 @@ import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.comp
 
     // Show
     ShowLayoutComponent,
-
+    ShowEnumComponent,
     ShowTextComponent,
 
     // List
@@ -112,6 +113,7 @@ import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.comp
     ButtonDeleteComponent,
 
     // Show
+    ShowEnumComponent,
     ShowTextComponent,
 
     // List

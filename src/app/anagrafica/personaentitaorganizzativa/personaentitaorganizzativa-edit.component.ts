@@ -5,7 +5,8 @@ import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.se
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {Select2Template} from '../../common/select2-template';
+import {TipoRelazione} from './tiporelazione.enum';
 
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',
@@ -19,7 +20,6 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
         <app-control-select-model
           [path]="'/persona/select2'"
           [placeholder]="'Seleziona persona'"
-          [minWidth]="'314px'"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
           formControlName="persona"
@@ -28,13 +28,19 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
 
         <app-control-select-model
                 [path]="'/entitaorganizzativa/select2'"
-                [minWidth]="'314px'"
+                [template]="entitaOrganizzativaSelect2"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 [placeholder]="'Seleziona entita organizzativa'"
                 formControlName="entitaorganizzativa"
         >
         </app-control-select-model>
+
+      <app-control-select-model formControlName="tipoRelazione"
+                                [allowClear]="true"
+                                [placeholder]="'Seleziona tipo relazione'"
+                                [enums]="tipiRelazione"
+      ></app-control-select-model>
 
       <app-control-text formControlName="provvedimento"></app-control-text>
 
@@ -56,6 +62,10 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
 
   public entity: PersonaEntitaOrganizzativa;
 
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+
+  public tipiRelazione = TipoRelazione.values();
+
   public constructor(protected service: PersonaEntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
@@ -73,7 +83,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
-            tiporelazione: new FormControl(entity.tipoRelazione),
+            tipoRelazione: new FormControl(entity.tipoRelazione),
             iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
             finevalidita: new FormControl(entity.getFine()),
     });

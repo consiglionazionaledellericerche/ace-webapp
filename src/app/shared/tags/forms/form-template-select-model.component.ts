@@ -8,6 +8,8 @@ import {Base} from '../../../common/base.model';
 import {CommonService} from '../../../common/common.service';
 import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
+import {Legend} from '../../../common/legend.model';
+import {Enum} from '../../../common/enum.model';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -32,12 +34,13 @@ declare var $: any;   // not required
           <select class="custom-select select2-single"
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
-            <option *ngIf="all" [value]='all' [selected]="selected === null">Tutte</option>
-            <!--<option *ngIf="allowClear" [value]="'clear'" [selected]="selected === null">Nessun valore</option>-->
-            <option *ngFor="let item of items" [value]=item.getId() [selected]="isSelected(item.getId())">
+            <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
-            <option *ngIf="path && selected" [value]="selected.id"> {{ selected.getLabel() }}</option>
+            <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
+              {{ item.getEnumValue() | translate }}
+            </option>
+            <option *ngIf="path && selected" [value]="selected"> {{ selected.getLabel() }}</option>
           </select>
 
     </app-form-layout>
@@ -46,8 +49,6 @@ declare var $: any;   // not required
 export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
 
   @Input() inline = false;
-
-  @Input() all = false;
 
   @Input() allowClear = false;
 
@@ -73,9 +74,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() items: Base[];
 
+  @Input() enums: Enum[];
+
   @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
+
+  @Input() template;
 
   selected;
 
@@ -112,29 +117,47 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   private select(e) {
     const data = e.params.data;
 
-    if (e.params.data.text === 'Tutte') {
+    // if (e.params.data.text === 'Tutte') {
+    //
+    //   // caso all selected
+    //   this.selected = null;
+    //   this.onChange(undefined);
+    //   this.ref.detectChanges();
+    //   return;
+    // }
 
-      // caso all selected
-      this.selected = null;
-      this.onChange( undefined);
-      this.ref.detectChanges();
+    // qualcosa è cambiato
 
-    } else if (this.selected === null || this.selected.getId() !== +data.id) {
+    if (!this.selected
+      || (this.selected.getId && this.selected.getId() !== +data.id)
+      || (this.selected.getEnumValue && this.selected.getEnumValue() !== data.id)) {
 
+      // situazione async
       if (this.path) {
         this.selected = {
           'id': +data.id,
+          'entity': data.entity,
           'getLabel': () => +data.text,
           'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
         };
-        // console.log(this.selected.getId());
-        // console.log(this.selected.getLabel());
-      } else {
-        this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+        this.onChange(this.selected);
+        this.ref.detectChanges();
+        return;
       }
-      this.onChange(this.selected);
-      this.ref.detectChanges();
-
+      // situazione items (base model)
+      if (this.items) {
+        this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+        this.onChange(this.selected);
+        this.ref.detectChanges();
+        return;
+      }
+      // situazione enums
+      if (this.enums) {
+        this.selected = this.enums.filter( (en) => en.getEnumValue() === data.id)[0];
+        this.onChange(this.selected);
+        this.ref.detectChanges();
+        return;
+      }
     }
   }
 
@@ -146,14 +169,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     // console.log(ValidationHelper.showInvalid(this.controlDir, this.showValidation));
     this.onChange(null);
     this.ref.detectChanges();
-  }
-
-  /**
-   * Callback richiamata quando la select2 cambia valore.
-   * @param e
-   */
-  private close() {
-    $(this.cssSelector()).select2('close');
   }
 
   /**
@@ -169,6 +184,29 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       placeholder: this.placeholder,
       containerCssClass: ':all:',
       language: this.language()
+    }
+
+    if (this.template) {
+      obj['escapeMarkup'] = function(markup) {
+        return markup;
+      };
+      obj['templateResult'] = function(data) {
+        if (data.entity) {
+          return this.template(data.entity);
+        }
+        if (data instanceof Base) {
+          return this.template(data); // TODO: verificarlo nel caso di not async.
+        }
+      }.bind(this);
+      obj['templateSelection'] = function(data) {
+        if (!this.selected) {
+          return this.placeholder;
+        }
+        if (this.selected.entity) {
+          return this.template(this.selected.entity, true);
+        }
+        return this.template(this.selected, true);
+      }.bind(this);
     }
 
     const selector = this.cssSelector();
@@ -244,8 +282,12 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
-  isSelected(value: any) {
+  isItemSelected(value: any) {
     return this.selected ? this.selected.getId() === value : false;
+  }
+
+  isEnumSelected(value: any) {
+    return this.selected ? this.selected.getEnumValue() === value : false;
   }
 
   randomId() {
@@ -265,6 +307,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return classes;
   }
 
+  /**
+   * FIXME: integrare la traduzione select2.
+   *
+   * Questa traduzione è copiata dalla dist di select2.
+   *
+   * @returns
+   */
   private language() {
     // Italian
     return {

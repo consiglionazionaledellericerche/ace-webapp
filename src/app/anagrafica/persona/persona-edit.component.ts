@@ -5,6 +5,7 @@ import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {PersonaService} from '../persona/persona.service';
 import {Persona} from '../persona/persona.model';
+import {Genere} from './genere.enum';
 
 @Component({
   selector: 'app-persona-edit',
@@ -27,8 +28,11 @@ import {Persona} from '../persona/persona.model';
 
       <app-control-text formControlName="matricola"></app-control-text>
 
-      <app-control-text formControlName="sesso"
-                        [append]="'info'" [ttipAppend]="'Digitare M/F'"></app-control-text>
+      <app-control-select-model formControlName="sesso"
+                                [allowClear]="true"
+                                [placeholder]="'Seleziona genere'"
+                                [enums]="generi"
+                                ></app-control-select-model>
 
       <app-control-datepicker formControlName="dataNascita"></app-control-datepicker>
 
@@ -44,6 +48,8 @@ import {Persona} from '../persona/persona.model';
 export class PersonaEditComponent extends CommonEditComponent<Persona> implements OnInit {
 
   public entity: Persona;
+
+  public generi = Genere.values();
 
   public constructor(protected service: PersonaService,
                      protected router: Router,
