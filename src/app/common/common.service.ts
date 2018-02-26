@@ -4,13 +4,13 @@ import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
-import {environment} from '../../environments/environment';
 import {SpringError} from './spring-error.model';
 import {Base} from './base.model';
 import {Page} from './page.model';
 import {Helpers} from './helpers';
 import {Router} from '@angular/router';
 import {Enum} from './enum.model';
+import {ConfigService} from '../core/config.service';
 
 export abstract class CommonService<T extends Base> {
 
@@ -19,11 +19,10 @@ export abstract class CommonService<T extends Base> {
 
   static PAGE_OFFSET = 10;
 
-  static BASE = environment.zuul_uri + '/api/ace/v1';
-
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {}
+                     protected router: Router,
+                     protected configService: ConfigService) {}
 
   abstract getRequestMapping(): string;
 
@@ -58,7 +57,7 @@ export abstract class CommonService<T extends Base> {
 
     params = this.appendToImmutableHttpParams(filter, params);
 
-    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params}).map(
+    return this.httpClient.get<Page<T>>(this.configService.getApiBase() + this.getRequestMapping(), {params: params}).map(
       (result: Page<T>) => {
 
         try {
@@ -100,7 +99,7 @@ export abstract class CommonService<T extends Base> {
 
     params = this.appendToImmutableHttpParams(filter, params);
 
-    return this.httpClient.get<Page<T>>(CommonService.BASE + this.getRequestMapping(), {params: params})
+    return this.httpClient.get<Page<T>>(this.configService.getApiBase() + this.getRequestMapping(), {params: params})
       .map((result) => {
 
         try {
@@ -139,7 +138,7 @@ export abstract class CommonService<T extends Base> {
       Observable.throw(null);
     }
 
-    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + '/' + id).map(
+    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + '/' + id).map(
 
       (item) => {
 
@@ -175,7 +174,7 @@ export abstract class CommonService<T extends Base> {
    */
   public create(entity: T): Observable<T> {
 
-    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toJson(entity))
+    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.toJson(entity))
       .map((result) => {
 
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -203,7 +202,7 @@ export abstract class CommonService<T extends Base> {
       return this.create(entity);
     }
 
-    return this.httpClient.put<T>(CommonService.BASE + this.getRequestMapping() + '/save', this.toJson(entity))
+    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.toJson(entity))
       .map((result) => {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -227,7 +226,7 @@ export abstract class CommonService<T extends Base> {
    */
   public delete(id: number) {
 
-    return this.httpClient.delete<any>(CommonService.BASE + this.getRequestMapping() + '/delete/' + id).map(
+    return this.httpClient.delete<any>(this.configService.getApiBase() + this.getRequestMapping() + '/delete/' + id).map(
       (deletedEntity) => {
 
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
@@ -252,7 +251,7 @@ export abstract class CommonService<T extends Base> {
    */
   public getEntity(relativePath: string, params: HttpParams): Observable<T> {
 
-    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
+    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
 
         const instance: T = this._buildInstance(result);
@@ -280,7 +279,7 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<any>}
    */
   public getBoolean(relativePath: string, params: HttpParams): Observable<boolean> {
-    return this.httpClient.get<T>(CommonService.BASE + this.getRequestMapping() + relativePath,
+    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
       return result;
     }).catch((responseError: HttpErrorResponse) => {

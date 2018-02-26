@@ -8,6 +8,7 @@ import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifica
 import {ApiMessageService} from './api-message.service';
 import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.component';
 import {BadRequestComponent} from './badrequest/badrequest.component';
+import {ConfigService} from './config.service';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -44,7 +45,8 @@ import {BadRequestComponent} from './badrequest/badrequest.component';
   providers: [
     // Capire il discorso del root-injector e child-injector.
     ApiMessageService,
-    NotificationsService
+    NotificationsService,
+    ConfigService
   ]
 })
 export class CoreModule {}

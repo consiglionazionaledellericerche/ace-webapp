@@ -9,6 +9,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {Gerarchia} from './gerarchia.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {ConfigService} from '../../core/config.service';
 
 @Injectable()
 export class GerarchiaService extends CommonService<Gerarchia> {
@@ -17,8 +18,9 @@ export class GerarchiaService extends CommonService<Gerarchia> {
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {
-    super(httpClient, apiMessageService, router);
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
   }
 
   public buildInstance(json: any): Gerarchia {

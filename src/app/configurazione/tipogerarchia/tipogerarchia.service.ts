@@ -10,6 +10,7 @@ import {TipoGerarchia} from './tipogerarchia.model';
 import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {ConfigService} from '../../core/config.service';
 
 @Injectable()
 export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
@@ -18,8 +19,9 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {
-    super(httpClient, apiMessageService, router);
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
   }
 
   public buildInstance(json: any): TipoGerarchia {

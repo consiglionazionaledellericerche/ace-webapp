@@ -10,6 +10,7 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {ConfigService} from '../../core/config.service';
 
 @Injectable()
 export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrganizzativa> {
@@ -18,8 +19,9 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {
-    super(httpClient, apiMessageService, router);
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
   }
 
   public buildInstance(json: any): TipoEntitaOrganizzativa {

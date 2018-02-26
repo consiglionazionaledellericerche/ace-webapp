@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {Location, PopStateEvent} from '@angular/common';
+import {ConfigService} from './core/config.service';
 
 @Component({
   selector: 'app-root',
@@ -18,14 +19,17 @@ export class AppComponent implements OnInit {
 
   constructor(private router: Router,
               private location: Location,
-              private translate: TranslateService) {
+              private translate: TranslateService,
+              private configService: ConfigService) {
     translate.setDefaultLang('it');
   }
 
   ngOnInit() {
+
     this.location.subscribe((ev: PopStateEvent) => {
       this.lastPoppedUrl = ev.url;
     });
+
     this.router.events.subscribe((ev: any) => {
       if (ev instanceof NavigationStart) {
         if (ev.url !== this.lastPoppedUrl) {
@@ -40,6 +44,8 @@ export class AppComponent implements OnInit {
         }
       }
     });
+
+    this.configService.initializeConfiguration();
   }
 
 }
