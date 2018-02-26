@@ -9,6 +9,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
+import {ConfigService} from '../../core/config.service';
 
 @Injectable()
 export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneRuoloPersona> {
@@ -17,8 +18,9 @@ export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneR
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {
-    super(httpClient, apiMessageService, router);
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
   }
 
   public buildInstance(json: any): AssegnazioneRuoloPersona {

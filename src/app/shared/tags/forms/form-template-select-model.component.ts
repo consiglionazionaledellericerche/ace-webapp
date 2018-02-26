@@ -10,6 +10,7 @@ import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
 import {Legend} from '../../../common/legend.model';
 import {Enum} from '../../../common/enum.model';
+import {ConfigService} from '../../../core/config.service';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -93,7 +94,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    */
   constructor(@Optional() @Self() public controlDir: NgControl,
               private ref: ChangeDetectorRef,
-              private authService: AuthService) {
+              private authService: AuthService,
+              private configService: ConfigService) {
     controlDir.valueAccessor = this;
   }
 
@@ -184,7 +186,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       placeholder: this.placeholder,
       containerCssClass: ':all:',
       language: this.language()
-    }
+    };
 
     if (this.template) {
       obj['escapeMarkup'] = function(markup) {
@@ -215,7 +217,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
       // console.log('Programmo la parte ajax');
 
-      const base = CommonService.BASE;
+      const base = this.configService.getApiBase();
 
       this.authService.getRefreshedToken().subscribe(
 

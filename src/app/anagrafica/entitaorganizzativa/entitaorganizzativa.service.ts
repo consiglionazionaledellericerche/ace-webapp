@@ -9,6 +9,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {ConfigService} from '../../core/config.service';
 
 
 @Injectable()
@@ -18,8 +19,9 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
-                     protected router: Router) {
-    super(httpClient, apiMessageService, router);
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
   }
 
   public buildInstance(json: any): EntitaOrganizzativa {

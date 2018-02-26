@@ -11,7 +11,7 @@ import {Genere} from './genere.enum';
   selector: 'app-persona-edit',
   template: `
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'assegnazioneruolopersona'"></app-edit-header-layout>
+    <app-edit-header-layout [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -41,8 +41,8 @@ import {Genere} from './genere.enum';
       <app-control-text formControlName="username"></app-control-text>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
-
     </form>
+
   `
 })
 export class PersonaEditComponent extends CommonEditComponent<Persona> implements OnInit {
