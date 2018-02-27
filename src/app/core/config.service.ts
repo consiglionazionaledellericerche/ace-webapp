@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Config} from './config.model';
+import {environment} from '../../environments/environment';
 
 @Injectable()
 export class ConfigService {
@@ -20,6 +21,10 @@ export class ConfigService {
       .subscribe(
         (config) => {
           this.config = config;
+          if (this.config.gateway.indexOf('{') >= 0) {
+            console.log('Run non dockerizzato, il gateway è prelevato dall\'environment');
+            this.config.gateway = environment.zuul_uri;
+          }
           console.log('Configurazione inizializzata correttamente');
           console.log('Il gateway è ' + this.config.gateway);
         }
