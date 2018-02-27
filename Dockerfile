@@ -31,4 +31,10 @@ RUN rm -rf /usr/share/nginx/html/*
 ## From 'builder' stage copy over the artifacts in dist folder to default nginx public folder
 COPY --from=builder /ng-app/dist /usr/share/nginx/html
 
-CMD ["nginx", "-g", "daemon off;"]
+## Copy docker-config
+COPY docker-conf /home
+
+ENTRYPOINT ["/home/init"]
+
+# TODO ripristinare il command e rimuoverlo dall'entry-point (se si può fare)
+# CMD ["nginx", "-g", "daemon off;"]

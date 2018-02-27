@@ -13,17 +13,20 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {Helpers} from '../../common/helpers';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {TreeViewNodeAce} from './tree-view-node-ace.model';
+import {ConfigService} from '../../core/config.service';
 
 @Injectable()
 export class GerarchiaTreeService {
 
     // Urls
-    static URL_GERARCHIA = environment.zuul_uri + '/api/ace/v1/gerarchia/tree';
+    static URL_GERARCHIA = '/api/ace/v1/gerarchia/tree';
 
     // Data
     private entitaOrganizzative: EntitaOrganizzativa[] = null;
 
-    public constructor(private httpClient: HttpClient, private apiMessageService: ApiMessageService) {}
+    public constructor(private httpClient: HttpClient,
+                       private apiMessageService: ApiMessageService,
+                       private configService: ConfigService) {}
 
     /**
      * Trasformazione da dto a gerarchia-tree utilizzata nel tree-view.
@@ -88,7 +91,8 @@ export class GerarchiaTreeService {
         if (tipoGerarchiaId) {
             params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
         }
-        return this.httpClient.get<Node[]>(GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
+        return this.httpClient.get<Node[]>(this.configService.getGateway()
+          + GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
                 const tree = new TreeView();
                 tree.withNodes(rootsDto.map(root => GerarchiaTreeService.buildForEntitaorganizzativa(root, 0, selectedId)));

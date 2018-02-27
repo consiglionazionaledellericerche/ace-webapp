@@ -1,0 +1,20 @@
+#!/bin/sh
+
+echo Questo è uno script meraviglioso
+
+set -e
+
+GATEWAY_PROTOCOL=${GATEWAY_PROTOCOL:-http}
+GATEWAY_HOST=${GATEWAY_HOST:-localhost}
+GATEWAY_PORT=${GATEWAY_PORT:-5555}
+
+echo Passaggio 1
+
+sed 's#{{GATEWAY_PROTOCOL}}#'"${GATEWAY_PROTOCOL}"'#' -i /usr/share/nginx/html/assets/config/config.json
+sed 's#{{GATEWAY_HOST}}#'"${GATEWAY_HOST}"'#' -i /usr/share/nginx/html/assets/config/config.json
+sed 's#{{GATEWAY_PORT}}#'"${GATEWAY_PORT}"'#' -i /usr/share/nginx/html/assets/config/config.json
+
+echo Passaggio 2
+
+nginx -g 'daemon off;'
+
