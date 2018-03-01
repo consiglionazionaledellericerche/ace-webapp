@@ -1,0 +1,54 @@
+import {Component, OnInit} from '@angular/core';
+import {TipoEntitaLocale} from './tipoentitalocale.model';
+import {TipoEntitaLocaleService} from './tipoentitalocale.service';
+import {CommonListComponent} from '../../common/common-list.component';
+import {ActivatedRoute} from '@angular/router';
+import {FormControl, FormGroup} from '@angular/forms';
+
+@Component({
+  selector: 'app-tipoentitalocale',
+  template:
+  `
+    <!-- Title -->
+    <app-layout-title [title]="'tipoentitalocale.list'"></app-layout-title>
+
+    <!-- Header : filtro e tasto new -->
+    <app-list-header-layout>
+        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
+          <app-control-text formControlName="descr"
+                            [inline]="true" [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
+          </app-control-text>
+
+          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+
+        </form>
+    </app-list-header-layout>
+    <!-- List -->
+    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+          <div class="col">{{ item.getLabel() }}</div>
+        </app-list-item>
+      </li>
+    </app-list-layout>
+  `
+})
+export class TipoEntitaLocaleListComponent extends CommonListComponent<TipoEntitaLocale> implements OnInit {
+
+  public items: TipoEntitaLocale[] = [];
+
+  public constructor(protected service: TipoEntitaLocaleService, protected route: ActivatedRoute) {
+    super(service, route);
+  }
+
+  public setItems(items: TipoEntitaLocale[]) {
+    this.items = items;
+  }
+
+  public buildFilterForm(): FormGroup {
+    return new FormGroup({
+      descr: new FormControl('')
+    });
+  }
+
+}

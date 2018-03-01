@@ -8,6 +8,7 @@ import {AssegnazioneRuoloPersona} from '../anagrafica/assegnazioneruolopersona/a
 import {PersonaEntitaOrganizzativa} from '../anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
 import {Genere} from '../anagrafica/persona/genere.enum';
 import {TipoRelazione} from '../anagrafica/personaentitaorganizzativa/tiporelazione.enum';
+import {TipoEntitaLocale} from '../configurazione/tipoentitalocale/tipoentitalocale.model';
 
 export class JsonBaseBuilder {
 
@@ -19,17 +20,17 @@ export class JsonBaseBuilder {
 
   public static jsonToEntitaOrganizzativa(json): EntitaOrganizzativa {
     JsonBaseBuilder.jsonRequirements(json);
-      return new EntitaOrganizzativa(json.id,
-        json.denominazione,
-        json.denominazionebreve,
-        json.sigla,
-        json.idnsip,
-        json.cdsuo,
-        json.inizioValidita,
-        json.fineValidita,
-        json.carattere,
-        JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo));
-    }
+    return new EntitaOrganizzativa(json.id,
+      json.denominazione,
+      json.denominazionebreve,
+      json.sigla,
+      json.idnsip,
+      json.cdsuo,
+      json.inizioValidita,
+      json.fineValidita,
+      json.carattere,
+      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo));
+  }
 
   public static jsonToTipoEntitaOrganizzativa(json): TipoEntitaOrganizzativa {
     JsonBaseBuilder.jsonRequirements(json);
@@ -37,6 +38,12 @@ export class JsonBaseBuilder {
       json.descr,
       json.inizioValidita,
       json.fineValidita);
+  }
+
+  public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new TipoEntitaLocale(json.id,
+      json.descr);
   }
 
   public static jsonToTipoGerarchia(json): TipoGerarchia {

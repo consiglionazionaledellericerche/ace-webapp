@@ -16,6 +16,10 @@ import {TipoEntitaOrganizzativaListComponent} from './tipoentitaorganizzativa/ti
 import {TipoEntitaOrganizzativaEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-edit.component';
 import {TipoEntitaOrganizzativaShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-show.component';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaLocaleListComponent} from './tipoentitalocale/tipoentitalocale-list.component';
+import {TipoEntitaLocaleEditComponent} from './tipoentitalocale/tipoentitalocale-edit.component';
+import {TipoEntitaLocaleShowComponent} from './tipoentitalocale/tipoentitalocale-show.component';
+import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.service';
 
 @NgModule({
   declarations: [
@@ -32,7 +36,11 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoenti
 
     TipoEntitaOrganizzativaListComponent,
     TipoEntitaOrganizzativaEditComponent,
-    TipoEntitaOrganizzativaShowComponent
+    TipoEntitaOrganizzativaShowComponent,
+
+    TipoEntitaLocaleListComponent,
+    TipoEntitaLocaleEditComponent,
+    TipoEntitaLocaleShowComponent
 
   ],
   imports: [
@@ -47,7 +55,8 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoenti
     // Servizi necessari solo al ConfigurazioneModule.
     TipoGerarchiaService,
     RuoloService,
-    TipoEntitaOrganizzativaService
+    TipoEntitaOrganizzativaService,
+    TipoEntitaLocaleService
   ]
 
 })

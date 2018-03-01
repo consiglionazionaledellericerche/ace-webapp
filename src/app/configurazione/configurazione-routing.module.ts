@@ -13,6 +13,10 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoenti
 import {TipoEntitaOrganizzativaListComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-list.component';
 import {TipoEntitaOrganizzativaEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-edit.component';
 import {TipoEntitaOrganizzativaShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativa-show.component';
+import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.service';
+import {TipoEntitaLocaleListComponent} from './tipoentitalocale/tipoentitalocale-list.component';
+import {TipoEntitaLocaleEditComponent} from './tipoentitalocale/tipoentitalocale-edit.component';
+import {TipoEntitaLocaleShowComponent} from './tipoentitalocale/tipoentitalocale-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -31,7 +35,12 @@ const configurazioneRoutes: Routes = [
   { path: TipoEntitaOrganizzativaService.ROUTE, component: TipoEntitaOrganizzativaListComponent },
   { path: TipoEntitaOrganizzativaService.ROUTE + '/create', component: TipoEntitaOrganizzativaEditComponent },
   { path: TipoEntitaOrganizzativaService.ROUTE + '/edit/:id', component: TipoEntitaOrganizzativaEditComponent },
-  { path: TipoEntitaOrganizzativaService.ROUTE + '/show/:id', component: TipoEntitaOrganizzativaShowComponent }
+  { path: TipoEntitaOrganizzativaService.ROUTE + '/show/:id', component: TipoEntitaOrganizzativaShowComponent },
+
+  { path: TipoEntitaLocaleService.ROUTE, component: TipoEntitaLocaleListComponent },
+  { path: TipoEntitaLocaleService.ROUTE + '/create', component: TipoEntitaLocaleEditComponent },
+  { path: TipoEntitaLocaleService.ROUTE + '/edit/:id', component: TipoEntitaLocaleEditComponent },
+  { path: TipoEntitaLocaleService.ROUTE + '/show/:id', component: TipoEntitaLocaleShowComponent }
 
 ];
 

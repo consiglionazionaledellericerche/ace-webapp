@@ -8,6 +8,7 @@ import {EntitaOrganizzativaService} from '../anagrafica/entitaorganizzativa/enti
 import {GerarchiaService} from '../anagrafica/gerarchia/gerarchia.service';
 import {AssegnazioneRuoloPersonaService} from '../anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.service';
 import {PersonaEntitaOrganizzativaService} from '../anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {TipoEntitaLocaleService} from '../configurazione/tipoentitalocale/tipoentitalocale.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -58,6 +59,10 @@ export class BCHelper {
     return BCHelper.mapConfigurationItem(TipoEntitaOrganizzativaService.ROUTE, map);
   }
 
+  private static mapTipiEntitaLocale(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    return BCHelper.mapConfigurationItem(TipoEntitaLocaleService.ROUTE, map);
+  }
+
   public static getBreadcrumbs(key: string): Breadcrumb[] {
 
     if (BCHelper.REGISTRY === undefined) {
@@ -74,6 +79,7 @@ export class BCHelper {
       BCHelper.mapRuoli(BCHelper.REGISTRY);
       BCHelper.mapTipiGerarchia(BCHelper.REGISTRY);
       BCHelper.mapTipiEntitaOrganizzativa(BCHelper.REGISTRY);
+      BCHelper.mapTipiEntitaLocale(BCHelper.REGISTRY);
     }
 
     const breadcrumbs = BCHelper.REGISTRY.get(key);

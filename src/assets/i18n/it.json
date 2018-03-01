@@ -29,6 +29,16 @@
   "tipoentitaorganizzativa.list": "Tipi Entita Organizzativa",
   "tipoentitaorganizzativa.create.info": "Creazione di un nuovo ",
   "tipoentitaorganizzativa.edit.info": "Modifica tipo entita organizzativa",
+
+  "tipientitalocale": "Tipi Entita Locale",
+  "tipoentitalocale": "Tipo Entita Locale",
+  "tipoentitalocale.create": "Nuovo Tipo Entita Locale",
+  "tipoentitalocale.edit": "Modifica Tipo Entita Locale",
+  "tipoentitalocale.show": "Tipo Entita Locale",
+  "tipoentitalocale.list": "Tipi Entita Locale",
+  "tipoentitalocale.create.info": "Creazione di un nuovo ",
+  "tipoentitalocale.edit.info": "Modifica tipo entita locale",
+
   "entitaorganizzativa": "Entita Organizzative",
   "entitaorganizzativa": "Entita Organizzativa",
   "entitaorganizzativa.create": "Nuovo Entita Organizzativa",

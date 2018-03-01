@@ -57,7 +57,7 @@ export class ListItemComponent {
     this.router.navigate([this.showRoute + this.item.getId()],
       {
         relativeTo: this.route,
-        queryParams: { page: 'puppa'}
+        queryParams: { page: 'prova'}
       });
   }
 
