@@ -31,6 +31,11 @@ import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
+import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
+import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
+import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
+import {EntitaLocaleService} from './entitalocale/entitalocale.service';
+import {TipoEntitaLocaleService} from '../configurazione/tipoentitalocale/tipoentitalocale.service';
 
 @NgModule({
   declarations: [
@@ -45,6 +50,10 @@ import {PersonaEditComponent} from './persona/persona-edit.component';
     EntitaOrganizzativaEditComponent,
     EntitaOrganizzativaShowComponent,
     EntitaOrganizzativaLabelComponent,
+
+    EntitaLocaleListComponent,
+    EntitaLocaleEditComponent,
+    EntitaLocaleShowComponent,
 
     GerarchiaListComponent,
     GerarchiaEditComponent,
@@ -77,6 +86,8 @@ import {PersonaEditComponent} from './persona/persona-edit.component';
     GerarchiaService,
     AssegnazioneRuoloPersonaService,
     PersonaEntitaOrganizzativaService,
+    EntitaLocaleService,
+    TipoEntitaLocaleService,
     TipoGerarchiaService, // capire se sono usati
     RuoloService,          // capire se sono usati
     {provide: TreeViewConfig, useClass: TreeViewConfigAce},

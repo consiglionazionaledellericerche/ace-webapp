@@ -9,6 +9,9 @@ import {PersonaEntitaOrganizzativa} from '../anagrafica/personaentitaorganizzati
 import {Genere} from '../anagrafica/persona/genere.enum';
 import {TipoRelazione} from '../anagrafica/personaentitaorganizzativa/tiporelazione.enum';
 import {TipoEntitaLocale} from '../configurazione/tipoentitalocale/tipoentitalocale.model';
+import {EntitaLocale} from '../anagrafica/entitalocale/entitalocale.model';
+import {Indirizzo} from '../anagrafica/entitalocale/indirizzo.model';
+import {IndirizzoEntitaLocale} from '../anagrafica/entitalocale/indirizzoentitalocale.model';
 
 export class JsonBaseBuilder {
 
@@ -16,6 +19,50 @@ export class JsonBaseBuilder {
     if (json === null || json === undefined) {
       throw new TypeError('Json non presente');
     }
+  }
+
+  public static jsonToEntitaLocale(json): EntitaLocale {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    const entitaOrganizzative: EntitaOrganizzativa[] = json.entitaOrganizzative.map( item => {
+      return JsonBaseBuilder.jsonToEntitaOrganizzativa(item);
+    });
+
+    const indirizziEntitaLocale: IndirizzoEntitaLocale[] = json.indirizziEntitaLocale.map( item => {
+      return JsonBaseBuilder.jsonToIndirizzoEntitaLocale(item);
+    });
+
+    return new EntitaLocale(json.id,
+      json.descr,
+      JsonBaseBuilder.jsonToTipoEntitaLocale(json.tipo),
+      json.codiceIstat,
+      json.inizioValidita,
+      json.fineValidita,
+      indirizziEntitaLocale,
+      entitaOrganizzative
+      );
+  }
+
+  public static jsonToIndirizzoEntitaLocale(json): IndirizzoEntitaLocale {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new IndirizzoEntitaLocale(json.id,
+      json.principale,
+      JsonBaseBuilder.jsonToIndirizzo(json.indirizzo));
+  }
+
+  public static jsonToIndirizzo(json): Indirizzo {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new Indirizzo(json.id,
+      json.via,
+      json.civico,
+      json.localita,
+      json.comune,
+      json.siglaProvincia,
+      json.provincia,
+      json.nazione,
+      json.cap,
+      json.geoId);
   }
 
   public static jsonToEntitaOrganizzativa(json): EntitaOrganizzativa {

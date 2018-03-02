@@ -22,6 +22,10 @@ import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
+import {EntitaLocaleService} from './entitalocale/entitalocale.service';
+import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
+import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
+import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
 
 const adminRoutes: Routes = [
 
@@ -34,6 +38,11 @@ const adminRoutes: Routes = [
   { path: EntitaOrganizzativaService.ROUTE + '/create', component: EntitaOrganizzativaEditComponent },
   { path: EntitaOrganizzativaService.ROUTE + '/edit/:id', component: EntitaOrganizzativaEditComponent },
   { path: EntitaOrganizzativaService.ROUTE + '/show/:id', component: EntitaOrganizzativaShowComponent },
+
+  { path: EntitaLocaleService.ROUTE, component: EntitaLocaleListComponent },
+  { path: EntitaLocaleService.ROUTE + '/create', component: EntitaLocaleEditComponent },
+  { path: EntitaLocaleService.ROUTE + '/edit/:id', component: EntitaLocaleEditComponent },
+  { path: EntitaLocaleService.ROUTE + '/show/:id', component: EntitaLocaleShowComponent },
 
   { path: GerarchiaService.ROUTE, component: GerarchiaListComponent },
   { path: GerarchiaService.ROUTE + '/create', component: GerarchiaEditComponent },

@@ -32,7 +32,7 @@ declare var $: any;   // not required
                        [showValidation]="showValidation"
                        [minWidth]="minWidth">
 
-          <select class="custom-select select2-single"
+          <select class="custom-select select2-single" multiple="multiple"
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
@@ -83,6 +83,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() template;
 
+  @Input() multiple;
+
   selected;
 
   id = 'select' + this.randomId();
@@ -119,57 +121,122 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   private select(e) {
     const data = e.params.data;
 
-    // if (e.params.data.text === 'Tutte') {
-    //
-    //   // caso all selected
-    //   this.selected = null;
-    //   this.onChange(undefined);
-    //   this.ref.detectChanges();
-    //   return;
-    // }
+    if (this.isSingleSync()) {
+      this.updateSigleSync(data);
+      return;
+    }
 
-    // qualcosa è cambiato
+    if (this.isSingleAsync()) {
+      this.updateSigleAsync(data);
+      return;
+    }
 
-    if (!this.selected
-      || (this.selected.getId && this.selected.getId() !== +data.id)
-      || (this.selected.getEnumValue && this.selected.getEnumValue() !== data.id)) {
+    if (this.isMultiSync()) {
+      this.updateMultiSync(data);
+      return;
+    }
 
-      // situazione async
-      if (this.path) {
-        this.selected = {
-          'id': +data.id,
-          'entity': data.entity,
-          'getLabel': () => +data.text,
-          'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
-        };
-        this.onChange(this.selected);
-        this.ref.detectChanges();
-        return;
-      }
-      // situazione items (base model)
-      if (this.items) {
-        this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
-        this.onChange(this.selected);
-        this.ref.detectChanges();
-        return;
-      }
-      // situazione enums
-      if (this.enums) {
-        this.selected = this.enums.filter( (en) => en.getEnumValue() === data.id)[0];
-        this.onChange(this.selected);
-        this.ref.detectChanges();
-        return;
-      }
+    if (this.isEnum()) {
+      this.updateEnum(data);
+      return;
     }
   }
 
+  private isSingleSync() {
+    return this.items && !this.multiple && !this.path;
+  }
+
+  private isSingleAsync() {
+    return this.items && !this.multiple && this.path;
+  }
+
+  private isEnum() {
+    return this.enums;
+  }
+
+  private isMultiSync() {
+    return this.items && this.multiple && !this.path;
+  }
+
+
+  private updateSigleSync(data) {
+    // same value prevent change detection
+    if (this.selected && this.selected.getId && this.selected.getId() === +data.id) {
+      return;
+    }
+    // update value
+    this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
+  private updateSigleAsync(data) {
+    // same value prevent change detection
+    if (this.selected && this.selected.getId && this.selected.getId() === +data.id) {
+      return;
+    }
+    // update value
+    this.selected = {
+      'id': +data.id,
+      'entity': data.entity,
+      'getLabel': () => +data.text,
+      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
+    };
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
+  private updateEnum(data) {
+    // same value prevent change detection
+    if (this.selected && this.selected.getEnumValue && this.selected.getEnumValue() === data.id) {
+      return;
+    }
+    // update value
+    this.selected = this.enums.filter( (en) => en.getEnumValue() === data.id)[0];
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
+  private updateMultiSync(data) {
+
+    if (!this.selected) {
+      this.selected = [];
+    }
+
+    // same value prevent change detection
+    if (this.selected.length > 0) {
+      const values = this.selected.filter( item =>  item === +data.id);
+      if (values.length > 0) {
+        return;
+      }
+    }    // update value
+
+    this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0].getId());
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
   private unselect(e) {
-    // in una single select è ovvio che si svuota tutto
-    this.selected = null;
+
+    if (this.multiple) {
+
+      const id = +e.params.args.data.id;
+      const index = this.selected.indexOf(id);
+      if (index >= 0) {
+        this.selected.pop(index);
+      }
+
+      const s = this.cssSelector();
+
+      $(s).val(this.selected);
+      $(s).trigger('change'); // Notify any JS components that the value changed
+
+    } else {
+      this.selected = null;
+    }
+
     this.controlDir.control.updateValueAndValidity();
-    // console.log(ValidationHelper.getValidationCodes(this.controlDir.control));
-    // console.log(ValidationHelper.showInvalid(this.controlDir, this.showValidation));
-    this.onChange(null);
+    this.onChange(this.selected);
     this.ref.detectChanges();
   }
 
@@ -285,7 +352,12 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   isItemSelected(value: any) {
-    return this.selected ? this.selected.getId() === value : false;
+    if (this.isSingleSync() || this.isSingleAsync()) {
+      return this.selected ? this.selected.getId() === value : false;
+    }
+    if (this.isMultiSync()) {
+      return this.selected ? this.selected.filter(item => item === value).lenght > 0 : false;
+    }
   }
 
   isEnumSelected(value: any) {
