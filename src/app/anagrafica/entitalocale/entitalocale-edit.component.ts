@@ -22,13 +22,14 @@ import {TipoEntitaLocale} from '../../configurazione/tipoentitalocale/tipoentita
       <app-control-text formControlName="codiceIstat"></app-control-text>
 
       <app-control-select-model
-        [multiple]="true"
         [label]="'Tipo'"
         [items]="tipi"
         [minWidth]="'314px'"
-        [appendText]="'*'"
-        [ttipAppend]="'required' | translate"
         formControlName="tipo"
+        [allowClear]="true"
+        [placeholder]="'Aggiungi tipologia'"
+        [prependText]="'*'"
+        [ttip]="'required'"
       >
       </app-control-select-model>
 

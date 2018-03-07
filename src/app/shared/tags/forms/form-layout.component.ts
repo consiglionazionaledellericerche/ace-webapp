@@ -16,9 +16,10 @@ import {Helpers} from '../../../common/helpers';
       <!--<div [ngClass]="contentClasses()" [ngStyle]="contentStyles()">-->
         <div class="input-group align-items-center" [ngClass]="contentClasses()">
 
-          <div *ngIf="prepend" class="input-group-prepend" tooltip="{{ ttip | translate }}">
+          <div *ngIf="prepend || prependText" class="input-group-prepend" tooltip="{{ ttip | translate }}">
             <div class="input-group-text">
               <i class="fa fa-{{ prepend }}" aria-hidden="true"></i>
+              {{ prependText }}
             </div>
           </div>
 
@@ -61,6 +62,8 @@ export class FormLayoutComponent {
   @Input() append = null;
 
   @Input() appendText = null;
+
+  @Input() prependText = null;
 
   @Input() controlDir: NgControl = null;
 

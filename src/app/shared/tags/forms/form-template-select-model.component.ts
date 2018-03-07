@@ -11,6 +11,7 @@ import {ValidationHelper} from '../../../common/validation-helper';
 import {Legend} from '../../../common/legend.model';
 import {Enum} from '../../../common/enum.model';
 import {ConfigService} from '../../../core/config.service';
+import {forEach} from '@angular/router/src/utils/collection';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -28,11 +29,12 @@ declare var $: any;   // not required
                        [ttip]="ttip"
                        [append]="append"
                        [appendText]="appendText"
+                       [prependText]="prependText"
                        [ttipAppend]="ttipAppend"
                        [showValidation]="showValidation"
                        [minWidth]="minWidth">
 
-          <select class="custom-select select2-single" multiple="multiple"
+          <select class="custom-select select2-single"
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
@@ -44,7 +46,20 @@ declare var $: any;   // not required
             <option *ngIf="path && selected" [value]="selected"> {{ selected.getLabel() }}</option>
           </select>
 
+        <div *ngIf="showList()" class="col-12 p-0 mt-1">
+            <ul class="list-group">
+              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">{{ s.getLabel() }}
+                <button type="button" class="btn btn-outline-secondary btn-sm float-right pt-0 pb-0 pl-1 pr-1"
+                (click)="unselect(s)"
+                >
+                  <i class="fa fa-times"></i>
+                </button>
+              </li>
+            </ul>
+        </div>
+
     </app-form-layout>
+
     `
 })
 export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
@@ -62,6 +77,8 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   @Input() append;
 
   @Input() appendText;
+
+  @Input() prependText;
 
   @Input() ttipAppend;
 
@@ -199,19 +216,23 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   private updateMultiSync(data) {
 
+    // debugger;
+    const s = this.cssSelector();
+    $(s).val(null).trigger('change');
+
     if (!this.selected) {
       this.selected = [];
     }
 
     // same value prevent change detection
     if (this.selected.length > 0) {
-      const values = this.selected.filter( item =>  item === +data.id);
+      const values = this.selected.filter( item =>  item.getId() === +data.id);
       if (values.length > 0) {
         return;
       }
     }    // update value
 
-    this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0].getId());
+    this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0]);
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -219,17 +240,10 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   private unselect(e) {
 
     if (this.multiple) {
-
-      const id = +e.params.args.data.id;
-      const index = this.selected.indexOf(id);
-      if (index >= 0) {
-        this.selected.pop(index);
+      const index = this.selected.indexOf(e, 0);
+      if (index > -1) {
+        this.selected.splice(index, 1);
       }
-
-      const s = this.cssSelector();
-
-      $(s).val(this.selected);
-      $(s).trigger('change'); // Notify any JS components that the value changed
 
     } else {
       this.selected = null;
@@ -356,7 +370,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       return this.selected ? this.selected.getId() === value : false;
     }
     if (this.isMultiSync()) {
-      return this.selected ? this.selected.filter(item => item === value).lenght > 0 : false;
+      return false; // this.selected ? this.selected.filter(item => item === value).lenght > 0 : false;
     }
   }
 
@@ -379,6 +393,10 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     };
     classes[this.id] = true;
     return classes;
+  }
+
+  showList() {
+    return this.multiple && this.selected && this.selected.length > 0;
   }
 
   /**
