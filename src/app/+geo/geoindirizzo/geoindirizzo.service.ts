@@ -6,11 +6,11 @@ import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
-import {EntitaLocale} from './entitalocale.model';
+import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {Indirizzo} from './indirizzo.model';
+import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
 
 
 @Injectable()

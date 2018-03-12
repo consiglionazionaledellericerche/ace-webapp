@@ -1,7 +1,7 @@
 import {Period} from '../../common/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {IndirizzoEntitaLocale} from './indirizzoentitalocale.model';
-import {TipoEntitaLocale} from '../../configurazione/tipoentitalocale/tipoentitalocale.model';
+import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 
 export class EntitaLocale extends Period {
 

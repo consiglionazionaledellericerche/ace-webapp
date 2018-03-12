@@ -11,9 +11,9 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {AppRoutingModule} from './app-routing.module';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {ConfigurazioneComponent} from './configurazione/configurazione.component';
-import {ConfigurazioneItemComponent} from './configurazione/configurazione-item.component';
-import {RuoloService} from './configurazione/ruolo/ruolo.service';
+import {ConfigurazioneComponent} from './+configurazione/configurazione.component';
+import {ConfigurazioneItemComponent} from './+configurazione/configurazione-item.component';
+import {RuoloService} from './+configurazione/ruolo/ruolo.service';
 
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: HttpClient) {

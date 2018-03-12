@@ -38,7 +38,7 @@ export class ConfigService {
     if (this.config) {
       return this.config.gateway;
     }
-    console.error('La configurazione non è stata inizializzata');
+    console.error('La +configurazione non è stata inizializzata');
   }
 
   getApiBase(): string {

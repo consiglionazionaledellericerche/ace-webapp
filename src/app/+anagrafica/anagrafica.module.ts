@@ -5,8 +5,8 @@ import {AnagraficaRoutingModule} from './anagrafica-routing.module';
 import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component';
 import {SharedModule} from '../shared/shared.module';
-import {RuoloService} from '../configurazione/ruolo/ruolo.service';
-import {TipoGerarchiaService} from '../configurazione/tipogerarchia/tipogerarchia.service';
+import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
+import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
 import {NgTreeViewModule, TreeViewConfig} from 'ng-treeview';
 import {PersonaService} from './persona/persona.service';
 import {PersonaListComponent} from './persona/persona-list.component';
@@ -15,7 +15,7 @@ import {EntitaOrganizzativaListComponent} from './entitaorganizzativa/entitaorga
 import {EntitaOrganizzativaEditComponent} from './entitaorganizzativa/entitaorganizzativa-edit.component';
 import {EntitaOrganizzativaShowComponent} from './entitaorganizzativa/entitaorganizzativa-show.component';
 import {EntitaOrganizzativaService} from './entitaorganizzativa/entitaorganizzativa.service';
-import {TipoEntitaOrganizzativaService} from '../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaOrganizzativaService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
@@ -35,7 +35,7 @@ import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.compon
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
 import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
-import {TipoEntitaLocaleService} from '../configurazione/tipoentitalocale/tipoentitalocale.service';
+import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
 
 @NgModule({
   declarations: [

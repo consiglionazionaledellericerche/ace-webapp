@@ -11,7 +11,7 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa/tipoentitaorgan
   selector: 'app-configurazione',
   template:
       `
-      <app-layout-title [title]="'configurazione'"></app-layout-title>
+      <app-layout-title [title]="+configurazione"></app-layout-title>
 
       <div class="row">
         <div class="col-lg-4 col-md-6 mb-3">

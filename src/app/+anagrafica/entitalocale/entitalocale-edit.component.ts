@@ -5,8 +5,8 @@ import {EntitaLocaleService} from './entitalocale.service';
 import {EntitaLocale} from './entitalocale.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoEntitaLocaleService} from '../../configurazione/tipoentitalocale/tipoentitalocale.service';
-import {TipoEntitaLocale} from '../../configurazione/tipoentitalocale/tipoentitalocale.model';
+import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 
 declare var $: any;   // not required
 

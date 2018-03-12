@@ -1,13 +1,13 @@
 import {Component, OnInit, TemplateRef} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {EntitaLocaleService} from './entitalocale.service';
-import {EntitaLocale} from './entitalocale.model';
+import {EntitaLocaleService} from '../../+anagrafica/entitalocale/entitalocale.service';
+import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoEntitaLocaleService} from '../../configurazione/tipoentitalocale/tipoentitalocale.service';
-import {TipoEntitaLocale} from '../../configurazione/tipoentitalocale/tipoentitalocale.model';
-import {Indirizzo} from './indirizzo.model';
+import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
+import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
 
 declare var $: any;   // not required
 

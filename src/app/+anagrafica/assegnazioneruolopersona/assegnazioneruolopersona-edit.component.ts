@@ -7,8 +7,8 @@ import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {PersonaService} from '../persona/persona.service';
-import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
-import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
+import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
+import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Select2Template} from '../../common/select2-template';
 
 @Component({

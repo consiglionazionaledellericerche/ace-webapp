@@ -5,8 +5,8 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
-import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',

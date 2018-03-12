@@ -5,8 +5,8 @@ import {GerarchiaService} from './gerarchia.service';
 import {Gerarchia} from './gerarchia.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
-import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {Select2Template} from '../../common/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 

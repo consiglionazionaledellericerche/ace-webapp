@@ -1,4 +1,4 @@
-import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Period} from '../../common/period.model';
 
 export class EntitaOrganizzativa extends Period {

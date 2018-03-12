@@ -4,8 +4,8 @@ import {GerarchiaService} from './gerarchia.service';
 import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
-import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
+import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {Legend} from '../../common/legend.model';
 
 @Component({

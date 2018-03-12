@@ -4,8 +4,8 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
 import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.service';
-import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
-import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
+import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
+import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Select2Template} from '../../common/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 

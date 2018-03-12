@@ -1,18 +1,18 @@
 import {Component, OnInit} from '@angular/core';
-import {EntitaOrganizzativa} from './entitaorganizzativa.model';
-import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
+import {EntitaLocale} from './entitalocale.model';
+import {EntitaLocaleService} from './entitalocale.service';
 import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {TipoEntitaOrganizzativa} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
+import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 
 @Component({
-  selector: 'app-entitaorganizzativa',
+  selector: 'app-entitalocale',
   template:
   `
     <!-- Title -->
-    <app-layout-title [title]="'entitaorganizzativa.list'"></app-layout-title>
+    <app-layout-title [title]="'entitalocale.list'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
@@ -23,17 +23,14 @@ import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorg
             [inline]="true"
             [noLabel]="true"
             [prepend]="'cubes'"
-            [items]="tipientitaorganizzativa"
+            [items]="tipientitalocale"
             [placeholder]="'Tutte le tipologie'"
             [showValidation]="false"
             [minWidth]="'314px'"
-            [ttip]="'tipoentitaorganizzativa'"
+            [ttip]="'tipoentitalocale'"
             formControlName="tipo"
           >
           </app-control-select-model>
-
-          <app-control-datepicker formControlName="data"
-                                  [inline]="true" [noLabel]="true" [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
 
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
@@ -54,36 +51,35 @@ import {TipoEntitaOrganizzativaService} from '../../configurazione/tipoentitaorg
     </app-list-layout>
   `
 })
-export class EntitaOrganizzativaListComponent extends CommonListComponent<EntitaOrganizzativa> implements OnInit {
+export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale> implements OnInit {
 
-  public items: EntitaOrganizzativa[] = [];
+  public items: EntitaLocale[] = [];
 
-  public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
+  public tipientitalocale: TipoEntitaLocale[];
 
-  public constructor(protected service: EntitaOrganizzativaService, protected route: ActivatedRoute,
-                     private tipoService: TipoEntitaOrganizzativaService) {
+  public constructor(protected service: EntitaLocaleService, protected route: ActivatedRoute,
+                     private tipoService: TipoEntitaLocaleService) {
     super(service, route);
 
     // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
     this.tipoService.getAll().subscribe((items) => {
-      this.tipientitaorganizzativa = items;
+      this.tipientitalocale = items;
     });
   }
 
-  public setItems(items: EntitaOrganizzativa[]) {
+  public setItems(items: EntitaLocale[]) {
     this.items = items;
   }
 
   public buildFilterForm(): FormGroup {
     const fg = new FormGroup({
       term: new FormControl(''),
-      data: new FormControl(new Date()),
       tipo: new FormControl(null)
     });
 
     // fg.controls['data'].valueChanges.subscribe( () => {
     //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipientitaorganizzativa = items;
+    //       this.tipientitalocale = items;
     //     });
     //   }
     // );
