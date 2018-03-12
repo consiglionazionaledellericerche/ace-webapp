@@ -28,8 +28,8 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
     return JsonBaseBuilder.jsonToTipoGerarchia(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + TipoGerarchiaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

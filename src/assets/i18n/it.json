@@ -42,7 +42,7 @@
   "entitalocale.create": "Nuovo Entita Locale",
   "entitalocale.edit": "Modifica Entita Locale",
   "entitalocale.show": "Entita Locale",
-  "entitalocale.list": "Tipi Entita Locale",
+  "entitalocale.list": "Entita Locali",
   "entitalocale.create.info": "Creazione di un nuovo ",
   "entitalocale.edit.info": "Modifica entita locale",
   "entitaorganizzativa": "Entita Organizzative",
@@ -112,6 +112,9 @@
   "note": "Note",
   "admin": "Admin",
   "tipoRelazione": "Tipo Relazione",
+  "codiceIstat": "Codice Istat",
+  "indirizzoPrincipale": "Indirizzo Principale",
+  "altriIndirizzi": "Altri Indirizzi",
 
   "M": "Uomo",
   "F": "Donna",

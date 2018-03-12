@@ -7,6 +7,7 @@ import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.servic
 import {Ruolo} from '../../configurazione/ruolo/ruolo.model';
 import {RuoloService} from '../../configurazione/ruolo/ruolo.service';
 import {Select2Template} from '../../common/select2-template';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-assegnazioneruolopersona',
@@ -33,7 +34,7 @@ import {Select2Template} from '../../common/select2-template';
           </app-control-select-model>
 
           <app-control-select-model
-                  [path]="'/entitaorganizzativa/select2'"
+                  [path]="entitaOrganizzativaService.getSelect2Mapping()"
                   [template]="entitaOrganizzativaSelect2"
                   [inline]="true"
                   [noLabel]="true"
@@ -83,8 +84,10 @@ export class AssegnazioneRuoloPersonaListComponent extends CommonListComponent<A
 
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
-  public constructor(protected service: AssegnazioneRuoloPersonaService, protected route: ActivatedRoute,
-                     protected ruoloService: RuoloService) {
+  public constructor(protected service: AssegnazioneRuoloPersonaService,
+                     protected route: ActivatedRoute,
+                     protected ruoloService: RuoloService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService) {
     super(service, route);
     this.ruoloService.getAll().subscribe((items) => {
       this.ruoli = items;

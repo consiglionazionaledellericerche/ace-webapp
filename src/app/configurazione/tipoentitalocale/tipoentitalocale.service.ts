@@ -28,8 +28,8 @@ export class TipoEntitaLocaleService extends CommonService<TipoEntitaLocale> {
     return JsonBaseBuilder.jsonToTipoEntitaLocale(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + TipoEntitaLocaleService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

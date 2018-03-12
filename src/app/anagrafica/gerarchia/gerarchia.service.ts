@@ -27,8 +27,8 @@ export class GerarchiaService extends CommonService<Gerarchia> {
     return JsonBaseBuilder.jsonToGerarchia(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + GerarchiaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

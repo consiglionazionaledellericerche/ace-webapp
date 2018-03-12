@@ -2,6 +2,7 @@ import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {HomeComponent} from './core/home/home.component';
 import {BadRequestComponent} from './core/badrequest/badrequest.component';
+import {ConfigurazioneComponent} from './configurazione/configurazione.component';
 
 export const ROUTE_ANAGRAFICA = 'anagrafica';
 export const ROUTE_CONFIGURAZIONE = 'configurazione';

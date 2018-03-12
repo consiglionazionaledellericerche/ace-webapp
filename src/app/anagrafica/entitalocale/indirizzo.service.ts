@@ -1,0 +1,39 @@
+import {Injectable} from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {CommonService} from '../../common/common.service';
+
+import 'rxjs/add/observable/of';
+import 'rxjs/add/operator/map';
+import 'rxjs/add/operator/catch';
+import {ApiMessageService} from '../../core/api-message.service';
+import {EntitaLocale} from './entitalocale.model';
+import {Router} from '@angular/router';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {ConfigService} from '../../core/config.service';
+import {Indirizzo} from './indirizzo.model';
+
+
+@Injectable()
+export class IndirizzoService extends CommonService<Indirizzo> {
+
+  public static ROUTE = 'indirizzo';
+
+  public constructor(protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
+  }
+
+  public buildInstance(json: any): Indirizzo {
+    return JsonBaseBuilder.jsonToEntitaLocale(json);
+  }
+
+  public getApiService(): string {
+    return ConfigService.ACE;
+  }
+
+  public getRoute(): string {
+    return IndirizzoService.ROUTE;
+  }
+}

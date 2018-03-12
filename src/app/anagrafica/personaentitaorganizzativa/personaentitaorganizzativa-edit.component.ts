@@ -7,6 +7,8 @@ import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {Select2Template} from '../../common/select2-template';
 import {TipoRelazione} from './tiporelazione.enum';
+import {PersonaService} from '../persona/persona.service';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',
@@ -18,7 +20,7 @@ import {TipoRelazione} from './tiporelazione.enum';
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
         <app-control-select-model
-          [path]="'/persona/select2'"
+          [path]="personaService.getSelect2Mapping()"
           [placeholder]="'Seleziona persona'"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
@@ -27,7 +29,7 @@ import {TipoRelazione} from './tiporelazione.enum';
         </app-control-select-model>
 
         <app-control-select-model
-                [path]="'/entitaorganizzativa/select2'"
+                [path]="entitaOrganizzativaService.getSelect2Mapping()"
                 [template]="entitaOrganizzativaSelect2"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
@@ -67,6 +69,8 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
   public tipiRelazione = TipoRelazione.values();
 
   public constructor(protected service: PersonaEntitaOrganizzativaService,
+                     protected personaService: PersonaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);

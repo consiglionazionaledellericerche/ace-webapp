@@ -5,13 +5,10 @@ import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {Base} from '../../../common/base.model';
-import {CommonService} from '../../../common/common.service';
 import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
-import {Legend} from '../../../common/legend.model';
 import {Enum} from '../../../common/enum.model';
 import {ConfigService} from '../../../core/config.service';
-import {forEach} from '@angular/router/src/utils/collection';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -40,10 +37,12 @@ declare var $: any;   // not required
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
               {{ item.getLabel() }}
             </option>
+
             <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
               {{ item.getEnumValue() | translate }}
             </option>
-            <option *ngIf="path && selected" [value]="selected"> {{ selected.getLabel() }}</option>
+
+            <option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>
           </select>
 
         <div *ngIf="showList()" class="col-12 p-0 mt-1">
@@ -136,6 +135,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    * @param e
    */
   private select(e) {
+
     const data = e.params.data;
 
     if (this.isSingleSync()) {
@@ -153,6 +153,11 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       return;
     }
 
+    if (this.isMultiAsync()) {
+      this.updateMultiAsync(data);
+      return;
+    }
+
     if (this.isEnum()) {
       this.updateEnum(data);
       return;
@@ -160,11 +165,11 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   private isSingleSync() {
-    return this.items && !this.multiple && !this.path;
+    return !this.multiple && !this.path;
   }
 
   private isSingleAsync() {
-    return this.items && !this.multiple && this.path;
+    return !this.multiple && this.path;
   }
 
   private isEnum() {
@@ -172,9 +177,12 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   }
 
   private isMultiSync() {
-    return this.items && this.multiple && !this.path;
+    return this.multiple && !this.path;
   }
 
+  private isMultiAsync() {
+    return this.multiple && this.path;
+  }
 
   private updateSigleSync(data) {
     // same value prevent change detection
@@ -193,12 +201,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       return;
     }
     // update value
-    this.selected = {
+    const base = {
       'id': +data.id,
       'entity': data.entity,
-      'getLabel': () => +data.text,
+      'getLabel': () => data.text,
       'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
     };
+    this.selected = base;
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -216,7 +225,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   private updateMultiSync(data) {
 
-    // debugger;
     const s = this.cssSelector();
     $(s).val(null).trigger('change');
 
@@ -233,6 +241,36 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     }    // update value
 
     this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0]);
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
+  private updateMultiAsync(data) {
+
+    const s = this.cssSelector();
+    $(s).val(null).trigger('change');
+
+    if (!this.selected) {
+      this.selected = [];
+    }
+
+    // same value prevent change detection
+    if (this.selected.length > 0) {
+      const values = this.selected.filter( item =>  item.getId() === +data.id);
+      if (values.length > 0) {
+        return;
+      }
+    }
+
+    // update value
+    const base = {
+      'id': +data.id,
+      'entity': data.entity,
+      'getLabel': () => data.text,
+      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
+    };
+    this.selected.push(base);
+
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -314,7 +352,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
           obj['minimumInputLength'] = 2;
 
           // console.log(obj);
-
           $(selector).select2(obj);
           $(selector).on('select2:select', this.select.bind(this));
           $(selector).on('select2:unselecting', this.unselect.bind(this));
@@ -326,6 +363,13 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       $(selector).on('select2:select', this.select.bind(this));
       $(selector).on('select2:unselecting', this.unselect.bind(this));
     }
+
+    // FIX https://github.com/select2/select2/issues/4614
+    const select2Instance = $(selector).data('select2');
+    select2Instance.on('results:message', function(params){
+      this.dropdown._resizeDropdown();
+      this.dropdown._positionDropdown();
+    });
   }
 
   ngOnChanges() {

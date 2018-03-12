@@ -28,8 +28,8 @@ export class EntitaLocaleService extends CommonService<EntitaLocale> {
     return JsonBaseBuilder.jsonToEntitaLocale(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + EntitaLocaleService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

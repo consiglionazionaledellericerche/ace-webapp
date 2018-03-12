@@ -111,7 +111,7 @@ export class JsonBaseBuilder {
 
   public static jsonToRuolo(json: any): Ruolo {
     JsonBaseBuilder.jsonRequirements(json);
-    return new Ruolo(json.id, json.descr);
+    return new Ruolo(json.id, json.descr, json.sigla);
   }
 
   public static jsonToPersona(json: any): Persona {

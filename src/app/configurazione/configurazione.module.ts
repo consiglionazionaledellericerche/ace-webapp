@@ -48,6 +48,7 @@ import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.servi
     ReactiveFormsModule,
 
     SharedModule,
+
     ConfigurazioneRoutingModule,
 
   ],

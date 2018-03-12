@@ -27,8 +27,8 @@ export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneR
     return JsonBaseBuilder.jsonToAssegnazioneRuoloPersona(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + AssegnazioneRuoloPersonaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

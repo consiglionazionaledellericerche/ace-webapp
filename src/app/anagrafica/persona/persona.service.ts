@@ -27,8 +27,8 @@ export class PersonaService extends CommonService<Persona> {
     return JsonBaseBuilder.jsonToPersona(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + PersonaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

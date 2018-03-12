@@ -8,6 +8,7 @@ import 'rxjs/add/observable/timer';
 import {TipoGerarchiaService} from '../../configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../../configurazione/tipogerarchia/tipogerarchia.model';
 import {Select2Template} from '../../common/select2-template';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -29,7 +30,7 @@ import {Select2Template} from '../../common/select2-template';
 
       <app-control-select-model
         [label]="'Padre'"
-        [path]="'/entitaorganizzativa/select2'"
+        [path]="entitaOrganizzativaService.getSelect2Mapping()"
         [template]="entitaOrganizzativaSelect2"
         formControlName="padre"
         [allowClear]="true"
@@ -41,7 +42,7 @@ import {Select2Template} from '../../common/select2-template';
 
       <app-control-select-model
         [label]="'Figlio'"
-        [path]="'/entitaorganizzativa/select2'"
+        [path]="entitaOrganizzativaService.getSelect2Mapping()"
         [template]="entitaOrganizzativaSelect2"
         [placeholder]="'Seleziona figlio'"
         [appendText]="'*'"
@@ -75,6 +76,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public constructor(protected service: GerarchiaService,
                      protected tipoService: TipoGerarchiaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);

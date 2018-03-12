@@ -28,8 +28,8 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
     return JsonBaseBuilder.jsonToEntitaOrganizzativa(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + EntitaOrganizzativaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

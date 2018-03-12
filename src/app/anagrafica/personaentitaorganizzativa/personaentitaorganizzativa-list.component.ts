@@ -5,6 +5,8 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.service';
 import {Select2Template} from '../../common/select2-template';
+import {PersonaService} from '../persona/persona.service';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
@@ -21,7 +23,7 @@ import {Select2Template} from '../../common/select2-template';
             [inline]="true"
             [noLabel]="true"
             [prepend]="'user'"
-            [path]="'/persona/select2'"
+            [path]="personaService.getSelect2Mapping()"
             [showValidation]="false"
             [allowClear]="true"
             [placeholder]="'Tutte le persone'"
@@ -31,7 +33,7 @@ import {Select2Template} from '../../common/select2-template';
           </app-control-select-model>
 
           <app-control-select-model
-                  [path]="'/entitaorganizzativa/select2'"
+                  [path]="entitaOrganizzativaService.getSelect2Mapping()"
                   [template]="entitaOrganizzativaSelect2"
                   [inline]="true"
                   [noLabel]="true"
@@ -76,7 +78,10 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
 
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
-  public constructor(protected service: PersonaEntitaOrganizzativaService, protected route: ActivatedRoute) {
+  public constructor(protected service: PersonaEntitaOrganizzativaService,
+                     protected personaService: PersonaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
+                     protected route: ActivatedRoute) {
     super(service, route);
   }
 

@@ -19,6 +19,8 @@ import {ValidationHelper} from '../../common/validation-helper';
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
+      <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -42,25 +44,35 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public buildUpdateForm(id: number, entity: Ruolo) {
     this.form = new FormGroup({
       id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
+      sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)])
     });
   }
 
   public buildCreateForm() {
     this.form = new FormGroup({
-      // descr: new FormControl('', {validators: [Validators.required], asyncValidators: [this.descrUnique.bind(this)], updateOn: 'blur'} ),
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
+      sigla: new FormControl('', [Validators.required], [this.siglaUnique.bind(this)])
     });
   }
 
   public buildInstance(): Ruolo {
-    return new Ruolo(this.form.value.id, this.form.value.descr);
+    return new Ruolo(this.form.value.id, this.form.value.descr, this.form.value.sigla);
   }
 
   public descrUnique(control: FormControl) {
     return Observable.timer(600).switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
-      return this.service.existing(control.value, id).map(result => {
+      return this.service.existingDescr(control.value, id).map(result => {
+        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      });
+    });
+  }
+
+  public siglaUnique(control: FormControl) {
+    return Observable.timer(600).switchMap(() => {
+      const id = this.entity ? this.entity.getId() : null;
+      return this.service.existingSigla(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       });
     });

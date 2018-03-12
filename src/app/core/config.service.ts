@@ -10,7 +10,10 @@ export class ConfigService {
 
   public static URL_OAUTH = '/api/authentication/auth/oauth/token';
 
-  public static API_BASE = '/api/ace/v1';
+  public static API_BASE = '/api';
+
+  public static ACE = '/ace';
+  public static GEO = '/+geo';
 
   private config: Config = null;
 
@@ -41,4 +44,5 @@ export class ConfigService {
   getApiBase(): string {
     return this.getGateway() + ConfigService.API_BASE;
   }
+
 }

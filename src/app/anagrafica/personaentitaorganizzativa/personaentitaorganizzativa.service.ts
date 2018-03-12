@@ -27,8 +27,8 @@ export class PersonaEntitaOrganizzativaService extends CommonService<PersonaEnti
     return JsonBaseBuilder.jsonToPersonaEntitaOrganizzativa(json);
   }
 
-  public getRequestMapping(): string {
-    return '/' + PersonaEntitaOrganizzativaService.ROUTE;
+  public getApiService(): string {
+    return ConfigService.ACE;
   }
 
   public getRoute(): string {

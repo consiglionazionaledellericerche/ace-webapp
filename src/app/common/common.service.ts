@@ -24,8 +24,6 @@ export abstract class CommonService<T extends Base> {
                      protected router: Router,
                      protected configService: ConfigService) {}
 
-  abstract getRequestMapping(): string;
-
   private _buildInstance(json: any): T {
     if (json) {
       const instance: T = this.buildInstance(json);
@@ -37,7 +35,23 @@ export abstract class CommonService<T extends Base> {
     return null;
   }
 
+  public getRequestMapping(): string {
+    return this.getApiService() + '/v' + this.getApiVersion() + '/' + this.getRoute();
+  }
+
+  public getSelect2Mapping(): string {
+    return this.getRequestMapping() + '/select2';
+  }
+
   public abstract buildInstance(json: any): T;
+
+  public abstract getRoute(): string;
+
+  public abstract getApiService(): string;
+
+  public getApiVersion() {
+    return 1;
+  }
 
   public saveMessage(): string {
     return 'Entity salvata correttamente.';
@@ -349,6 +363,13 @@ export abstract class CommonService<T extends Base> {
       }
       if (this.isEnum(value)) {
         obj[key] = value.getEnumValue();
+        return;
+      }
+      if (value instanceof Array) {
+        obj[key] = [];
+        value.forEach( item => {
+          obj[key].push(item.getId());
+        });
         return;
       }
       if (value instanceof Date) {

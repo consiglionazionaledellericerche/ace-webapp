@@ -11,14 +11,30 @@ export class EntitaLocale extends Period {
                 public codiceIstat: string,
                 public inizioValidita: string,
                 public fineValidita: string,
-                public indirizziEntitaLocale: IndirizzoEntitaLocale[],
-                public entitaOrganizzative: EntitaOrganizzativa[]
+                public indirizzi: IndirizzoEntitaLocale[],
+                public entitaOrganizzative: EntitaOrganizzativa[],
   ) {
     super(id, inizioValidita, fineValidita);
   }
 
   public getLabel() {
     return this.descr;
+  }
+
+  public getIndirizzoPrincipale() {
+    const indirizziPrincipali = this.indirizzi.filter( indirizzo => {
+      return indirizzo.principale;
+    });
+    if (indirizziPrincipali.length === 0) {
+      return null;
+    }
+    return  indirizziPrincipali[0];
+  }
+
+  public getAltriIndirizzi() {
+    return this.indirizzi.filter( indirizzo => {
+      return !indirizzo.principale;
+    });
   }
 
 }

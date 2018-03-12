@@ -21,7 +21,7 @@ import {Select2Template} from '../../common/select2-template';
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
       <app-control-select-model
-        [path]="'/persona/select2'"
+        [path]="personaService.getSelect2Mapping()"
         [appendText]="'*'"
         [placeholder]="'Seleziona persona'"
         [ttipAppend]="'required' | translate"
@@ -38,7 +38,7 @@ import {Select2Template} from '../../common/select2-template';
       </app-control-select-model>
 
       <app-control-select-model
-                [path]="'/entitaorganizzativa/select2'"
+                [path]="entitaOrganizzativaService.getSelect2Mapping()"
                 [template]="entitaOrganizzativaSelect2"
                 [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
@@ -72,6 +72,8 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
 
   public constructor(protected service: AssegnazioneRuoloPersonaService,
                      protected ruoloService: RuoloService,
+                     protected personaService: PersonaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
