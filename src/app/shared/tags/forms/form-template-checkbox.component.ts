@@ -2,10 +2,8 @@ import {
   Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
 } from '@angular/core';
 import {
-  AbstractControlDirective, ControlValueAccessor, NgControl
+  ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {ValidationHelper} from '../../../common/validation-helper';
-import {Helpers} from '../../../common/helpers';
 import {CheckboxModel} from '../../../common/checkbox.model';
 
 @Component({

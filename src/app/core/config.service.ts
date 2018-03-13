@@ -13,7 +13,7 @@ export class ConfigService {
   public static API_BASE = '/api';
 
   public static ACE = '/ace';
-  public static GEO = '/+geo';
+  public static GEO = '/geo';
 
   private config: Config = null;
 
@@ -38,7 +38,7 @@ export class ConfigService {
     if (this.config) {
       return this.config.gateway;
     }
-    console.error('La +configurazione non è stata inizializzata');
+    console.error('La configurazione non è stata inizializzata');
   }
 
   getApiBase(): string {

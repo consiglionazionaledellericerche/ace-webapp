@@ -9,6 +9,7 @@ import {ApiMessageService} from './api-message.service';
 import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.component';
 import {BadRequestComponent} from './badrequest/badrequest.component';
 import {ConfigService} from './config.service';
+import {GeoModule} from '../+geo/geo.module';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.

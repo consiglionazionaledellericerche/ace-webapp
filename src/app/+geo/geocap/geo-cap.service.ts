@@ -1,22 +1,20 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/common.service';
 
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
-import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
-
+import {GeoCap} from './geo-cap.model';
 
 @Injectable()
-export class IndirizzoService extends CommonService<Indirizzo> {
+export class GeoCapService extends CommonService<GeoCap> {
 
-  public static ROUTE = 'indirizzo';
+  public static ROUTE = 'cap';
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
@@ -25,15 +23,16 @@ export class IndirizzoService extends CommonService<Indirizzo> {
     super(httpClient, apiMessageService, router, configService);
   }
 
-  public buildInstance(json: any): Indirizzo {
-    return JsonBaseBuilder.jsonToEntitaLocale(json);
+  public buildInstance(json: any): GeoCap {
+    return JsonBaseBuilder.jsonToGeoCap(json);
   }
 
   public getApiService(): string {
-    return ConfigService.ACE;
+    return ConfigService.GEO;
   }
 
   public getRoute(): string {
-    return IndirizzoService.ROUTE;
+    return GeoCapService.ROUTE;
   }
+
 }

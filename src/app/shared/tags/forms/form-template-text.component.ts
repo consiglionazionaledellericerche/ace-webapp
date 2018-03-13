@@ -1,4 +1,5 @@
 import {
+  ChangeDetectorRef,
   Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
 } from '@angular/core';
 import {
@@ -75,7 +76,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
    * che sia esattamente quello fornito dal parent.
    * @param {NgControl} controlDir
    */
-  constructor(@Optional() @Self() public controlDir: NgControl) {
+  constructor(@Optional() @Self() public controlDir: NgControl,
+              private ref: ChangeDetectorRef) {
     controlDir.valueAccessor = this;
   }
 
@@ -104,6 +106,11 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   writeValue(value: any): void {
     this.input.nativeElement.value = value;
+    if (this.controlDir.control) {
+      this.controlDir.control.markAsDirty();
+      this.controlDir.control.updateValueAndValidity();
+      this.ref.detectChanges();
+    }
   }
 
   registerOnChange(fn: (value: string) => void): void {
@@ -123,7 +130,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   }
 
   isValid(): boolean  {
-    return ValidationHelper.showValid(this.controlDir, this.showValidation);
+    return false;
+    // return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
 }

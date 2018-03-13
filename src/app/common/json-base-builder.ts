@@ -12,6 +12,10 @@ import {TipoEntitaLocale} from '../+configurazione/tipoentitalocale/tipoentitalo
 import {EntitaLocale} from '../+anagrafica/entitalocale/entitalocale.model';
 import {Indirizzo} from '../+anagrafica/entitalocale/indirizzo.model';
 import {IndirizzoEntitaLocale} from '../+anagrafica/entitalocale/indirizzoentitalocale.model';
+import {GeoIndirizzo} from '../+geo/geoindirizzo/geo-indirizzo.model';
+import {GeoCap} from '../+geo/geocap/geo-cap.model';
+import {Stradario} from '../+geo/stradario/stradario.model';
+import {GeoComune} from '../+geo/geocomune/geo-comune.model';
 
 export class JsonBaseBuilder {
 
@@ -150,5 +154,53 @@ export class JsonBaseBuilder {
       json.inizioValidita,
       json.fineValidita);
   }
+
+
+  public static jsonToStradario(json): Stradario {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new Stradario(
+      json.id,
+      json.provincia,
+      json.comune,
+      json.codiceComune,
+      json.localita,
+      json.dug,
+      json.denominazione
+    );
+  }
+
+  public static jsonToGeoCap(json): GeoCap {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new GeoCap(
+      json.id,
+      json.cap
+    );
+  }
+
+  public static jsonToGeoIndirizzo(json): GeoIndirizzo {
+
+    JsonBaseBuilder.jsonRequirements(json);
+    return new GeoIndirizzo(
+      json.id,
+      json.via,
+      json.civico,
+      json.localita,
+      JsonBaseBuilder.jsonToGeoComune(json.comune),
+      JsonBaseBuilder.jsonToGeoCap(json.cap),
+    );
+  }
+
+  public static jsonToGeoComune(json): GeoComune {
+
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new GeoComune(json.id,
+      json.denominazione,
+      json.codiceIstat,
+      json.provincia.sigla);
+  }
+
 
 }

@@ -50,6 +50,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
    * In caso di errore aggiunge alla form gli eventuali altri errori provenienti dalla risposta spring.
    */
   public onSubmit() {
+
     if (this.form.valid) {
 
       const entity = this.buildInstance();
@@ -58,15 +59,14 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
         // success
         (value) => {
-          if (this.form.value.id) {
-            return this.router.navigate(['../../show/' + value.getId()], {relativeTo: this.route});
-          } else {
-            return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
-          }
+          debugger;
+          this.onSuccess(value);
         },
 
         // error
-       (springError: SpringError) =>  ValidationHelper.formAddErrors(this.form, springError)
+       (springError: SpringError) =>  {
+          debugger;
+          ValidationHelper.formAddErrors(this.form, springError);}
         );
     }
   }
@@ -77,6 +77,14 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
         this.router.navigate(['../..'], {relativeTo: this.route});
       }
     );
+  }
+
+  public onSuccess(value) {
+    if (this.form.value.id) {
+      return this.router.navigate(['../../show/' + value.getId()], {relativeTo: this.route});
+    } else {
+      return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
+    }
   }
 
 }

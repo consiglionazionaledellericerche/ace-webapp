@@ -36,6 +36,7 @@ import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.compon
 import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {GeoModule} from '../+geo/geo.module';
 
 @NgModule({
   declarations: [
@@ -74,6 +75,7 @@ import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoe
 
     SharedModule,
     AnagraficaRoutingModule,
+    GeoModule,
 
     NgTreeViewModule.forRoot()
   ],

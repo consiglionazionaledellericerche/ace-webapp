@@ -9,7 +9,6 @@ import {ListLayoutComponent} from './list/list-layout.component';
 import {FormLayoutComponent} from './forms/form-layout.component';
 import {FormTemplateTextComponent} from './forms/form-template-text.component';
 import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
-import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
 import {ButtonNewComponent} from './buttons/button-new.component';
 import {ButtonSaveComponent} from './buttons/button-save.component';
 import {ButtonCancelComponent} from './buttons/button-cancel.component';
@@ -28,6 +27,8 @@ import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
 import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.component';
 import {ShowEnumComponent} from './show/show-enum.component';
+import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
+import {FormTemplateButtonEventComponent} from './forms/form-template-button-event.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import {ShowEnumComponent} from './show/show-enum.component';
     FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
+    FormTemplateButtonEventComponent,
 
     // Buttons
     ButtonsLayoutComponent,
@@ -101,6 +103,7 @@ import {ShowEnumComponent} from './show/show-enum.component';
     FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
+    FormTemplateButtonEventComponent,
 
     // Buttons
     ButtonsLayoutComponent,

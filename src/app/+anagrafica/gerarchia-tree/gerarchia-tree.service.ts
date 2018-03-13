@@ -61,8 +61,8 @@ export class GerarchiaTreeService {
         node.setChildren(item.children.map( child =>
             GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
 
-        node.setShowRoute('/+anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
-        node.setEditRoute('/+anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
+        node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
+        node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
 
         node.setFiltered(true);
 

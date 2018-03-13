@@ -9,6 +9,7 @@ import {AuthService} from '../../../auth/auth.service';
 import {ValidationHelper} from '../../../common/validation-helper';
 import {Enum} from '../../../common/enum.model';
 import {ConfigService} from '../../../core/config.service';
+import {Select2AngularComponent} from './select2-angular.component';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -42,7 +43,7 @@ declare var $: any;   // not required
               {{ item.getEnumValue() | translate }}
             </option>
 
-            <option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>
+            <!--<option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>-->
           </select>
 
         <div *ngIf="showList()" class="col-12 p-0 mt-1">
@@ -61,13 +62,9 @@ declare var $: any;   // not required
 
     `
 })
-export class FormTemplateSelectModelComponent implements ControlValueAccessor, OnInit, OnChanges {
+export class FormTemplateSelectModelComponent extends Select2AngularComponent implements ControlValueAccessor, OnInit, OnChanges {
 
   @Input() inline = false;
-
-  @Input() allowClear = false;
-
-  @Input() placeholder;
 
   @Input() prepend;
 
@@ -93,17 +90,7 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
 
   @Input() enums: Enum[];
 
-  @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
-
-  @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
-
-  @Input() template;
-
-  @Input() multiple;
-
   selected;
-
-  id = 'select' + this.randomId();
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -112,11 +99,15 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
    */
   constructor(@Optional() @Self() public controlDir: NgControl,
               private ref: ChangeDetectorRef,
-              private authService: AuthService,
-              private configService: ConfigService) {
+              protected authService: AuthService,
+              protected configService: ConfigService) {
+    super(authService, configService);
     controlDir.valueAccessor = this;
   }
 
+  /**
+   * Implementazione Hook angular.
+   */
   ngOnInit() {
     const control = this.controlDir.control;
 
@@ -130,11 +121,14 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     this.initializeSelect2();
   }
 
+  ngOnChanges() {
+    this.initializeSelect2();
+  }
+
   /**
-   * Callback richiamata quando la select2 cambia valore.
-   * @param e
+   * Implementazione callback necessarie alla select2.
    */
-  private select(e) {
+  protected select(e) {
 
     const data = e.params.data;
 
@@ -162,6 +156,27 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       this.updateEnum(data);
       return;
     }
+  }
+
+  protected unselect(e) {
+
+    if (this.multiple) {
+      const index = this.selected.indexOf(e, 0);
+      if (index > -1) {
+        this.selected.splice(index, 1);
+      }
+
+    } else {
+      this.selected = null;
+    }
+
+    this.controlDir.control.updateValueAndValidity();
+    this.onChange(this.selected);
+    this.ref.detectChanges();
+  }
+
+  protected getSelected() {
+    return this.selected;
   }
 
   private isSingleSync() {
@@ -200,14 +215,9 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     if (this.selected && this.selected.getId && this.selected.getId() === +data.id) {
       return;
     }
-    // update value
-    const base = {
-      'id': +data.id,
-      'entity': data.entity,
-      'getLabel': () => data.text,
-      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
-    };
-    this.selected = base;
+
+    // Update value
+    this.selected = this.baseEntity(data);
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -262,118 +272,11 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
       }
     }
 
-    // update value
-    const base = {
-      'id': +data.id,
-      'entity': data.entity,
-      'getLabel': () => data.text,
-      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
-    };
-    this.selected.push(base);
+    // Update value
+    this.selected.push(this.baseEntity(data));
 
     this.onChange(this.selected);
     this.ref.detectChanges();
-  }
-
-  private unselect(e) {
-
-    if (this.multiple) {
-      const index = this.selected.indexOf(e, 0);
-      if (index > -1) {
-        this.selected.splice(index, 1);
-      }
-
-    } else {
-      this.selected = null;
-    }
-
-    this.controlDir.control.updateValueAndValidity();
-    this.onChange(this.selected);
-    this.ref.detectChanges();
-  }
-
-  /**
-   * Inizializza la select2.
-   *
-   * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
-   */
-  private initializeSelect2() {
-   const obj = {
-      theme: 'bootstrap',
-      width: null,
-      allowClear: this.allowClear,
-      placeholder: this.placeholder,
-      containerCssClass: ':all:',
-      language: this.language()
-    };
-
-    if (this.template) {
-      obj['escapeMarkup'] = function(markup) {
-        return markup;
-      };
-      obj['templateResult'] = function(data) {
-        if (data.entity) {
-          return this.template(data.entity);
-        }
-        if (data instanceof Base) {
-          return this.template(data); // TODO: verificarlo nel caso di not async.
-        }
-      }.bind(this);
-      obj['templateSelection'] = function(data) {
-        if (!this.selected) {
-          return this.placeholder;
-        }
-        if (this.selected.entity) {
-          return this.template(this.selected.entity, true);
-        }
-        return this.template(this.selected, true);
-      }.bind(this);
-    }
-
-    const selector = this.cssSelector();
-
-    if (this.path) {
-
-      // console.log('Programmo la parte ajax');
-
-      const base = this.configService.getApiBase();
-
-      this.authService.getRefreshedToken().subscribe(
-
-        (token) => {
-          obj['ajax'] = {
-            'url': base + this.path + '?' + $.param(this.pathParams),
-            'delay': '600',
-            'headers': {
-              'Authorization': 'Bearer' + token.access_token
-            },
-            'dataType': 'json',
-          };
-          obj['minimumInputLength'] = 2;
-
-          // console.log(obj);
-          $(selector).select2(obj);
-          $(selector).on('select2:select', this.select.bind(this));
-          $(selector).on('select2:unselecting', this.unselect.bind(this));
-        }
-      );
-
-    } else {
-      $(selector).select2(obj);
-      $(selector).on('select2:select', this.select.bind(this));
-      $(selector).on('select2:unselecting', this.unselect.bind(this));
-    }
-
-    // FIX https://github.com/select2/select2/issues/4614
-    const select2Instance = $(selector).data('select2');
-    select2Instance.on('results:message', function(params){
-      this.dropdown._resizeDropdown();
-      this.dropdown._positionDropdown();
-    });
-  }
-
-  ngOnChanges() {
-    this.initializeSelect2();
   }
 
   /*
@@ -385,7 +288,19 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
   onTouched = () => {};
 
   writeValue(value: any): void {
-    this.selected = value;
+
+    console.log('WRITE VALUE');
+    console.log(value);
+
+    if (this.asyncInitialized) {
+      // Quando injetto nuovi valori nella form async devo creare le option, per comodità la reinizializzo.
+      this.selected = value;
+      $(this.cssSelector()).data('select2').destroy();
+      this.initializeSelect2();
+
+      this.controlDir.control.markAsDirty();
+      this.controlDir.control.updateValueAndValidity();
+    }
     this.ref.detectChanges();
   }
 
@@ -422,14 +337,6 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return this.selected ? this.selected.getEnumValue() === value : false;
   }
 
-  randomId() {
-    return Math.floor(Math.random() * (1000 - 1 + 1)) + 1;
-  }
-
-  cssSelector() {
-    return '.' + this.id;
-  }
-
   selectClasses() {
     const classes = {
       'is-valid': this.isValid(),
@@ -443,60 +350,16 @@ export class FormTemplateSelectModelComponent implements ControlValueAccessor, O
     return this.multiple && this.selected && this.selected.length > 0;
   }
 
-  /**
-   * FIXME: integrare la traduzione select2.
-   *
-   * Questa traduzione è copiata dalla dist di select2.
-   *
-   * @returns
-   */
-  private language() {
-    // Italian
-    return {
-      errorLoading: function () {
-        return 'I risultati non possono essere caricati.';
-      },
-      inputTooLong: function (args) {
-        const overChars = args.input.length - args.maximum;
-
-        let message = 'Per favore cancella ' + overChars + ' caratter';
-
-        if (overChars !== 1) {
-          message += 'i';
-        } else {
-          message += 'e';
-        }
-
-        return message;
-      },
-      inputTooShort: function (args) {
-        const remainingChars = args.minimum - args.input.length;
-
-        const message = 'Per favore inserisci ' + remainingChars + ' o più caratteri';
-
-        return message;
-      },
-      loadingMore: function () {
-        return 'Caricando più risultati…';
-      },
-      maximumSelected: function (args) {
-        let message = 'Puoi selezionare solo ' + args.maximum + ' element';
-
-        if (args.maximum !== 1) {
-          message += 'i';
-        } else {
-          message += 'o';
-        }
-
-        return message;
-      },
-      noResults: function () {
-        return 'Nessun risultato trovato';
-      },
-      searching: function () {
-        return 'Sto cercando…';
-      }
+  baseEntity(data) {
+    const base = {
+      'id': +data.id,
+      'entity': data.entity,
+      'getLabel': () => data.text,
+      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
     };
+    base.entity['getLabel'] = base.getLabel;
+    base.entity['getId'] = base.getId;
+    return base;
   }
 }
 
