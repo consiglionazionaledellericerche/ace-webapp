@@ -12,6 +12,7 @@ import {GeoCap} from '../geocap/geo-cap.model';
 import {GeoComune} from '../geocomune/geo-comune.model';
 import {Subject} from 'rxjs/Subject';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {Select2Template} from '../../common/select2-template';
 
 declare var $: any;   // not required
 
@@ -86,6 +87,16 @@ declare var $: any;   // not required
         </app-buttons-layout>
       </form>
 
+      <div *ngIf="geoIndirizzo">
+        <div class="card text-darkgreen">
+          <div class="card-body">
+            <i class="fa fa-map"></i> {{ geoIndirizzo.dug }} {{ geoIndirizzo.denominazione }}<br>
+            {{ geoIndirizzo.comune }} {{ geoIndirizzo.provincia }} <br>
+            {{ geoIndirizzo.localita }}
+          </div>
+        </div>
+      </div>
+
     </div>
     <!--<div class="modal-footer">-->
       <!--<button type="button" class="btn btn-default" (click)="indirizzoModalRef.hide()"> Close </button>-->
@@ -105,6 +116,10 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   public caps: GeoCap[];
 
   public subject: Subject<any>;
+
+  public geoIndirizzo;
+
+  // public stradarioTemplate = Select2Template.stradario;
 
   public constructor(protected service: GeoIndirizzoService,
                      protected router: Router,
@@ -158,7 +173,11 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
           const geoIndirizzo = JsonBaseBuilder.jsonToGeoIndirizzo(val.stradario.entity);
           this.subject.next(geoIndirizzo);
           this.indirizzoModalRef.hide();
+          return;
         }
+
+        debugger;
+        this.geoIndirizzo = val.stradario.entity;
 
         this.form.patchValue({
           denominazione: val.stradario.entity.dug + ' ' + val.stradario.entity.denominazione
