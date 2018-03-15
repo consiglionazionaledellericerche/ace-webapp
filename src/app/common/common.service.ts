@@ -358,7 +358,11 @@ export abstract class CommonService<T extends Base> {
         return;
       }
       if (this.isBase(value)) {
-        obj[key + 'Id'] = value.getId();
+        if (value.jsonValue) {
+          obj[key + 'Id'] = value.jsonValue();
+        } else {
+          obj[key + 'Id'] = value.getId();
+        }
         return;
       }
       if (this.isEnum(value)) {

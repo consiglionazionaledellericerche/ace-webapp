@@ -14,5 +14,8 @@ export class IndirizzoEntitaLocale extends Base {
     return this.indirizzo.getLabel();
   }
 
+  public jsonValue() {
+    return this.indirizzo.getId();
+  }
 }
 

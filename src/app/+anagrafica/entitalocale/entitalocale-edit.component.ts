@@ -135,6 +135,8 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
     this.openModal(this.onIndirizzoPrincipale);
 
     this.onIndirizzoPrincipale.subscribe( value => {
+      debugger;
+      console.log(value.getId());
       this.form.patchValue({'indirizzoPrincipale': value});
     });
   }

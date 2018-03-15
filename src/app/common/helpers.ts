@@ -23,7 +23,7 @@ export class Helpers {
     return result;
   }
 
-  private static capitalizeWord(word: string) {
+  public static capitalizeWord(word: string) {
     return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
   }
 

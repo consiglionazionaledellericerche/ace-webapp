@@ -22,7 +22,7 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
             [allowClear]="true"
             [inline]="true"
             [noLabel]="true"
-            [prepend]="'cubes'"
+            [prepend]="'globe'"
             [items]="tipientitalocale"
             [placeholder]="'Tutte le tipologie'"
             [showValidation]="false"
@@ -45,7 +45,20 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
     <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="col">{{ item.getLabel() }}</div>
+          <div class="col-1">
+            <span *ngIf="item.entitaOrganizzative.length > 0" class="badge badge-pill badge-light">
+              {{ item.entitaOrganizzative.length }}
+            </span>
+          </div>
+          <div class="col-6">
+            <span *ngIf="item.getIndirizzoPrincipale()">
+              <i class="fa fa-map-marker"></i> {{ item.getIndirizzoPrincipale().getLabel() }}
+            </span>
+          </div>
+          <div class="col-5">
+            <span *ngIf="item.descr">{{ item.descr }}</span>
+            <em class="text-muted" *ngIf="!item.descr"><small>Nessuna descrizione</small></em>
+          </div>
         </app-list-item>
       </li>
     </app-list-layout>

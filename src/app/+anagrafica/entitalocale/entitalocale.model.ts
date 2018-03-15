@@ -18,7 +18,7 @@ export class EntitaLocale extends Period {
   }
 
   public getLabel() {
-    return this.descr;
+    return this.tipo.getLabel();
   }
 
   public getIndirizzoPrincipale() {

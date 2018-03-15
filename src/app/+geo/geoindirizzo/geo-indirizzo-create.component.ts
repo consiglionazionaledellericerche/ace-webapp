@@ -27,16 +27,17 @@ declare var $: any;   // not required
     <!--</div>-->
     <div class="modal-body">
       <alert type="info">
-        Cerca l'indirizzo attraverso lo stradario.
+        <i class="fa fa-search"></i> Cerca l'indirizzo attraverso lo stradario.
       </alert>
 
       <form *ngIf="form" [formGroup]="stradarioForm" (ngSubmit)="onSubmit()">
 
         <app-control-select-model
-          [label]="'Stradario'"
+          [label]="'Cerca'"
           [path]="'/geo/v1/indirizzo/select2'"
           formControlName="stradario"
           [placeholder]="'Consulta lo stradario'"
+          [template]="stradarioTemplate"
         >
         </app-control-select-model>
 
@@ -86,17 +87,6 @@ declare var $: any;   // not required
           <app-button-save [disable]="!form.valid"></app-button-save>
         </app-buttons-layout>
       </form>
-
-      <div *ngIf="geoIndirizzo">
-        <div class="card text-darkgreen">
-          <div class="card-body">
-            <i class="fa fa-map"></i> {{ geoIndirizzo.dug }} {{ geoIndirizzo.denominazione }}<br>
-            {{ geoIndirizzo.comune }} {{ geoIndirizzo.provincia }} <br>
-            {{ geoIndirizzo.localita }}
-          </div>
-        </div>
-      </div>
-
     </div>
     <!--<div class="modal-footer">-->
       <!--<button type="button" class="btn btn-default" (click)="indirizzoModalRef.hide()"> Close </button>-->
@@ -117,9 +107,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
   public subject: Subject<any>;
 
-  public geoIndirizzo;
-
-  // public stradarioTemplate = Select2Template.stradario;
+  public stradarioTemplate = Select2Template.stradario;
 
   public constructor(protected service: GeoIndirizzoService,
                      protected router: Router,
@@ -165,8 +153,9 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
       if (val.stradario && val.stradario.entity) {
 
+        debugger;
         // se seleziono un indirizzo già esistente ritorno quello
-        // TODO: il campo via sarebbe denominazione in ace, unico notNull nel geoindirizzo...
+        // TODO: il campo via sarebbe denominazione in geo, unico notNull nel geoindirizzo...
         // potenziale il dto della select2 per discriminare meglio.
         if (val.stradario.entity.via) {
 
@@ -175,9 +164,6 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
           this.indirizzoModalRef.hide();
           return;
         }
-
-        debugger;
-        this.geoIndirizzo = val.stradario.entity;
 
         this.form.patchValue({
           denominazione: val.stradario.entity.dug + ' ' + val.stradario.entity.denominazione

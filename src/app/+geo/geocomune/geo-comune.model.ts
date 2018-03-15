@@ -11,7 +11,7 @@ export class GeoComune extends Base {
   }
 
   public getLabel() {
-    return this.denominazione + ' - ' + this.provinciaSigla;
+    return this.denominazione + ' (' + this.provinciaSigla + ')';
   }
 
 }
