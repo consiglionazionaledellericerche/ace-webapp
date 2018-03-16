@@ -6,6 +6,7 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {Select2Template} from '../../common/select2-template';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -45,10 +46,12 @@ import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaor
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="col">{{ item.getLabel() }}</div>
+          <div class="pl-2">
+            <app-entitaorganizzativa-label [entity]="item"></app-entitaorganizzativa-label>
+          </div>
         </app-list-item>
       </li>
     </app-list-layout>

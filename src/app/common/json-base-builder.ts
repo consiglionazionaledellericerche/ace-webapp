@@ -16,6 +16,7 @@ import {GeoIndirizzo} from '../+geo/geoindirizzo/geo-indirizzo.model';
 import {GeoCap} from '../+geo/geocap/geo-cap.model';
 import {Stradario} from '../+geo/stradario/stradario.model';
 import {GeoComune} from '../+geo/geocomune/geo-comune.model';
+import {GeoProvincia} from '../+geo/geocomune/geo-provincia.model';
 
 export class JsonBaseBuilder {
 
@@ -26,6 +27,7 @@ export class JsonBaseBuilder {
   }
 
   public static jsonToEntitaLocale(json): EntitaLocale {
+
     JsonBaseBuilder.jsonRequirements(json);
 
     const entitaOrganizzative: EntitaOrganizzativa[] = json.entitaOrganizzative.map( item => {
@@ -71,6 +73,12 @@ export class JsonBaseBuilder {
 
   public static jsonToEntitaOrganizzativa(json): EntitaOrganizzativa {
     JsonBaseBuilder.jsonRequirements(json);
+
+    let indirizzoPrincipale = null;
+    if (json.indirizzoPrincipale) {
+      indirizzoPrincipale = JsonBaseBuilder.jsonToIndirizzo(json.indirizzoPrincipale);
+    }
+
     return new EntitaOrganizzativa(json.id,
       json.denominazione,
       json.denominazionebreve,
@@ -80,7 +88,9 @@ export class JsonBaseBuilder {
       json.inizioValidita,
       json.fineValidita,
       json.carattere,
-      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo));
+      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo),
+      indirizzoPrincipale
+      );
   }
 
   public static jsonToTipoEntitaOrganizzativa(json): TipoEntitaOrganizzativa {
@@ -155,9 +165,17 @@ export class JsonBaseBuilder {
       json.fineValidita);
   }
 
-
-  public static jsonToStradario(json): Stradario {
+  /**
+   * Il geo indirizzo viene restituito nel caso di utilizzo della select2 che ispeziona sia stradario che indirizzi.
+   * @param json
+   * @returns {Stradario | GeoIndirizzo}
+   */
+  public static jsonToStradario(json): Stradario | GeoIndirizzo {
     JsonBaseBuilder.jsonRequirements(json);
+
+    if (json.via) {
+      return JsonBaseBuilder.jsonToGeoIndirizzo(json);
+    }
 
     return new Stradario(
       json.id,
@@ -199,8 +217,17 @@ export class JsonBaseBuilder {
     return new GeoComune(json.id,
       json.denominazione,
       json.codiceIstat,
-      json.provincia.sigla);
+      JsonBaseBuilder.jsonToGeoProvincia(json.provincia)
+    );
   }
 
+  public static jsonToGeoProvincia(json): GeoProvincia {
+
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new GeoProvincia(json.id,
+      json.denominazione,
+      json.sigla);
+  }
 
 }

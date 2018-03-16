@@ -24,7 +24,7 @@ import {CommonListComponent} from '../../common/common-list.component';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
           <div class="col-sm">

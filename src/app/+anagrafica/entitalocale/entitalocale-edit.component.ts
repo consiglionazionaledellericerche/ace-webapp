@@ -10,6 +10,9 @@ import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentit
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {GeoIndirizzoCreateComponent} from '../../+geo/geoindirizzo/geo-indirizzo-create.component';
 import {Subject} from 'rxjs/Subject';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {Select2Template} from '../../common/select2-template';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
   selector: 'app-entitalocale-edit',
@@ -29,25 +32,37 @@ import {Subject} from 'rxjs/Subject';
       </app-control-select-model>
 
       <app-control-button-event
-        formControlName="indirizzoPrincipale"
-        [placeholder]="'Nessun indirizzo principale selezionato'"
-        (buttonClick)="selezionaIndirizzoPrincipale()"
+      formControlName="indirizzoPrincipale"
+      [placeholder]="'Nessun indirizzo principale selezionato'"
+      (buttonClick)="selezionaIndirizzoPrincipale()"
+      [template]="indirizzoTemplate"
       >
       </app-control-button-event>
 
       <app-control-button-event
-        [multiple]="true"
-        formControlName="altriIndirizzi"
-        [placeholder]="'Nessun indirizzo secondario selezionato'"
-        (buttonClick)="selezionaAltriIndirizzi()"
+      [multiple]="true"
+      formControlName="altriIndirizzi"
+      [placeholder]="'Nessun indirizzo secondario selezionato'"
+      (buttonClick)="selezionaAltriIndirizzi()"
+      [template]="indirizzoTemplate"
       >
       </app-control-button-event>
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
       <app-control-text formControlName="codiceIstat"
-                        [append]="'info'" [ttipAppend]="'codiceIstat.info' | translate"
+      [append]="'info'" [ttipAppend]="'codiceIstat.info' | translate"
       ></app-control-text>
+
+      <app-control-select-model
+        [path]="entitaOrganizzativaService.getSelect2Mapping()"
+        [multiple]="true"
+        formControlName="entitaOrganizzative"
+        [placeholder]="'Nessun entita organizzativa associata'"
+        [template]="entitaOrganizzativaTemplate"
+        [baseBuilder]="entitaOrganizzativaBuilder"
+      >
+      </app-control-select-model>
 
       <app-control-datepicker [label]="'iniziovalidita'" formControlName="inizioValidita"></app-control-datepicker>
 
@@ -59,6 +74,10 @@ import {Subject} from 'rxjs/Subject';
   `
 })
 export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale> implements OnInit, OnDestroy {
+
+  public indirizzoTemplate = Select2Template.stradario;
+  public entitaOrganizzativaTemplate = Select2Template.entitaOrganizzativa;
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
 
   public entity: EntitaLocale;
 
@@ -72,6 +91,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
 
   public constructor(protected service: EntitaLocaleService,
                      protected tipoService: TipoEntitaLocaleService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private modalService: BsModalService
@@ -92,6 +112,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
         tipo: new FormControl(entity.tipo),
         indirizzoPrincipale: new FormControl(entity.getIndirizzoPrincipale()),
         altriIndirizzi: new FormControl(entity.getAltriIndirizzi()),
+        entitaOrganizzative: new FormControl(entity.entitaOrganizzative),
         codiceIstat: new FormControl(entity.codiceIstat),
         inizioValidita: new FormControl(entity.getInizio()),
         fineValidita: new FormControl(entity.getFine())
@@ -107,6 +128,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
         tipo: new FormControl(result[0]),
         indirizzoPrincipale: new FormControl(null),
         altriIndirizzi: new FormControl([]),
+        entitaOrganizzative: new FormControl([]),
         codiceIstat: new FormControl(null),
         inizioValidita: new FormControl(null),
         fineValidita: new FormControl(null),
@@ -135,8 +157,6 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
     this.openModal(this.onIndirizzoPrincipale);
 
     this.onIndirizzoPrincipale.subscribe( value => {
-      debugger;
-      console.log(value.getId());
       this.form.patchValue({'indirizzoPrincipale': value});
     });
   }

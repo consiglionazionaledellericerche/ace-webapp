@@ -10,7 +10,7 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-
+import {Table} from '../../common/table.model';
 
 @Injectable()
 export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativa> {
@@ -35,4 +35,9 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
   public getRoute(): string {
     return EntitaOrganizzativaService.ROUTE;
   }
+
+  public getTable(items: EntitaOrganizzativa[]): Table {
+    return Table.buildBaseTable(EntitaOrganizzativa.getTableKeys(), items);
+  }
+
 }

@@ -29,6 +29,8 @@ import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.comp
 import {ShowEnumComponent} from './show/show-enum.component';
 import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
 import {FormTemplateButtonEventComponent} from './forms/form-template-button-event.component';
+import {ListPaginationComponent} from './list/list-pagination.component';
+import {TableItemComponent} from './table/table-item.component';
 
 @NgModule({
   declarations: [
@@ -64,6 +66,8 @@ import {FormTemplateButtonEventComponent} from './forms/form-template-button-eve
     ListLayoutComponent,
     ListHeaderLayoutComponent,
     ListItemComponent,
+    ListPaginationComponent,
+    TableItemComponent,
 
     // Edit
     EditHeaderLayoutComponent
@@ -123,6 +127,8 @@ import {FormTemplateButtonEventComponent} from './forms/form-template-button-eve
     ListLayoutComponent,
     ListHeaderLayoutComponent,
     ListItemComponent,
+    ListPaginationComponent,
+    TableItemComponent,
 
     // Edit
     EditHeaderLayoutComponent

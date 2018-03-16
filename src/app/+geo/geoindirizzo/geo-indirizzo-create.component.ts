@@ -35,6 +35,7 @@ declare var $: any;   // not required
         <app-control-select-model
           [label]="'Cerca'"
           [path]="'/geo/v1/indirizzo/select2'"
+          [baseBuilder]="stradarioBuilder"
           formControlName="stradario"
           [placeholder]="'Consulta lo stradario'"
           [template]="stradarioTemplate"
@@ -68,6 +69,7 @@ declare var $: any;   // not required
           formControlName="comune"
           [placeholder]="comune"
           [appendText]="'*'" [ttipAppend]="'required' | translate"
+          [baseBuilder]="comuneBuilder"
         >
         </app-control-select-model>
 
@@ -97,6 +99,10 @@ declare var $: any;   // not required
 })
 export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizzo> implements OnInit {
 
+  public comuneBuilder = JsonBaseBuilder.jsonToGeoComune;
+  public stradarioBuilder = JsonBaseBuilder.jsonToStradario;
+  public stradarioTemplate = Select2Template.stradario;
+
   public entity: GeoIndirizzo;
 
   public stradarioForm;
@@ -106,8 +112,6 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   public caps: GeoCap[];
 
   public subject: Subject<any>;
-
-  public stradarioTemplate = Select2Template.stradario;
 
   public constructor(protected service: GeoIndirizzoService,
                      protected router: Router,
@@ -150,27 +154,20 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   private patchForms() {
     this.stradarioForm.valueChanges.subscribe(val => {
 
+      if (val.stradario) {
 
-      if (val.stradario && val.stradario.entity) {
-
-        debugger;
-        // se seleziono un indirizzo già esistente ritorno quello
-        // TODO: il campo via sarebbe denominazione in geo, unico notNull nel geoindirizzo...
-        // potenziale il dto della select2 per discriminare meglio.
-        if (val.stradario.entity.via) {
-
-          const geoIndirizzo = JsonBaseBuilder.jsonToGeoIndirizzo(val.stradario.entity);
-          this.subject.next(geoIndirizzo);
+        if (val.stradario instanceof GeoIndirizzo) {
+          this.subject.next(val.stradario);
           this.indirizzoModalRef.hide();
           return;
         }
 
         this.form.patchValue({
-          denominazione: val.stradario.entity.dug + ' ' + val.stradario.entity.denominazione
+          denominazione: val.stradario.dug + ' ' + val.stradario.denominazione
         });
 
         // prelevo il comune e i suoi cap
-       const codiceIstat = val.stradario.entity.codiceComune;
+       const codiceIstat = val.stradario.codiceComune;
         this.comuneService.byCodiceIstat(codiceIstat).subscribe( c => {
           this.capService.getAll({codiceIstat: codiceIstat}).subscribe( items => {
             this.comune = c;
@@ -187,9 +184,9 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
     this.form.valueChanges.subscribe(val => {
 
-      if (val.comune && val.comune.entity) {
-        if (!this.comune || this.comune.getId() !== val.comune.entity.getId()) {
-          this.comune = val.comune.entity;
+      if (val.comune) {
+        if (!this.comune || this.comune.getId() !== val.comune.getId()) {
+          this.comune = val.comune;
           this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe( items => {
             console.log(this.comune);
             this.caps = items;
@@ -216,7 +213,5 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
     this.indirizzoModalRef.hide();
     return null;
   }
-
-
 
 }

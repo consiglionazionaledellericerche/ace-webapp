@@ -50,34 +50,33 @@ import {Helpers} from '../../../common/helpers';
             {{ placeholder }}
           </span>
 
-          <span class="pl-1" *ngIf="!multiple && valueSelected()">
-            {{ selected.getLabel() }}
-          </span>
+          <div class="pl-1 d-inline-block" *ngIf="!multiple && valueSelected()" [innerHtml]="template(selected)">
 
-          <div *ngIf="showList()" class="col-12 p-0 mt-1">
+            <!--{{ selected.getLabel() }}-->
+          </div>
+
+          <div *ngIf="showList()" class="col-12 p-0 mt-0">
             <ul class="list-group">
-              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">{{ s.getLabel() }}
-                <button type="button" class="btn btn-outline-secondary btn-sm float-right pt-0 pb-0 pl-1 pr-1"
-                        (click)="unselect(s)"
-                >
-                  <i class="fa fa-times"></i>
-                </button>
+              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">
+                <div class="d-flex">
+                  <div *ngIf="template" [innerHtml]=template(s)></div>
+                  <div *ngIf="!template">
+                    {{ s.getLabel() }}
+                  </div>
+                  <div class="ml-auto">
+                    <button type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 pl-1 pr-1"
+                            (click)="unselect(s)"
+                    >
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                </div>
               </li>
             </ul>
           </div>
 
         </div>
 
-
-
-        <!--<input class="form-control"-->
-             <!--#input-->
-             <!--(input)="onChange($event.target.value)"-->
-             <!--(blur)="onTouched()"-->
-             <!--[disabled]="disabled"-->
-             <!--placeholder="{{ placeholder | translate }}"-->
-             <!--[ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"-->
-        <!--&gt;-->
         <div *ngIf="controlDir.dirty && controlDir.pending"
              [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
           <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
@@ -113,6 +112,8 @@ export class FormTemplateButtonEventComponent implements ControlValueAccessor, O
   @Input() focus = false;
 
   @Input() multiple = false;
+
+  @Input() template: () => string;
 
   @Output() buttonClick = new EventEmitter();
 

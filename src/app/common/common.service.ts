@@ -188,7 +188,7 @@ export abstract class CommonService<T extends Base> {
    */
   public create(entity: T): Observable<T> {
 
-    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.toJson(entity))
+    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.entityToJson(entity))
       .map((result) => {
 
         this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -216,7 +216,7 @@ export abstract class CommonService<T extends Base> {
       return this.create(entity);
     }
 
-    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.toJson(entity))
+    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.entityToJson(entity))
       .map((result) => {
 
       this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -267,6 +267,8 @@ export abstract class CommonService<T extends Base> {
 
     return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
+
+        debugger;
 
         const instance: T = this._buildInstance(result);
 
@@ -324,11 +326,11 @@ export abstract class CommonService<T extends Base> {
       if (value === null || value === undefined) {
         return;
       }
-      if (this.isBase(value)) {
-        httpParams = httpParams.append(key, value.getId());
+      if (value instanceof Base) {
+        httpParams = httpParams.append(key, value.getId() + '');
         return;
       }
-      if (this.isEnum(value)) {
+      if (value instanceof Enum) {
         httpParams = httpParams.append(key, value.getEnumValue());
         return;
       }
@@ -349,70 +351,40 @@ export abstract class CommonService<T extends Base> {
    * @param params
    * @returns {{}}
    */
-  private toJson(entity: T): {} {
-    console.log(entity);
+  private entityToJson(entity: T): {} {
     const obj = {};
     Object.keys(entity).forEach((key) => {
       const value = entity[key];
-      if (value === null || value === undefined) {
-        return;
-      }
-      if (this.isBase(value)) {
-        if (value.jsonValue) {
-          obj[key + 'Id'] = value.jsonValue();
-        } else {
-          obj[key + 'Id'] = value.getId();
-        }
-        return;
-      }
-      if (this.isEnum(value)) {
-        obj[key] = value.getEnumValue();
-        return;
+      if (value instanceof Base) {
+        key = key + 'Id';
       }
       if (value instanceof Array) {
         obj[key] = [];
         value.forEach( item => {
-          obj[key].push(item.getId());
+          obj[key].push(this.valueToJson(item));
         });
         return;
+      } else {
+        obj[key] = this.valueToJson(value);
       }
-      if (value instanceof Date) {
-        obj[key] = Helpers.formatDate(value);
-        return;
-      }
-      obj[key] = value;
     });
     return obj;
   }
 
-  /**
-   * N.B. Verificare la presenza di getId si rende necessario per convertire oggetti recuperati dalle chiamate
-   * ajax della select2, che non sono veri e propri Base.
-   * @param obj
-   * @returns {boolean}
-   */
-  private isBase(obj): boolean {
-    if (obj instanceof Base) {
-      return true;
+  private valueToJson(value) {
+    if (value === null || value === undefined) {
+      return;
     }
-    if (obj.getId) {
-      return true;
+    if (value instanceof Base) {
+      return value.referenceValue();
     }
-    return false;
+    if (value instanceof Enum) {
+      return value.getEnumValue();
+    }
+    if (value instanceof Date) {
+      return Helpers.formatDate(value);
+    }
+    return value;
   }
 
-  /**
-   * Stesso discorso per gli enum.
-   * @param obj
-   * @returns {boolean}
-   */
-  private isEnum(obj): boolean {
-    if (obj instanceof Enum) {
-      return true;
-    }
-    if (obj.getEnumValue) {
-      return true;
-    }
-    return false;
-  }
 }

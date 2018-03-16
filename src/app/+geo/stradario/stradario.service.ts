@@ -24,7 +24,7 @@ export class GeoStradarioService extends CommonService<Stradario> {
   }
 
   public buildInstance(json: any): Stradario {
-    return JsonBaseBuilder.jsonToStradario(json);
+    return <Stradario>JsonBaseBuilder.jsonToStradario(json);
   }
 
   public getApiService(): string {

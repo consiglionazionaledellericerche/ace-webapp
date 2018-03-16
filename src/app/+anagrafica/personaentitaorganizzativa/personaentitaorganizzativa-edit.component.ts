@@ -9,6 +9,7 @@ import {Select2Template} from '../../common/select2-template';
 import {TipoRelazione} from './tiporelazione.enum';
 import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',
@@ -21,6 +22,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
         <app-control-select-model
           [path]="personaService.getSelect2Mapping()"
+          [baseBuilder]="personaBuilder"
           [placeholder]="'Seleziona persona'"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
@@ -30,7 +32,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
         <app-control-select-model
                 [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                [template]="entitaOrganizzativaSelect2"
+                [template]="entitaOrganizzativaTemplate"
+                [baseBuilder]="entitaOrganizzativaBuilder"
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 [placeholder]="'Seleziona entita organizzativa'"
@@ -64,7 +67,9 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
 
   public entity: PersonaEntitaOrganizzativa;
 
-  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public entitaOrganizzativaTemplate = Select2Template.entitaOrganizzativa;
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
+  public personaBuilder = JsonBaseBuilder.jsonToPersona;
 
   public tipiRelazione = TipoRelazione.values();
 

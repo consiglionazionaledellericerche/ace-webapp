@@ -17,8 +17,32 @@ export class Indirizzo extends Base {
     super(id);
   }
 
+  public static getLabelComune(comune, provincia): string {
+    if (!comune) {
+      return '';
+    }
+    let label = comune;
+    label = Helpers.capitalizeName(label);
+    label = label + Indirizzo.provinciaLabel(comune, provincia);
+    return label;
+  }
+
+  public static provinciaLabel(comune, provincia): string {
+    if (!provincia) {
+      return '';
+    }
+    if (comune.toLowerCase() === provincia.toLowerCase()) {
+      return '';
+    }
+    return ' (' + Helpers.capitalizeWord(provincia) + ')';
+  }
+
   public getId() {
     return this.geoId;
+  }
+
+  public getLabelComune() {
+    return Indirizzo.getLabelComune(this.comune, this.siglaProvincia);
   }
 
   public getLabel() {
@@ -30,11 +54,11 @@ export class Indirizzo extends Base {
       label = label + ' ' + this.comune;
     }
     label = Helpers.capitalizeName(label);
-    if (this.siglaProvincia) {
-      label = label + ' (' + Helpers.capitalizeWord(this.siglaProvincia) + ')';
-    }
+    label = label + Indirizzo.getLabelComune(this.comune, this.siglaProvincia);
     return label;
   }
+
+
 
 }
 

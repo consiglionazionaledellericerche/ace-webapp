@@ -10,6 +10,7 @@ import {EntitaLocale} from './entitalocale.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/table.model';
 
 
 @Injectable()
@@ -34,5 +35,9 @@ export class EntitaLocaleService extends CommonService<EntitaLocale> {
 
   public getRoute(): string {
     return EntitaLocaleService.ROUTE;
+  }
+
+  public getTable(items: EntitaLocale[]): Table {
+    return Table.buildBaseTable(EntitaLocale.getTableKeys(), items);
   }
 }

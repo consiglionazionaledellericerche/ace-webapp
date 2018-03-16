@@ -117,7 +117,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.iniziovalidita,
       this.form.value.finevalidita,
       this.form.value.carattere,
-      this.form.value.tipo
+      this.form.value.tipo,
+      null
     );
   }
 

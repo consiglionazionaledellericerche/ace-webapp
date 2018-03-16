@@ -1,5 +1,9 @@
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Period} from '../../common/period.model';
+import {Indirizzo} from '../entitalocale/indirizzo.model';
+import {TableRowValue} from '../../common/table-row-value.model';
+import {TableRow} from '../../common/table-row.model';
+import {Select2Template} from '../../common/select2-template';
 
 export class EntitaOrganizzativa extends Period {
 
@@ -12,17 +16,28 @@ export class EntitaOrganizzativa extends Period {
                 public inizioValidita: string,
                 public fineValidita: string,
                 public carattere: string,
-                public tipo: TipoEntitaOrganizzativa
+                public tipo: TipoEntitaOrganizzativa,
+                public indirizzoPrincipale: Indirizzo
   ) {
     super(id, inizioValidita, fineValidita);
   }
 
-  public getLabel() {
-    return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
+  public static getTableKeys() {
+    return ['denominazione', 'sigla', 'comune', 'idnsip', 'cdsuo'];
   }
 
-  public anotherLabel() {
-    return this.idnsip + ' - ' + this.sigla + '<br>';
+  public toTableRow(): TableRow {
+    const rowValues = new Map();
+    rowValues.set('sigla', new TableRowValue(this.sigla, null));
+    rowValues.set('denominazione', new TableRowValue(this, Select2Template.entitaOrganizzativaRow));
+    rowValues.set('idnsip', new TableRowValue(this.idnsip, null));
+    rowValues.set('comune', new TableRowValue(this.indirizzoPrincipale ? this.indirizzoPrincipale.getLabelComune() : null, null));
+    rowValues.set('cdsuo', new TableRowValue(this.cdsuo, null));
+    return new TableRow(this, rowValues);
+  }
+
+  public getLabel() {
+    return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
   }
 
 }

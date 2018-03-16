@@ -5,7 +5,7 @@ import {GeoCap} from '../geocap/geo-cap.model';
 export class GeoIndirizzo extends Base {
 
   constructor(protected id: number,
-              public denominazione: string,
+              public via: string,
               public civico: string,
               public localita: string,
               public comune: GeoComune,
@@ -15,7 +15,7 @@ export class GeoIndirizzo extends Base {
   }
 
   public getLabel() {
-    return this.denominazione + ' ' + this.civico + ' - ' + this.comune.getLabel();
+    return this.via + ' ' + this.civico + ' - ' + this.comune.getLabel();
   }
 
 }

@@ -15,6 +15,8 @@ declare var $: any;   // not required
 
 export abstract class Select2AngularComponent {
 
+  public static ADD_ANOTHER = 'Aggiungi altri elementi';
+
   @Input() allowClear = false;
 
   @Input() placeholder;
@@ -23,7 +25,7 @@ export abstract class Select2AngularComponent {
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
 
-  @Input() template;
+  @Input() template: () => string;
 
   @Input() multiple;
 
@@ -73,9 +75,9 @@ export abstract class Select2AngularComponent {
           return this.placeholder;
         }
         if (this.selected.entity) {
-          return this.template(this.selected.entity, true);
+          return this.template(this.selected.entity, true, Select2AngularComponent.ADD_ANOTHER);
         }
-        return this.template(this.selected, true);
+        return this.template(this.selected, true, Select2AngularComponent.ADD_ANOTHER);
       }.bind(this);
     }
 
@@ -117,7 +119,7 @@ export abstract class Select2AngularComponent {
     }
 
     // create the selected option and append to Select2 (single async version)
-    if (this.getSelected()) {
+    if (this.path && !this.multiple && this.getSelected()) {
       const selected = this.getSelected();
       console.log(selected.getLabel());
       console.log(selected.getId());

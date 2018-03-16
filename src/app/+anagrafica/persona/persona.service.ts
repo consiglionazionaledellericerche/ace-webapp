@@ -10,6 +10,7 @@ import {Persona} from './persona.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/table.model';
 
 @Injectable()
 export class PersonaService extends CommonService<Persona> {
@@ -35,4 +36,7 @@ export class PersonaService extends CommonService<Persona> {
     return PersonaService.ROUTE;
   }
 
+  public getTable(items: Persona[]): Table {
+    return Table.buildBaseTable(Persona.getTableKeys(), items);
+  }
 }

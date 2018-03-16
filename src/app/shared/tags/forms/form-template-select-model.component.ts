@@ -46,14 +46,22 @@ declare var $: any;   // not required
             <!--<option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>-->
           </select>
 
-        <div *ngIf="showList()" class="col-12 p-0 mt-1">
+        <div *ngIf="showList()" class="col-12 p-0 mt-0">
             <ul class="list-group">
-              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">{{ s.getLabel() }}
-                <button type="button" class="btn btn-outline-secondary btn-sm float-right pt-0 pb-0 pl-1 pr-1"
-                (click)="unselect(s)"
-                >
-                  <i class="fa fa-times"></i>
-                </button>
+              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">
+                <div class="d-flex">
+                  <div *ngIf="template" [innerHtml]=template(s)></div>
+                  <div *ngIf="!template">
+                    {{ s.getLabel() }}
+                  </div>
+                  <div class="ml-auto">
+                    <button type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 pl-1 pr-1"
+                            (click)="unselect(s)"
+                    >
+                      <i class="fa fa-times"></i>
+                    </button>
+                  </div>
+                </div>
               </li>
             </ul>
         </div>
@@ -89,6 +97,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   @Input() items: Base[];
 
   @Input() enums: Enum[];
+
+  @Input() baseBuilder;
 
   selected;
 
@@ -292,15 +302,19 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     console.log('WRITE VALUE');
     console.log(value);
 
+    this.selected = value;
+
     if (this.asyncInitialized) {
       // Quando injetto nuovi valori nella form async devo creare le option, per comodità la reinizializzo.
-      this.selected = value;
       $(this.cssSelector()).data('select2').destroy();
       this.initializeSelect2();
+    }
 
+    if (this.controlDir.control) {
       this.controlDir.control.markAsDirty();
       this.controlDir.control.updateValueAndValidity();
     }
+
     this.ref.detectChanges();
   }
 
@@ -351,15 +365,10 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   }
 
   baseEntity(data) {
-    const base = {
-      'id': +data.id,
-      'entity': data.entity,
-      'getLabel': () => data.text,
-      'getId': () => +data.id // necessario per la conversione in json, vedi CommonService
-    };
-    base.entity['getLabel'] = base.getLabel;
-    base.entity['getId'] = base.getId;
-    return base;
+    if (this.baseBuilder) {
+      return this.baseBuilder(data.entity);
+    }
+    throw new RangeError();
   }
 }
 

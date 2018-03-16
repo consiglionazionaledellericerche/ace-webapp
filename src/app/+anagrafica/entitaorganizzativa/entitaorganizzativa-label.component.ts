@@ -14,9 +14,13 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
       </div>
       <div>
         <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
+        {{ separator() }}
         <span *ngIf="entity.idnsip"> {{entity.idnsip}} </span>
         <br *ngIf="hasCode()">
         <span><small>{{entity.denominazione }}</small></span>
+        <div *ngIf="entity.indirizzoPrincipale">
+          <span><small>{{ entity.indirizzoPrincipale.comune }}</small></span>
+        </div>
       </div>
     </div>
   `
@@ -46,6 +50,13 @@ export class EntitaOrganizzativaLabelComponent {
       return this.expanded || !this.hasChildren ? 'cube' : 'cubes';
     }
     return this.defaultIcon;
+  }
+
+  public separator() {
+    if (this.entity.sigla && this.entity.idnsip) {
+      return ' - ';
+    }
+    return '';
   }
 
 }

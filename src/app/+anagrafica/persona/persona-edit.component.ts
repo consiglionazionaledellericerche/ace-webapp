@@ -6,6 +6,7 @@ import 'rxjs/add/observable/timer';
 import {PersonaService} from '../persona/persona.service';
 import {Persona} from '../persona/persona.model';
 import {Genere} from './genere.enum';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
   selector: 'app-persona-edit',

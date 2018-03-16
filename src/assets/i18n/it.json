@@ -119,6 +119,9 @@
   "comune": "Comune",
   "cap": "Cap",
   "localita": "Localita",
+  "entitaOrganizzative": "Entita Organizzative",
+  "tipologia": "Tipologia",
+  "indirizzo": "Indirizzo",
 
   "M": "Uomo",
   "F": "Donna",

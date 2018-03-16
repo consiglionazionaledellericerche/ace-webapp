@@ -14,7 +14,12 @@ export class IndirizzoEntitaLocale extends Base {
     return this.indirizzo.getLabel();
   }
 
-  public jsonValue() {
+  /**
+   * Quando modifico l'entita locale anzichè passare l'id di questo oggetto intermedio passo l'id dell'indirizzo,
+   * nell'apposito campo json (indirizzoPrincipale vs altriIndirizzi).
+   * @returns {number}
+   */
+  public referenceValue() {
     return this.indirizzo.getId();
   }
 }
