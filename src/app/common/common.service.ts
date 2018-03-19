@@ -268,8 +268,6 @@ export abstract class CommonService<T extends Base> {
     return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {
 
-        debugger;
-
         const instance: T = this._buildInstance(result);
 
         return instance;

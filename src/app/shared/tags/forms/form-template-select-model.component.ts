@@ -132,7 +132,9 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   }
 
   ngOnChanges() {
-    this.initializeSelect2();
+    if (!this.asyncInitialized) {
+      this.initializeSelect2();
+    }
   }
 
   /**
@@ -190,7 +192,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   }
 
   private isSingleSync() {
-    return !this.multiple && !this.path;
+    return this.items && !this.multiple && !this.path;
   }
 
   private isSingleAsync() {
@@ -306,6 +308,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
     if (this.asyncInitialized) {
       // Quando injetto nuovi valori nella form async devo creare le option, per comodità la reinizializzo.
+      this.asyncInitialized = false;
       $(this.cssSelector()).data('select2').destroy();
       this.initializeSelect2();
     }

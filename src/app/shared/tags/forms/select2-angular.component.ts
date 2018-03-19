@@ -49,6 +49,7 @@ export abstract class Select2AngularComponent {
    * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
    */
   protected initializeSelect2() {
+
    const obj = {
       theme: 'bootstrap',
       width: null,
@@ -104,11 +105,15 @@ export abstract class Select2AngularComponent {
 
           // console.log(obj);
 
+          // l'inizializzazione async deve avvenire prima di costruire la select2, altrimenti si crea la option
+          // visualizzata duplicata. Indagare se serve.
+          this.asyncInitialValue();
+          this.asyncInitialized = true;
+
           $(selector).select2(obj);
           $(selector).on('select2:select', this.select.bind(this));
           $(selector).on('select2:unselecting', this.unselect.bind(this));
 
-          this.asyncInitialized = true;
         }
       );
 
@@ -118,8 +123,16 @@ export abstract class Select2AngularComponent {
       $(selector).on('select2:unselecting', this.unselect.bind(this));
     }
 
-    // create the selected option and append to Select2 (single async version)
-    if (this.path && !this.multiple && this.getSelected()) {
+    this.fixDropDown();
+
+  }
+
+  /**
+   * Create the selected option and append to Select2 (single async version).
+   */
+  private asyncInitialValue() {
+    if (!this.asyncInitialized && this.path && !this.multiple && this.getSelected()) {
+      const selector = this.cssSelector();
       const selected = this.getSelected();
       console.log(selected.getLabel());
       console.log(selected.getId());
@@ -133,9 +146,13 @@ export abstract class Select2AngularComponent {
         }
       });
     }
+  }
 
-
-    // FIX https://github.com/select2/select2/issues/4614
+  /**
+   * FIX https://github.com/select2/select2/issues/4614
+   */
+  private fixDropDown() {
+    const selector = this.cssSelector();
     const select2Instance = $(selector).data('select2');
     select2Instance.on('results:message', function(params){
       this.dropdown._resizeDropdown();
