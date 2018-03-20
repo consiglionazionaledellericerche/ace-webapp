@@ -98,8 +98,6 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
   @Input() enums: Enum[];
 
-  @Input() baseBuilder;
-
   selected;
 
   /**

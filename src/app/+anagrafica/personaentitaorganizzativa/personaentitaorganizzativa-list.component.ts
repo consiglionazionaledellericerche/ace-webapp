@@ -7,6 +7,7 @@ import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.se
 import {Select2Template} from '../../common/select2-template';
 import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
@@ -24,6 +25,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
             [noLabel]="true"
             [prepend]="'user'"
             [path]="personaService.getSelect2Mapping()"
+            [template]="personaSelect2"
+            [baseBuilder]="personaBuilder"
             [showValidation]="false"
             [allowClear]="true"
             [placeholder]="'Tutte le persone'"
@@ -35,6 +38,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
           <app-control-select-model
                   [path]="entitaOrganizzativaService.getSelect2Mapping()"
                   [template]="entitaOrganizzativaSelect2"
+                  [baseBuilder]="entitaOrganizzativaBuilder"
                   [inline]="true"
                   [noLabel]="true"
                   [prepend]="'cube'"
@@ -56,7 +60,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -77,6 +81,9 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
   public items: PersonaEntitaOrganizzativa[] = [];
 
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
+  public personaSelect2 = Select2Template.persona;
+  public personaBuilder = JsonBaseBuilder.jsonToPersona;
 
   public constructor(protected service: PersonaEntitaOrganizzativaService,
                      protected personaService: PersonaService,

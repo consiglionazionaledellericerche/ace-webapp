@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.service';
-import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
+import {RuoloPersonaService} from './ruolopersona.service';
+import {RuoloPersona} from './ruolopersona.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
@@ -10,18 +10,21 @@ import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Select2Template} from '../../common/select2-template';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
-  selector: 'app-assegnazioneruolopersona-edit',
+  selector: 'app-ruolopersona-edit',
   template: `
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'assegnazioneruolopersona'"></app-edit-header-layout>
+    <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
       <app-control-select-model
         [path]="personaService.getSelect2Mapping()"
+        [baseBuilder]="personaBuilder"
+        [template]="personaSelect2"
         [appendText]="'*'"
         [placeholder]="'Seleziona persona'"
         [ttipAppend]="'required' | translate"
@@ -40,6 +43,7 @@ import {Select2Template} from '../../common/select2-template';
       <app-control-select-model
                 [path]="entitaOrganizzativaService.getSelect2Mapping()"
                 [template]="entitaOrganizzativaSelect2"
+                [baseBuilder]="entitaOrganizzativaBuilder"
                 [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
                 [ttipAppend]="'required' | translate"
@@ -62,15 +66,18 @@ import {Select2Template} from '../../common/select2-template';
     </form>
   `
 })
-export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<AssegnazioneRuoloPersona> implements OnInit {
+export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona> implements OnInit {
 
-  public entity: AssegnazioneRuoloPersona;
+  public personaBuilder = JsonBaseBuilder.jsonToPersona;
+  public personaSelect2 = Select2Template.persona;
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+
+  public entity: RuoloPersona;
 
   public ruoli: Ruolo[];
 
-  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
-
-  public constructor(protected service: AssegnazioneRuoloPersonaService,
+  public constructor(protected service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
@@ -79,11 +86,11 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
     super(service, router, route);
   }
 
-  public setEntity(entity: AssegnazioneRuoloPersona) {
+  public setEntity(entity: RuoloPersona) {
     this.entity = entity;
   }
 
-  public buildUpdateForm(id: number, entity: AssegnazioneRuoloPersona) {
+  public buildUpdateForm(id: number, entity: RuoloPersona) {
       this.ruoloService.getAll().subscribe( (result2) => {
         this.ruoli = result2;
           this.form = new FormGroup({
@@ -117,8 +124,8 @@ export class AssegnazioneRuoloPersonaEditComponent extends CommonEditComponent<A
     });
   }
 
-  public buildInstance(): AssegnazioneRuoloPersona {
-    return new AssegnazioneRuoloPersona(this.form.value.id,
+  public buildInstance(): RuoloPersona {
+    return new RuoloPersona(this.form.value.id,
       this.form.value.persona,
       this.form.value.ruolo,
       this.form.value.entitaorganizzativa,

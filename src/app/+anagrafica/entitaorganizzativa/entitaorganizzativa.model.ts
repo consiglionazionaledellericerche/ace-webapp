@@ -40,5 +40,21 @@ export class EntitaOrganizzativa extends Period {
     return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
   }
 
+  public getSigla() {
+    let separator = '';
+    let label = '';
+    if (this.sigla && this.indirizzoPrincipale) {
+      separator = ' - ';
+    }
+    if (this.sigla) {
+      label = label + this.sigla;
+    }
+    if (!this.indirizzoPrincipale) {
+      return label;
+    }
+    label = label + separator + this.indirizzoPrincipale.getLabelComune();
+    return label;
+  }
+
 }
 

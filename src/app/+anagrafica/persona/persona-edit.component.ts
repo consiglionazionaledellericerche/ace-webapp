@@ -97,7 +97,11 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.sesso,
       this.form.value.dataNascita,
       this.form.value.codiceFiscale,
-      this.form.value.username
+      this.form.value.username,
+      null,
+      null,
+      null,
+      null
     );
   }
 

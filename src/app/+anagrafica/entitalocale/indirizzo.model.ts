@@ -23,6 +23,9 @@ export class Indirizzo extends Base {
     }
     let label = comune;
     label = Helpers.capitalizeName(label);
+    if (!provincia) {
+      return label;
+    }
     label = label + Indirizzo.provinciaLabel(comune, provincia);
     return label;
   }

@@ -1,16 +1,16 @@
 
 import {Enum} from '../../common/enum.model';
 
-export class TipoRelazione extends Enum {
+export class TipoAppartenenza extends Enum {
 
   constructor(protected value: string) {
     super(value);
   }
 
-  public static values(): TipoRelazione[] {
+  public static values(): TipoAppartenenza[] {
     return [
-      new TipoRelazione('SEDE'),
-      new TipoRelazione('AFFERENZA_UO')
+      new TipoAppartenenza('SEDE'),
+      new TipoAppartenenza('AFFERENZA_UO')
     ];
   }
 

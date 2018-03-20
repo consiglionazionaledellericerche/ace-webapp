@@ -2,7 +2,8 @@ import {Legend} from './legend.model';
 import {Indirizzo} from '../+anagrafica/entitalocale/indirizzo.model';
 import {GeoIndirizzo} from '../+geo/geoindirizzo/geo-indirizzo.model';
 import {Stradario} from '../+geo/stradario/stradario.model';
-import {Helpers} from './helpers';
+import {Persona} from '../+anagrafica/persona/persona.model';
+import {JsonBaseBuilder} from './json-base-builder';
 
 export class Select2Template {
 
@@ -124,6 +125,52 @@ export class Select2Template {
       html = html + '</small></span></div></div>';
     }
     return html;
+  }
+
+  private static personaIcon(entity, color): string {
+    const html =  Select2Template.icon('user', color);
+    return html;
+  }
+
+  public static persona(entity, selection: boolean, placeholder: string): string {
+
+    if (entity instanceof Array) {
+      return placeholder;
+    }
+
+    // if (persona instanceof Persona) {
+    //
+    // } else {
+    //   persona = JsonBaseBuilder.jsonToPersona(entity);
+    // }
+
+    if (selection) {
+      return Select2Template.personaIcon(entity, 'info') + ' ' + entity.getLabel();
+    } else {
+
+      let html =
+        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
+        +   '<div class=\"mr-1\">'
+        +    Select2Template.personaIcon(entity, 'info') + '</div><div>';
+      html = html + '<span><small> ' + entity.getLabel() + '</small></span>';
+      if (entity.sede) {
+         html = html + '<br>';
+        html = html + '<span><small>  ' + entity.sede.getSigla() + '</small> </span>';
+      }
+      if (entity.matricola) {
+        html = html + '<br><span><small>  ' + entity.matricola + '</small> </span>';
+      }
+      // if (entity.idnsip) {
+      //   html = html + '<span><small>  ' + entity.idnsip + '</small> </span>';
+      // }
+      // if (entity.indirizzoPrincipale) {
+      //   html = html + '<br><span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
+      //     entity.indirizzoPrincipale.siglaProvincia) + '</small></span>';
+      // }
+      html = html + '</div></div>';
+
+      return html;
+    }
   }
 
 }

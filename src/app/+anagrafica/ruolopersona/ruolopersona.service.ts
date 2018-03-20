@@ -8,13 +8,13 @@ import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
-import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
+import {RuoloPersona} from './ruolopersona.model';
 import {ConfigService} from '../../core/config.service';
 
 @Injectable()
-export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneRuoloPersona> {
+export class RuoloPersonaService extends CommonService<RuoloPersona> {
 
-  public static ROUTE = 'assegnazioneruolopersona';
+  public static ROUTE = 'ruolopersona';
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
@@ -23,8 +23,8 @@ export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneR
     super(httpClient, apiMessageService, router, configService);
   }
 
-  public buildInstance(json: any): AssegnazioneRuoloPersona {
-    return JsonBaseBuilder.jsonToAssegnazioneRuoloPersona(json);
+  public buildInstance(json: any): RuoloPersona {
+    return JsonBaseBuilder.jsonToRuoloPersona(json);
   }
 
   public getApiService(): string {
@@ -32,7 +32,7 @@ export class AssegnazioneRuoloPersonaService extends CommonService<AssegnazioneR
   }
 
   public getRoute(): string {
-    return AssegnazioneRuoloPersonaService.ROUTE;
+    return RuoloPersonaService.ROUTE;
   }
 
 }

@@ -22,10 +22,10 @@ import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
 import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
-import {AssegnazioneRuoloPersonaEditComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-edit.component';
-import {AssegnazioneRuoloPersonaListComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-list.component';
-import {AssegnazioneRuoloPersonaShowComponent} from './assegnazioneruolopersona/assegnazioneruolopersona-show.component';
-import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona/assegnazioneruolopersona.service';
+import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
+import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.component';
+import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
+import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-list.component';
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
@@ -60,9 +60,9 @@ import {GeoModule} from '../+geo/geo.module';
     GerarchiaEditComponent,
     GerarchiaShowComponent,
 
-    AssegnazioneRuoloPersonaListComponent,
-    AssegnazioneRuoloPersonaEditComponent,
-    AssegnazioneRuoloPersonaShowComponent,
+    RuoloPersonaListComponent,
+    RuoloPersonaEditComponent,
+    RuoloPersonaShowComponent,
 
     PersonaEntitaOrganizzativaListComponent,
     PersonaEntitaOrganizzativaEditComponent,
@@ -86,7 +86,7 @@ import {GeoModule} from '../+geo/geo.module';
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
     GerarchiaService,
-    AssegnazioneRuoloPersonaService,
+    RuoloPersonaService,
     PersonaEntitaOrganizzativaService,
     EntitaLocaleService,
     TipoEntitaLocaleService,

@@ -11,7 +11,7 @@ import {TableRow} from '../../../common/table-row.model';
        <span *ngIf="row.getRowValue(key).template"
              [innerHtml]="row.getRowValue(key).template(row.getRowValue(key).value)">
        </span>
-       <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value }}</span>
+       <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value | translate }}</span>
        <div *ngIf="isLastKey(key)" class="ddd" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"

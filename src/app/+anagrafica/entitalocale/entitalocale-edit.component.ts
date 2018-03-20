@@ -167,8 +167,14 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
 
     this.onAltriIndirizzi.subscribe( value => {
       const a = [];
-      this.form.value.altriIndirizzi.forEach(i => a.push(i));
-      a.push(value);
+      let present = false;
+      this.form.value.altriIndirizzi.forEach(i => {
+        a.push(i);
+        present = present ? true : i.getId() === value.getId();
+      });
+      if (!present) {
+        a.push(value);
+      }
       this.form.patchValue({'altriIndirizzi': a});
     });
   }

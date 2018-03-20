@@ -27,6 +27,8 @@ export abstract class Select2AngularComponent {
 
   @Input() template: () => string;
 
+  @Input() baseBuilder;
+
   @Input() multiple;
 
   id = 'select' + this.randomId();
@@ -65,7 +67,7 @@ export abstract class Select2AngularComponent {
       };
       obj['templateResult'] = function(data) {
         if (data.entity) {
-          return this.template(data.entity);
+          return this.template(this.baseBuilder(data.entity));
         }
         if (data instanceof Base) {
           return this.template(data); // TODO: verificarlo nel caso di not async.
@@ -76,7 +78,7 @@ export abstract class Select2AngularComponent {
           return this.placeholder;
         }
         if (this.selected.entity) {
-          return this.template(this.selected.entity, true, Select2AngularComponent.ADD_ANOTHER);
+          return this.template(this.baseBuilder(this.selected.entity), true, Select2AngularComponent.ADD_ANOTHER);
         }
         return this.template(this.selected, true, Select2AngularComponent.ADD_ANOTHER);
       }.bind(this);

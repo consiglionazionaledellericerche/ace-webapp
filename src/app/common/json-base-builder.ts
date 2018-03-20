@@ -4,10 +4,10 @@ import {Gerarchia} from '../+anagrafica/gerarchia/gerarchia.model';
 import {TipoGerarchia} from '../+configurazione/tipogerarchia/tipogerarchia.model';
 import {Ruolo} from '../+configurazione/ruolo/ruolo.model';
 import {Persona} from '../+anagrafica/persona/persona.model';
-import {AssegnazioneRuoloPersona} from '../+anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.model';
+import {RuoloPersona} from '../+anagrafica/ruolopersona/ruolopersona.model';
 import {PersonaEntitaOrganizzativa} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
 import {Genere} from '../+anagrafica/persona/genere.enum';
-import {TipoRelazione} from '../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
+import {TipoAppartenenza} from '../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
 import {TipoEntitaLocale} from '../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {EntitaLocale} from '../+anagrafica/entitalocale/entitalocale.model';
 import {Indirizzo} from '../+anagrafica/entitalocale/indirizzo.model';
@@ -17,6 +17,7 @@ import {GeoCap} from '../+geo/geocap/geo-cap.model';
 import {Stradario} from '../+geo/stradario/stradario.model';
 import {GeoComune} from '../+geo/geocomune/geo-comune.model';
 import {GeoProvincia} from '../+geo/geocomune/geo-provincia.model';
+import {TipoContrattoId} from '../+anagrafica/persona/tipocontrattoid.enum';
 
 export class JsonBaseBuilder {
 
@@ -130,6 +131,12 @@ export class JsonBaseBuilder {
 
   public static jsonToPersona(json: any): Persona {
     JsonBaseBuilder.jsonRequirements(json);
+
+    let sede = null;
+    if (json.sede) {
+      sede = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.sede);
+    }
+
     return new Persona(json.id,
       json.nome,
       json.cognome,
@@ -137,12 +144,16 @@ export class JsonBaseBuilder {
       json.sesso ? new Genere(json.sesso) : null,
       json.dataNascita,
       json.codiceFiscale,
-      json.username);
+      json.username,
+      json.dataCessazione ? new Date(json.dataCessazione) : null,
+      json.dataPrevistaCessazione ? new Date(json.dataPrevistaCessazione) : null,
+      json.tipoContrattoId ? new TipoContrattoId(json.tipoContrattoId) : null,
+      sede);
   }
 
-  public static jsonToAssegnazioneRuoloPersona(json: any): AssegnazioneRuoloPersona {
+  public static jsonToRuoloPersona(json: any): RuoloPersona {
     JsonBaseBuilder.jsonRequirements(json);
-    return new AssegnazioneRuoloPersona(json.id,
+    return new RuoloPersona(json.id,
       JsonBaseBuilder.jsonToPersona(json.persona),
       JsonBaseBuilder.jsonToRuolo(json.ruolo),
       JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
@@ -160,7 +171,7 @@ export class JsonBaseBuilder {
       JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
       json.note,
       json.provvedimento,
-      json.tipoRelazione ? new TipoRelazione(json.tipoRelazione) : null,
+      json.tipoAppartenenza ? new TipoAppartenenza(json.tipoAppartenenza) : null,
       json.inizioValidita,
       json.fineValidita);
   }

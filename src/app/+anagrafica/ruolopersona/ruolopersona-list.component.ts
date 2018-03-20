@@ -2,19 +2,20 @@ import {Component, OnInit} from '@angular/core';
 import {CommonListComponent} from '../../common/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
-import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.service';
+import {RuoloPersona} from './ruolopersona.model';
+import {RuoloPersonaService} from './ruolopersona.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Select2Template} from '../../common/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {JsonBaseBuilder} from '../../common/json-base-builder';
 
 @Component({
-  selector: 'app-assegnazioneruolopersona',
+  selector: 'app-ruolopersona',
   template:
   `
     <!-- Title -->
-    <app-layout-title [title]="'assegnazioneruolopersona.list'"></app-layout-title>
+    <app-layout-title [title]="'ruolipersona'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
@@ -36,6 +37,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
           <app-control-select-model
                   [path]="entitaOrganizzativaService.getSelect2Mapping()"
                   [template]="entitaOrganizzativaSelect2"
+                  [baseBuilder]="entitaOrganizzativaBuilder"
                   [inline]="true"
                   [noLabel]="true"
                   [prepend]="'cube'"
@@ -49,7 +51,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 
           <app-control-datepicker formControlName="data"
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
-                                  [ttip]="'assegnazioneruolopersona.validita'"></app-control-datepicker>
+                                  [ttip]="'ruolopersona'"></app-control-datepicker>
 
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
 
@@ -76,15 +78,15 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     </app-list-layout>
   `
 })
-export class AssegnazioneRuoloPersonaListComponent extends CommonListComponent<AssegnazioneRuoloPersona> implements OnInit {
+export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona> implements OnInit {
 
-  public items: AssegnazioneRuoloPersona[] = [];
-
-  public ruoli: Ruolo[];
-
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
 
-  public constructor(protected service: AssegnazioneRuoloPersonaService,
+  public items: RuoloPersona[] = [];
+  public ruoli: Ruolo[];
+
+  public constructor(protected service: RuoloPersonaService,
                      protected route: ActivatedRoute,
                      protected ruoloService: RuoloService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService) {
@@ -94,7 +96,7 @@ export class AssegnazioneRuoloPersonaListComponent extends CommonListComponent<A
     });
   }
 
-  public setItems(items: AssegnazioneRuoloPersona[]) {
+  public setItems(items: RuoloPersona[]) {
     this.items = items;
   }
 

@@ -1,16 +1,16 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {AssegnazioneRuoloPersona} from './assegnazioneruolopersona.model';
-import {AssegnazioneRuoloPersonaService} from './assegnazioneruolopersona.service';
+import {RuoloPersona} from './ruolopersona.model';
+import {RuoloPersonaService} from './ruolopersona.service';
 import {CommonShowComponent} from '../../common/common-show.component';
 
 @Component({
-  selector: 'app-assegnazioneruolopersona-show',
+  selector: 'app-ruolopersona-show',
   template:
     `
     <div *ngIf="entity">
 
-      <app-layout-title [title]="'assegnazioneruolopersona.show'"></app-layout-title>
+      <app-layout-title [title]="'ruolopersona'"></app-layout-title>
 
       <app-show-text [label]="'persona'" [value]="entity.persona.getLabel()"></app-show-text>
 
@@ -35,16 +35,16 @@ import {CommonShowComponent} from '../../common/common-show.component';
     </div>
   `
 })
-export class AssegnazioneRuoloPersonaShowComponent extends CommonShowComponent<AssegnazioneRuoloPersona> implements OnInit {
+export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona> implements OnInit {
 
-  entity: AssegnazioneRuoloPersona;
+  entity: RuoloPersona;
 
-  public constructor(protected service: AssegnazioneRuoloPersonaService,
+  public constructor(protected service: RuoloPersonaService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
 
-  public setEntity(entity: AssegnazioneRuoloPersona) {
+  public setEntity(entity: RuoloPersona) {
     this.entity = entity;
   }
 

@@ -6,7 +6,7 @@ import {PersonaService} from '../+anagrafica/persona/persona.service';
 import {TipoEntitaOrganizzativaService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {GerarchiaService} from '../+anagrafica/gerarchia/gerarchia.service';
-import {AssegnazioneRuoloPersonaService} from '../+anagrafica/assegnazioneruolopersona/assegnazioneruolopersona.service';
+import {RuoloPersonaService} from '../+anagrafica/ruolopersona/ruolopersona.service';
 import {PersonaEntitaOrganizzativaService} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
 import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
 
@@ -32,7 +32,7 @@ export class BCHelper {
   }
 
   private static mapAssegnazioneRuoloPersona(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
-    return BCHelper.mapAnagraficaItem(AssegnazioneRuoloPersonaService.ROUTE, map);
+    return BCHelper.mapAnagraficaItem(RuoloPersonaService.ROUTE, map);
   }
 
   private static mapEntitaOrganizzative(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {

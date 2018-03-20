@@ -6,7 +6,7 @@ import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {Select2Template} from '../../common/select2-template';
-import {TipoRelazione} from './tiporelazione.enum';
+import {TipoAppartenenza} from './tiporelazione.enum';
 import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/json-base-builder';
@@ -23,6 +23,7 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
         <app-control-select-model
           [path]="personaService.getSelect2Mapping()"
           [baseBuilder]="personaBuilder"
+          [template]="personaTemplate"
           [placeholder]="'Seleziona persona'"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
@@ -41,10 +42,10 @@ import {JsonBaseBuilder} from '../../common/json-base-builder';
         >
         </app-control-select-model>
 
-      <app-control-select-model formControlName="tipoRelazione"
+      <app-control-select-model formControlName="tipoAppartenenza"
                                 [allowClear]="true"
                                 [placeholder]="'Seleziona tipo relazione'"
-                                [enums]="tipiRelazione"
+                                [enums]="tipiAppartenenza"
       ></app-control-select-model>
 
       <app-control-text formControlName="provvedimento"></app-control-text>
@@ -70,8 +71,9 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
   public entitaOrganizzativaTemplate = Select2Template.entitaOrganizzativa;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public personaBuilder = JsonBaseBuilder.jsonToPersona;
+  public personaTemplate = Select2Template.persona;
 
-  public tipiRelazione = TipoRelazione.values();
+  public tipiAppartenenza = TipoAppartenenza.values();
 
   public constructor(protected service: PersonaEntitaOrganizzativaService,
                      protected personaService: PersonaService,
@@ -92,7 +94,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
-            tipoRelazione: new FormControl(entity.tipoRelazione),
+            tipoAppartenenza: new FormControl(entity.tipoAppartenenza),
             iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
             finevalidita: new FormControl(entity.getFine()),
     });
@@ -105,7 +107,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             entitaorganizzativa: new FormControl(null),
             note: new FormControl(''),
             provvedimento: new FormControl(''),
-            tipoRelazione: new FormControl(null),
+            tipoAppartenenza: new FormControl(null),
             iniziovalidita: new FormControl(null, [Validators.required]),
             finevalidita: new FormControl('')
     });
@@ -117,7 +119,7 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
       this.form.value.entitaorganizzativa,
       this.form.value.note,
       this.form.value.provvedimento,
-      this.form.value.tipoRelazione,
+      this.form.value.tipoAppartenenza,
       this.form.value.iniziovalidita,
       this.form.value.finevalidita
     );

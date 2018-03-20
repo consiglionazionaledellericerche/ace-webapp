@@ -3,7 +3,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Persona} from '../persona/persona.model';
 
-export class AssegnazioneRuoloPersona extends Period {
+export class RuoloPersona extends Period {
 
   constructor(protected id: number,
                 public persona: Persona,

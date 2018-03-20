@@ -28,6 +28,9 @@ export class Helpers {
   }
 
   public static formatDate(date: Date): string {
+    if (date === null) {
+      return null;
+    }
     let month = '' + (date.getMonth() + 1);
     let day = '' + date.getDate();
     const year = date.getFullYear();
@@ -39,6 +42,23 @@ export class Helpers {
       day = '0' + day;
     }
     return [year, month, day].join('-');
+  }
+
+  public static formatDateView(date: Date): string {
+    if (date === null) {
+      return null;
+    }
+    let month = '' + (date.getMonth() + 1);
+    let day = '' + date.getDate();
+    const year = date.getFullYear();
+
+    if (month.length < 2) {
+      month = '0' + month;
+    }
+    if (day.length < 2) {
+      day = '0' + day;
+    }
+    return [day, month, year].join('/');
   }
 
   public static getLabelFromControl(label: string, controlDir: NgControl): string {

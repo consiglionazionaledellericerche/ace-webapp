@@ -19,6 +19,10 @@ import {CommonListComponent} from '../../common/common-list.component';
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
 
+          <app-control-datepicker formControlName="data"
+                                  [inline]="true" [noLabel]="true"
+                                  [showValidation]="false" [ttip]="'appartenenza'"></app-control-datepicker>
+
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
@@ -57,7 +61,8 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
 
   public buildFilterForm(): FormGroup {
     return new FormGroup({
-      term: new FormControl('')
+      term: new FormControl(''),
+      data: new FormControl()
     });
   }
 

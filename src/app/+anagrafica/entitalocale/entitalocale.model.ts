@@ -27,7 +27,7 @@ export class EntitaLocale extends Period {
 
   public toTableRow(): TableRow {
     const rowValues = new Map();
-    rowValues.set('tipologia', new TableRowValue(this.tipo.getLabel(), null);
+    rowValues.set('tipologia', new TableRowValue(this.tipo.getLabel(), null));
     rowValues.set('indirizzo', new TableRowValue(this.getIndirizzoPrincipale(), Select2Template.stradario));
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('entitaOrganizzative', new TableRowValue(this.entitaOrganizzative.length, null));
