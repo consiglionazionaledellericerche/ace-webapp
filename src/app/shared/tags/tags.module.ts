@@ -31,6 +31,8 @@ import {FormTemplateSelectModelComponent} from './forms/form-template-select-mod
 import {FormTemplateButtonEventComponent} from './forms/form-template-button-event.component';
 import {ListPaginationComponent} from './list/list-pagination.component';
 import {TableItemComponent} from './table/table-item.component';
+import {WizardComponent} from './wizard/wizard.component';
+import {WizardItemComponent} from './wizard/wizard-item.component';
 
 @NgModule({
   declarations: [
@@ -70,7 +72,11 @@ import {TableItemComponent} from './table/table-item.component';
     TableItemComponent,
 
     // Edit
-    EditHeaderLayoutComponent
+    EditHeaderLayoutComponent,
+
+    // Wizard
+    WizardComponent,
+    WizardItemComponent
 
   ],
   imports: [
@@ -131,7 +137,11 @@ import {TableItemComponent} from './table/table-item.component';
     TableItemComponent,
 
     // Edit
-    EditHeaderLayoutComponent
+    EditHeaderLayoutComponent,
+
+    // Wizard
+    WizardComponent,
+    WizardItemComponent
   ],
   providers: [
     BsModalService,

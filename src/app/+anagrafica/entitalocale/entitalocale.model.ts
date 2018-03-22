@@ -1,10 +1,10 @@
-import {Period} from '../../common/period.model';
+import {Period} from '../../common/model/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {IndirizzoEntitaLocale} from './indirizzoentitalocale.model';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
-import {TableRow} from '../../common/table-row.model';
-import {TableRowValue} from '../../common/table-row-value.model';
-import {Select2Template} from '../../common/select2-template';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
+import {Select2Template} from '../../common/template/select2-template';
 
 export class EntitaLocale extends Period {
 
@@ -15,7 +15,7 @@ export class EntitaLocale extends Period {
                 public inizioValidita: string,
                 public fineValidita: string,
                 public indirizzi: IndirizzoEntitaLocale[],
-                public entitaOrganizzative: EntitaOrganizzativa[],
+                public entOrganizzative: EntitaOrganizzativa[],
   ) {
     super(id, inizioValidita, fineValidita);
   }
@@ -30,7 +30,7 @@ export class EntitaLocale extends Period {
     rowValues.set('tipologia', new TableRowValue(this.tipo.getLabel(), null));
     rowValues.set('indirizzo', new TableRowValue(this.getIndirizzoPrincipale(), Select2Template.stradario));
     rowValues.set('descr', new TableRowValue(this.descr, null));
-    rowValues.set('entitaOrganizzative', new TableRowValue(this.entitaOrganizzative.length, null));
+    rowValues.set('entitaOrganizzative', new TableRowValue(this.entOrganizzative.length, null));
     return new TableRow(this, rowValues);
   }
 
@@ -46,6 +46,19 @@ export class EntitaLocale extends Period {
       return null;
     }
     return  indirizziPrincipali[0].indirizzo;
+  }
+
+  public getIndirizzoDisponibile() {
+    const indirizzoPrincipale = this.getIndirizzoPrincipale();
+    if (indirizzoPrincipale) {
+      return indirizzoPrincipale;
+    }
+
+    const altriIndirizzi = this.getAltriIndirizzi();
+    if (altriIndirizzi.length > 0) {
+      return altriIndirizzi[0];
+    }
+    return null;
   }
 
   public getAltriIndirizzi() {

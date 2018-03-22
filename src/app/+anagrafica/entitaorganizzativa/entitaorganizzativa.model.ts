@@ -1,9 +1,9 @@
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {Period} from '../../common/period.model';
+import {Period} from '../../common/model/period.model';
 import {Indirizzo} from '../entitalocale/indirizzo.model';
-import {TableRowValue} from '../../common/table-row-value.model';
-import {TableRow} from '../../common/table-row.model';
-import {Select2Template} from '../../common/select2-template';
+import {TableRowValue} from '../../common/model/table-row-value.model';
+import {TableRow} from '../../common/model/table-row.model';
+import {Select2Template} from '../../common/template/select2-template';
 
 export class EntitaOrganizzativa extends Period {
 

@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {TipoEntitaLocale} from './tipoentitalocale.model';
 import {TipoEntitaLocaleService} from './tipoentitalocale.service';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 

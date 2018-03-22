@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
@@ -7,13 +7,12 @@ import 'rxjs/add/operator/catch';
 
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
-import {TreeView} from 'ng-treeview';
-import {environment} from '../../../environments/environment';
 import {ApiMessageService} from '../../core/api-message.service';
-import {Helpers} from '../../common/helpers';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {Helpers} from '../../common/helpers/helpers';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {TreeViewNodeAce} from './tree-view-node-ace.model';
 import {ConfigService} from '../../core/config.service';
+import {TreeView} from './tree-view/model/tree-view-default.model';
 
 @Injectable()
 export class GerarchiaTreeService {
@@ -35,10 +34,15 @@ export class GerarchiaTreeService {
      * @param focusedId
      * @returns {TreeViewNode}
      */
-    public static buildForEntitaorganizzativa(item, level, focusedId): TreeViewNodeAce {
+    public static buildForEntitaorganizzativa(item, level, focusedId, tipoGerarchiaId): TreeViewNodeAce {
 
 
         const node = new TreeViewNodeAce();
+
+        node.tipoGerarchiaId = tipoGerarchiaId;
+        node.from = item.from ? new Date(item.from) : null;
+        node.to = item.to ? new Date(item.to) : null;
+        node.gerarchiaId = item.gerarchiaId;
 
         node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
@@ -59,7 +63,7 @@ export class GerarchiaTreeService {
         node.date2 = item.entitaOrganizzativa.fineValidita;
 
         node.setChildren(item.children.map( child =>
-            GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId)));
+            GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId)));
 
         node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
         node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
@@ -95,7 +99,8 @@ export class GerarchiaTreeService {
           + GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
             .map( (rootsDto) => {
                 const tree = new TreeView();
-                tree.withNodes(rootsDto.map(root => GerarchiaTreeService.buildForEntitaorganizzativa(root, 0, selectedId)));
+                tree.withNodes(rootsDto.map(root => GerarchiaTreeService
+                  .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId)));
                 return tree;
             });
     }

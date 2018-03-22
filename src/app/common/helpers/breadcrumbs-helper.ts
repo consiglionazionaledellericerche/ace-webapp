@@ -1,14 +1,14 @@
-import {Breadcrumb} from './breadcrumb.model';
-import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
-import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
-import {ROUTE_ANAGRAFICA, ROUTE_CONFIGURAZIONE} from '../app-routing.module';
-import {PersonaService} from '../+anagrafica/persona/persona.service';
-import {TipoEntitaOrganizzativaService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
-import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
-import {GerarchiaService} from '../+anagrafica/gerarchia/gerarchia.service';
-import {RuoloPersonaService} from '../+anagrafica/ruolopersona/ruolopersona.service';
-import {PersonaEntitaOrganizzativaService} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
-import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {Breadcrumb} from '../model/breadcrumb.model';
+import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
+import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {ROUTE_ANAGRAFICA, ROUTE_CONFIGURAZIONE} from '../../app-routing.module';
+import {PersonaService} from '../../+anagrafica/persona/persona.service';
+import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {EntitaOrganizzativaService} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
+import {GerarchiaService} from '../../+anagrafica/gerarchia/gerarchia.service';
+import {RuoloPersonaService} from '../../+anagrafica/ruolopersona/ruolopersona.service';
+import {PersonaEntitaOrganizzativaService} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -20,10 +20,10 @@ export class BCHelper {
   private static HOME = [new Breadcrumb('home', '/')];
 
   private static ROUTE_ANAGRAFICA = '/' + ROUTE_ANAGRAFICA;
-  private static ANAGRAFICA =  [...BCHelper.HOME]; // , new Breadcrumb('+anagrafica', BCHelper.ROUTE_ANAGRAFICA)];
+  private static ANAGRAFICA =  [...BCHelper.HOME]; // , new Breadcrumb('anagrafica', BCHelper.ROUTE_ANAGRAFICA)];
 
   private static ROUTE_CONFIGURAZIONE = '/' + ROUTE_CONFIGURAZIONE;
-  private static CONFIGURAZIONE =  [...BCHelper.HOME, new Breadcrumb('+configurazione', BCHelper.ROUTE_CONFIGURAZIONE)];
+  private static CONFIGURAZIONE =  [...BCHelper.HOME, new Breadcrumb('configurazione', BCHelper.ROUTE_CONFIGURAZIONE)];
 
   private static REGISTRY: Map<string, Breadcrumb[]> = undefined;
 

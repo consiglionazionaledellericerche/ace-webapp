@@ -1,8 +1,9 @@
-import {TipoEntitaOrganizzativa} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {Gerarchia} from '../+anagrafica/gerarchia/gerarchia.model';
-import {TreeView, TreeViewNode, TreeViewNodeModel} from 'ng-treeview';
-import {EntitaOrganizzativa} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
-import {TreeViewNodeAce} from '../+anagrafica/gerarchia-tree/tree-view-node-ace.model';
+import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
+import {EntitaOrganizzativa} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
+import {TreeViewNodeAce} from '../../+anagrafica/gerarchia-tree/tree-view-node-ace.model';
+import {TreeViewNodeModel} from '../../+anagrafica/gerarchia-tree/tree-view/model/tree-view-node.model';
+import {TreeView} from '../../+anagrafica/gerarchia-tree/tree-view/model/tree-view-default.model';
 
 
 export class Legend {

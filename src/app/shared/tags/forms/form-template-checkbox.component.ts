@@ -4,7 +4,7 @@ import {
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {CheckboxModel} from '../../../common/checkbox.model';
+import {CheckboxModel} from '../../../common/model/checkbox.model';
 
 @Component({
   selector: 'app-control-checkbox',

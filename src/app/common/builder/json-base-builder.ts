@@ -1,23 +1,23 @@
-import {EntitaOrganizzativa} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
-import {TipoEntitaOrganizzativa} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {Gerarchia} from '../+anagrafica/gerarchia/gerarchia.model';
-import {TipoGerarchia} from '../+configurazione/tipogerarchia/tipogerarchia.model';
-import {Ruolo} from '../+configurazione/ruolo/ruolo.model';
-import {Persona} from '../+anagrafica/persona/persona.model';
-import {RuoloPersona} from '../+anagrafica/ruolopersona/ruolopersona.model';
-import {PersonaEntitaOrganizzativa} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
-import {Genere} from '../+anagrafica/persona/genere.enum';
-import {TipoAppartenenza} from '../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
-import {TipoEntitaLocale} from '../+configurazione/tipoentitalocale/tipoentitalocale.model';
-import {EntitaLocale} from '../+anagrafica/entitalocale/entitalocale.model';
-import {Indirizzo} from '../+anagrafica/entitalocale/indirizzo.model';
-import {IndirizzoEntitaLocale} from '../+anagrafica/entitalocale/indirizzoentitalocale.model';
-import {GeoIndirizzo} from '../+geo/geoindirizzo/geo-indirizzo.model';
-import {GeoCap} from '../+geo/geocap/geo-cap.model';
-import {Stradario} from '../+geo/stradario/stradario.model';
-import {GeoComune} from '../+geo/geocomune/geo-comune.model';
-import {GeoProvincia} from '../+geo/geocomune/geo-provincia.model';
-import {TipoContrattoId} from '../+anagrafica/persona/tipocontrattoid.enum';
+import {EntitaOrganizzativa} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
+import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
+import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
+import {Persona} from '../../+anagrafica/persona/persona.model';
+import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
+import {PersonaEntitaOrganizzativa} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
+import {Genere} from '../../+anagrafica/persona/genere.enum';
+import {TipoAppartenenza} from '../../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
+import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
+import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
+import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
+import {IndirizzoEntitaLocale} from '../../+anagrafica/entitalocale/indirizzoentitalocale.model';
+import {GeoIndirizzo} from '../../+geo/geoindirizzo/geo-indirizzo.model';
+import {GeoCap} from '../../+geo/geocap/geo-cap.model';
+import {Stradario} from '../../+geo/stradario/stradario.model';
+import {GeoComune} from '../../+geo/geocomune/geo-comune.model';
+import {GeoProvincia} from '../../+geo/geocomune/geo-provincia.model';
+import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
 
 export class JsonBaseBuilder {
 
@@ -182,6 +182,7 @@ export class JsonBaseBuilder {
    * @returns {Stradario | GeoIndirizzo}
    */
   public static jsonToStradario(json): Stradario | GeoIndirizzo {
+    console.log(json);
     JsonBaseBuilder.jsonRequirements(json);
 
     if (json.via) {
@@ -217,7 +218,7 @@ export class JsonBaseBuilder {
       json.civico,
       json.localita,
       JsonBaseBuilder.jsonToGeoComune(json.comune),
-      JsonBaseBuilder.jsonToGeoCap(json.cap),
+      json.cap ? JsonBaseBuilder.jsonToGeoCap(json.cap) : null,
     );
   }
 

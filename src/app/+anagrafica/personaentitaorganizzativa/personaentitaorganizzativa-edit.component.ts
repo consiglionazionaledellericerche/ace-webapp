@@ -3,13 +3,13 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.service';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {Select2Template} from '../../common/select2-template';
+import {Select2Template} from '../../common/template/select2-template';
 import {TipoAppartenenza} from './tiporelazione.enum';
 import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',

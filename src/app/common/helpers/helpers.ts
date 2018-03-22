@@ -1,7 +1,7 @@
 
 import {AbstractControlDirective, NgControl} from '@angular/forms';
 import {HttpParams} from '@angular/common/http';
-import {Base} from './base.model';
+import {Base} from '../model/base.model';
 
 export class Helpers {
 

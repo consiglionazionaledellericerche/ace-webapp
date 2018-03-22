@@ -3,12 +3,13 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GerarchiaService} from './gerarchia.service';
 import {Gerarchia} from './gerarchia.model';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
-import {Select2Template} from '../../common/select2-template';
+import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -31,6 +32,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
       <app-control-select-model
         [label]="'Padre'"
         [path]="entitaOrganizzativaService.getSelect2Mapping()"
+        [baseBuilder]="entitaOrganizzativaBuilder"
         [template]="entitaOrganizzativaSelect2"
         formControlName="padre"
         [allowClear]="true"
@@ -43,6 +45,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
       <app-control-select-model
         [label]="'Figlio'"
         [path]="entitaOrganizzativaService.getSelect2Mapping()"
+        [baseBuilder]="entitaOrganizzativaBuilder"
         [template]="entitaOrganizzativaSelect2"
         [placeholder]="'Seleziona figlio'"
         [appendText]="'*'"
@@ -73,6 +76,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   public tipi: TipoGerarchia[];
 
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
 
   public constructor(protected service: GerarchiaService,
                      protected tipoService: TipoGerarchiaService,

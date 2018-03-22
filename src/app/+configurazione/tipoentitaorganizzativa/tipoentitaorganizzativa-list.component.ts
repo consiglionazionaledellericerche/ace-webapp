@@ -1,10 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {Helpers} from '../../common/helpers';
+import {Helpers} from '../../common/helpers/helpers';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa',

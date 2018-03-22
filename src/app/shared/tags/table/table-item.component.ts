@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {TableRow} from '../../../common/table-row.model';
+import {TableRow} from '../../../common/model/table-row.model';
 
 @Component({
   selector: '[app-table-item]',
@@ -11,7 +11,7 @@ import {TableRow} from '../../../common/table-row.model';
        <span *ngIf="row.getRowValue(key).template"
              [innerHtml]="row.getRowValue(key).template(row.getRowValue(key).value)">
        </span>
-       <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value | translate }}</span>
+       <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value }}</span>
        <div *ngIf="isLastKey(key)" class="ddd" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"

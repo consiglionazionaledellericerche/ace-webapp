@@ -1,14 +1,14 @@
 import {Component, OnInit} from '@angular/core';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {RuoloPersona} from './ruolopersona.model';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
-import {Select2Template} from '../../common/select2-template';
+import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
   selector: 'app-ruolopersona',

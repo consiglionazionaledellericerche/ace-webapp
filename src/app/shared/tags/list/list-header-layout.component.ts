@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import {Legend} from '../../../common/legend.model';
+import {Legend} from '../../../common/model/legend.model';
 
 @Component({
   selector: 'app-list-header-layout',

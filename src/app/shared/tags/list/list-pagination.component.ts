@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {CommonService} from '../../../common/common.service';
+import {CommonService} from '../../../common/controller/common.service';
 
 @Component({
   selector: 'app-list-pagination',

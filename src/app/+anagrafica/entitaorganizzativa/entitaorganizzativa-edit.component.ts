@@ -3,7 +3,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
@@ -27,7 +27,6 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
       <app-control-select-model
         [label]="'Tipo'"
         [items]="tipi"
-        [minWidth]="'314px'"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         formControlName="tipo"

@@ -1,5 +1,5 @@
-import {Base} from '../../common/base.model';
-import {Helpers} from '../../common/helpers';
+import {Base} from '../../common/model/base.model';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class Indirizzo extends Base {
 

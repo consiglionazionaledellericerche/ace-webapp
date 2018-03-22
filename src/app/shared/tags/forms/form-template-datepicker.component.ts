@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig, BsLocaleService, defineLocale, it} from 'ngx-bootstrap';
-import {ValidationHelper} from '../../../common/validation-helper';
+import {ValidationHelper} from '../../../common/helpers/validation-helper';
 defineLocale('it', it);
 
 @Component({

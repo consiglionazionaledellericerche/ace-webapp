@@ -1,5 +1,5 @@
-import {Period} from '../../common/period.model';
-import {Legend} from '../../common/legend.model';
+import {Period} from '../../common/model/period.model';
+import {Legend} from '../../common/model/legend.model';
 
 export class TipoEntitaOrganizzativa extends Period {
 

@@ -1,13 +1,13 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewEncapsulation} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
-import {TreeView, TreeViewNode} from 'ng-treeview';
 import {GerarchiaTreeService} from './gerarchia-tree.service';
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
-import {Legend} from '../../common/legend.model';
+import {Legend} from '../../common/model/legend.model';
+import {TreeView} from './tree-view/model/tree-view-default.model';
 
 @Component({
   selector: 'app-gerarchia-tree',

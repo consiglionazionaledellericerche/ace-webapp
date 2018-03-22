@@ -1,10 +1,10 @@
-import {Period} from '../../common/period.model';
+import {Period} from '../../common/model/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {Persona} from '../persona/persona.model';
 import {TipoAppartenenza} from './tiporelazione.enum';
-import {TableRow} from '../../common/table-row.model';
-import {TableRowValue} from '../../common/table-row-value.model';
-import {Helpers} from '../../common/helpers';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class PersonaEntitaOrganizzativa extends Period {
 

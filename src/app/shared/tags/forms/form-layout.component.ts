@@ -1,7 +1,7 @@
 import {Component, Input} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
-import {ValidationHelper} from '../../../common/validation-helper';
-import {Helpers} from '../../../common/helpers';
+import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {Helpers} from '../../../common/helpers/helpers';
 
 @Component({
   selector: 'app-form-layout',
@@ -72,8 +72,6 @@ export class FormLayoutComponent {
   @Input() ttip;
 
   @Input() ttipAppend;
-
-  @Input() minWidth;
 
   @Input() checkbox = false;
 

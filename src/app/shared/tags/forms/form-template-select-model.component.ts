@@ -4,10 +4,10 @@ import {
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
-import {ValidationHelper} from '../../../common/validation-helper';
-import {Enum} from '../../../common/enum.model';
+import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {Enum} from '../../../common/model/enum.model';
 import {ConfigService} from '../../../core/config.service';
 import {Select2AngularComponent} from './select2-angular.component';
 
@@ -30,7 +30,7 @@ declare var $: any;   // not required
                        [prependText]="prependText"
                        [ttipAppend]="ttipAppend"
                        [showValidation]="showValidation"
-                       [minWidth]="minWidth">
+                       >
 
           <select class="custom-select select2-single"
                   [ngClass]="selectClasses()">
@@ -48,7 +48,7 @@ declare var $: any;   // not required
 
         <div *ngIf="showList()" class="col-12 p-0 mt-0">
             <ul class="list-group">
-              <li *ngFor="let s of selected" class="list-group-item pt-1 pb-1 pr-1">
+              <li *ngFor="let s of showListItems()" class="list-group-item pt-1 pb-1 pr-1">
                 <div class="d-flex">
                   <div *ngIf="template" [innerHtml]=template(s)></div>
                   <div *ngIf="!template">
@@ -92,11 +92,11 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
   @Input() noLabel = false;
 
-  @Input() minWidth; //  = '350px';
-
   @Input() items: Base[];
 
   @Input() enums: Enum[];
+
+  @Input() showAsList: false;
 
   selected;
 
@@ -258,9 +258,11 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
       if (values.length > 0) {
         return;
       }
-    }    // update value
+    }
 
+    // update value
     this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0]);
+
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -282,7 +284,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
       }
     }
 
-    // Update value
+    // update value
     this.selected.push(this.baseEntity(data));
 
     this.onChange(this.selected);
@@ -362,7 +364,23 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   }
 
   showList() {
-    return this.multiple && this.selected && this.selected.length > 0;
+    if (this.multiple) {
+      return this.selected && this.selected.length > 0;
+    }
+    if (this.showAsList && this.selected) {
+      return true;
+    }
+    return false;
+  }
+
+  showListItems() {
+    if (this.multiple) {
+      return this.selected;
+    }
+    if (this.selected) {
+      return [this.selected];
+    }
+    return [];
   }
 
   baseEntity(data) {

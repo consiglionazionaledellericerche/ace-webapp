@@ -3,7 +3,7 @@ import {Persona} from './persona.model';
 import {PersonaService} from './persona.service';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 
 @Component({
   selector: 'app-persona',

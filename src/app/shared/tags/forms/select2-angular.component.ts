@@ -4,10 +4,10 @@ import {
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
-import {ValidationHelper} from '../../../common/validation-helper';
-import {Enum} from '../../../common/enum.model';
+import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {Enum} from '../../../common/model/enum.model';
 import {ConfigService} from '../../../core/config.service';
 
 // declare var jquery: any;   // not required

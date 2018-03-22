@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 
 @Component({
   selector: 'app-button-delete',

@@ -1,8 +1,8 @@
-import {Base} from '../../common/base.model';
-import {Helpers} from '../../common/helpers';
+import {Base} from '../../common/model/base.model';
+import {Helpers} from '../../common/helpers/helpers';
 import {Genere} from './genere.enum';
-import {TableRow} from '../../common/table-row.model';
-import {TableRowValue} from '../../common/table-row-value.model';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TipoContrattoId} from './tipocontrattoid.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 

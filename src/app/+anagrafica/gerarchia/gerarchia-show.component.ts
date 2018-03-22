@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
-import {CommonShowComponent} from '../../common/common-show.component';
+import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
   selector: 'app-gerarchia-show',

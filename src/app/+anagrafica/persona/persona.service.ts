@@ -5,12 +5,12 @@ import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 import {ApiMessageService} from '../../core/api-message.service';
-import {CommonService} from '../../common/common.service';
+import {CommonService} from '../../common/controller/common.service';
 import {Persona} from './persona.model';
 import {Router} from '@angular/router';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {Table} from '../../common/table.model';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class PersonaService extends CommonService<Persona> {

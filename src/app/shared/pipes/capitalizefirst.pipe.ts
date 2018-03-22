@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import {Helpers} from '../../common/helpers';
+import {Helpers} from '../../common/helpers/helpers';
 
 @Pipe({
   name: 'capitalizeFirst'

@@ -1,7 +1,6 @@
 <app-layout-title [title]="'Gerarchia'"></app-layout-title>
 
 <!-- Form -->
-
 <div *ngIf="form">
 
   <app-list-header-layout>
@@ -15,7 +14,6 @@
         [ttip]="'tipogerarchia'"
         [items]="tipiGerarchia"
         [showValidation]="false"
-        [minWidth]="'314px'"
         formControlName="tipoGerarchia"
       >
       </app-control-select-model>
@@ -34,65 +32,7 @@
 
 </div>
 
-<app-list-header-layout [legend]="getLegend()">
-</app-list-header-layout>
+<app-list-header-layout [legend]="getLegend()"></app-list-header-layout>
 
-
-<ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" [treeViewNodeTemplate]="customTemplate"></ng-tree-view>
-
-<!-- Custom Template Definition-->
-<ng-template #customTemplate
-             let-node="node"
-             let-focusId="focusId">
-
-    <div *ngIf="node.isFiltered()"
-         class="list-group-item"
-         id="n{{ node.getId() }}"
-         [ngClass]="node.classes(focusId)">
-
-        <div class="row">
-            <div [ngStyle]="node.styles(node.getLevel())"  class="d-flex align-items-start ml-3">
-              <!--<div *ngIf="node.getChildren().length > 0 && !node.isExpanded()" (click)="node.toggle()">-->
-                <!--<i class="fa fa-plus text-primary"></i>-->
-              <!--</div>-->
-              <!--<div *ngIf="node.getChildren().length > 0 && node.isExpanded()" (click)="node.toggle()">-->
-                <!--<i class="fa fa-minus text-primary"></i>-->
-              <!--</div>-->
-              <!--<div *ngIf="node.getChildren().length === 0">-->
-              <!--</div>-->
-                <app-entitaorganizzativa-label [entity]="node.entity"
-                                               [tree]="true"
-                                               [expanded]="node.isExpanded()"
-                                               [hasChildren]="node.getChildren().length > 0"
-                                               (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
-            </div>
-                <!--<div [ngStyle]="node.styles(node.getLevel())">-->
-                    <!--<div *ngIf="node.getChildren().length > 0 && !node.isExpanded()" class="d-inline"-->
-                       <!--(click)="node.toggle()" class="d-inline">-->
-                      <!--<i class="fa fa-plus text-primary"></i>-->
-                    <!--</div>-->
-                    <!--<div *ngIf="node.getChildren().length > 0 && node.isExpanded()" class="d-inline"-->
-                       <!--(click)="node.toggle()" class="d-inline">-->
-                      <!--<i class="fa fa-minus text-primary"></i>-->
-                    <!--</div>-->
-                    <!--<div *ngIf="node.getChildren().length === 0" class="d-inline">-->
-
-                    <!--</div>-->
-                    <!--<app-entitaorganizzativa-label [entity]="node.entity"></app-entitaorganizzativa-label>-->
-                <!--</div>-->
-        </div>
-    </div>
-    <div  *ngIf="node.isExpanded()" >
-        <div *ngFor="let child of node.getChildren()">
-            <ng-tree-view-node
-                    [treeViewNodeTemplate]="customTemplate"
-                    [node]="child"
-                    [focusId]="focusId"
-            ></ng-tree-view-node>
-        </div>
-    </div>
-
-
-
-</ng-template>
+<app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment"></app-ng-tree-view>
 

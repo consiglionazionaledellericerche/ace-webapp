@@ -1,4 +1,4 @@
-import {Base} from '../../common/base.model';
+import {Base} from '../../common/model/base.model';
 import {GeoProvincia} from './geo-provincia.model';
 
 export class GeoComune extends Base {

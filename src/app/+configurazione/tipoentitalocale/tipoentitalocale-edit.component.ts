@@ -3,10 +3,10 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TipoEntitaLocaleService} from './tipoentitalocale.service';
 import {TipoEntitaLocale} from './tipoentitalocale.model';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
-import {ValidationHelper} from '../../common/validation-helper';
+import {ValidationHelper} from '../../common/helpers/validation-helper';
 
 @Component({
   selector: 'app-tipoentitalocale-edit',

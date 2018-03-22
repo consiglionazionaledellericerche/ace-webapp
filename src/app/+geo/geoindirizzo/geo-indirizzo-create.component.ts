@@ -1,7 +1,7 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {GeoIndirizzo} from './geo-indirizzo.model';
 import {GeoIndirizzoService} from './geo-indirizzo.service';
@@ -11,8 +11,8 @@ import {GeoCapService} from '../geocap/geo-cap.service';
 import {GeoCap} from '../geocap/geo-cap.model';
 import {GeoComune} from '../geocomune/geo-comune.model';
 import {Subject} from 'rxjs/Subject';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
-import {Select2Template} from '../../common/select2-template';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {Select2Template} from '../../common/template/select2-template';
 
 declare var $: any;   // not required
 
@@ -85,7 +85,7 @@ declare var $: any;   // not required
 
         <app-buttons-layout>
 
-          <app-button-cancel (click)="indirizzoModalRef.hide()"></app-button-cancel>
+          <app-button-cancel (click)="onCancel()"></app-button-cancel>
           <app-button-save [disable]="!form.valid"></app-button-save>
         </app-buttons-layout>
       </form>
@@ -112,13 +112,13 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   public caps: GeoCap[];
 
   public subject: Subject<any>;
+  public cancel: Subject<any>;
 
   public constructor(protected service: GeoIndirizzoService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      protected comuneService: GeoComuneService,
                      protected capService: GeoCapService,
-                     private ref: ChangeDetectorRef,
                      public indirizzoModalRef: BsModalRef
   ) {
     super(service, router, route);
@@ -210,6 +210,12 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
   public onSuccess(value) {
     this.subject.next(value);
+    this.indirizzoModalRef.hide();
+    return null;
+  }
+
+  public onCancel() {
+    this.cancel.next();
     this.indirizzoModalRef.hide();
     return null;
   }

@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 import {ActivatedRoute, Router} from '@angular/router';
 
 @Component({

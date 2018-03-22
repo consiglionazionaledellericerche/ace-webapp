@@ -1,5 +1,5 @@
 import {Component, Input} from '@angular/core';
-import {Base} from '../../../common/base.model';
+import {Base} from '../../../common/model/base.model';
 
 @Component({
   selector: 'app-edit-header-layout',

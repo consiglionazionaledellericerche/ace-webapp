@@ -1,9 +1,9 @@
-import {Legend} from './legend.model';
-import {Indirizzo} from '../+anagrafica/entitalocale/indirizzo.model';
-import {GeoIndirizzo} from '../+geo/geoindirizzo/geo-indirizzo.model';
-import {Stradario} from '../+geo/stradario/stradario.model';
-import {Persona} from '../+anagrafica/persona/persona.model';
-import {JsonBaseBuilder} from './json-base-builder';
+import {Legend} from '../model/legend.model';
+import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
+import {GeoIndirizzo} from '../../+geo/geoindirizzo/geo-indirizzo.model';
+import {Stradario} from '../../+geo/stradario/stradario.model';
+import {Persona} from '../../+anagrafica/persona/persona.model';
+import {JsonBaseBuilder} from '../builder/json-base-builder';
 
 export class Select2Template {
 
@@ -71,8 +71,35 @@ export class Select2Template {
       return null;
     }
 
-    // indirizzo
     let icon = 'map-marker';
+    if (entity instanceof Stradario || entity.dug) {
+      icon = 'map';
+    }
+
+    // start d-flex
+    let html = '<div class=\"d-sm-flex align-items-start';
+    if (entity.dug) {
+      html = html + ' text-darkgreen ';
+    }
+    html = html + '\">'
+
+    // div icon
+    html = html +   '<div class=\"mr-1\">' + Select2Template.icon(icon, false) + '</div>';
+
+    // div indirizzo
+    html = html + '<div>';
+    html = html + Select2Template.indirizzo(entity);
+    html = html + '</div>';
+
+    // close d-flex
+    html = html + '</div>';
+    return html;
+  }
+
+  private static indirizzo(entity) {
+
+    // indirizzo
+
     let provincia;
     let comune;
     let via;
@@ -94,20 +121,14 @@ export class Select2Template {
       cap = entity.cap ? entity.cap.cap : null;
 
     } else if (entity instanceof Stradario || entity.dug) {
-      icon = 'map';
       provincia = entity.provincia;
       comune = entity.comune;
       via = entity.dug + ' ' + entity.denominazione;
     }
 
-    let html = '<div class=\"d-sm-flex align-items-start';
-    if (entity.dug) {
-      html = html + ' text-darkgreen ';
-    }
-    html = html + '\">'
-      +   '<div class=\"mr-1\">'
-      +    Select2Template.icon(icon, false) + '</div><div>';
-    html = html + via;
+    // div indirizzo content
+
+    let html = via;
     if (civico) {
       html = html + ' ' + civico + ' ';
     }
@@ -122,8 +143,48 @@ export class Select2Template {
       if (cap) {
         html = html + cap;
       }
-      html = html + '</small></span></div></div>';
+      html = html + '</small></span>';
     }
+
+
+    return html;
+  }
+
+  public static entitaLocale(entity, selection: boolean, placeholder: string) {
+
+    console.log(entity);
+    if (!entity || selection) {
+      return null;
+    }
+
+    // start d-flex
+    let html = '<div class=\"d-sm-flex align-items-start';
+    if (entity.dug) {
+      html = html + ' text-darkgreen ';
+    }
+    html = html + '\">'
+
+    // div icon
+    html = html + '<div class=\"mr-3\">' + Select2Template.icon('map-marker', false) + '</div>';
+
+    // div contenuto
+    html = html + '<div>';
+
+    html = html + '<em><small>' + entity.tipo.getLabel() + '</small></em><br>';
+
+    if (entity.descr) {
+      html = html + '<strong>' + entity.descr + '</strong><br>';
+    }
+    html = html + Select2Template.indirizzo(entity.getIndirizzoDisponibile()) + '<br>';
+
+    const times = entity.entOrganizzative.length === 1 ? ' volta' : ' volte';
+    html = html + '<small class="text-secondary">' + 'Utilizzata ' + entity.entOrganizzative.length + times + '</small>';
+
+    html = html + '</div>';
+
+    // close d-flex
+    html = html + '</div>';
+
     return html;
   }
 
@@ -137,12 +198,6 @@ export class Select2Template {
     if (entity instanceof Array) {
       return placeholder;
     }
-
-    // if (persona instanceof Persona) {
-    //
-    // } else {
-    //   persona = JsonBaseBuilder.jsonToPersona(entity);
-    // }
 
     if (selection) {
       return Select2Template.personaIcon(entity, 'info') + ' ' + entity.getLabel();
@@ -160,13 +215,6 @@ export class Select2Template {
       if (entity.matricola) {
         html = html + '<br><span><small>  ' + entity.matricola + '</small> </span>';
       }
-      // if (entity.idnsip) {
-      //   html = html + '<span><small>  ' + entity.idnsip + '</small> </span>';
-      // }
-      // if (entity.indirizzoPrincipale) {
-      //   html = html + '<br><span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
-      //     entity.indirizzoPrincipale.siglaProvincia) + '</small></span>';
-      // }
       html = html + '</div></div>';
 
       return html;

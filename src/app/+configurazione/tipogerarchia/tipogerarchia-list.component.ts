@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {TipoGerarchia} from './tipogerarchia.model';
 import {TipoGerarchiaService} from './tipogerarchia.service';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 

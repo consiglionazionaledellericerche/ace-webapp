@@ -1,5 +1,5 @@
 
-import {Enum} from '../../common/enum.model';
+import {Enum} from '../../common/model/enum.model';
 
 export class Genere extends Enum {
 

@@ -7,7 +7,6 @@ import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component'
 import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
 import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
-import {NgTreeViewModule, TreeViewConfig} from 'ng-treeview';
 import {PersonaService} from './persona/persona.service';
 import {PersonaListComponent} from './persona/persona-list.component';
 import {PersonaShowComponent} from './persona/persona-show.component';
@@ -21,7 +20,6 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
 import {EntitaOrganizzativaLabelComponent} from './entitaorganizzativa/entitaorganizzativa-label.component';
-import {TreeViewConfigAce} from './gerarchia-tree/tree-view-config-ace';
 import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
 import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.component';
 import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
@@ -37,6 +35,11 @@ import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.compon
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {GeoModule} from '../+geo/geo.module';
+import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard.component';
+import {TreeViewHeaderComponent} from './gerarchia-tree/tree-view/header/tree-view-header.component';
+import {TreeViewNodeComponent} from './gerarchia-tree/tree-view/node/tree-view-node.component';
+import {TreeViewComponent} from './gerarchia-tree/tree-view/tree-view.component';
+import {EntitaLocaleEditFormComponent} from './entitalocale/entitalocale-edit-form.component';
 
 @NgModule({
   declarations: [
@@ -46,6 +49,11 @@ import {GeoModule} from '../+geo/geo.module';
     PersonaShowComponent,
 
     GerarchiaTreeComponent,
+    GerarchiaTreeWizardComponent,
+
+    TreeViewHeaderComponent,
+    TreeViewNodeComponent,
+    TreeViewComponent,
 
     EntitaOrganizzativaListComponent,
     EntitaOrganizzativaEditComponent,
@@ -54,6 +62,7 @@ import {GeoModule} from '../+geo/geo.module';
 
     EntitaLocaleListComponent,
     EntitaLocaleEditComponent,
+    EntitaLocaleEditFormComponent,
     EntitaLocaleShowComponent,
 
     GerarchiaListComponent,
@@ -75,9 +84,7 @@ import {GeoModule} from '../+geo/geo.module';
 
     SharedModule,
     AnagraficaRoutingModule,
-    GeoModule,
-
-    NgTreeViewModule.forRoot()
+    GeoModule
   ],
   providers: [
     // Servizi necessari solo al AdminModule.
@@ -91,8 +98,10 @@ import {GeoModule} from '../+geo/geo.module';
     EntitaLocaleService,
     TipoEntitaLocaleService,
     TipoGerarchiaService, // capire se sono usati
-    RuoloService,          // capire se sono usati
-    {provide: TreeViewConfig, useClass: TreeViewConfigAce},
+    RuoloService          // capire se sono usati
+  ],
+  entryComponents: [
+    EntitaLocaleEditFormComponent
   ]
 
 })

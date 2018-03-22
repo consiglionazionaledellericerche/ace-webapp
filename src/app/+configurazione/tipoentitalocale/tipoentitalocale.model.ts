@@ -1,4 +1,4 @@
-import {Base} from '../../common/base.model';
+import {Base} from '../../common/model/base.model';
 
 export class TipoEntitaLocale extends Base {
 

@@ -5,8 +5,8 @@ import {
 import {
   AbstractControlDirective, ControlValueAccessor, NgControl
 } from '@angular/forms';
-import {ValidationHelper} from '../../../common/validation-helper';
-import {Helpers} from '../../../common/helpers';
+import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {Helpers} from '../../../common/helpers/helpers';
 
 @Component({
   selector: 'app-control-text',

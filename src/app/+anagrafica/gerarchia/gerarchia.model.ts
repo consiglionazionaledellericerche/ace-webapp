@@ -1,4 +1,4 @@
-import {Period} from '../../common/period.model';
+import {Period} from '../../common/model/period.model';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 

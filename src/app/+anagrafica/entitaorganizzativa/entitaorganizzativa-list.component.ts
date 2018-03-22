@@ -1,12 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
-import {Select2Template} from '../../common/select2-template';
+import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -27,7 +27,6 @@ import {Select2Template} from '../../common/select2-template';
             [items]="tipientitaorganizzativa"
             [placeholder]="'Tutte le tipologie'"
             [showValidation]="false"
-            [minWidth]="'314px'"
             [ttip]="'tipoentitaorganizzativa'"
             formControlName="tipo"
           >

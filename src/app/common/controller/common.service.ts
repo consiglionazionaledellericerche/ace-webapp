@@ -2,15 +2,15 @@ import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
-import {ApiMessageService, MessageType} from '../core/api-message.service';
+import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Observable} from 'rxjs/Observable';
-import {SpringError} from './spring-error.model';
-import {Base} from './base.model';
-import {Page} from './page.model';
-import {Helpers} from './helpers';
+import {SpringError} from '../model/spring-error.model';
+import {Base} from '../model/base.model';
+import {Page} from '../model/page.model';
+import {Helpers} from '../helpers/helpers';
 import {Router} from '@angular/router';
-import {Enum} from './enum.model';
-import {ConfigService} from '../core/config.service';
+import {Enum} from '../model/enum.model';
+import {ConfigService} from '../../core/config.service';
 
 export abstract class CommonService<T extends Base> {
 

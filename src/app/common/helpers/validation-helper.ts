@@ -1,5 +1,5 @@
 import {AbstractControl, FormGroup, NgControl, ValidationErrors} from '@angular/forms';
-import {SpringError} from './spring-error.model';
+import {SpringError} from '../model/spring-error.model';
 
 export class ValidationHelper {
 

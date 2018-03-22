@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
-import {CommonShowComponent} from '../../common/common-show.component';
+import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
   selector: 'app-entitaorganizzativa-show',

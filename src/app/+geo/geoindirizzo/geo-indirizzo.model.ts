@@ -1,4 +1,4 @@
-import {Base} from '../../common/base.model';
+import {Base} from '../../common/model/base.model';
 import {GeoComune} from '../geocomune/geo-comune.model';
 import {GeoCap} from '../geocap/geo-cap.model';
 

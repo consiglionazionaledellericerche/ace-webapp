@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleService} from './entitalocale.service';
-import {CommonListComponent} from '../../common/common-list.component';
+import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
@@ -26,7 +26,6 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
             [items]="tipientitalocale"
             [placeholder]="'Tutte le tipologie'"
             [showValidation]="false"
-            [minWidth]="'314px'"
             [ttip]="'tipoentitalocale'"
             formControlName="tipo"
           >
@@ -46,8 +45,8 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col-1">
-            <span *ngIf="item.entitaOrganizzative.length > 0" class="badge badge-pill badge-light">
-              {{ item.entitaOrganizzative.length }}
+            <span *ngIf="item.entOrganizzative.length > 0" class="badge badge-pill badge-light">
+              {{ item.entOrganizzative.length }}
             </span>
           </div>
           <div class="col-6">

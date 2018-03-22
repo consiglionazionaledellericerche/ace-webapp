@@ -3,14 +3,14 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {RuoloPersona} from './ruolopersona.model';
-import {CommonEditComponent} from '../../common/common-edit.component';
+import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
-import {Select2Template} from '../../common/select2-template';
-import {JsonBaseBuilder} from '../../common/json-base-builder';
+import {Select2Template} from '../../common/template/select2-template';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
   selector: 'app-ruolopersona-edit',

@@ -1,5 +1,5 @@
 import {HttpErrorResponse} from '@angular/common/http';
-import {ValidationHelper} from './validation-helper';
+import {ValidationHelper} from '../helpers/validation-helper';
 
 /**
  * Spring ritorna un messaggio di errore che Angular wrappa in un oggetto HttpErrorResponse.

@@ -26,6 +26,7 @@ import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
 import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
+import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard.component';
 
 const adminRoutes: Routes = [
 
@@ -60,6 +61,8 @@ const adminRoutes: Routes = [
   { path: PersonaEntitaOrganizzativaService.ROUTE + '/show/:id', component: PersonaEntitaOrganizzativaShowComponent },
 
   { path: 'gerarchia-tree', component: GerarchiaTreeComponent },
+  { path: 'gerarchia-tree/wizard/:gerarchiaId', component: GerarchiaTreeWizardComponent },
+  { path: 'gerarchia-tree/wizardroot/:tipoId', component: GerarchiaTreeWizardComponent }
 
 ];
 

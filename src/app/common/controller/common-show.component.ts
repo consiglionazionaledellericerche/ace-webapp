@@ -1,6 +1,6 @@
 import {ActivatedRoute} from '@angular/router';
 import {CommonService} from './common.service';
-import {Base} from './base.model';
+import {Base} from '../model/base.model';
 import {OnInit} from '@angular/core';
 
 export abstract class CommonShowComponent<T extends Base> implements OnInit {

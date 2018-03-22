@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {CommonShowComponent} from '../../common/common-show.component';
+import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
 

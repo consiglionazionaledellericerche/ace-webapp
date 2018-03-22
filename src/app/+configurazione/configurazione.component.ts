@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {RuoloService} from './ruolo/ruolo.service';
 import {Ruolo} from './ruolo/ruolo.model';
-import {Page} from '../common/page.model';
+import {Page} from '../common/model/page.model';
 import {TipoGerarchiaService} from './tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from './tipogerarchia/tipogerarchia.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoentitaorganizzativa.service';

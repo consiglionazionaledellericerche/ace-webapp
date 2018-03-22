@@ -1,5 +1,5 @@
-import {TreeViewNode} from 'ng-treeview';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {TreeViewNode} from './tree-view/model/tree-view-node-default.model';
 
 export class TreeViewNodeAce extends TreeViewNode {
 
@@ -10,6 +10,11 @@ export class TreeViewNodeAce extends TreeViewNode {
     public code2: string;
     public date1: string;
     public date2: string;
+
+    public tipoGerarchiaId: number;
+    public gerarchiaId: number;
+    public from: Date;
+    public to: Date;
 
     /**
      * Filter condition override.
