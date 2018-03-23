@@ -34,12 +34,12 @@ export class GerarchiaTreeService {
      * @param focusedId
      * @returns {TreeViewNode}
      */
-    public static buildForEntitaorganizzativa(item, level, focusedId, tipoGerarchiaId): TreeViewNodeAce {
-
+    public static buildForEntitaorganizzativa(item, level, focusedId, tipoGerarchiaId, dataRif): TreeViewNodeAce {
 
         const node = new TreeViewNodeAce();
 
         node.tipoGerarchiaId = tipoGerarchiaId;
+        node.dataRif = dataRif;
         node.from = item.from ? new Date(item.from) : null;
         node.to = item.to ? new Date(item.to) : null;
         node.gerarchiaId = item.gerarchiaId;
@@ -63,7 +63,7 @@ export class GerarchiaTreeService {
         node.date2 = item.entitaOrganizzativa.fineValidita;
 
         node.setChildren(item.children.map( child =>
-            GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId)));
+            GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId, dataRif)));
 
         node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
         node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
@@ -100,7 +100,7 @@ export class GerarchiaTreeService {
             .map( (rootsDto) => {
                 const tree = new TreeView();
                 tree.withNodes(rootsDto.map(root => GerarchiaTreeService
-                  .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId)));
+                  .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
                 return tree;
             });
     }

@@ -212,7 +212,7 @@ export abstract class CommonService<T extends Base> {
    */
   public save(entity: T): Observable<T> {
 
-    if (entity.getId() === undefined) {
+    if (!entity.getId()) {
       return this.create(entity);
     }
 

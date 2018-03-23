@@ -33,6 +33,7 @@ import {ListPaginationComponent} from './list/list-pagination.component';
 import {TableItemComponent} from './table/table-item.component';
 import {WizardComponent} from './wizard/wizard.component';
 import {WizardItemComponent} from './wizard/wizard-item.component';
+import {WizardItemContentComponent} from './wizard/wizard-item-content.component';
 
 @NgModule({
   declarations: [
@@ -76,7 +77,8 @@ import {WizardItemComponent} from './wizard/wizard-item.component';
 
     // Wizard
     WizardComponent,
-    WizardItemComponent
+    WizardItemComponent,
+    WizardItemContentComponent
 
   ],
   imports: [
@@ -141,7 +143,8 @@ import {WizardItemComponent} from './wizard/wizard-item.component';
 
     // Wizard
     WizardComponent,
-    WizardItemComponent
+    WizardItemComponent,
+    WizardItemContentComponent
   ],
   providers: [
     BsModalService,

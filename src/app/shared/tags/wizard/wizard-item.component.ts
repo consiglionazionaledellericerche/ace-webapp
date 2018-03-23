@@ -1,7 +1,4 @@
-import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
-import {Base} from '../../../common/model/base.model';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TableRow} from '../../../common/model/table-row.model';
+import {Component, Input, ViewEncapsulation} from '@angular/core';
 
 @Component({
   selector: '[app-wizard-item]',

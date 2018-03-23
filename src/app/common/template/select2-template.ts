@@ -98,6 +98,9 @@ export class Select2Template {
 
   private static indirizzo(entity) {
 
+    if (!entity) {
+      return '';
+    }
     // indirizzo
 
     let provincia;

@@ -301,9 +301,6 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
   writeValue(value: any): void {
 
-    console.log('WRITE VALUE');
-    console.log(value);
-
     this.selected = value;
 
     if (this.asyncInitialized) {

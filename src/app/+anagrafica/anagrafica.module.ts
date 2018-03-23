@@ -35,11 +35,12 @@ import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.compon
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {GeoModule} from '../+geo/geo.module';
-import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard.component';
+import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.component';
 import {TreeViewHeaderComponent} from './gerarchia-tree/tree-view/header/tree-view-header.component';
 import {TreeViewNodeComponent} from './gerarchia-tree/tree-view/node/tree-view-node.component';
 import {TreeViewComponent} from './gerarchia-tree/tree-view/tree-view.component';
 import {EntitaLocaleEditFormComponent} from './entitalocale/entitalocale-edit-form.component';
+import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 
 @NgModule({
   declarations: [
@@ -93,6 +94,7 @@ import {EntitaLocaleEditFormComponent} from './entitalocale/entitalocale-edit-fo
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
     GerarchiaService,
+    GerarchiaTreeWizardService,
     RuoloPersonaService,
     PersonaEntitaOrganizzativaService,
     EntitaLocaleService,

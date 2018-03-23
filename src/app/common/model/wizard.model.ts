@@ -4,6 +4,8 @@ export class Wizard {
 
   public active;
 
+  public valid;
+
   constructor(public items: WizardItem[]) {
     this.active = items[0];
   }

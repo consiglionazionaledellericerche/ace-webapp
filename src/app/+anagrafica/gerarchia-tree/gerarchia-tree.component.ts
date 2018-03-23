@@ -44,7 +44,7 @@ export class GerarchiaTreeComponent implements OnInit {
     });
 
     this.route.fragment.subscribe(
-       fragment => this.fragment = fragment
+       fragment => this.fragment = +fragment
     );
 
     this.form.valueChanges.subscribe(val => {
@@ -60,7 +60,7 @@ export class GerarchiaTreeComponent implements OnInit {
     const data = this.form.value.data;
     if (id && data) {
       this.aceService
-        .getTree(id, data, true, null).subscribe(tree => {
+        .getTree(id, data, true, this.fragment).subscribe(tree => {
         this.tree = tree;
       });
     }

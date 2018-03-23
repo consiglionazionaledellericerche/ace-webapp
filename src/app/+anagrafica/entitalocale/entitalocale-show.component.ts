@@ -30,6 +30,10 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <!--<app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
 
+      <alert type="warning">
+        Vista da implementare.
+      </alert>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

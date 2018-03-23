@@ -1,7 +1,4 @@
-import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
-import {Base} from '../../../common/model/base.model';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TableRow} from '../../../common/model/table-row.model';
+import {Component, Input, ViewEncapsulation} from '@angular/core';
 import {Wizard} from '../../../common/model/wizard.model';
 
 @Component({
@@ -18,8 +15,6 @@ import {Wizard} from '../../../common/model/wizard.model';
         </ul>
         <hr>
         <ng-content></ng-content>
-        <button *ngIf="wizard.hasPrevious()" class="btn btn-secondary float-left mt-2 mb-2" (click)="back()">Precedente</button>
-        <button *ngIf="wizard.hasNext()" class="btn btn-secondary float-right mt-2 mb-2" (click)="next()">Successivo</button>
       </div>
     </div>
     `,
@@ -29,17 +24,9 @@ import {Wizard} from '../../../common/model/wizard.model';
 })
 export class WizardComponent {
 
-  constructor() {}
-
   @Input() wizard: Wizard;
 
-  public next() {
-    this.wizard.next();
-  }
-
-  public back() {
-    this.wizard.back();
-  }
+  constructor() {}
 
 }
 

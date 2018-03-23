@@ -1,5 +1,6 @@
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {TreeViewNode} from './tree-view/model/tree-view-node-default.model';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class TreeViewNodeAce extends TreeViewNode {
 
@@ -12,6 +13,8 @@ export class TreeViewNodeAce extends TreeViewNode {
     public date2: string;
 
     public tipoGerarchiaId: number;
+    public dataRif: Date;
+
     public gerarchiaId: number;
     public from: Date;
     public to: Date;
@@ -35,6 +38,9 @@ export class TreeViewNodeAce extends TreeViewNode {
             return true;
         }
         return false;
+    }
+    public getDataRif() {
+      return Helpers.formatDate(this.dataRif);
     }
 
 }

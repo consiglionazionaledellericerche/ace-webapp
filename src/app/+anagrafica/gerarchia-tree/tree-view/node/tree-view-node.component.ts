@@ -44,7 +44,7 @@ import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
 
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
                       <li role="menuitem"><a
-                        [routerLink]="['wizard/' + node.gerarchiaId]"
+                        [routerLink]="['wizard/' + node.gerarchiaId]" [queryParams]="{dataRif: node.getDataRif()}"
                         class="dropdown-item" href="#">Aggiungi ramificazione generica
                         </a>
                       </li>
