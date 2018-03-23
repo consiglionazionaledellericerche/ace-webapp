@@ -1,6 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
-import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {Helpers} from '../../../common/helpers/helpers';
 
 @Component({

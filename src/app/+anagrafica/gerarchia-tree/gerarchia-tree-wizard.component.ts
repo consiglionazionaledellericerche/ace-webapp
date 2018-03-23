@@ -20,8 +20,9 @@ import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {EntitaLocaleEditFormComponent} from '../entitalocale/entitalocale-edit-form.component';
 import {Subject} from 'rxjs/Subject';
 import {SpringError} from '../../common/model/spring-error.model';
-import {ValidationHelper} from '../../common/helpers/validation-helper';
+import {ValidationHelper} from '../../common/validation/validation-helper';
 import {EntitaLocale} from '../entitalocale/entitalocale.model';
+import {PeriodValidator} from '../../common/validation/period-validator.model';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
@@ -46,9 +47,13 @@ import {EntitaLocale} from '../entitalocale/entitalocale.model';
               <!--<strong>Validità</strong>-->
             <!--</p>-->
 
-            <app-control-datepicker [label]="'iniziovalidita'" formControlName="inizioValidita"></app-control-datepicker>
+            <app-control-datepicker [label]="'iniziovalidita'" formControlName="inizioValidita"
+                                    [appendText]="'*'"
+                                    [ttipAppend]="'required' | translate"></app-control-datepicker>
 
             <app-control-datepicker [label]="'finevalidita'" formControlName="fineValidita"></app-control-datepicker>
+
+            {{ formCalendar.valid }}
 
           </form>
 
@@ -192,8 +197,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public buildFormCalendar() {
     if (this.gerarchia) {
+      const periodValidator = new PeriodValidator(this.gerarchia.inizioValidita, this.gerarchia.fineValidita);
       this.formCalendar = new FormGroup({
-        inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required]),
+        inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required,
+          periodValidator.validator.bind(periodValidator)]),
         fineValidita: new FormControl(this.gerarchia.getFine()),
       });
     }

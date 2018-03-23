@@ -6,7 +6,7 @@ import {
 } from '@angular/forms';
 import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
-import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {Enum} from '../../../common/model/enum.model';
 import {ConfigService} from '../../../core/config.service';
 import {Select2AngularComponent} from './select2-angular.component';

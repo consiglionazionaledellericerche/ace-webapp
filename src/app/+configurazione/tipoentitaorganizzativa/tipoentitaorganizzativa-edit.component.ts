@@ -6,7 +6,7 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
-import {ValidationHelper} from '../../common/helpers/validation-helper';
+import {ValidationHelper} from '../../common/validation/validation-helper';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-edit',

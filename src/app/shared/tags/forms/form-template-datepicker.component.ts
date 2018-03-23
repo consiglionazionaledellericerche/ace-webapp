@@ -3,7 +3,7 @@ import {
 } from '@angular/core';
 import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
 import {BsDatepickerConfig, BsLocaleService, defineLocale, it} from 'ngx-bootstrap';
-import {ValidationHelper} from '../../../common/helpers/validation-helper';
+import {ValidationHelper} from '../../../common/validation/validation-helper';
 defineLocale('it', it);
 
 @Component({
@@ -31,7 +31,7 @@ defineLocale('it', it);
                [(bsValue)]="bsValue"
 
                [disabled]="disabled"
-               [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
+               [ngClass]="classes()"
           >
       </app-form-layout>
   `
@@ -121,6 +121,13 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   change(value: Date) {
     this.onChange(value);
+  }
+
+  classes() {
+    return {
+      // 'is-valid': this.isValid(),
+      'is-invalid': this.isInvalid()
+    };
   }
 }
 

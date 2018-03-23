@@ -89,6 +89,27 @@ export class ValidationHelper {
   }
 
   /**
+   * Aggiunge al controllo in form l'errore.
+   */
+  public static formAddError(form: FormGroup, field: string, error: string): void {
+
+    const control = form.controls[field];
+    const errorCodes = ValidationHelper.getValidationCodes(control)
+
+    // creo la nuova mappa con i codici di errore
+    const map = {};
+    for (const code of errorCodes) {
+      map[code] = true;
+    }
+    console.log(map);
+    map[error] = true;
+
+    // applico i nuovi valori al control
+
+    control.setErrors(map);
+  }
+
+  /**
    * L'unione degli errori nel controllo angular e nella risposta spring.
    * @param {AbstractControl} control
    * @param {SpringRestError} springRestError

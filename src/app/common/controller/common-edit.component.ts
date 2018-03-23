@@ -3,7 +3,7 @@ import {FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {SpringError} from '../model/spring-error.model';
-import {ValidationHelper} from '../helpers/validation-helper';
+import {ValidationHelper} from '../validation/validation-helper';
 import {OnInit} from '@angular/core';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
