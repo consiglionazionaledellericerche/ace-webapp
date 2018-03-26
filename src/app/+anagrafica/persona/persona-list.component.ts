@@ -51,7 +51,7 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
 
   public items: Persona[] = [];
 
-  public constructor(protected service: PersonaService, protected route: ActivatedRoute) {
+  public constructor(public service: PersonaService, protected route: ActivatedRoute) {
     super(service, route);
   }
 

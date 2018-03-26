@@ -69,7 +69,7 @@ export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale>
 
   public tipientitalocale: TipoEntitaLocale[];
 
-  public constructor(protected service: EntitaLocaleService, protected route: ActivatedRoute,
+  public constructor(public service: EntitaLocaleService, protected route: ActivatedRoute,
                      private tipoService: TipoEntitaLocaleService) {
     super(service, route);
 

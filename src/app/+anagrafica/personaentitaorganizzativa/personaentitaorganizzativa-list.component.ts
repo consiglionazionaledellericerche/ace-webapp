@@ -85,7 +85,7 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
   public personaSelect2 = Select2Template.persona;
   public personaBuilder = JsonBaseBuilder.jsonToPersona;
 
-  public constructor(protected service: PersonaEntitaOrganizzativaService,
+  public constructor(public service: PersonaEntitaOrganizzativaService,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected route: ActivatedRoute) {

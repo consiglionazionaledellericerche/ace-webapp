@@ -62,7 +62,7 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
 
   public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
 
-  public constructor(protected service: EntitaOrganizzativaService, protected route: ActivatedRoute,
+  public constructor(public service: EntitaOrganizzativaService, protected route: ActivatedRoute,
                      private tipoService: TipoEntitaOrganizzativaService) {
     super(service, route);
 
