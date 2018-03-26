@@ -178,6 +178,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
     } else {
       this.selected = null;
+      const s = this.cssSelector();
+      $(s).val(null).trigger('change');
     }
 
     this.controlDir.control.updateValueAndValidity();
