@@ -27,9 +27,24 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
 @Component({
   selector: 'app-gerarchia-tree-wizard',
   template: `
-    <app-layout-title [title]="'Nuova entità organizzativa in gerarchia'"></app-layout-title>
+    <app-layout-title [title]="'tree-wizard'"></app-layout-title>
 
+    <alert type="info">
+      <div *ngIf="gerarchia">
+        <p>
+          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+        </p>
+        <p>
+          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+        </p>
+        <p>
+          <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
+          <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+        </p>
+      </div>
 
+    </alert>
+    
         <app-wizard [wizard]="wizard">
 
           <app-wizard-item-content
@@ -102,21 +117,7 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
         </app-wizard>
 
     <br>
-    <alert type="info">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-          <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
-        </p>
-      </div>
 
-    </alert>
   `
 })
 export class GerarchiaTreeWizardComponent implements OnInit {

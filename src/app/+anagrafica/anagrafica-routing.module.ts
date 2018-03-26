@@ -27,6 +27,8 @@ import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.compon
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
 import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
 import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.component';
+import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
+import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 
 const adminRoutes: Routes = [
 
@@ -60,10 +62,12 @@ const adminRoutes: Routes = [
   { path: PersonaEntitaOrganizzativaService.ROUTE + '/edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
   { path: PersonaEntitaOrganizzativaService.ROUTE + '/show/:id', component: PersonaEntitaOrganizzativaShowComponent },
 
-  { path: 'gerarchia-tree', component: GerarchiaTreeComponent },
-  { path: 'gerarchia-tree/wizard/:gerarchiaId', component: GerarchiaTreeWizardComponent },
-  { path: 'gerarchia-tree/wizard/:tipoId', component: GerarchiaTreeWizardComponent }
-
+  { path: GerarchiaTreeService.INTERNAL_ROUTE, component: GerarchiaTreeComponent },
+  { path: GerarchiaTreeService.INTERNAL_ROUTE + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE + '/:gerarchiaId',
+    component: GerarchiaTreeWizardComponent },
+  { path: GerarchiaTreeService.INTERNAL_ROUTE + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE + '/:tipoId',
+    component: GerarchiaTreeWizardComponent }
+  // TODO: il wizard potrebbe diventare una child route
 ];
 
 @NgModule({

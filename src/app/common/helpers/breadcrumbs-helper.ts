@@ -9,6 +9,8 @@ import {GerarchiaService} from '../../+anagrafica/gerarchia/gerarchia.service';
 import {RuoloPersonaService} from '../../+anagrafica/ruolopersona/ruolopersona.service';
 import {PersonaEntitaOrganizzativaService} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {GerarchiaTreeService} from '../../+anagrafica/gerarchia-tree/gerarchia-tree.service';
+import {GerarchiaTreeWizardService} from '../../+anagrafica/gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 
 /**
  * Mapping delle breadcrumbs.
@@ -68,14 +70,15 @@ export class BCHelper {
     if (BCHelper.REGISTRY === undefined) {
 
       BCHelper.REGISTRY = new Map();
-      BCHelper.REGISTRY.set('+anagrafica', BCHelper.ANAGRAFICA);
+      BCHelper.REGISTRY.set('anagrafica', BCHelper.ANAGRAFICA);
       BCHelper.mapPersone(BCHelper.REGISTRY);
       BCHelper.mapAssegnazioneRuoloPersona(BCHelper.REGISTRY);
       BCHelper.mapEntitaOrganizzative(BCHelper.REGISTRY);
       BCHelper.mapPersonaEntitaOrganizzativa(BCHelper.REGISTRY);
       BCHelper.mapGerarchie(BCHelper.REGISTRY);
+      BCHelper.mapGerarchiaTree(BCHelper.REGISTRY);
 
-      BCHelper.REGISTRY.set('+configurazione', BCHelper.CONFIGURAZIONE);
+      BCHelper.REGISTRY.set('configurazione', BCHelper.CONFIGURAZIONE);
       BCHelper.mapRuoli(BCHelper.REGISTRY);
       BCHelper.mapTipiGerarchia(BCHelper.REGISTRY);
       BCHelper.mapTipiEntitaOrganizzativa(BCHelper.REGISTRY);
@@ -151,6 +154,20 @@ export class BCHelper {
     return map;
   }
 
+  private static mapGerarchiaTree(map: Map<string, Breadcrumb[]>): Map<string, Breadcrumb[]> {
+    const _fullRoute = BCHelper.ROUTE_ANAGRAFICA + '/' + GerarchiaTreeService.INTERNAL_ROUTE;
+
+    // tree
+    const bc = [...BCHelper.ANAGRAFICA, new Breadcrumb(GerarchiaTreeService.INTERNAL_ROUTE, _fullRoute)];
+    map.set(GerarchiaTreeService.INTERNAL_ROUTE, bc);
+
+    // tree wizard
+    const wiz = [... bc, new Breadcrumb(GerarchiaTreeWizardService.INTERNAL_ROUTE,
+      _fullRoute + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE)];
+    map.set(GerarchiaTreeWizardService.INTERNAL_ROUTE, wiz);
+
+    return map;
+  }
 
 }
 

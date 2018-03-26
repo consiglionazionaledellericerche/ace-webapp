@@ -13,6 +13,8 @@ import {ConfigService} from '../../../core/config.service';
 @Injectable()
 export class GerarchiaTreeWizardService extends CommonService<GerarchiaTreeWizard> {
 
+  public static INTERNAL_ROUTE = 'tree-wizard';
+
   public static ROUTE = 'gerarchia/tree';
 
   public constructor(protected httpClient: HttpClient,
