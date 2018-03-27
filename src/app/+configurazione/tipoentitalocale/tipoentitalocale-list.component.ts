@@ -24,7 +24,7 @@ import {FormControl, FormGroup} from '@angular/forms';
         </form>
     </app-list-header-layout>
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col">{{ item.getLabel() }}</div>
@@ -37,7 +37,7 @@ export class TipoEntitaLocaleListComponent extends CommonListComponent<TipoEntit
 
   public items: TipoEntitaLocale[] = [];
 
-  public constructor(protected service: TipoEntitaLocaleService, protected route: ActivatedRoute) {
+  public constructor(public service: TipoEntitaLocaleService, protected route: ActivatedRoute) {
     super(service, route);
   }
 

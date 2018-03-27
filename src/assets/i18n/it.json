@@ -93,6 +93,7 @@
   "gerarchia.validita": "Validità Ramo",
   "gerarchia.ricerca": "Ricerca per codici o denominazioni",
 
+  "id": "Id",
   "descr" : "Descrizione",
   "nome": "Nome",
   "cognome":"Cognome",

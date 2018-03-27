@@ -11,6 +11,7 @@ import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
@@ -40,6 +41,10 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
     return this.getBoolean('/existing', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
+  }
+
+  public getTable(items: TipoGerarchia[]): Table {
+    return Table.buildBaseTable(TipoGerarchia.getTableKeys(), items);
   }
 
 }

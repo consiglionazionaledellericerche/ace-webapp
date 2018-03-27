@@ -11,6 +11,7 @@ import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class RuoloService extends CommonService<Ruolo> {
@@ -46,6 +47,10 @@ export class RuoloService extends CommonService<Ruolo> {
     return this.getBoolean('/existingsigla', new HttpParams()
       .set('sigla', sigla)
       .set('id', id ? id + '' : ''));
+  }
+
+  public getTable(items: Ruolo[]): Table {
+    return Table.buildBaseTable(Ruolo.getTableKeys(), items);
   }
 
 }

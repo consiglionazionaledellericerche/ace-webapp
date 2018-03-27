@@ -1,4 +1,6 @@
 import {Base} from '../../common/model/base.model';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
 
 export class Ruolo extends Base {
 
@@ -6,7 +8,20 @@ export class Ruolo extends Base {
     super(id);
   }
 
+  public static getTableKeys() {
+    return ['id', 'descr', 'sigla'];
+  }
+
   public getLabel() {
     return this.sigla + ' - ' + this.descr;
   }
+
+  public toTableRow(): TableRow {
+    const rowValues = new Map();
+    rowValues.set('id', new TableRowValue(this.id, null));
+    rowValues.set('descr', new TableRowValue(this.descr, null));
+    rowValues.set('sigla', new TableRowValue(this.sigla, null));
+    return new TableRow(this, rowValues);
+  }
+
 }

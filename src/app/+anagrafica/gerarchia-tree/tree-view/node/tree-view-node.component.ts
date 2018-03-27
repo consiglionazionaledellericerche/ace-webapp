@@ -45,11 +45,22 @@ import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
                       <li role="menuitem"><a
                         [routerLink]="['tree-wizard/' + node.gerarchiaId]" [queryParams]="{dataRif: node.getDataRif()}"
-                        class="dropdown-item" href="#">Aggiungi ramificazione generica
+                        class="dropdown-item" href="#">Aggiungi entita organizzativa
                         </a>
                       </li>
-                      <li role="menuitem"><a class="dropdown-item disabled" href="#">Aggiungi istituto</a></li>
-                      <li role="menuitem"><a class="dropdown-item disabled" href="#">Aggiungi istituto con sede principale</a></li>
+                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
+                        <a class="dropdown-item" href="#">Aggiungi istituto</a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
+                         <a class="dropdown-item" href="#">Aggiungi istituto con sede principale</a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
+                        <a class="dropdown-item" href="#">Aggiungi sede principale</a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
+                        <a class="dropdown-item" href="#">Aggiungi sede secondaria</a>
+                      </li>
+
                       <li class="divider dropdown-divider"></li>
                       <li role="menuitem">
                       <a class="dropdown-item disabled text-danger" href="#"> <i class="fa fa-trash"></i> Elimina ramificazione

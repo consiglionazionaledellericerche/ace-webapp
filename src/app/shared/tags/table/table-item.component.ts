@@ -1,5 +1,4 @@
 import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
-import {Base} from '../../../common/model/base.model';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
 
@@ -12,7 +11,7 @@ import {TableRow} from '../../../common/model/table-row.model';
              [innerHtml]="row.getRowValue(key).template(row.getRowValue(key).value)">
        </span>
        <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value }}</span>
-       <div *ngIf="isLastKey(key)" class="ddd" [ngStyle]="buttonStyle()">
+       <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"
                    (click)="navigateShow()"><i class="fa fa-eye"></i></button>
@@ -30,8 +29,9 @@ import {TableRow} from '../../../common/model/table-row.model';
     `,
   styles:
       [
-        'div.ddd { display: none; }',
-        'tr:hover div.ddd { display: block; }'
+        'td { position: relative; z-index: initial; }',
+        'div.magic-menu { display: none; position: absolute; z-index: 10 }',
+        'tr:hover div.magic-menu { display: block; right: -3px; top: -7px; }'
       ],
   encapsulation: ViewEncapsulation.None
 })
@@ -67,10 +67,13 @@ export class TableItemComponent {
 
   buttonStyle() {
     return {
-      'position': 'absolute',
-      'margin-top': '-25px',
-      'margin-left': '10%',
-      'z-index': '100000'
+      // 'position': 'relative',
+      // 'margin-top': '-30px',
+      // 'margin-left': '10%',
+      // 'display': 'inline-block',
+      // 'float': 'right',
+      // 'right': '0px',
+      // 'z-index': '100000'
     };
   }
 
@@ -81,5 +84,6 @@ export class TableItemComponent {
   public isLastKey(key) {
     return this.keys.indexOf(key) === this.keys.length - 1;
   }
+
 }
 

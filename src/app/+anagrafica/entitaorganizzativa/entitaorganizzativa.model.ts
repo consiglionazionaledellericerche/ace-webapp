@@ -56,5 +56,14 @@ export class EntitaOrganizzativa extends Period {
     return label;
   }
 
+
+  public isDepartment() {
+    return this.tipo.getId() === TipoEntitaOrganizzativa.DIPARTIMENTO;
+  }
+
+  public isInstitute() {
+    return this.tipo.getId() === TipoEntitaOrganizzativa.ISTITUTO;
+  }
+
 }
 

@@ -5,6 +5,7 @@ import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentit
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {Select2Template} from '../../common/template/select2-template';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class EntitaLocale extends Period {
 
@@ -22,7 +23,7 @@ export class EntitaLocale extends Period {
 
 
   public static getTableKeys() {
-    return ['tipologia', 'indirizzo', 'descr', 'entitaOrganizzative'];
+    return ['tipologia', 'indirizzo', 'descr', 'entitaOrganizzative', 'inizioValidita', 'fineValidita'];
   }
 
   public toTableRow(): TableRow {
@@ -31,6 +32,8 @@ export class EntitaLocale extends Period {
     rowValues.set('indirizzo', new TableRowValue(this.getIndirizzoPrincipale(), Select2Template.stradario));
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('entitaOrganizzative', new TableRowValue(this.entOrganizzative.length, null));
+    rowValues.set('inizioValidita', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
+    rowValues.set('fineValidita', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     return new TableRow(this, rowValues);
   }
 
