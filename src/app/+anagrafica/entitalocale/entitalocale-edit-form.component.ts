@@ -1,11 +1,7 @@
-import {ChangeDetectorRef, Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {Component, EventEmitter, Input, OnDestroy, Optional, Output} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaLocaleService} from './entitalocale.service';
-import {EntitaLocale} from './entitalocale.model';
-import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {GeoIndirizzoCreateComponent} from '../../+geo/geoindirizzo/geo-indirizzo-create.component';
@@ -113,7 +109,7 @@ export class EntitaLocaleEditFormComponent implements OnDestroy {
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute,
-                     public entitaLocaleModalRef: BsModalRef,
+                     @Optional() public entitaLocaleModalRef: BsModalRef,
                      private modalService: BsModalService
   ) {
     this.onIndirizzoAnnulla.subscribe( () => {

@@ -44,7 +44,7 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
       </div>
 
     </alert>
-    
+
         <app-wizard [wizard]="wizard">
 
           <app-wizard-item-content
@@ -182,13 +182,13 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
   private initializeForms() {
-    this.buildFormCalendar();
-    this.buildFormEntitaOrganizzativa();
+    this.buildFormCalendar(this.dataRif, this.gerarchia.fineValidita);
+    this.buildFormEntitaOrganizzativa(this.dataRif, this.gerarchia.fineValidita);
     this.buildFormEntitaLocale();
   }
 
-  public buildFormEntitaOrganizzativa() {
-    this.tipoEntitaOrganizzativaService.getAll().subscribe( (result) => {
+  public buildFormEntitaOrganizzativa(inizio, fine) {
+    this.tipoEntitaOrganizzativaService.getAll({'inizio': inizio, 'fine': fine}).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
       this.formEntitaOrganizzativa = new FormGroup({
         denominazione: new FormControl(null, [Validators.required]),
@@ -202,15 +202,19 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     });
   }
 
-  public buildFormCalendar() {
-    if (this.gerarchia) {
-      const periodValidator = new PeriodValidator(this.gerarchia.inizioValidita, this.gerarchia.fineValidita);
+  public buildFormCalendar(inizio, fine) {
+      const periodValidator = new PeriodValidator(inizio, fine);
       this.formCalendar = new FormGroup({
         inizioValidita: new FormControl(this.dataRif, [Validators.required,
           periodValidator.validator.bind(periodValidator)]),
         fineValidita: new FormControl(this.gerarchia.getFine()),
       });
-    }
+
+      // Quando cambiano le date devo reinizializzare i tipi entita organizzativa permessi
+      this.formCalendar.valueChanges.subscribe((changes) => {
+        console.log(changes);
+      });
+
   }
 
   public buildFormEntitaLocale() {

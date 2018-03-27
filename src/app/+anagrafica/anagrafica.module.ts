@@ -41,6 +41,7 @@ import {TreeViewNodeComponent} from './gerarchia-tree/tree-view/node/tree-view-n
 import {TreeViewComponent} from './gerarchia-tree/tree-view/tree-view.component';
 import {EntitaLocaleEditFormComponent} from './entitalocale/entitalocale-edit-form.component';
 import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
+import {GeoIndirizzoCreateComponent} from '../+geo/geoindirizzo/geo-indirizzo-create.component';
 
 @NgModule({
   declarations: [
@@ -103,7 +104,8 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard
     RuoloService          // capire se sono usati
   ],
   entryComponents: [
-    EntitaLocaleEditFormComponent
+    EntitaLocaleEditFormComponent,
+    GeoIndirizzoCreateComponent
   ]
 
 })
