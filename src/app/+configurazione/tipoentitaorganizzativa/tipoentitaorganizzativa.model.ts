@@ -1,5 +1,8 @@
 import {Period} from '../../common/model/period.model';
 import {Legend} from '../../common/model/legend.model';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class TipoEntitaOrganizzativa extends Period {
 
@@ -10,11 +13,24 @@ export class TipoEntitaOrganizzativa extends Period {
     super(id, inizioValidita, fineValidita);
   }
 
+  public static getTableKeys() {
+    return ['id', 'descr', 'inizioValidita', 'fineValidita'];
+  }
+
   public getLabel() {
     return this.descr;
   }
 
   public getLegend(): Legend {
     return Legend.tipoEoLegend(this.getId(), this.getLabel());
+  }
+
+  public toTableRow(): TableRow {
+    const rowValues = new Map();
+    rowValues.set('id', new TableRowValue(this.id, null));
+    rowValues.set('descr', new TableRowValue(this.descr, null));
+    rowValues.set('inizioValidita', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
+    rowValues.set('fineValidita', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
+    return new TableRow(this, rowValues);
   }
 }

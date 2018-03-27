@@ -1,13 +1,8 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, Optional, Self
+  Input
 } from '@angular/core';
-import {
-  ControlValueAccessor, NgControl
-} from '@angular/forms';
 import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
-import {ValidationHelper} from '../../../common/validation/validation-helper';
-import {Enum} from '../../../common/model/enum.model';
 import {ConfigService} from '../../../core/config.service';
 
 // declare var jquery: any;   // not required
@@ -115,7 +110,6 @@ export abstract class Select2AngularComponent {
           $(selector).select2(obj);
           $(selector).on('select2:select', this.select.bind(this));
           $(selector).on('select2:unselecting', this.unselect.bind(this));
-
         }
       );
 

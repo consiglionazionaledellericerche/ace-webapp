@@ -22,12 +22,12 @@ import {ValidationHelper} from '../../common/validation/validation-helper';
                         [ttipAppend]="'required' | translate"
       ></app-control-text>
 
-      <app-control-datepicker formControlName="iniziovalidita"
+      <app-control-datepicker formControlName="inizioValidita"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"
       ></app-control-datepicker>
 
-      <app-control-datepicker formControlName="finevalidita"></app-control-datepicker>
+      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -54,22 +54,22 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
-      finevalidita: new FormControl(entity.getFine())
+      inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
+      fineValidita: new FormControl(entity.getFine())
     });
   }
 
   public buildCreateForm() {
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-      iniziovalidita: new FormControl(null, [Validators.required]),
-      finevalidita: new FormControl(null)
+      inizioValidita: new FormControl(null, [Validators.required]),
+      fineValidita: new FormControl(null)
     });
   }
 
   public buildInstance(): TipoEntitaOrganizzativa {
-    return new TipoEntitaOrganizzativa(this.form.value.id, this.form.value.descr, this.form.value.iniziovalidita,
-      this.form.value.finevalidita);
+    return new TipoEntitaOrganizzativa(this.form.value.id, this.form.value.descr, this.form.value.inizioValidita,
+      this.form.value.fineValidita);
   }
 
   public descrUnique(control: FormControl) {

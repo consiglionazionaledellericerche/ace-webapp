@@ -11,6 +11,7 @@ import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrganizzativa> {
@@ -40,6 +41,10 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
     return this.getBoolean('/existing', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
+  }
+
+  public getTable(items: TipoEntitaOrganizzativa[]): Table {
+    return Table.buildBaseTable(TipoEntitaOrganizzativa.getTableKeys(), items);
   }
 
 

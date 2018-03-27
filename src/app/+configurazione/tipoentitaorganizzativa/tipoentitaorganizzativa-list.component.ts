@@ -4,7 +4,6 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service'
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {Helpers} from '../../common/helpers/helpers';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa',
@@ -27,7 +26,7 @@ import {Helpers} from '../../common/helpers/helpers';
         </form>
     </app-list-header-layout>
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col">{{ item.getLabel() }}</div>
@@ -40,7 +39,7 @@ export class TipoEntitaOrganizzativaListComponent extends CommonListComponent<Ti
 
   public items: TipoEntitaOrganizzativa[] = [];
 
-  public constructor(protected service: TipoEntitaOrganizzativaService, protected route: ActivatedRoute) {
+  public constructor(public service: TipoEntitaOrganizzativaService, protected route: ActivatedRoute) {
     super(service, route);
   }
 

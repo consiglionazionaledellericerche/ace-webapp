@@ -77,6 +77,8 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
                 [appendText]="'*'"
                 [ttipAppend]="'required' | translate"
                 formControlName="tipo"
+                [allowClear]="true"
+                [placeholder]="'Seleziona una tipologia'"
               >
               </app-control-select-model>
 
@@ -197,25 +199,26 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(null,  [Validators.minLength(6), Validators.maxLength(6)]),
         carattere: new FormControl(null),
-        tipo: new FormControl(this.tipiEntitaOrganizzativa[0])
+        tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required])
       });
     });
   }
 
   public buildFormCalendar(inizio, fine) {
-      const periodValidator = new PeriodValidator(inizio, fine);
+      const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
       this.formCalendar = new FormGroup({
-        inizioValidita: new FormControl(this.dataRif, [Validators.required,
+        inizioValidita: new FormControl(inizio, [Validators.required,
           periodValidator.validator.bind(periodValidator)]),
-        fineValidita: new FormControl(this.gerarchia.getFine()),
+        fineValidita: new FormControl(fine),
       });
 
-      // Quando cambiano le date devo reinizializzare i tipi entita organizzativa permessi
+      // Quando cambiano le date devo reinizializzare i tipi entita organizzativa abilitati
       this.formCalendar.valueChanges.subscribe((changes) => {
-        console.log(changes);
+        this.updateTipo(changes.inizioValidita, changes.fineValidita);
       });
 
   }
+
 
   public buildFormEntitaLocale() {
     if (this.gerarchia) {
@@ -333,6 +336,39 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         );
       }
     );
+  }
+
+
+  /**
+   * Quando vengono modificate le date scarico i tipi attivi.
+   * Quello preselezionato resta solo se appartiene alla nuova lista.
+   * @param inizio
+   * @param fine
+   */
+  private updateTipo(inizio, fine) {
+    // prelevare i nuovi, ricreare il form control, assegnare come valore quello precedente se ancora presente.
+    this.tipoEntitaOrganizzativaService.getAll({'inizio': inizio, 'fine': fine}).subscribe( (result) => {
+      if (result.length === 0) {
+        // TODO: errore a livello di form, non esistono tipi attivi per le date specificate
+        throw new Error('non esistono tipi attivi per le date specificate');
+      }
+      this.tipiEntitaOrganizzativa = result;
+      let value = this.formEntitaOrganizzativa.value.tipo;
+      if (value) {
+        let exists = false;
+        result.forEach(tipo => {
+          if (tipo.getId() === value.getId()) {
+            exists = true;
+          }
+        });
+        if (!exists) {
+          value = null;
+        }
+      }
+      this.formEntitaOrganizzativa.removeControl('tipo');
+      this.formEntitaOrganizzativa.addControl('tipo', new FormControl(value));
+
+    });
   }
 
 }

@@ -44,7 +44,7 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
 
   @Input() showValidation = true;
 
-  @Input() label = 'Data';
+  @Input() label;
 
   @Input() noLabel = false;
 
