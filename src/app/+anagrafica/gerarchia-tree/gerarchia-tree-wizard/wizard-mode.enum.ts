@@ -1,0 +1,7 @@
+export enum WizardMode {
+  GENERALE = 1,
+  ISTITUTO = 2,
+  ISTITUTO_SEDE_PRINCIPALE = 3,
+  SEDE_PRINCIPALE = 4,
+  SEDE_SECONDARIA = 5
+}

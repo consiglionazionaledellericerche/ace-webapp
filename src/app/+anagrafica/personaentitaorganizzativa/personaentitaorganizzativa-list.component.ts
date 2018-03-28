@@ -103,12 +103,6 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
       data: new FormControl(new Date()),
     });
 
-    // fg.controls['data'].valueChanges.subscribe( () => {
-    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipipersonaentitaorganizzativa = items;
-    //     });
-    //   }
-    // );
     return fg;
   }
 

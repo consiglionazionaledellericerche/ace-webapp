@@ -24,7 +24,12 @@ export class LayoutTitleComponent {
 
   @Input() subTitle = '';
 
+  @Input() keyBreadcrumbs;
+
   public getBreadcrumbs(): Breadcrumb[] {
+    if (this.keyBreadcrumbs) {
+      return BCHelper.getBreadcrumbs(this.keyBreadcrumbs);
+    }
     return BCHelper.getBreadcrumbs(this.title);
   }
 

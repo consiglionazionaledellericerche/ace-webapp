@@ -15,11 +15,11 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
       <div>
         <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
         {{ separator() }}
-        <span *ngIf="entity.idnsip"> {{entity.idnsip}} </span>
+        <span *ngIf="entity.indirizzoPrincipale"> {{entity.indirizzoPrincipale.comune}} </span>
         <br *ngIf="hasCode()">
         <span><small>{{entity.denominazione }}</small></span>
-        <div *ngIf="entity.indirizzoPrincipale">
-          <span><small>{{ entity.indirizzoPrincipale.comune }}</small></span>
+        <div *ngIf="entity.idnsip">
+          <span><small>{{ entity.idnsip }}</small></span>
         </div>
       </div>
     </div>
@@ -53,7 +53,7 @@ export class EntitaOrganizzativaLabelComponent {
   }
 
   public separator() {
-    if (this.entity.sigla && this.entity.idnsip) {
+    if (this.entity.sigla && this.entity.indirizzoPrincipale) {
       return ' - ';
     }
     return '';

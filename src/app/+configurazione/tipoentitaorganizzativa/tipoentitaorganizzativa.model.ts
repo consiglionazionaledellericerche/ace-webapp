@@ -7,7 +7,7 @@ import {Helpers} from '../../common/helpers/helpers';
 export class TipoEntitaOrganizzativa extends Period {
 
   public static DIPARTIMENTO = 21;
-  public static ISTITUTO = 2;
+  public static ISTITUTO = 1;
 
   constructor(protected id: number,
               public descr: string,

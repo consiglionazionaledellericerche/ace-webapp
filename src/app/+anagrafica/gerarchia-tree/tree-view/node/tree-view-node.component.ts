@@ -1,5 +1,6 @@
 import {Component, Input} from '@angular/core';
 import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
+import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
 @Component({
     selector: 'app-ng-tree-view-node',
@@ -43,22 +44,43 @@ import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
                     </button>
 
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
-                      <li role="menuitem"><a
-                        [routerLink]="['tree-wizard/' + node.gerarchiaId]" [queryParams]="{dataRif: node.getDataRif()}"
-                        class="dropdown-item" href="#">Aggiungi entita organizzativa
+                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
+                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE, dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          Aggiungi istituto con sede principale
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a class="dropdown-item" href="#">Aggiungi istituto</a>
-                      </li>
-                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                         <a class="dropdown-item" href="#">Aggiungi istituto con sede principale</a>
-                      </li>
-                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a class="dropdown-item" href="#">Aggiungi sede principale</a>
+                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                          [queryParams]="{wizardMode: wizardMode.ISTITUTO, dataRif: node.getDataRif()}"
+                          class="dropdown-item">
+                            Aggiungi istituto
+                        </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a class="dropdown-item" href="#">Aggiungi sede secondaria</a>
+                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE, dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          Aggiungi sede principale
+                        </a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
+                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA, dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          Aggiungi sede secondaria
+                        </a>
+                      </li>
+
+                      <li class="divider dropdown-divider"></li>
+
+                      <li role="menuitem">
+                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                           [queryParams]="{wizardMode: wizardMode.GENERALE, dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          Aggiungi altra entita organizzativa
+                        </a>
                       </li>
 
                       <li class="divider dropdown-divider"></li>
@@ -93,6 +115,8 @@ export class TreeViewNodeComponent {
     @Input() node: TreeViewNodeAce;
 
     @Input() focusId;
+
+    wizardMode = WizardMode;
 
     hover = false;
 

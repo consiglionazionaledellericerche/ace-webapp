@@ -17,7 +17,7 @@ import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angula
 
       <button *ngIf="!wizard.hasNext() && wizardValid" class="btn btn-primary float-right mt-2 mb-2"
         (click)="onWizardSubmit.emit()">
-        Salva Entita Organizzativa</button>
+        Salva In Gerarchia</button>
 
     `,
   styles:

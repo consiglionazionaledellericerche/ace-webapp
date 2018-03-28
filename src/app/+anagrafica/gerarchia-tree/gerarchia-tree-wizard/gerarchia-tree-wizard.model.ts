@@ -3,8 +3,11 @@ import {Base} from '../../../common/model/base.model';
 import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
 import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {WizardMode} from './wizard-mode.enum';
 
 export class GerarchiaTreeWizard extends Base {
+
+  public mode: WizardMode;
 
   public padre: EntitaOrganizzativa;
   public tipoGerarchia: TipoGerarchia;
@@ -19,6 +22,9 @@ export class GerarchiaTreeWizard extends Base {
   public idnsip: string;
   public cdsuo: string;
   public carattere: string;
+
+  public subIdnsip: string;
+  public subCdsuo: string;
 
   public entitaLocale: EntitaLocale;
 

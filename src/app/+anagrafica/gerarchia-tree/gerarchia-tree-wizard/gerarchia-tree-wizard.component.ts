@@ -3,7 +3,7 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
 import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Wizard} from '../../../common/model/wizard.model';
@@ -23,11 +23,12 @@ import {EntitaLocale} from '../../entitalocale/entitalocale.model';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {GerarchiaTreeWizard} from './gerarchia-tree-wizard.model';
 import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
+import {WizardMode} from './wizard-mode.enum';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
   template: `
-    <app-layout-title [title]="'tree-wizard'"></app-layout-title>
+    <app-layout-title [title]="getTitle()" [keyBreadcrumbs]="'tree-wizard'"></app-layout-title>
 
     <alert type="info">
       <div *ngIf="gerarchia">
@@ -47,6 +48,8 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
 
         <app-wizard [wizard]="wizard">
 
+          <!-- CALENDAR -->
+
           <app-wizard-item-content
                            *ngIf="isFormCalendarActive()"
                            [wizard]="wizard"
@@ -59,40 +62,64 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
             </form>
           </app-wizard-item-content>
 
+          <!-- ENTITA ORGANIZZATIVA -->
+
           <app-wizard-item-content
                            *ngIf="isFormEntitaOrganizzativaActive()"
                            [wizard]="wizard"
                            [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
             <form [formGroup]="formEntitaOrganizzativa" (ngSubmit)="onSubmit()">
-              <app-control-text formControlName="denominazione" [focus]="true"
-                                [appendText]="'*'"
-                                [ttipAppend]="'required' | translate"
-              ></app-control-text>
 
-              <app-control-text formControlName="denominazionebreve"></app-control-text>
+              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+              <strong>Dati dell'Istituto</strong>
+              </div>
 
-              <app-control-select-model
-                [label]="'Tipo'"
-                [items]="tipiEntitaOrganizzativa"
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazione')"
+                formControlName="denominazione" [focus]="true"
                 [appendText]="'*'"
-                [ttipAppend]="'required' | translate"
-                formControlName="tipo"
-                [allowClear]="true"
-                [placeholder]="'Seleziona una tipologia'"
+                [ttipAppend]="'required' | translate"></app-control-text>
+
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazionebreve')"
+                formControlName="denominazionebreve"></app-control-text>
+
+              <app-control-select-model *ngIf="formEntitaOrganizzativa.contains('tipo')"
+                                        [label]="'Tipo'"
+                                        [items]="tipiEntitaOrganizzativa"
+                                        [appendText]="'*'"
+                                        [ttipAppend]="'required' | translate"
+                                        formControlName="tipo"
+                                        [allowClear]="true"
+                                        [placeholder]="'Seleziona una tipologia'"
               >
               </app-control-select-model>
 
-              <app-control-text formControlName="sigla"></app-control-text>
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('sigla')"
+                formControlName="sigla"></app-control-text>
 
-              <app-control-text formControlName="idnsip"
-                                [append]="'info'" [ttipAppend]="'nsip.info' | translate"
-              ></app-control-text>
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('idnsip')"
+                formControlName="idnsip"
+                [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
 
-              <app-control-text formControlName="cdsuo"
-                                [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
-              ></app-control-text>
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('cdsuo')"
+                formControlName="cdsuo"
+                [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
+
+              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+                <strong>Dati della Sede principale</strong>
+              </div>
+
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('subIdnsip')"
+                formControlName="subIdnsip"
+                [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
+
+              <app-control-text *ngIf="formEntitaOrganizzativa.contains('subCdsuo')"
+                formControlName="subCdsuo"
+                [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
+
             </form>
           </app-wizard-item-content>
+
+          <!-- ENTITA LOCALE -->
 
           <app-wizard-item-content
                            *ngIf="isFormEntitaLocaleActive()"
@@ -123,6 +150,9 @@ import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
   `
 })
 export class GerarchiaTreeWizardComponent implements OnInit {
+
+  public modes = WizardMode;
+  public mode: WizardMode;
 
   public entitaLocaleBuilder = JsonBaseBuilder.jsonToEntitaLocale;
   public entitaLocaleTemplate = Select2Template.entitaLocale;
@@ -163,6 +193,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     ]);
 
     this.route.queryParams.subscribe((queryParams) => {
+      this.mode = queryParams['wizardMode'] ? +queryParams['wizardMode'] : WizardMode.GENERALE;
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       if (this.gerarchia && this.dataRif) {
         this.initializeForms();
@@ -192,15 +223,48 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public buildFormEntitaOrganizzativa(inizio, fine) {
     this.tipoEntitaOrganizzativaService.getAll({'inizio': inizio, 'fine': fine}).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
-      this.formEntitaOrganizzativa = new FormGroup({
-        denominazione: new FormControl(null, [Validators.required]),
-        denominazionebreve: new FormControl(null),
-        sigla: new FormControl(null),
-        idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-        cdsuo: new FormControl(null,  [Validators.minLength(6), Validators.maxLength(6)]),
-        carattere: new FormControl(null),
-        tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required])
-      });
+
+      if (this.mode === WizardMode.GENERALE) {
+        this.formEntitaOrganizzativa = new FormGroup({
+          denominazione: new FormControl(null, [Validators.required]),
+          denominazionebreve: new FormControl(null),
+          sigla: new FormControl(null),
+          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          carattere: new FormControl(null),
+          tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required])
+        });
+      }
+      if (this.mode === WizardMode.ISTITUTO) {
+        this.formEntitaOrganizzativa = new FormGroup({
+          denominazione: new FormControl(null, [Validators.required]),
+          denominazionebreve: new FormControl(null),
+          sigla: new FormControl(null),
+          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          carattere: new FormControl(null)
+        });
+      }
+      if (this.mode === WizardMode.SEDE_SECONDARIA || this.mode === WizardMode.SEDE_PRINCIPALE) {
+        this.formEntitaOrganizzativa = new FormGroup({
+          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          carattere: new FormControl(null)
+        });
+      }
+
+      if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
+        this.formEntitaOrganizzativa = new FormGroup({
+          denominazione: new FormControl(null, [Validators.required]),
+          denominazionebreve: new FormControl(null),
+          sigla: new FormControl(null),
+          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          carattere: new FormControl(null),
+          subIdnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          subCdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+        });
+      }
     });
   }
 
@@ -309,9 +373,14 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       && this.formEntitaLocale && this.formEntitaLocale.valid;
   }
 
+  /**
+   * Submit della form.
+   */
   public onWizardSubmit() {
 
     const entity = new GerarchiaTreeWizard(null);
+
+    entity.mode = this.mode;
 
     entity.tipoGerarchia = this.gerarchia.tipo;
     entity.padre = this.gerarchia.figlio;
@@ -327,6 +396,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     entity.cdsuo = this.formEntitaOrganizzativa.value.cdsuo;
     entity.carattere = this.formEntitaOrganizzativa.value.carattere;
     entity.tipo = this.formEntitaOrganizzativa.value.tipo;
+
+    entity.subIdnsip = this.formEntitaOrganizzativa.value.subIdnsip;
+    entity.subCdsuo = this.formEntitaOrganizzativa.value.subCdsuo;
 
     this.gerarchiaTreeWizardService.save(entity).subscribe(
       (instance) => {
@@ -367,8 +439,25 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       }
       this.formEntitaOrganizzativa.removeControl('tipo');
       this.formEntitaOrganizzativa.addControl('tipo', new FormControl(value));
-
     });
+  }
+
+  public getTitle() {
+    if (this.mode === WizardMode.GENERALE) {
+      return 'tree-wizard';
+    }
+    if (this.mode === WizardMode.ISTITUTO) {
+      return 'nuovo.istituto.in.gerarchia';
+    }
+    if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
+      return 'nuovo.istituto.sede.in.gerarchia';
+    }
+    if (this.mode === WizardMode.SEDE_PRINCIPALE) {
+      return 'nuova.sedeprincipale.in.gerarchia';
+    }
+    if (this.mode === WizardMode.SEDE_SECONDARIA) {
+      return 'nuova.sedesecondaria.in.gerarchia';
+    }
   }
 
 }
