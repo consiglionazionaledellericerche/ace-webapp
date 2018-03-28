@@ -13,7 +13,7 @@ export class Ruolo extends Base {
   }
 
   public getLabel() {
-    return this.sigla + ' - ' + this.descr;
+    return this.descr;
   }
 
   public toTableRow(): TableRow {

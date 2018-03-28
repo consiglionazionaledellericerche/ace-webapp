@@ -59,7 +59,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -86,7 +86,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public items: RuoloPersona[] = [];
   public ruoli: Ruolo[];
 
-  public constructor(protected service: RuoloPersonaService,
+  public constructor(public service: RuoloPersonaService,
                      protected route: ActivatedRoute,
                      protected ruoloService: RuoloService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService) {

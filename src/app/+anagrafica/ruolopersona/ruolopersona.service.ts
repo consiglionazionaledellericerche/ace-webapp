@@ -10,6 +10,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {RuoloPersona} from './ruolopersona.model';
 import {ConfigService} from '../../core/config.service';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class RuoloPersonaService extends CommonService<RuoloPersona> {
@@ -29,6 +30,10 @@ export class RuoloPersonaService extends CommonService<RuoloPersona> {
 
   public getApiService(): string {
     return ConfigService.ACE;
+  }
+
+  public getTable(items: RuoloPersona[]): Table {
+    return Table.buildBaseTable(RuoloPersona.getTableKeys(), items);
   }
 
   public getRoute(): string {

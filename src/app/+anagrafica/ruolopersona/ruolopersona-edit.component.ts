@@ -55,9 +55,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+      <app-control-datepicker formControlName="inizioValidita"></app-control-datepicker>
 
-      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
+      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
       <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
 
@@ -101,8 +101,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
             admin: new FormControl(entity.admin),
-            iniziovalidita: new FormControl(entity.getInizio()),
-            finevalidita: new FormControl(entity.getFine()),
+            inizioValidita: new FormControl(entity.getInizio()),
+            fineValidita: new FormControl(entity.getFine()),
       });
     });
   }
@@ -118,8 +118,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             note: new FormControl(''),
             provvedimento: new FormControl(''),
             admin: new FormControl(false),
-            iniziovalidita: new FormControl(''),
-            finevalidita: new FormControl('')
+            inizioValidita: new FormControl(''),
+            fineValidita: new FormControl('')
       });
     });
   }

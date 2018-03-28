@@ -2,6 +2,9 @@ import {Period} from '../../common/model/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Persona} from '../persona/persona.model';
+import {TableRow} from '../../common/model/table-row.model';
+import {TableRowValue} from '../../common/model/table-row-value.model';
+import {Helpers} from '../../common/helpers/helpers';
 
 export class RuoloPersona extends Period {
 
@@ -16,6 +19,20 @@ export class RuoloPersona extends Period {
                 public fineValidita: string
   ) {
     super(id, inizioValidita, fineValidita);
+  }
+
+  public static getTableKeys() {
+    return ['persona', 'entitaorganizzativa', 'ruolo', 'Inizio', 'Fine'];
+  }
+
+  public toTableRow(): TableRow {
+    const rowValues = new Map();
+    rowValues.set('persona', new TableRowValue(this.persona.getLabel(), null));
+    rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa.getSigla(), null));
+    rowValues.set('ruolo', new TableRowValue(this.ruolo.getLabel(), null));
+    rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
+    rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
+    return new TableRow(this, rowValues);
   }
 
   public getLabel() {
