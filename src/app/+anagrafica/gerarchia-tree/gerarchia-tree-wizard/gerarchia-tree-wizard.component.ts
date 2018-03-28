@@ -55,10 +55,10 @@ import {WizardMode} from './wizard-mode.enum';
                            [wizard]="wizard"
                            [valid]="formCalendar && formCalendar.valid">
             <form [formGroup]="formCalendar">
-              <app-control-datepicker [label]="'iniziovalidita'" formControlName="inizioValidita"
+              <app-control-datepicker formControlName="inizioValidita"
                                       [appendText]="'*'"
                                       [ttipAppend]="'required' | translate"></app-control-datepicker>
-              <app-control-datepicker [label]="'finevalidita'" formControlName="fineValidita"></app-control-datepicker>
+              <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
             </form>
           </app-wizard-item-content>
 
@@ -70,7 +70,7 @@ import {WizardMode} from './wizard-mode.enum';
                            [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
             <form [formGroup]="formEntitaOrganizzativa" (ngSubmit)="onSubmit()">
 
-              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
               <strong>Dati dell'Istituto</strong>
               </div>
 
@@ -104,7 +104,7 @@ import {WizardMode} from './wizard-mode.enum';
                 formControlName="cdsuo"
                 [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
 
-              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+              <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
                 <strong>Dati della Sede principale</strong>
               </div>
 

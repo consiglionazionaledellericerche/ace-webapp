@@ -116,6 +116,8 @@
   "sigla": "Sigla",
   "idnsip": "Id NSIP",
   "cdsuo": "Cdsuo",
+  "subIdnsip": "Id NSIP",
+  "subCdsuo": "Cdsuo",
   "carattere": "Carattere",
   "figlioguida": "Figlio Guida",
   "provvedimento": "Provvedimento",
