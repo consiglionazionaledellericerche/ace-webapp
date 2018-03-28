@@ -92,6 +92,13 @@
 
   "gerarchia.validita": "Validità Ramo",
   "gerarchia.ricerca": "Ricerca per codici o denominazioni",
+  "gerarchia-tree": "Gerarchia entità organizzative",
+  "gerarchia-tree": "Gerarchia entità  organizzative",
+  "tree-wizard": "Nuova entita organizzativa in gerarchia",
+  "nuovo.istituto.sede.in.gerarchia": "Nuovo istituto con sede in gerarchia",
+  "nuovo.istituto.in.gerarchia": "Nuovo istituto in gerarchia",
+  "nuova.sedeprincipale.in.gerarchia": "Nuova sede principale in gerarchia",
+  "nuova.sedesecondaria.in.gerarchia": "Nuova sede secondaria in gerarchia",
 
   "id": "Id",
   "descr" : "Descrizione",
