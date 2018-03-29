@@ -45,9 +45,9 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
       <app-control-text formControlName="carattere"></app-control-text>
 
-      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"></app-control-datepicker>
+      <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
 
-      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
+      <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -81,8 +81,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(entity.sigla),
         idnsip: new FormControl(entity.idnsip, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(entity.cdsuo, [Validators.required, Validators.minLength(6), Validators.maxLength(6)]),
-        iniziovalidita: new FormControl(entity.getInizio()),
-        finevalidita: new FormControl(entity.getFine()),
+        inizioValidita: new FormControl(entity.getInizio()),
+        fineValidita: new FormControl(entity.getFine()),
         carattere: new FormControl(entity.carattere),
         tipo: new FormControl(entity.tipo)
       });
@@ -98,8 +98,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(''),
         idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(null,  [Validators.minLength(6), Validators.maxLength(6)]),
-        iniziovalidita: new FormControl(''),
-        finevalidita: new FormControl(''),
+        inizioValidita: new FormControl(''),
+        fineValidita: new FormControl(''),
         carattere: new FormControl(''),
         tipo: new FormControl(this.tipi[0])
       });
@@ -113,8 +113,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.sigla,
       this.form.value.idnsip,
       this.form.value.cdsuo,
-      this.form.value.iniziovalidita,
-      this.form.value.finevalidita,
+      this.form.value.inizioValidita,
+      this.form.value.fineValidita,
       this.form.value.carattere,
       this.form.value.tipo,
       null

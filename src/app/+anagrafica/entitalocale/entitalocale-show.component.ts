@@ -26,9 +26,9 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <!--<app-show-text [label]="'tipoentitalocale'" [value]="entity.tipo.getLabel()"></app-show-text>-->
 
-      <!--<app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
+      <!--<app-show-text [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
 
-      <!--<app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
+      <!--<app-show-text [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
 
       <alert type="warning">
         Vista da implementare.

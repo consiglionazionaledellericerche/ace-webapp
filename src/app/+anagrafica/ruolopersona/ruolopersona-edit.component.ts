@@ -55,7 +55,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker formControlName="inizioValidita"></app-control-datepicker>
+      <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
 
       <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
@@ -132,8 +132,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.form.value.note,
       this.form.value.provvedimento,
       this.form.value.admin,
-      this.form.value.iniziovalidita,
-      this.form.value.finevalidita
+      this.form.value.inizioValidita,
+      this.form.value.fineValidita
     );
   }
 

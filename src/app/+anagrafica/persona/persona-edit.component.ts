@@ -6,7 +6,6 @@ import 'rxjs/add/observable/timer';
 import {PersonaService} from '../persona/persona.service';
 import {Persona} from '../persona/persona.model';
 import {Genere} from './genere.enum';
-import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
   selector: 'app-persona-edit',
@@ -35,7 +34,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
                                 [enums]="generi"
                                 ></app-control-select-model>
 
-      <app-control-datepicker formControlName="dataNascita"></app-control-datepicker>
+      <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>
 
       <app-control-text formControlName="codiceFiscale"></app-control-text>
 

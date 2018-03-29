@@ -22,9 +22,9 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'note'" [value]="entity.note"></app-show-text>
 
-      <app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
 

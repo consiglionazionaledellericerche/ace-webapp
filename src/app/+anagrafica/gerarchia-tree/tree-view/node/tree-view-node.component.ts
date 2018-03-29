@@ -31,9 +31,9 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
               <div class="row">
                 <div class="col-lg-6 d-none d-md-block">
-                  <em class="mr-1"><small> in questa gerarchia <br> dal </small></em> {{ node.from | date: 'dd/MM/yyyy'}}
-                  <div *ngIf="node.to">
-                    <br><em><small> al </small> </em> {{ node.to | date: 'dd/MM/yyyy'}}
+                  <em class="mr-1"><small> in questa gerarchia <br> dal </small></em> {{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}
+                  <div *ngIf="node.gerarchiaTo">
+                    <br><em><small> al </small> </em> {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}
                   </div>
                 </div>
                 <div class="col-lg-6">

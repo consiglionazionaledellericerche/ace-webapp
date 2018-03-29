@@ -5,9 +5,6 @@ import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
 
-import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
-
-import {ApiMessageService} from '../../core/api-message.service';
 import {Helpers} from '../../common/helpers/helpers';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {TreeViewNodeAce} from './tree-view-node-ace.model';
@@ -23,11 +20,7 @@ export class GerarchiaTreeService {
   // Urls
   static URL_GERARCHIA = '/api/ace/v1/gerarchia/tree';
 
-  // Data
-  private entitaOrganizzative: EntitaOrganizzativa[] = null;
-
   public constructor(private httpClient: HttpClient,
-                     private apiMessageService: ApiMessageService,
                      private configService: ConfigService) {}
 
   /**
@@ -43,33 +36,19 @@ export class GerarchiaTreeService {
 
     node.tipoGerarchiaId = tipoGerarchiaId;
     node.dataRif = dataRif;
-    node.from = item.from ? new Date(item.from) : null;
-    node.to = item.to ? new Date(item.to) : null;
+    node.gerarchiaFrom = item.from ? new Date(item.from) : null;
+    node.gerarchiaTo = item.to ? new Date(item.to) : null;
     node.gerarchiaId = item.gerarchiaId;
 
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
     node.setId(item.entitaOrganizzativa.id);
 
-    node.code1 = item.entitaOrganizzativa.cdsuo;
-
-    // la descripion dipende da che livello sono
-    if (level === 0 || level === 1) {
-      node.title = item.entitaOrganizzativa.sigla;
-      node.description = item.entitaOrganizzativa.denominazione;
-    } else {
-      node.description = item.entitaOrganizzativa.denominazionebreve;
-      node.code2 = item.entitaOrganizzativa.idnsip;
-    }
-
-    node.date1 = item.entitaOrganizzativa.inizioValidita;
-    node.date2 = item.entitaOrganizzativa.fineValidita;
-
     node.setChildren(item.children.map( child =>
       GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId, dataRif)));
 
-    node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
-    node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
+    // node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
+    // node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
 
     node.setFiltered(true);
 

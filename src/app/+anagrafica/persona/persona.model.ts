@@ -24,7 +24,7 @@ export class Persona extends Base {
   }
 
   public static getTableKeys() {
-    return ['matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'username'];
+    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'username'];
   }
 
   public getDataCessazione() {
@@ -37,6 +37,7 @@ export class Persona extends Base {
 
   public toTableRow(): TableRow {
     const rowValues = new Map();
+    rowValues.set('id', new TableRowValue(this.id, null));
     rowValues.set('matricola', new TableRowValue(this.matricola, null));
     rowValues.set('nome', new TableRowValue(this.nome, null));
     rowValues.set('cognome', new TableRowValue(this.cognome, null));

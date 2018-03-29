@@ -68,9 +68,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-select-model>
 
-        <app-control-datepicker [label]="'iniziovalidita'" formControlName="inizioValidita"></app-control-datepicker>
+        <app-control-datepicker formControlName="inizioValidita"></app-control-datepicker>
 
-        <app-control-datepicker [label]="'finevalidita'" formControlName="fineValidita"></app-control-datepicker>
+        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
         <ng-content></ng-content>
 

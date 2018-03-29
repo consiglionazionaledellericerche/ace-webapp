@@ -52,12 +52,12 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker [label]="'iniziovalidita'" formControlName="iniziovalidita"
+      <app-control-datepicker formControlName="inizioValidita"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"
       ></app-control-datepicker>
 
-      <app-control-datepicker [label]="'finevalidita'" formControlName="finevalidita"></app-control-datepicker>
+      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -95,8 +95,8 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
             tipoAppartenenza: new FormControl(entity.tipoAppartenenza),
-            iniziovalidita: new FormControl(entity.getInizio(), [Validators.required]),
-            finevalidita: new FormControl(entity.getFine()),
+            inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
+            fineValidita: new FormControl(entity.getFine()),
     });
   }
 
@@ -108,8 +108,8 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
             note: new FormControl(''),
             provvedimento: new FormControl(''),
             tipoAppartenenza: new FormControl(null),
-            iniziovalidita: new FormControl(null, [Validators.required]),
-            finevalidita: new FormControl('')
+            inizioValidita: new FormControl(null, [Validators.required]),
+            fineValidita: new FormControl('')
     });
   }
 
@@ -120,8 +120,8 @@ export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent
       this.form.value.note,
       this.form.value.provvedimento,
       this.form.value.tipoAppartenenza,
-      this.form.value.iniziovalidita,
-      this.form.value.finevalidita
+      this.form.value.inizioValidita,
+      this.form.value.fineValidita
     );
   }
 
