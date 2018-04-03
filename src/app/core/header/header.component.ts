@@ -72,7 +72,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         if (messageType === MessageType.SUCCESS) {
             this.notificationService.success('Ok', message, this.notificationOptions);
         } else if (messageType === MessageType.ERROR) {
-            this.notificationService.error('Error', message, this.notificationOptions);
+            this.notificationService.error('Errore', message, this.notificationOptions);
         } else if (messageType === MessageType.WARNING) {
             this.notificationService.alert('Alert', message, this.notificationOptions);
         }

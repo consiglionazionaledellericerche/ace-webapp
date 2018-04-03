@@ -95,7 +95,7 @@ export abstract class CommonService<T extends Base> {
 
       const springError = new SpringError(httpErrorResponse);
 
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.httpErrorResponse.message);
+      this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
 
       return Observable.throw(springError);
 
@@ -135,7 +135,11 @@ export abstract class CommonService<T extends Base> {
 
     }).catch( (error: HttpErrorResponse) => {
 
-      return Observable.throw(error.error);
+        const springError = new SpringError(error);
+
+        this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+
+        return Observable.throw(error.error);
 
     });
   }
@@ -278,8 +282,9 @@ export abstract class CommonService<T extends Base> {
         return Observable.of(null);
       }
 
-      console.log('Error:');        // Error
-      console.log(responseError);
+      const springError = new SpringError(responseError);
+
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
 
       return Observable.throw(responseError);
 
@@ -297,7 +302,6 @@ export abstract class CommonService<T extends Base> {
       {params: params}).map( (result) => {
       return result;
     }).catch((responseError: HttpErrorResponse) => {
-      console.log(responseError);
       return Observable.throw(responseError);
     });
   }

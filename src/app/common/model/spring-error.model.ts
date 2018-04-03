@@ -15,24 +15,13 @@ export class SpringError {
       this.httpErrorResponse.error.error, this.httpErrorResponse.error.path, this.httpErrorResponse.error.errors);
   }
 
+  public isZuulGeneralException() {
+    return this.httpErrorResponse.error.exception === 'com.netflix.zuul.exception.ZuulException'
+      && this.httpErrorResponse.error.message === 'GENERAL';
+  }
+
   public getRestError(): SpringRestError {
     return this.restError;
-  }
-
-  /**
-   * Se la risposta ha ritornato codice 400 Bad Request.
-   * @returns {boolean}
-   */
-  public badRequest() {
-    return this.httpErrorResponse.status === 400;
-  }
-
-  /**
-   * Lo status della risposta.
-   * @returns {number}
-   */
-  public getStatus() {
-    return this.httpErrorResponse.status;
   }
 
   /**
@@ -40,6 +29,9 @@ export class SpringError {
    * @returns {string}
    */
   public getRestErrorMessage(): string {
+    if (this.isZuulGeneralException()) {
+      return 'Il servizio richiesto è momentaneamente non disponibile. Riprovare tra alcuni secondi.';
+    }
     return this.getRestError().getMessage();
   }
 
@@ -91,10 +83,6 @@ class SpringRestError {
 
     public getMessage() {
       return this.message;
-    }
-
-    public getPath() {
-      return this.path;
     }
 
     public getValidationErrors(): SpringValidationError[] {

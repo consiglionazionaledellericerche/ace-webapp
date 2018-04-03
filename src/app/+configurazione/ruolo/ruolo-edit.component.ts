@@ -14,12 +14,7 @@ import {ValidationHelper} from '../../common/validation/validation-helper';
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
 
-    <alert *ngIf="form.errors" type="danger">
-      <strong class="d-inline-block mb-1">Occorre correggere i seguenti errori:</strong>
-      <span class="d-block" *ngFor="let error of form.errors">
-        {{ error }}
-      </span>
-    </alert>
+    <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">

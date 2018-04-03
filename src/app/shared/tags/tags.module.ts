@@ -34,6 +34,7 @@ import {TableItemComponent} from './table/table-item.component';
 import {WizardComponent} from './wizard/wizard.component';
 import {WizardItemComponent} from './wizard/wizard-item.component';
 import {WizardItemContentComponent} from './wizard/wizard-item-content.component';
+import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-layout.component';
 
 @NgModule({
   declarations: [
@@ -43,6 +44,7 @@ import {WizardItemContentComponent} from './wizard/wizard-item-content.component
 
     // Form
     FormLayoutComponent,
+    FormValidationErrorLayoutComponent,
 
     FormTemplateTextComponent,
     FormTemplateCheckboxComponent,
@@ -116,6 +118,7 @@ import {WizardItemContentComponent} from './wizard/wizard-item-content.component
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
     FormTemplateButtonEventComponent,
+    FormValidationErrorLayoutComponent,
 
     // Buttons
     ButtonsLayoutComponent,

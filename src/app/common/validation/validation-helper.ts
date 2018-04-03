@@ -65,7 +65,7 @@ export class ValidationHelper {
 
     // errori a livello di form
     const formMessages = springError.getFormValidationMessages();
-    if (formMessages.length > 0) {
+    if (formMessages && formMessages.length > 0) {
       form.setErrors(formMessages);
     }
 
