@@ -56,13 +56,24 @@ export class SpringError {
         if (ValidationHelper.CONVERSION_ANGULAR_SPRING[code]) {
           code = ValidationHelper.CONVERSION_ANGULAR_SPRING[code];
         }
-        // if (code === 'NotNull' || code === 'NotBlank') {
-        //   code = 'required';
-        // }
         codes.push(code);
       }
     }
     return codes;
+  }
+
+  /**
+   * Gli errori di validazione a livello form.
+   * @returns {string[]}
+   */
+  public getFormValidationMessages(): string[] {
+    const messages = [];
+    for (const v of this.getRestError().getValidationErrors()) {
+      if (!v.code) {
+        messages.push(v.message);
+      }
+    }
+    return messages;
   }
 
 }
@@ -96,10 +107,10 @@ class SpringRestError {
  */
 class SpringValidationError {
 
-  constructor(public defaultMessage: string,    // may not be empty
-              public field: string,             // descr
+  constructor(public field: string,             // descr
               public rejectedValue: string,     // null
-              public objectName: string,        // ruolo
+              public object: string,            // ruolo
+              public message: string,           // must be unique
               public code: string) {}           // NotBlank
 
 }

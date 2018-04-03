@@ -3,7 +3,7 @@ import {SpringError} from '../model/spring-error.model';
 
 export class ValidationHelper {
 
-  public static UNIQUE_FIELD = 'UniqueField';
+  public static UNIQUE_FIELD = 'UniqueValidator';
 
   public static CONVERSION_ANGULAR_SPRING = {
     'NotNull': 'required',
@@ -63,6 +63,13 @@ export class ValidationHelper {
    */
   public static formAddErrors(form: FormGroup, springError: SpringError): void {
 
+    // errori a livello di form
+    const formMessages = springError.getFormValidationMessages();
+    if (formMessages.length > 0) {
+      form.setErrors(formMessages);
+    }
+
+    // errori a livello di control
     // per ogni control della form denominato field
 
     Object.keys(form.controls).forEach(field => {
@@ -72,18 +79,20 @@ export class ValidationHelper {
       // ottengo i codici di errore del controllo e del relativo field nella risposta spring.
 
       const errorCodes = ValidationHelper.mergeValidationCodes(field, control, springError);
-      console.log(errorCodes);
 
       // creo la nuova mappa con i codici di errore
       const map = {};
+      let empty = true;
       for (const code of errorCodes) {
+        empty = false;
         map[code] = true;
       }
-      console.log(map);
 
       // applico i nuovi valori al control
-
-      control.setErrors(map);
+      // sembra che la chiamata setErrors tagghi il control come invalid anche se la mappa è vuota
+      if (!empty) {
+        control.setErrors(map);
+      }
 
     });
   }
