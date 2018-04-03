@@ -17,6 +17,7 @@ import {Helpers} from '../../../common/helpers/helpers';
               [inline]="inline"
               [label]="label"
               [prepend]="prepend"
+              [prependText]="prependText"
               [ttip]="ttip"
               [append]="append"
               [appendText]="appendText"
@@ -52,6 +53,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   @Input() noLabel = false;
 
   @Input() prepend;
+
+  @Input() prependText;
 
   @Input() ttip;
 

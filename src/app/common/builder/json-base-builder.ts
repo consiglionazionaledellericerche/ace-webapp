@@ -18,6 +18,7 @@ import {Stradario} from '../../+geo/stradario/stradario.model';
 import {GeoComune} from '../../+geo/geocomune/geo-comune.model';
 import {GeoProvincia} from '../../+geo/geocomune/geo-provincia.model';
 import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
+import {CategoriaGerarchia} from '../../+configurazione/tipogerarchia/categoria-gerarchia.enum';
 
 export class JsonBaseBuilder {
 
@@ -110,7 +111,14 @@ export class JsonBaseBuilder {
 
   public static jsonToTipoGerarchia(json): TipoGerarchia {
     JsonBaseBuilder.jsonRequirements(json);
-    return new TipoGerarchia(json.id, json.descr);
+    const tipiEntOrganizzativa = json.tipiEntitaOrganizzativa.map( item => {
+      return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
+    })
+    return new TipoGerarchia(json.id,
+      json.descr,
+      json.sigla,
+      json.categoria ? new CategoriaGerarchia(json.categoria) : null,
+      tipiEntOrganizzativa);
   }
 
   public static jsonToGerarchia(json): Gerarchia {

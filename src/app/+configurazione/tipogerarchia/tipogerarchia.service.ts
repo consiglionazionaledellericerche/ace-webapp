@@ -37,11 +37,18 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
     return TipoGerarchiaService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<boolean> {
-    return this.getBoolean('/existing', new HttpParams()
+  public existingDescr(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }
+
+  public existingSigla(sigla: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingsigla', new HttpParams()
+      .set('sigla', sigla)
+      .set('id', id ? id + '' : ''));
+  }
+
 
   public getTable(items: TipoGerarchia[]): Table {
     return Table.buildBaseTable(TipoGerarchia.getTableKeys(), items);

@@ -60,6 +60,9 @@ export class SpringError {
    */
   public getFormValidationMessages(): string[] {
     const messages = [];
+    if (!this.getRestError()) {
+      return messages;
+    }
     for (const v of this.getRestError().getValidationErrors()) {
       if (!v.code) {
         messages.push(v.message);
