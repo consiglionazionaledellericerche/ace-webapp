@@ -110,7 +110,8 @@ export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchi
       this.form.value.descr,
       this.form.value.sigla,
       this.form.value.categoria,
-      this.form.value.tipiEntitaOrganizzativa);
+      this.form.value.tipiEntitaOrganizzativa,
+      null);
   }
 
 }

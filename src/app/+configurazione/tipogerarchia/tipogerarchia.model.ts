@@ -10,12 +10,13 @@ export class TipoGerarchia extends Base {
               public descr: string,
               public sigla: string,
               public categoria: CategoriaGerarchia,
-              public tipiEntOrganizzativa: TipoEntitaOrganizzativa[]) {
+              public tipiEntOrganizzativa: TipoEntitaOrganizzativa[],
+              public utilizzo: number) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'descr', 'sigla', 'tipiEntitaOrganizzativa'];
+    return ['id', 'descr', 'sigla', 'tipiEntitaOrganizzativa', 'utilizzo'];
   }
 
   public getLabel() {
@@ -28,6 +29,7 @@ export class TipoGerarchia extends Base {
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('sigla', new TableRowValue(this.sigla, null));
     rowValues.set('tipiEntitaOrganizzativa', new TableRowValue(this.tipiEntOrganizzativa.length, null));
+    rowValues.set('utilizzo', new TableRowValue(this.utilizzo, null));
     return new TableRow(this, rowValues);
   }
 }
