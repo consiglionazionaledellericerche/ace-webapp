@@ -2,6 +2,7 @@ import {Base} from '../../common/model/base.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {CategoriaGerarchia} from './categoria-gerarchia.enum';
+import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 
 export class TipoGerarchia extends Base {
 
@@ -9,12 +10,12 @@ export class TipoGerarchia extends Base {
               public descr: string,
               public sigla: string,
               public categoria: CategoriaGerarchia,
-              public tipiEntOrganizzativa) {
+              public tipiEntOrganizzativa: TipoEntitaOrganizzativa[]) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'descr', 'sigla'];
+    return ['id', 'descr', 'sigla', 'tipiEntitaOrganizzativa'];
   }
 
   public getLabel() {
@@ -26,6 +27,7 @@ export class TipoGerarchia extends Base {
     rowValues.set('id', new TableRowValue(this.id, null));
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('sigla', new TableRowValue(this.sigla, null));
+    rowValues.set('tipiEntitaOrganizzativa', new TableRowValue(this.tipiEntOrganizzativa.length, null));
     return new TableRow(this, rowValues);
   }
 }

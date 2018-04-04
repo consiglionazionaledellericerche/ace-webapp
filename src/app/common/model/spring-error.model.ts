@@ -78,19 +78,19 @@ export class SpringError {
  */
 class SpringRestError {
 
-    constructor(public timestamp: string,
-                private message: string,
-                private path: string,
-                private errors: SpringValidationError[]
-    ) {}
+  constructor(public timestamp: string,
+              private message: string,
+              private path: string,
+              private errors: SpringValidationError[]
+  ) {}
 
-    public getMessage() {
-      return this.message;
-    }
+  public getMessage() {
+    return this.message;
+  }
 
-    public getValidationErrors(): SpringValidationError[] {
-      return this.errors;
-    }
+  public getValidationErrors(): SpringValidationError[] {
+    return this.errors;
+  }
 }
 
 /**

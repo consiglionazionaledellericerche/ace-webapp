@@ -35,6 +35,7 @@ import {WizardComponent} from './wizard/wizard.component';
 import {WizardItemComponent} from './wizard/wizard-item.component';
 import {WizardItemContentComponent} from './wizard/wizard-item-content.component';
 import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-layout.component';
+import {ShowMultiComponent} from './show/show-multi.component';
 
 @NgModule({
   declarations: [
@@ -66,6 +67,7 @@ import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-
     ShowLayoutComponent,
     ShowEnumComponent,
     ShowTextComponent,
+    ShowMultiComponent,
 
     // List
     ListLayoutComponent,
@@ -133,6 +135,7 @@ import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-
     // Show
     ShowEnumComponent,
     ShowTextComponent,
+    ShowMultiComponent,
 
     // List
     ListLayoutComponent,

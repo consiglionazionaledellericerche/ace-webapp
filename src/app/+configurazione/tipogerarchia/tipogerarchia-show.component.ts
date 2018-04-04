@@ -14,6 +14,12 @@ import {TipoGerarchiaService} from './tipogerarchia.service';
 
       <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
+      <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+
+      <app-show-enum [label]="'categoria'" [enumerate]="entity.categoria"></app-show-enum>
+
+      <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntOrganizzativa"></app-show-multi>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
