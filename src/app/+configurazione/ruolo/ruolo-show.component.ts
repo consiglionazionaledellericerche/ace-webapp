@@ -10,6 +10,9 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
     `
     <div *ngIf="entity">
 
+      <!-- Breadcrumbs -->
+      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
       <app-layout-title [title]="'ruolo.show'" [subTitle]="entity.getLabel()"></app-layout-title>
 
       <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>

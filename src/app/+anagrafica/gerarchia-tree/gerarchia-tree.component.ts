@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
@@ -8,12 +8,16 @@ import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogera
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Legend} from '../../common/model/legend.model';
 import {TreeView} from './tree-view/model/tree-view-default.model';
+import {Breadcrumbs} from '../../common/model/breadcrumbs.model';
+import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 
 @Component({
   selector: 'app-gerarchia-tree',
   templateUrl: './gerarchia-tree.component.html'
 })
 export class GerarchiaTreeComponent implements OnInit {
+
+  breadcrumbs: Breadcrumbs;
 
   tree: TreeView;
   tipiGerarchia: TipoGerarchia[] = [];
@@ -27,7 +31,7 @@ export class GerarchiaTreeComponent implements OnInit {
   /**
    * Constructor.
    */
-  public constructor(private aceService: GerarchiaTreeService,
+  public constructor(private gerarchiaTreeService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
                      private route: ActivatedRoute) {}
 
@@ -51,6 +55,10 @@ export class GerarchiaTreeComponent implements OnInit {
       // console.log('Value changes.');
       this.update();
     });
+
+    this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
+      .withRoute('gerarchia-tree') // TODO: spostare nel GerarchiaTreeService.ROUTE
+      .addFromRoute('', 'gerarchia-tree', true);
   }
 
   private update() {
@@ -59,7 +67,7 @@ export class GerarchiaTreeComponent implements OnInit {
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
-      this.aceService
+      this.gerarchiaTreeService
         .getTree(id, data, true, this.fragment).subscribe(tree => {
         this.tree = tree;
       });
@@ -71,6 +79,10 @@ export class GerarchiaTreeComponent implements OnInit {
       const legends = Legend.tipoEoForTree(this.tree);
       return legends;
     }
+  }
+
+  public getBreadcrumbs(): Breadcrumbs {
+    return this.breadcrumbs;
   }
 
 }

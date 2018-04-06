@@ -11,6 +11,10 @@ import {ValidationHelper} from '../../common/validation/validation-helper';
 @Component({
   selector: 'app-ruolo-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
 

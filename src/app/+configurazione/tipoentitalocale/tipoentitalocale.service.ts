@@ -12,6 +12,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
+import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
 
 @Injectable()
 export class TipoEntitaLocaleService extends CommonService<TipoEntitaLocale> {
@@ -27,6 +28,10 @@ export class TipoEntitaLocaleService extends CommonService<TipoEntitaLocale> {
 
   public buildInstance(json: any): TipoEntitaLocale {
     return JsonBaseBuilder.jsonToTipoEntitaLocale(json);
+  }
+
+  public getModule(): string {
+    return MODULE_CONFIGURAZIONE;
   }
 
   public getApiService(): string {

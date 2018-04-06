@@ -9,6 +9,9 @@ import {FormControl, FormGroup} from '@angular/forms';
   selector: 'app-tipoentitalocale',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'tipoentitalocale.list'"></app-layout-title>
 

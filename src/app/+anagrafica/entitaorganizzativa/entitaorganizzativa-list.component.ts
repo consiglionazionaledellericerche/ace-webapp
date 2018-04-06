@@ -12,6 +12,9 @@ import {Select2Template} from '../../common/template/select2-template';
   selector: 'app-entitaorganizzativa',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+        
     <!-- Title -->
     <app-layout-title [title]="'entitaorganizzativa.list'"></app-layout-title>
 

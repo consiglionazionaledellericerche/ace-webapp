@@ -9,6 +9,9 @@ import {FormControl, FormGroup} from '@angular/forms';
   selector: 'app-tipogerarchia',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'tipogerarchia.list'"></app-layout-title>
 

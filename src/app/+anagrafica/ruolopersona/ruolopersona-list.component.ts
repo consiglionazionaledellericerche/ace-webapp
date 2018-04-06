@@ -14,6 +14,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
   selector: 'app-ruolopersona',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'ruolipersona'"></app-layout-title>
 

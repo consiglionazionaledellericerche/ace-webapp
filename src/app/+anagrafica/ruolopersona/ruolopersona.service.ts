@@ -11,6 +11,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {RuoloPersona} from './ruolopersona.model';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
+import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 
 @Injectable()
 export class RuoloPersonaService extends CommonService<RuoloPersona> {
@@ -26,6 +27,10 @@ export class RuoloPersonaService extends CommonService<RuoloPersona> {
 
   public buildInstance(json: any): RuoloPersona {
     return JsonBaseBuilder.jsonToRuoloPersona(json);
+  }
+
+  public getModule(): string {
+    return MODULE_ANAGRAFICA;
   }
 
   public getApiService(): string {

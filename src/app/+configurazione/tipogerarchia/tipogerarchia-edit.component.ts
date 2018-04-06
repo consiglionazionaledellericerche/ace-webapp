@@ -14,6 +14,10 @@ import {CategoriaGerarchia} from './categoria-gerarchia.enum';
 @Component({
   selector: 'app-tipogerarchia-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'tipogerarchia'"></app-edit-header-layout>
 

@@ -13,6 +13,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
   selector: 'app-personaentitaorganizzativa',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'personaentitaorganizzativa.list'"></app-layout-title>
 

@@ -11,6 +11,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
+import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 
 @Injectable()
 export class PersonaService extends CommonService<Persona> {
@@ -26,6 +27,10 @@ export class PersonaService extends CommonService<Persona> {
 
   public buildInstance(json: any): Persona {
     return JsonBaseBuilder.jsonToPersona(json);
+  }
+
+  public getModule(): string {
+    return MODULE_ANAGRAFICA;
   }
 
   public getApiService(): string {

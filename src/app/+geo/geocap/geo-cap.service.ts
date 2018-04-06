@@ -10,6 +10,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {GeoCap} from './geo-cap.model';
+import {MODULE_GEO} from '../../app-routing.module';
 
 @Injectable()
 export class GeoCapService extends CommonService<GeoCap> {
@@ -25,6 +26,10 @@ export class GeoCapService extends CommonService<GeoCap> {
 
   public buildInstance(json: any): GeoCap {
     return JsonBaseBuilder.jsonToGeoCap(json);
+  }
+
+  public getModule(): string {
+    return MODULE_GEO;
   }
 
   public getApiService(): string {

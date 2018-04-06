@@ -9,6 +9,9 @@ import {FormControl, FormGroup} from '@angular/forms';
   selector: 'app-tipoentitaorganizzativa',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'tipoentitaorganizzativa.list'"></app-layout-title>
 

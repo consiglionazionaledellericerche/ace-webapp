@@ -10,6 +10,10 @@ import {Genere} from './genere.enum';
 @Component({
   selector: 'app-persona-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
 

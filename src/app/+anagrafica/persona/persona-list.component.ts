@@ -9,6 +9,9 @@ import {CommonListComponent} from '../../common/controller/common-list.component
   selector: 'app-persona',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'persona.list'"></app-layout-title>
 

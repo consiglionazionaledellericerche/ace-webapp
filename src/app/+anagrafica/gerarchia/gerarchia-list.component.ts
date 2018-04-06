@@ -12,6 +12,10 @@ import {Legend} from '../../common/model/legend.model';
   selector: 'app-gerarchia',
   template:
   `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'gerarchia.list'"></app-layout-title>
 

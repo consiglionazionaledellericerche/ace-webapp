@@ -45,6 +45,8 @@ export abstract class CommonService<T extends Base> {
 
   public abstract buildInstance(json: any): T;
 
+  public abstract getModule(): string;
+
   public abstract getRoute(): string;
 
   public abstract getApiService(): string;

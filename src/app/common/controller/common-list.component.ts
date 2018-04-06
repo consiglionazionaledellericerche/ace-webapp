@@ -4,6 +4,7 @@ import {Page} from '../model/page.model';
 import {ActivatedRoute} from '@angular/router';
 import {OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
+import {Breadcrumbs} from '../model/breadcrumbs.model';
 
 export abstract class CommonListComponent<T extends Base> implements OnInit {
 
@@ -14,6 +15,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   public filterForm: FormGroup;
 
   public previousValues: {};
+
+  public breadcrumbs;
 
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
@@ -41,6 +44,9 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
         this.previousValues = this.filterForm.value;
       }
     });
+
+    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
+      .withList(true);
   }
 
   public loadList() {
@@ -72,6 +78,10 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
 
   public filterFormValue() {
     return this.filterForm.value;
+  }
+
+  public getBreadcrumbs(): Breadcrumbs {
+    return this.breadcrumbs;
   }
 
   /*

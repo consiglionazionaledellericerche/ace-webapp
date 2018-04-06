@@ -10,6 +10,9 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
     `
     <div *ngIf="entity">
 
+      <!-- Breadcrumbs -->
+      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
       <app-layout-title [title]="'personaentitaorganizzativa.show'"></app-layout-title>
 
       <app-show-text [label]="'persona'" [value]="entity.persona.getLabel()"></app-show-text>

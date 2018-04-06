@@ -2,8 +2,11 @@ import {ActivatedRoute} from '@angular/router';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {OnInit} from '@angular/core';
+import {Breadcrumbs} from '../model/breadcrumbs.model';
 
 export abstract class CommonShowComponent<T extends Base> implements OnInit {
+
+  public breadcrumbs;
 
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
@@ -19,6 +22,13 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
         }
       );
     });
+
+    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
+      .withList().withShow(true);
+  }
+
+  public getBreadcrumbs(): Breadcrumbs {
+    return this.breadcrumbs;
   }
 
 

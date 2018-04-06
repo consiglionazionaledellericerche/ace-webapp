@@ -5,10 +5,13 @@ import {Base} from '../model/base.model';
 import {SpringError} from '../model/spring-error.model';
 import {ValidationHelper} from '../validation/validation-helper';
 import {OnInit} from '@angular/core';
+import {Breadcrumbs} from '../model/breadcrumbs.model';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public form: FormGroup;
+
+  public breadcrumbs;
 
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
 
@@ -27,6 +30,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
         this.buildCreateForm();
       }
     });
+
+    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
+      .withList().withEdit(true);
   }
 
   public abstract setEntity(entity: T);
@@ -83,6 +89,10 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     } else {
       return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
     }
+  }
+
+  public getBreadcrumbs(): Breadcrumbs {
+    return this.breadcrumbs;
   }
 
 }

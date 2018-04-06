@@ -11,6 +11,9 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
   selector: 'app-entitalocale',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Title -->
     <app-layout-title [title]="'entitalocale.list'"></app-layout-title>
 

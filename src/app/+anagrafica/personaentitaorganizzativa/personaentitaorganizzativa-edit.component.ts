@@ -14,6 +14,10 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 @Component({
   selector: 'app-personaentitaorganizzativa-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
 

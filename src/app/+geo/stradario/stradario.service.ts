@@ -10,6 +10,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Stradario} from './stradario.model';
+import {MODULE_GEO} from '../../app-routing.module';
 
 @Injectable()
 export class GeoStradarioService extends CommonService<Stradario> {
@@ -25,6 +26,10 @@ export class GeoStradarioService extends CommonService<Stradario> {
 
   public buildInstance(json: any): Stradario {
     return <Stradario>JsonBaseBuilder.jsonToStradario(json);
+  }
+
+  public getModule(): string {
+    return MODULE_GEO;
   }
 
   public getApiService(): string {

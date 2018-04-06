@@ -11,6 +11,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {GeoComune} from './geo-comune.model';
 import {Observable} from 'rxjs/Observable';
+import {MODULE_GEO} from '../../app-routing.module';
 
 @Injectable()
 export class GeoComuneService extends CommonService<GeoComune> {
@@ -26,6 +27,10 @@ export class GeoComuneService extends CommonService<GeoComune> {
 
   public buildInstance(json: any): GeoComune {
     return JsonBaseBuilder.jsonToGeoComune(json);
+  }
+
+  public getModule(): string {
+    return MODULE_GEO;
   }
 
   public getApiService(): string {

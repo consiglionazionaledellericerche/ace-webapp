@@ -15,6 +15,10 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 @Component({
   selector: 'app-ruolopersona-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
 

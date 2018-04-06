@@ -10,6 +10,7 @@ import {Gerarchia} from './gerarchia.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
+import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 
 @Injectable()
 export class GerarchiaService extends CommonService<Gerarchia> {
@@ -25,6 +26,10 @@ export class GerarchiaService extends CommonService<Gerarchia> {
 
   public buildInstance(json: any): Gerarchia {
     return JsonBaseBuilder.jsonToGerarchia(json);
+  }
+
+  public getModule(): string {
+    return MODULE_ANAGRAFICA;
   }
 
   public getApiService(): string {

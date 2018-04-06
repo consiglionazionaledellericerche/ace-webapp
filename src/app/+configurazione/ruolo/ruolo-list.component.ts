@@ -9,6 +9,9 @@ import {FormControl, FormGroup} from '@angular/forms';
   selector: 'app-ruolo',
   template:
   `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    
     <!-- Title -->
     <app-layout-title [title]="'ruolo.list'"></app-layout-title>
 

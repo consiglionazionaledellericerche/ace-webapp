@@ -12,6 +12,10 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 @Component({
   selector: 'app-entitalocale-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitalocale'"></app-edit-header-layout>
 

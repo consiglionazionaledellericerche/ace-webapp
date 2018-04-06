@@ -24,11 +24,17 @@ import {PeriodValidator} from '../../../common/validation/period-validator.model
 import {GerarchiaTreeWizard} from './gerarchia-tree-wizard.model';
 import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
 import {WizardMode} from './wizard-mode.enum';
+import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
+import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
+import {GerarchiaTreeService} from '../gerarchia-tree.service';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
   template: `
-    <app-layout-title [title]="getTitle()" [keyBreadcrumbs]="'tree-wizard'"></app-layout-title>
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+    <app-layout-title [title]="getTitle()"></app-layout-title>
 
     <alert type="info">
       <div *ngIf="gerarchia">
@@ -68,7 +74,7 @@ import {WizardMode} from './wizard-mode.enum';
                            *ngIf="isFormEntitaOrganizzativaActive()"
                            [wizard]="wizard"
                            [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
-            <form [formGroup]="formEntitaOrganizzativa" (ngSubmit)="onSubmit()">
+            <form [formGroup]="formEntitaOrganizzativa">
 
               <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
               <strong>Dati dell'Istituto</strong>
@@ -129,7 +135,7 @@ import {WizardMode} from './wizard-mode.enum';
                            (onWizardSubmit)="onWizardSubmit()">
             <button class="btn btn-sm btn-light float-right mb-2 mr-4"
                     (click)="creaEntitaLocale()">Nuova entita locale</button>
-            <form [formGroup]="formEntitaLocale" (ngSubmit)="onSubmit()">
+            <form [formGroup]="formEntitaLocale">
               <app-control-select-model
                 [path]="entitaLocaleService.getSelect2Mapping()"
                 [placeholder]="'Nessuna entita locale selezionata'"
@@ -150,6 +156,8 @@ import {WizardMode} from './wizard-mode.enum';
   `
 })
 export class GerarchiaTreeWizardComponent implements OnInit {
+
+  public breadcrumbs: Breadcrumbs;
 
   public modes = WizardMode;
   public mode: WizardMode;
@@ -212,6 +220,12 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         );
       }
     });
+
+    this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
+      .withRoute(GerarchiaTreeService.INTERNAL_ROUTE) // gerarchia-tree
+      .addFromRoute('', GerarchiaTreeService.INTERNAL_ROUTE)
+      .addFromRoute(GerarchiaTreeWizardService.INTERNAL_ROUTE, // tree-wizard
+        GerarchiaTreeWizardService.INTERNAL_ROUTE, true);
   }
 
   private initializeForms() {
@@ -458,6 +472,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     if (this.mode === WizardMode.SEDE_SECONDARIA) {
       return 'nuova.sedesecondaria.in.gerarchia';
     }
+  }
+
+  public getBreadcrumbs(): Breadcrumbs {
+    return this.breadcrumbs;
   }
 
 }

@@ -11,6 +11,10 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 @Component({
   selector: 'app-entitaorganizzativa-edit',
   template: `
+
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>     
+    
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
