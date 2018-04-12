@@ -17,6 +17,10 @@ import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.servi
 import {TipoEntitaLocaleListComponent} from './tipoentitalocale/tipoentitalocale-list.component';
 import {TipoEntitaLocaleEditComponent} from './tipoentitalocale/tipoentitalocale-edit.component';
 import {TipoEntitaLocaleShowComponent} from './tipoentitalocale/tipoentitalocale-show.component';
+import {ContestoService} from './contesto/contesto.service';
+import {ContestoListComponent} from './contesto/contesto-list.component';
+import {ContestoEditComponent} from './contesto/contesto-edit.component';
+import {ContestoShowComponent} from './contesto/contesto-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -26,6 +30,11 @@ const configurazioneRoutes: Routes = [
   { path: RuoloService.ROUTE + '/create', component: RuoloEditComponent },
   { path: RuoloService.ROUTE + '/edit/:id', component: RuoloEditComponent },
   { path: RuoloService.ROUTE + '/show/:id', component: RuoloShowComponent },
+
+  { path: ContestoService.ROUTE, component: ContestoListComponent },
+  { path: ContestoService.ROUTE + '/create', component: ContestoEditComponent },
+  { path: ContestoService.ROUTE + '/edit/:id', component: ContestoEditComponent },
+  { path: ContestoService.ROUTE + '/show/:id', component: ContestoShowComponent },
 
   { path: TipoGerarchiaService.ROUTE, component: TipoGerarchiaListComponent },
   { path: TipoGerarchiaService.ROUTE + '/create', component: TipoGerarchiaEditComponent },

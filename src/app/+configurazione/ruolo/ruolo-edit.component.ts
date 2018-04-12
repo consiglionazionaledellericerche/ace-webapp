@@ -7,6 +7,10 @@ import {CommonEditComponent} from '../../common/controller/common-edit.component
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/timer';
 import {ValidationHelper} from '../../common/validation/validation-helper';
+import {Contesto} from '../contesto/contesto.model';
+import {ContestoService} from '../contesto/contesto.service';
+import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
   selector: 'app-ruolo-edit',
@@ -14,7 +18,7 @@ import {ValidationHelper} from '../../common/validation/validation-helper';
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
-    
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
 
@@ -27,6 +31,26 @@ import {ValidationHelper} from '../../common/validation/validation-helper';
 
       <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
 
+      <app-control-select-model
+        [multiple]="true"
+        [label]="'Contesti'"
+        [placeholder]="'Associa contesti'"
+        [allowClear]="true"
+        [items]="contesti"
+        formControlName="contesti"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+        [multiple]="true"
+        [label]="'Tipi entita organizzativa'"
+        [placeholder]="'Associa tipi entita organizzativa'"
+        [allowClear]="true"
+        [items]="tipiEntitaOrganizzativa"
+        formControlName="tipiEntitaOrganizzativa"
+      >
+      </app-control-select-model>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -37,7 +61,13 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public entity: Ruolo;
 
+  public contesti: Contesto[];
+
+  public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
+
   public constructor(protected service: RuoloService,
+                     protected contestoService: ContestoService,
+                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
@@ -48,22 +78,51 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public buildUpdateForm(id: number, entity: Ruolo) {
-    this.form = new FormGroup({
-      id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)])
-    });
+    this.contestoService.getAll().subscribe(
+      (contesti) => {
+        this.contesti = contesti;
+        this.tipoEntitaOrganizzativaService.getAll().subscribe(
+          (tipiEntitaOrganizzatia) => {
+            this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
+            this.form = new FormGroup({
+              id: new FormControl(id),
+              descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
+              sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)]),
+              contesti: new FormControl(entity.contesti),
+              tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
+            });
+          }
+        );
+      }
+    );
   }
 
   public buildCreateForm() {
-    this.form = new FormGroup({
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl('', [Validators.required], [this.siglaUnique.bind(this)])
-    });
+    this.contestoService.getAll().subscribe(
+      (contesti) => {
+        this.contesti = contesti;
+        this.tipoEntitaOrganizzativaService.getAll().subscribe(
+          (tipiEntitaOrganizzatia) => {
+            this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
+            this.form = new FormGroup({
+              descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
+              sigla: new FormControl('', [Validators.required], [this.siglaUnique.bind(this)]),
+              contesti: new FormControl([]),
+              tipiEntitaOrganizzativa: new FormControl([])
+            });
+          }
+        );
+      }
+    );
   }
 
   public buildInstance(): Ruolo {
-    return new Ruolo(this.form.value.id, this.form.value.descr, this.form.value.sigla);
+    return new Ruolo(this.form.value.id,
+      this.form.value.descr,
+      this.form.value.sigla,
+      this.form.value.contesti,
+      this.form.value.tipiEntitaOrganizzativa
+      );
   }
 
   public descrUnique(control: FormControl) {

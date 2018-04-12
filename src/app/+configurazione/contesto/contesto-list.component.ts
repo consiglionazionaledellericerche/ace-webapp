@@ -1,0 +1,57 @@
+import {Component, OnInit} from '@angular/core';
+import {Contesto} from './contesto.model';
+import {ContestoService} from './contesto.service';
+import {CommonListComponent} from '../../common/controller/common-list.component';
+import {ActivatedRoute} from '@angular/router';
+import {FormControl, FormGroup} from '@angular/forms';
+
+@Component({
+  selector: 'app-contesto',
+  template:
+  `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+    <!-- Title -->
+    <app-layout-title [title]="'contesto.list'"></app-layout-title>
+
+    <!-- Header : filtro e tasto new -->
+    <app-list-header-layout>
+        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
+          <app-control-text formControlName="descr" [inline]="true"
+                            [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
+          </app-control-text>
+
+          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+        </form>
+    </app-list-header-layout>
+
+    <!-- List -->
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+          <div class="col">{{ item.getLabel() }}</div>
+        </app-list-item>
+      </li>
+    </app-list-layout>
+  `
+})
+export class ContestoListComponent extends CommonListComponent<Contesto> implements OnInit {
+
+  public items: Contesto[] = [];
+
+  public constructor(public service: ContestoService, protected route: ActivatedRoute) {
+    super(service, route);
+  }
+
+  public setItems(items: Contesto[]) {
+    this.items = items;
+  }
+
+  public buildFilterForm(): FormGroup {
+    return new FormGroup({
+      descr: new FormControl('')
+    });
+  }
+
+}

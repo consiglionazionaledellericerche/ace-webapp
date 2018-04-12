@@ -19,6 +19,7 @@ import {GeoComune} from '../../+geo/geocomune/geo-comune.model';
 import {GeoProvincia} from '../../+geo/geocomune/geo-provincia.model';
 import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
 import {CategoriaGerarchia} from '../../+configurazione/tipogerarchia/categoria-gerarchia.enum';
+import {Contesto} from '../../+configurazione/contesto/contesto.model';
 
 export class JsonBaseBuilder {
 
@@ -138,7 +139,24 @@ export class JsonBaseBuilder {
 
   public static jsonToRuolo(json: any): Ruolo {
     JsonBaseBuilder.jsonRequirements(json);
-    return new Ruolo(json.id, json.descr, json.sigla);
+    let contesti = null;
+    if (json.contesti) {
+      contesti = json.contesti.map(item => {
+        return JsonBaseBuilder.jsonToContesto(item);
+      });
+    }
+    let tipiEntitaOrganizzativa = null;
+    if (json.tipiEntitaOrganizzativa) {
+      tipiEntitaOrganizzativa = json.tipiEntitaOrganizzativa.map(item => {
+        return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
+      });
+    }
+    return new Ruolo(json.id, json.descr, json.sigla, contesti, tipiEntitaOrganizzativa);
+  }
+
+  public static jsonToContesto(json: any): Contesto {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new Contesto(json.id, json.descr, json.sigla);
   }
 
   public static jsonToPersona(json: any): Persona {

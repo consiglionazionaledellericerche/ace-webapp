@@ -6,6 +6,10 @@ import {TipoGerarchiaService} from './tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from './tipogerarchia/tipogerarchia.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {ContestoService} from './contesto/contesto.service';
+import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.service';
+import {Contesto} from './contesto/contesto.model';
+import {TipoEntitaLocale} from './tipoentitalocale/tipoentitalocale.model';
 
 @Component({
   selector: 'app-configurazione',
@@ -19,12 +23,20 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa/tipoentitaorgan
                                    [route]="'ruolo'" [icon]="'graduation-cap'"></app-configurazione-item>
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
+          <app-configurazione-item [count]="contesti" [label]="'contesti'"
+                                   [route]="'contesti'" [icon]="'object-group'"></app-configurazione-item>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiEntitaOrganizzativa" [label]="'tipientitaorganizzativa'"
                                    [route]="'tipoentitaorganizzativa'" [icon]="'cubes'"></app-configurazione-item>
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"
                                    [route]="'tipogerarchia'" [icon]="'sitemap'"></app-configurazione-item>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-3">
+          <app-configurazione-item [count]="tipiEntitaLocale" [label]="'tipientitalocale'"
+                                   [route]="'tipoentitalocale'" [icon]="'map-marker'"></app-configurazione-item>
         </div>
       </div>
   `
@@ -34,10 +46,14 @@ export class ConfigurazioneComponent implements OnInit {
   public ruoli: number;
   public tipiGerarchia: number;
   public tipiEntitaOrganizzativa: number;
+  public contesti: number;
+  public tipiEntitaLocale: number;
 
   constructor(protected ruoloService: RuoloService,
               protected tipoGerarchiaService: TipoGerarchiaService,
-              protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService) {}
+              protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
+              protected contestoService: ContestoService,
+              protected tipoEntitaLocaleService: TipoEntitaLocaleService) {}
 
   ngOnInit() {
     this.ruoloService.getPageable(0, '').subscribe( (result: Page<Ruolo>) => {
@@ -49,6 +65,12 @@ export class ConfigurazioneComponent implements OnInit {
     this.tipoEntitaOrganizzativaService.getPageable(0, '').subscribe(
       (result: Page<TipoEntitaOrganizzativa>) => {
       this.tipiEntitaOrganizzativa = result.count;
+    });
+    this.contestoService.getPageable(0, '').subscribe( (result: Page<Contesto>) => {
+      this.contesti = result.count;
+    });
+    this.tipoEntitaLocaleService.getPageable(0, '').subscribe( (result: Page<TipoEntitaLocale>) => {
+      this.tipiEntitaLocale = result.count;
     });
   }
 

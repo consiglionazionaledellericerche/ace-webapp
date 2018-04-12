@@ -17,6 +17,12 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
+      <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+
+      <app-show-multi [label]="'contesti'" [values]="entity.contesti"></app-show-multi>
+
+      <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

@@ -20,6 +20,10 @@ import {TipoEntitaLocaleListComponent} from './tipoentitalocale/tipoentitalocale
 import {TipoEntitaLocaleEditComponent} from './tipoentitalocale/tipoentitalocale-edit.component';
 import {TipoEntitaLocaleShowComponent} from './tipoentitalocale/tipoentitalocale-show.component';
 import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.service';
+import {ContestoListComponent} from './contesto/contesto-list.component';
+import {ContestoEditComponent} from './contesto/contesto-edit.component';
+import {ContestoShowComponent} from './contesto/contesto-show.component';
+import {ContestoService} from './contesto/contesto.service';
 
 @NgModule({
   declarations: [
@@ -29,6 +33,10 @@ import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.servi
     RuoloListComponent,
     RuoloEditComponent,
     RuoloShowComponent,
+
+    ContestoListComponent,
+    ContestoEditComponent,
+    ContestoShowComponent,
 
     TipoGerarchiaListComponent,
     TipoGerarchiaEditComponent,
@@ -56,6 +64,7 @@ import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.servi
     // Servizi necessari solo al ConfigurazioneModule.
     TipoGerarchiaService,
     RuoloService,
+    ContestoService,
     TipoEntitaOrganizzativaService,
     TipoEntitaLocaleService
   ]
