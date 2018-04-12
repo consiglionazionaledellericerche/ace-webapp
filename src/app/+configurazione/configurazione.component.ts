@@ -24,7 +24,7 @@ import {TipoEntitaLocale} from './tipoentitalocale/tipoentitalocale.model';
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="contesti" [label]="'contesti'"
-                                   [route]="'contesti'" [icon]="'object-group'"></app-configurazione-item>
+                                   [route]="'contesto'" [icon]="'object-group'"></app-configurazione-item>
         </div>
         <div class="col-lg-4 col-md-6 mb-3">
           <app-configurazione-item [count]="tipiEntitaOrganizzativa" [label]="'tipientitaorganizzativa'"

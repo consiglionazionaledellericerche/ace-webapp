@@ -39,6 +39,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
     this.filterForm.valueChanges.subscribe((changes) => {
       if (this.previousValues) {
         this.previousValues = this.filterForm.value;
+        this.filterFormOnChangeHook();
         this.filterFormOnChange();
       } else {
         this.previousValues = this.filterForm.value;
@@ -71,6 +72,12 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
     );
   }
 
+  /**
+   * Hook da utilizzare quando vi sono delle dipendenze fra campi della form.
+   * ex. se cambia un campo devo modificarne un altro.
+   */
+  public filterFormOnChangeHook() {}
+
   public filterFormOnChange() {
     this.page = 0;
     this.loadList();
@@ -87,7 +94,6 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
   /*
   Styles.
   */
-
   public listItemClasses() {
     return {
       'list-group-item': true,

@@ -20,4 +20,17 @@ export abstract class Period extends Base {
     return this.fineValidita ? new Date(this.fineValidita) : null;
   }
 
+  belongToPeriod(date: Date): boolean {
+    return this.fromIsActive(date) && this.toIsActive(date);
+  }
+
+  private fromIsActive(date) {
+    return !this.getInizio() || (!date || this.getInizio() <= date);
+  }
+
+  private toIsActive(date) {
+    return !this.getFine() || (!date || this.getFine() >= date);
+  }
+
+
 }

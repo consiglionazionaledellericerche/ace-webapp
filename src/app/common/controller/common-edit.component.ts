@@ -18,17 +18,20 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   public ngOnInit() {
 
     this.route.params.subscribe((params) => {
-      const id = params['id'];
-      if (id) {
-        this.service.getById(id).subscribe(
-          (entity: T) => {
-            this.setEntity(entity);
-            this.buildUpdateForm(id, entity);
-          }
-        );
-      } else {
-        this.buildCreateForm();
-      }
+      this.route.queryParams.subscribe( (queryParams) => {
+        this.parseQueryParams(queryParams);
+        const id = params['id'];
+        if (id) {
+          this.service.getById(id).subscribe(
+            (entity: T) => {
+              this.setEntity(entity);
+              this.buildUpdateForm(id, entity);
+            }
+          );
+        } else {
+          this.buildCreateForm();
+        }
+      });
     });
 
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
@@ -90,6 +93,8 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
     }
   }
+
+  public parseQueryParams(params) {}
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;

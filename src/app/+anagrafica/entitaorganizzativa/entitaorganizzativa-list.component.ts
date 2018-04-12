@@ -6,7 +6,7 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
-import {Select2Template} from '../../common/template/select2-template';
+import {Helpers} from '../../common/helpers/helpers';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -42,7 +42,7 @@ import {Select2Template} from '../../common/template/select2-template';
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
 
-          <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
 
         </form>
     </app-list-header-layout>
@@ -65,12 +65,13 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
 
   public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
 
+  public dataRif = new Date();
+
   public constructor(public service: EntitaOrganizzativaService, protected route: ActivatedRoute,
                      private tipoService: TipoEntitaOrganizzativaService) {
     super(service, route);
 
-    // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
-    this.tipoService.getAll().subscribe((items) => {
+    this.tipoService.getAll({'data': this.dataRif}).subscribe((items) => {
       this.tipientitaorganizzativa = items;
     });
   }
@@ -85,14 +86,33 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
       data: new FormControl(new Date()),
       tipo: new FormControl(null)
     });
-
-    // fg.controls['data'].valueChanges.subscribe( () => {
-    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipientitaorganizzativa = items;
-    //     });
-    //   }
-    // );
     return fg;
+  }
+
+  /**
+   * Quando cambia il valore della data devo scaricare i nuovi tipi attivi.
+   */
+  public filterFormOnChangeHook() {
+    this.dataRif = this.filterForm.value.data;
+    this.tipoService.getAll({'data': this.dataRif}).subscribe((items) => {
+      this.tipientitaorganizzativa = items;
+    });
+  }
+
+  /**
+   * Se ho selezionato un tipo non attivo alla data non devo inviarlo.
+   */
+  filterFormValue() {
+    if (!this.filterForm.value.tipo || this.filterForm.value.tipo.belongToPeriod(this.dataRif)) {
+      return this.filterForm.value;
+    }
+    const value = this.filterForm.value;
+    value['tipo'] = null;
+    return value;
+  }
+
+  getDataRif() {
+     return Helpers.formatDate(this.dataRif);
   }
 
 }

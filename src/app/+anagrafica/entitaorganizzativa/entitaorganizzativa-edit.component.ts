@@ -13,8 +13,8 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
   template: `
 
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>     
-    
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
@@ -60,6 +60,8 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
 
+  public dataRif;
+
   public entity: EntitaOrganizzativa;
 
   public tipi: TipoEntitaOrganizzativa[];
@@ -76,7 +78,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
-    this.tipoService.getAll().subscribe( (result) => {
+    this.tipoService.getAll({'data': this.dataRif}).subscribe( (result) => {
       this.tipi = result;
       this.form = new FormGroup({
         id: new FormControl(id),
@@ -94,7 +96,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildCreateForm() {
-    this.tipoService.getAll().subscribe( (result) => {
+    this.tipoService.getAll({'data': this.dataRif}).subscribe( (result) => {
       this.tipi = result;
       this.form = new FormGroup({
         denominazione: new FormControl('', [Validators.required]),
@@ -125,4 +127,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     );
   }
 
+  public parseQueryParams(params) {
+    this.dataRif = params['dataRif'];
+  }
 }
