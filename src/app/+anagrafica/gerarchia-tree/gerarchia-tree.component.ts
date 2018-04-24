@@ -12,6 +12,7 @@ import {Breadcrumbs} from '../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 import {Helpers} from '../../common/helpers/helpers';
 import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
+import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -25,37 +26,47 @@ export class GerarchiaTreeComponent implements OnInit {
   tipiGerarchia: TipoGerarchia[] = [];
   fragment;
 
-  form: FormGroup = new FormGroup({
-    data: new FormControl(new Date(), [Validators.required]),
-    tipoGerarchia: new FormControl('', [Validators.required])
-  });
+  form: FormGroup;
 
   /**
    * Constructor.
    */
   public constructor(private gerarchiaTreeService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
-                     private route: ActivatedRoute) {}
+                     private route: ActivatedRoute,
+                     private navigationService: NavigationService) {}
 
   /**
    * OnInit.
    */
   public ngOnInit() {
+
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
+      debugger;
+
       this.tipiGerarchia = tipigerarchia;
-      this.form.patchValue({
-        tipoGerarchia: tipigerarchia[0],
-        data: new Date()
+
+      this.form = new FormGroup({
+        data: new FormControl(new Date(), [Validators.required]),
+        tipoGerarchia: new FormControl(this.tipiGerarchia[0], [Validators.required])
       });
-    });
 
-    this.route.fragment.subscribe(
-       fragment => this.fragment = +fragment
-    );
+      this.form.valueChanges.subscribe(val => {
+        this.navigationService.setStatus(GerarchiaTreeService.ROUTE, this.form.value);
+        this.update();
+      });
 
-    this.form.valueChanges.subscribe(val => {
-      // console.log('Value changes.');
-      this.update();
+      const previousStatus = this.navigationService.getStatus(GerarchiaTreeService.ROUTE);
+      if (previousStatus) {
+        this.form.patchValue(previousStatus);
+      } else {
+        this.update();
+      }
+
+      this.route.fragment.subscribe(
+        fragment => this.fragment = +fragment
+      );
+
     });
 
     this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
@@ -64,8 +75,9 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   private update() {
-    // console.log('Chiamo update');
-    // debugger;
+    if (this.form.value.tipoGerarchia == null) {
+      return;
+    }
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
@@ -88,7 +100,7 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   public getNewRootQueryParams() {
-    if (!this.form) {
+    if (!this.form || !this.form.value.tipoGerarchia) {
       return {};
     }
     return {
