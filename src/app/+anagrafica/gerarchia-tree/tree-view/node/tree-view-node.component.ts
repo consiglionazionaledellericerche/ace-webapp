@@ -45,29 +45,37 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
-                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE, dataRif: node.getDataRif()}"
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
                            class="dropdown-item">
                           Aggiungi istituto con sede principale
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
-                          [queryParams]="{wizardMode: wizardMode.ISTITUTO, dataRif: node.getDataRif()}"
+                        <a [routerLink]="['tree-wizard']"
+                          [queryParams]="{wizardMode: wizardMode.ISTITUTO,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
                           class="dropdown-item">
                             Aggiungi istituto
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
                         <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE, dataRif: node.getDataRif()}"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
                            class="dropdown-item">
                           Aggiungi sede principale
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
                         <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA, dataRif: node.getDataRif()}"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
                            class="dropdown-item">
                           Aggiungi sede secondaria
                         </a>
@@ -77,7 +85,9 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
                       <li role="menuitem">
                         <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
-                           [queryParams]="{wizardMode: wizardMode.GENERALE, dataRif: node.getDataRif()}"
+                           [queryParams]="{wizardMode: wizardMode.GENERALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
                            class="dropdown-item">
                           Aggiungi altra entita organizzativa
                         </a>

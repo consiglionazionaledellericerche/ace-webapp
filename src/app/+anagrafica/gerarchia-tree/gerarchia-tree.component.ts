@@ -10,6 +10,8 @@ import {Legend} from '../../common/model/legend.model';
 import {TreeView} from './tree-view/model/tree-view-default.model';
 import {Breadcrumbs} from '../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {Helpers} from '../../common/helpers/helpers';
+import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -24,7 +26,7 @@ export class GerarchiaTreeComponent implements OnInit {
   fragment;
 
   form: FormGroup = new FormGroup({
-    data: new FormControl('', [Validators.required]),
+    data: new FormControl(new Date(), [Validators.required]),
     tipoGerarchia: new FormControl('', [Validators.required])
   });
 
@@ -83,6 +85,18 @@ export class GerarchiaTreeComponent implements OnInit {
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public getNewRootQueryParams() {
+    if (!this.form) {
+      return {};
+    }
+    return {
+      'wizardMode': WizardMode.GENERALE,
+      'tipoGerarchiaId': this.form.value.tipoGerarchia.id,
+      'dataRif': Helpers.formatDate(this.form.value.data)
+    };
+
   }
 
 }

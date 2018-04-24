@@ -1,15 +1,15 @@
-import {Component, Input, OnChanges, OnInit, TemplateRef} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {TreeViewModel} from '../model/tree-view.model';
 
 @Component({
   selector: 'app-ng-tree-view-header',
   template: `
-    <div class="row mb-2">
-      <div class="container">
-
+    <div class="row">
+      <div class="container col">
         <em><small> Mostrate {{ tree.getSize()}} occorrenze. </small></em>
-
-        <div class="btn-group btn-group-sm float-right" role="group">
+      </div>
+      <div class="container col clearfix">
+        <div class="btn-group btn-group-sm float-right pb-2" role="group">
           <input class="form-control form-control-sm"
                  #input [ngModel]="filter"
                  [placeholder]="'search' | translate"
@@ -27,7 +27,12 @@ import {TreeViewModel} from '../model/tree-view.model';
         </div>
       </div>
     </div>
-  `
+  `,
+  styles:
+    [
+      'row { position: relative; }',
+      'em { position: absolute; bottom: 2px; left: 20px; }',
+    ],
 })
 export class TreeViewHeaderComponent {
 

@@ -63,11 +63,10 @@ const adminRoutes: Routes = [
   { path: PersonaEntitaOrganizzativaService.ROUTE + '/show/:id', component: PersonaEntitaOrganizzativaShowComponent },
 
   { path: GerarchiaTreeService.INTERNAL_ROUTE, component: GerarchiaTreeComponent },
-  { path: GerarchiaTreeService.INTERNAL_ROUTE + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE + '/:gerarchiaId',
+
+  // wizard root
+  { path: GerarchiaTreeService.INTERNAL_ROUTE + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE,
     component: GerarchiaTreeWizardComponent },
-  { path: GerarchiaTreeService.INTERNAL_ROUTE + '/' + GerarchiaTreeWizardService.INTERNAL_ROUTE + '/:tipoId',
-    component: GerarchiaTreeWizardComponent }
-  // TODO: il wizard potrebbe diventare una child route
 ];
 
 @NgModule({

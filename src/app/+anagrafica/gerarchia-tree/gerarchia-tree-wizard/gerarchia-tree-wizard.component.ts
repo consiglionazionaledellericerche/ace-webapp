@@ -27,6 +27,8 @@ import {WizardMode} from './wizard-mode.enum';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
+import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
@@ -47,6 +49,15 @@ import {GerarchiaTreeService} from '../gerarchia-tree.service';
         <p>
           <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
           <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+        </p>
+      </div>
+
+      <div *ngIf="tipoGerarchia">
+        <p>
+          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipoGerarchia.getLabel() }}</em>
+        </p>
+        <p>
+          Difinisci un nuovo nodo radice nella gerarchia.
         </p>
       </div>
 
@@ -172,6 +183,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public formEntitaLocale: FormGroup;
   public formEntitaLocaleCreate: FormGroup;
 
+  public tipoGerarchia: TipoGerarchia;
   public gerarchia: Gerarchia;
   public dataRif: Date;
 
@@ -185,6 +197,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
+                     protected tipoGerarchiaService: TipoGerarchiaService,
                      protected tipoEntitaLocaleService: TipoEntitaLocaleService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
@@ -203,12 +216,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.route.queryParams.subscribe((queryParams) => {
       this.mode = queryParams['wizardMode'] ? +queryParams['wizardMode'] : WizardMode.GENERALE;
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
-      if (this.gerarchia && this.dataRif) {
+      if ((this.gerarchia || this.tipoGerarchia) && this.dataRif) {
         this.initializeForms();
       }
-    });
-    this.route.params.subscribe((params) => {
-      const gerarchiaId = params['gerarchiaId'];
+      const gerarchiaId = queryParams['gerarchiaId'];
       if (gerarchiaId) {
         this.gerarchiaService.getById(gerarchiaId).subscribe(
           (entity: Gerarchia) => {
@@ -219,6 +230,15 @@ export class GerarchiaTreeWizardComponent implements OnInit {
           }
         );
       }
+      const tipoGerarchiaId = queryParams['tipoGerarchiaId'];
+      this.tipoGerarchiaService.getById(tipoGerarchiaId).subscribe(
+        (entity: TipoGerarchia) => {
+          this.tipoGerarchia = entity;
+          if (this.tipoGerarchia && this.dataRif) {
+            this.initializeForms();
+          }
+        }
+      );
     });
 
     this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
@@ -229,8 +249,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
   private initializeForms() {
-    this.buildFormCalendar(this.dataRif, this.gerarchia.fineValidita);
-    this.buildFormEntitaOrganizzativa(this.dataRif, this.gerarchia.fineValidita);
+    const fineValidita = this.gerarchia ? this.gerarchia.fineValidita : null;
+    this.buildFormCalendar(this.dataRif, fineValidita);
+    this.buildFormEntitaOrganizzativa(this.dataRif, fineValidita);
     this.buildFormEntitaLocale();
   }
 
@@ -283,6 +304,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
   public buildFormCalendar(inizio, fine) {
+    if (this.gerarchia) {
       const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
       this.formCalendar = new FormGroup({
         inizioValidita: new FormControl(inizio, [Validators.required,
@@ -294,12 +316,20 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       this.formCalendar.valueChanges.subscribe((changes) => {
         this.updateTipo(changes.inizioValidita, changes.fineValidita);
       });
+      return;
+    }
+
+    // nuova radice, capire quale validazione effetture.
+    this.formCalendar = new FormGroup({
+      inizioValidita: new FormControl(inizio, [Validators.required]),
+      fineValidita: new FormControl(fine),
+    });
 
   }
 
 
   public buildFormEntitaLocale() {
-    if (this.gerarchia) {
+    if (this.gerarchia || this.tipoGerarchia) {
       this.formEntitaLocale = new FormGroup({
         entitaLocale: new FormControl(null)
       });
@@ -396,8 +426,14 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
     entity.mode = this.mode;
 
-    entity.tipoGerarchia = this.gerarchia.tipo;
-    entity.padre = this.gerarchia.figlio;
+    if (this.gerarchia) {
+      entity.tipoGerarchia = this.gerarchia.tipo;
+      entity.padre = this.gerarchia.figlio;
+    }
+    if (this.tipoGerarchia) {
+      entity.tipoGerarchia = this.tipoGerarchia;
+      entity.padre = null;
+    }
 
     entity.inizioValidita = this.formCalendar.value.inizioValidita;
     entity.fineValidita = this.formCalendar.value.fineValidita;
@@ -416,10 +452,14 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
     this.gerarchiaTreeWizardService.save(entity).subscribe(
       (instance) => {
-        console.log(instance);
-        return this.router.navigate(['../../'],
-          { relativeTo: this.route, fragment: '' + instance.figlioId }
-        );
+        if (this.gerarchia) {
+          return this.router.navigate(['../../'],
+            { relativeTo: this.route, fragment: '' + instance.figlioId });
+        }
+        if (this.tipoGerarchia) {
+          return this.router.navigate(['../'],
+            { relativeTo: this.route, fragment: '' + instance.figlioId });
+        }
       }
     );
   }
