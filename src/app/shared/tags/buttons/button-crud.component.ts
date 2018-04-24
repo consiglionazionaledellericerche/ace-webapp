@@ -5,7 +5,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
   template: `
     <app-buttons-layout>
 
-        <app-button-cancel [route]="backRoute"></app-button-cancel>
+        <app-button-cancel [route]="backRoute" [fragment]="fragment"></app-button-cancel>
         <app-button-save [disable]="!valid"></app-button-save>
 
         <app-button-delete *ngIf="entity"
@@ -21,6 +21,8 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 export class ButtonCrudComponent {
 
   @Input() backRoute = '..';
+
+  @Input() fragment = null;
 
   @Input() entity;
 

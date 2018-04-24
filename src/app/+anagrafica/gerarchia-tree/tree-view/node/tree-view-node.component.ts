@@ -44,6 +44,17 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                     </button>
 
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+
+                      <li role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item">
+                          Modifica entità organizzativa
+                        </a>
+                      </li>
+
+                      <li class="divider dropdown-divider"></li>
+
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
                         <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
@@ -81,7 +92,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         </a>
                       </li>
 
-                      <li class="divider dropdown-divider"></li>
+                      <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
 
                       <li role="menuitem">
                         <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"

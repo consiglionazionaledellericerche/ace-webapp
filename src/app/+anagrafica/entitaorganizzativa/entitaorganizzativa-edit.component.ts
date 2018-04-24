@@ -53,7 +53,8 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
       <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+      <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()"
+                       [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
   `
@@ -65,6 +66,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   public entity: EntitaOrganizzativa;
 
   public tipi: TipoEntitaOrganizzativa[];
+
+  public back;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,
@@ -129,5 +132,23 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public parseQueryParams(params) {
     this.dataRif = params['dataRif'];
+    this.back = params['back'];
+  }
+
+  public editBackRoute() {
+    if (+this.back === 1) {
+      // in caso di back1 sono in /anagrafica/entitaorganizzativa/edit/1 e voglio andare in
+      // /anagrafica/gerarchia-tree
+      return '../../../gerarchia-tree';
+    }
+    return null;
+  }
+
+  public editBackFragment() {
+    if (+this.back === 1) {
+      // in caso di back1 voglio ritornare anche il fragment
+      return '' + this.entity.getId();
+    }
+    return null;
   }
 }

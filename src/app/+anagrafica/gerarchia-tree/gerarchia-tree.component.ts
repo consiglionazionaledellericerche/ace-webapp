@@ -42,7 +42,6 @@ export class GerarchiaTreeComponent implements OnInit {
   public ngOnInit() {
 
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
-      debugger;
 
       this.tipiGerarchia = tipigerarchia;
 
@@ -66,7 +65,6 @@ export class GerarchiaTreeComponent implements OnInit {
       this.route.fragment.subscribe(
         fragment => this.fragment = +fragment
       );
-
     });
 
     this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
@@ -108,7 +106,5 @@ export class GerarchiaTreeComponent implements OnInit {
       'tipoGerarchiaId': this.form.value.tipoGerarchia.id,
       'dataRif': Helpers.formatDate(this.form.value.data)
     };
-
   }
-
 }

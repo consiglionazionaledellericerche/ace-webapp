@@ -46,11 +46,21 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public abstract buildInstance(): T;
 
+  public isEdit() {
+    return this.form.value.id;
+  }
+
+  public isCreate() {
+    return !this.isEdit();
+  }
+
   public getBack(): String {
-    if (this.form.value.id) {
-      return '../..';
+    if (this.isCreate()) {
+      return '..';
     }
-    return '..';
+
+    const backRoute = this.editBackRoute() ? this.editBackRoute() : '../..';
+    return backRoute;
   }
 
   /**
@@ -87,12 +97,26 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public onSuccess(value) {
-    if (this.form.value.id) {
-      return this.router.navigate(['../../show/' + value.getId()], {relativeTo: this.route});
-    } else {
-      return this.router.navigate(['../show/' + value.getId()], {relativeTo: this.route});
+    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../../show/';
+    const editFragment = this.editBackFragment() ? this.editBackFragment() : null;
+    const extras = { relativeTo: this.route};
+
+    if (editFragment) {
+      extras['fragment'] = editFragment;
+    }
+
+    if (this.isEdit()) {
+      return this.router.navigate([editRoute], extras);
+    }
+
+    if (this.isCreate()) {
+      return this.router.navigate(['../show/' + value.getId()], extras);
     }
   }
+
+  public editBackRoute(): string { return null; }
+
+  public editBackFragment(): string { return null; }
 
   public parseQueryParams(params) {}
 
