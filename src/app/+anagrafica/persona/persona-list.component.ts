@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Persona} from './persona.model';
 import {PersonaService} from './persona.service';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonListComponent} from '../../common/controller/common-list.component';
+import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-persona',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -31,7 +33,8 @@ import {CommonListComponent} from '../../common/controller/common-list.component
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
           <div class="col-sm">
@@ -54,8 +57,11 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
 
   public items: Persona[] = [];
 
-  public constructor(public service: PersonaService, protected route: ActivatedRoute) {
-    super(service, route);
+  public constructor(public service: PersonaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: Persona[]) {

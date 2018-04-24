@@ -24,6 +24,10 @@ import {ContestoListComponent} from './contesto/contesto-list.component';
 import {ContestoEditComponent} from './contesto/contesto-edit.component';
 import {ContestoShowComponent} from './contesto/contesto-show.component';
 import {ContestoService} from './contesto/contesto.service';
+import {TipoGerarchiaStrutturaListComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-list.component';
+import {TipoGerarchiaStrutturaEditComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-edit.component';
+import {TipoGerarchiaStrutturaShowComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-show.component';
+import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarchiastruttura.service';
 
 @NgModule({
   declarations: [
@@ -46,6 +50,10 @@ import {ContestoService} from './contesto/contesto.service';
     TipoEntitaOrganizzativaEditComponent,
     TipoEntitaOrganizzativaShowComponent,
 
+    TipoGerarchiaStrutturaListComponent,
+    TipoGerarchiaStrutturaEditComponent,
+    TipoGerarchiaStrutturaShowComponent,
+
     TipoEntitaLocaleListComponent,
     TipoEntitaLocaleEditComponent,
     TipoEntitaLocaleShowComponent
@@ -66,7 +74,8 @@ import {ContestoService} from './contesto/contesto.service';
     RuoloService,
     ContestoService,
     TipoEntitaOrganizzativaService,
-    TipoEntitaLocaleService
+    TipoEntitaLocaleService,
+    TipoGerarchiaStrutturaService
   ]
 
 })

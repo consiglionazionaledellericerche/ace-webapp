@@ -20,6 +20,7 @@ import {GeoProvincia} from '../../+geo/geocomune/geo-provincia.model';
 import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
 import {CategoriaGerarchia} from '../../+configurazione/tipogerarchia/categoria-gerarchia.enum';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
+import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.model';
 
 export class JsonBaseBuilder {
 
@@ -157,6 +158,17 @@ export class JsonBaseBuilder {
   public static jsonToContesto(json: any): Contesto {
     JsonBaseBuilder.jsonRequirements(json);
     return new Contesto(json.id, json.descr, json.sigla);
+  }
+
+  public static jsonToTipoGerarchiaStruttura(json: any): TipoGerarchiaStruttura {
+    let padre = null;
+    if (json.padre) {
+      padre = JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.padre);
+    }
+    return new TipoGerarchiaStruttura(json.id,
+      JsonBaseBuilder.jsonToTipoGerarchia(json.tipoGerarchia),
+      padre,
+      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.figlio));
   }
 
   public static jsonToPersona(json: any): Persona {

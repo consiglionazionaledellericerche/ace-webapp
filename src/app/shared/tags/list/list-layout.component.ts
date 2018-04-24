@@ -17,7 +17,7 @@ import {Table} from '../../../common/model/table.model';
             <th *ngFor="let key of table.keys"> {{ key | translate }}</th>
             </thead>
             <tbody>
-            <tr *ngFor="let row of table.rows" app-table-item [keys]="table.keys" [row]="row">
+            <tr *ngFor="let row of table.rows" app-table-item [queryparams]="queryparams" [keys]="table.keys" [row]="row">
             </tr>
             </tbody>
           </table>
@@ -42,6 +42,8 @@ export class ListLayoutComponent {
   @Input() page: 0;
 
   @Input() count = 0;
+
+  @Input() queryparams = {};
 
   @Output() onChangePage = new EventEmitter();
 

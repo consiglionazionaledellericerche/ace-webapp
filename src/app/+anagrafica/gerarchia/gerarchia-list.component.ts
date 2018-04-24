@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
@@ -7,9 +7,12 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {Legend} from '../../common/model/legend.model';
+import {NavigationService} from '../../core/navigation.service';
+import {Observable} from 'rxjs/Observable';
 
 @Component({
   selector: 'app-gerarchia',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
 
@@ -52,7 +55,7 @@ import {Legend} from '../../common/model/legend.model';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [items]="items" [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -83,12 +86,12 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
 
   public tipigerarchia: TipoGerarchia[];
 
-  public constructor(protected service: GerarchiaService, protected route: ActivatedRoute,
-                     protected tipoService: TipoGerarchiaService) {
-    super(service, route);
-    this.tipoService.getAll().subscribe((items) => {
-      this.tipigerarchia = items;
-    });
+  public constructor(protected service: GerarchiaService,
+                     protected tipoService: TipoGerarchiaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: Gerarchia[]) {
@@ -96,23 +99,23 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
   }
 
   public buildFilterForm(): FormGroup {
-    const fg = new FormGroup({
+    return new FormGroup({
       term: new FormControl(''),
       data: new FormControl(new Date()),
       tipo: new FormControl(null)
     });
-
-    // fg.controls['data'].valueChanges.subscribe( () => {
-    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipigerarchia = items;
-    //     });
-    //   }
-    // );
-    return fg;
   }
+
+  filterFormFetchOptions(): Observable<any> {
+    return this.tipoService.getAll().map((items) => {
+      this.tipigerarchia = items;
+    });
+  }
+
 
   public getLegend() {
     const legends = Legend.tipoEoForGerarchia(this.items)
     return legends;
   }
+
 }

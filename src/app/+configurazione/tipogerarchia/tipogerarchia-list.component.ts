@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {TipoGerarchia} from './tipogerarchia.model';
 import {TipoGerarchiaService} from './tipogerarchia.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
+import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-tipogerarchia',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -28,7 +30,8 @@ import {FormControl, FormGroup} from '@angular/forms';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col">{{ item.getLabel() }}</div>
@@ -41,8 +44,12 @@ export class TipoGerarchiaListComponent extends CommonListComponent<TipoGerarchi
 
   public items: TipoGerarchia[] = [];
 
-  public constructor(public service: TipoGerarchiaService, protected route: ActivatedRoute) {
-    super(service, route);
+  public constructor(public service: TipoGerarchiaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService
+                     ) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: TipoGerarchia[]) {

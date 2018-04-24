@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
@@ -9,9 +9,12 @@ import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {NavigationService} from '../../core/navigation.service';
+import {Observable} from 'rxjs/Observable';
 
 @Component({
   selector: 'app-ruolopersona',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -62,7 +65,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -90,10 +94,12 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public ruoli: Ruolo[];
 
   public constructor(public service: RuoloPersonaService,
-                     protected route: ActivatedRoute,
                      protected ruoloService: RuoloService,
-                     protected entitaOrganizzativaService: EntitaOrganizzativaService) {
-    super(service, route);
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
     this.ruoloService.getAll().subscribe((items) => {
       this.ruoli = items;
     });
@@ -104,19 +110,17 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   public buildFilterForm(): FormGroup {
-    const fg = new FormGroup({
+    return new FormGroup({
       ruolo: new FormControl(null),
       entitaorganizzativa: new FormControl(null),
       data: new FormControl(new Date()),
     });
+  }
 
-    // fg.controls['data'].valueChanges.subscribe( () => {
-    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipiassegnazioneruolopersona = items;
-    //     });
-    //   }
-    // );
-    return fg;
+  filterFormFetchOptions(): Observable<any> {
+    return this.ruoloService.getAll().map((items) => {
+      this.ruoli = items;
+    });
   }
 
 }

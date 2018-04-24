@@ -2,67 +2,113 @@ import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {Page} from '../model/page.model';
 import {ActivatedRoute} from '@angular/router';
-import {OnInit} from '@angular/core';
+import {ChangeDetectorRef, OnDestroy, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
+import {Observable} from 'rxjs/Observable';
+import 'rxjs/add/observable/of';
+import {NavigationService} from '../../core/navigation.service';
 
-export abstract class CommonListComponent<T extends Base> implements OnInit {
-
-  public page = 0;
+export abstract class CommonListComponent<T extends Base> implements OnInit, OnDestroy {
 
   public count = 0;
 
   public filterForm: FormGroup;
 
-  public previousValues: {};
-
   public breadcrumbs;
 
-  public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
+  public subscription;
+
+  // -------------------------------
+  // Costruttore
+  // -------------------------------
+
+  public constructor(protected service: CommonService<T>,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {}
+
+  // -------------------------------
+  // Metodi Abstract.
+  // -------------------------------
 
   public abstract setItems(list: T[]);
 
   public abstract buildFilterForm(): FormGroup;
 
+  // -------------------------------
+  // On Init.
+  // -------------------------------
+
+
   public ngOnInit() {
 
-    this.filterForm = this.buildFilterForm();
-
-    this.route.queryParams.subscribe((params) => {
-      const page = params['page'];
-      if (page) {
-        this.page = +page;
-      }
-      this.loadList();
-    });
-
-    this.filterForm.valueChanges.subscribe((changes) => {
-      if (this.previousValues) {
-        this.previousValues = this.filterForm.value;
-        this.filterFormOnChangeHook();
-        this.filterFormOnChange();
-      } else {
-        this.previousValues = this.filterForm.value;
-      }
-    });
-
+    // Le breadcrumps devono essere generate subito al primo disegno della pagina.
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
       .withList(true);
-  }
 
-  public loadList() {
-    this.service.getPageable(this.page, this.filterFormValue()).subscribe(
-      (pageResult: Page<T>) => {
-        this.setItems(pageResult.items);
-        this.count = pageResult.count;
+    // Inizializzo il numero della pagina selezionata (0 se è la prima esecuzione)
+    this.initializePage();
+
+    // Costruisco la filterForm
+    this.filterForm = this.buildFilterForm();
+
+    // Sottoscrivo la modifica dei valori in filterForm
+    this.filterForm.valueChanges.debounceTime(300).subscribe((changes) => {
+      this.filterFormOnChange();
+    });
+
+    // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
+    // filterFormOnChange per il primo caricamento.
+    if (this.navigationService.getStatus(this.service.getRoute())) {
+      this.filterForm.setValue(this.navigationService.getStatus(this.service.getRoute()));
+    } else {
+      this.filterFormOnChange();
+    }
+
+    // Metto a disposizione un observable per caricare le filterForm options. Una volta ottenute
+    // Chiamo il change detector.
+    this.subscription = this.filterFormFetchOptions().subscribe(
+      () => {
+        this.changeDetector.detectChanges();
       }
     );
   }
 
-  public onChangePage(page: number) {
-    this.page = page;
-    this.loadList();
+  private loadList() {
+    this.service.getPageable(this.navigationService.getPage(this.service.getRoute()),
+      this.filterFormValue()).subscribe(
+      (pageResult: Page<T>) => {
+        this.setItems(pageResult.items);
+        this.count = pageResult.count;
+        this.changeDetector.detectChanges();
+      }
+    );
   }
+
+  // -------------------------------
+  // Gestione della pagina
+  // -------------------------------
+
+  private initializePage() {
+    const page = this.navigationService.getPage(this.service.getRoute());
+    if (!page) {
+      this.navigationService.setPage(this.service.getRoute(), 0);
+    }
+  }
+
+  public getPage() {
+    return this.navigationService.getPage(this.service.getRoute());
+  }
+
+  public onChangePage(page: number) {
+    this.navigationService.setPage(this.service.getRoute(), page);
+    this.filterFormOnChange();
+  }
+
+  // -------------------------------
+  // Delete event.
+  // -------------------------------
 
   public onDelete(id: number) {
     this.service.delete(id).subscribe(
@@ -72,28 +118,57 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
     );
   }
 
+  // -------------------------------
+  // Gestione della filterForm
+  // -------------------------------
+
+  /**
+   * Quando voglio eseguire delle fetch per popolare le select.
+   * @returns {Observable<any>}
+   */
+  public filterFormFetchOptions(): Observable<any> {
+    return Observable.of(null);
+  }
+
   /**
    * Hook da utilizzare quando vi sono delle dipendenze fra campi della form.
    * ex. se cambia un campo devo modificarne un altro.
    */
   public filterFormOnChangeHook() {}
 
-  public filterFormOnChange() {
-    this.page = 0;
-    this.loadList();
-  }
-
+  /**
+   * Quando alcuni valori della form hanno bisogno di modifiche prima di essere utilizzati dalla richiesta.
+   * @returns {any}
+   */
   public filterFormValue() {
     return this.filterForm.value;
   }
 
+  /**
+   * Metodo richiamato per ricaricare gli items, da richiamare ogni volta che cambia qualcosa.
+   */
+  private filterFormOnChange() {
+    this.filterFormOnChangeHook();
+    this.navigationService.setStatus(this.service.getRoute(), this.filterForm.value);
+    this.loadList();
+  }
+
+  // -------------------------------
+  // Gestione delle Breadcrumbs
+  // -------------------------------
+
+  /**
+   * Breadcrumbs.
+   * @returns {Breadcrumbs}
+   */
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
   }
 
-  /*
-  Styles.
-  */
+  // -------------------------------
+  // Styles
+  // -------------------------------
+
   public listItemClasses() {
     return {
       'list-group-item': true,
@@ -101,6 +176,14 @@ export abstract class CommonListComponent<T extends Base> implements OnInit {
       'pt-0': true,
       'pb-0': true
     };
+  }
+
+  // -------------------------------
+  // On Destroy.
+  // -------------------------------
+
+  public ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }

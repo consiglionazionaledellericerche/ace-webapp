@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleService} from './entitalocale.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
@@ -6,9 +6,12 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {NavigationService} from '../../core/navigation.service';
+import {Observable} from 'rxjs/Observable';
 
 @Component({
   selector: 'app-entitalocale',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -44,7 +47,8 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)"  [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)"  [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col-1">
@@ -72,14 +76,12 @@ export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale>
 
   public tipientitalocale: TipoEntitaLocale[];
 
-  public constructor(public service: EntitaLocaleService, protected route: ActivatedRoute,
-                     private tipoService: TipoEntitaLocaleService) {
-    super(service, route);
-
-    // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
-    this.tipoService.getAll().subscribe((items) => {
-      this.tipientitalocale = items;
-    });
+  public constructor(public service: EntitaLocaleService,
+                     private tipoService: TipoEntitaLocaleService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: EntitaLocale[]) {
@@ -87,18 +89,17 @@ export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale>
   }
 
   public buildFilterForm(): FormGroup {
-    const fg = new FormGroup({
+    return new FormGroup({
       term: new FormControl(''),
       tipo: new FormControl(null)
     });
+  }
 
-    // fg.controls['data'].valueChanges.subscribe( () => {
-    //     this.tipoService.getAll({'data': fg.controls['data'].value}).subscribe((items) => {
-    //       this.tipientitalocale = items;
-    //     });
-    //   }
-    // );
-    return fg;
+  filterFormFetchOptions(): Observable<any> {
+    // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
+    return this.tipoService.getAll().map((items) => {
+      this.tipientitalocale = items;
+    });
   }
 
 }

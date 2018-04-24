@@ -37,6 +37,16 @@
   "tipoentitaorganizzativa.list": "Tipi Entita Organizzativa",
   "tipoentitaorganizzativa.create.info": "Creazione di un nuovo ",
   "tipoentitaorganizzativa.edit.info": "Modifica tipo entita organizzativa",
+
+  "tipigerarchiastruttura": "Struttura Tipi Gerarchia",
+  "tipogerarchiastruttura": "Struttura Tipo Gerarchia",
+  "tipogerarchiastruttura.create": "Nuova Struttura Tipo Gerarchia",
+  "tipogerarchiastruttura.edit": "Modifica Struttura Tipo Gerarchia",
+  "tipogerarchiastruttura.show": "Struttura Tipo Gerarchia",
+  "tipogerarchiastruttura.list": "Struttura Tipi Gerarchia",
+  "tipogerarchiastruttura.create.info": "Creazione di una nuova ",
+  "tipogerarchiastruttura.edit.info": "Modifica struttura tipo gerarchia",
+
   "tipientitalocale": "Tipi Entita Locale",
   "tipoentitalocale": "Tipo Entita Locale",
   "tipoentitalocale.create": "Nuovo Tipo Entita Locale",
@@ -148,6 +158,9 @@
   "entitaLocale": "Entita Locale",
   "categoria": "Categoria",
   "utilizzo": "Utilizzo",
+  "tipoGerarchia": "Tipo Gerarchia",
+  "padre": "Padre",
+  "figlio": "Figlio",
 
   "M": "Uomo",
   "F": "Donna",

@@ -57,11 +57,13 @@ export class TableItemComponent {
 
   @Input() page;
 
+  @Input() queryparams = {};
+
   public navigateShow(key) {
     this.router.navigate([this.showRoute + this.getItem().getId()],
       {
         relativeTo: this.route,
-        queryParams: { page: 'prova'}
+        queryParams: this.queryparams
       });
   }
 

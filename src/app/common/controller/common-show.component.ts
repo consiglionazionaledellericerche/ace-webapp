@@ -31,6 +31,4 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
     return this.breadcrumbs;
   }
 
-
-
 }

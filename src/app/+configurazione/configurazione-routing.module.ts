@@ -21,6 +21,10 @@ import {ContestoService} from './contesto/contesto.service';
 import {ContestoListComponent} from './contesto/contesto-list.component';
 import {ContestoEditComponent} from './contesto/contesto-edit.component';
 import {ContestoShowComponent} from './contesto/contesto-show.component';
+import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoGerarchiaStrutturaListComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-list.component';
+import {TipoGerarchiaStrutturaEditComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-edit.component';
+import {TipoGerarchiaStrutturaShowComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -45,6 +49,11 @@ const configurazioneRoutes: Routes = [
   { path: TipoEntitaOrganizzativaService.ROUTE + '/create', component: TipoEntitaOrganizzativaEditComponent },
   { path: TipoEntitaOrganizzativaService.ROUTE + '/edit/:id', component: TipoEntitaOrganizzativaEditComponent },
   { path: TipoEntitaOrganizzativaService.ROUTE + '/show/:id', component: TipoEntitaOrganizzativaShowComponent },
+
+  { path: TipoGerarchiaStrutturaService.ROUTE, component: TipoGerarchiaStrutturaListComponent },
+  { path: TipoGerarchiaStrutturaService.ROUTE + '/create', component: TipoGerarchiaStrutturaEditComponent },
+  { path: TipoGerarchiaStrutturaService.ROUTE + '/edit/:id', component: TipoGerarchiaStrutturaEditComponent },
+  { path: TipoGerarchiaStrutturaService.ROUTE + '/show/:id', component: TipoGerarchiaStrutturaShowComponent },
 
   { path: TipoEntitaLocaleService.ROUTE, component: TipoEntitaLocaleListComponent },
   { path: TipoEntitaLocaleService.ROUTE + '/create', component: TipoEntitaLocaleEditComponent },

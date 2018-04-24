@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
@@ -8,9 +8,11 @@ import {Select2Template} from '../../common/template/select2-template';
 import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -63,7 +65,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -91,8 +94,10 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
   public constructor(public service: PersonaEntitaOrganizzativaService,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
-                     protected route: ActivatedRoute) {
-    super(service, route);
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {
@@ -100,13 +105,11 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
   }
 
   public buildFilterForm(): FormGroup {
-    const fg = new FormGroup({
+    return new FormGroup({
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(null),
       data: new FormControl(new Date()),
     });
-
-    return fg;
   }
 
 }

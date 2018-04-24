@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
@@ -7,9 +7,12 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {Helpers} from '../../common/helpers/helpers';
+import {NavigationService} from '../../core/navigation.service';
+import {Observable} from 'rxjs/Observable';
 
 @Component({
   selector: 'app-entitaorganizzativa',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -48,7 +51,8 @@ import {Helpers} from '../../common/helpers/helpers';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="pl-2">
@@ -67,13 +71,12 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
 
   public dataRif = new Date();
 
-  public constructor(public service: EntitaOrganizzativaService, protected route: ActivatedRoute,
-                     private tipoService: TipoEntitaOrganizzativaService) {
-    super(service, route);
-
-    this.tipoService.getAll({'data': this.dataRif}).subscribe((items) => {
-      this.tipientitaorganizzativa = items;
-    });
+  public constructor(public service: EntitaOrganizzativaService,
+                     private tipoService: TipoEntitaOrganizzativaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: EntitaOrganizzativa[]) {
@@ -111,8 +114,17 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
     return value;
   }
 
+  /**
+   * Inizializzo i valori sync delle select.
+   * @returns {Observable<any>}
+   */
+  filterFormFetchOptions(): Observable<any> {
+    return this.tipoService.getAll({'data': this.dataRif}).map((items) => {
+      this.tipientitaorganizzativa = items;
+    });
+  }
+
   getDataRif() {
      return Helpers.formatDate(this.dataRif);
   }
-
 }

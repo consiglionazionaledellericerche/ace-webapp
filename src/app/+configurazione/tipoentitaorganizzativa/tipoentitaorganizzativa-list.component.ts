@@ -1,12 +1,14 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
+import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
   `
     <!-- Breadcrumbs -->
@@ -29,7 +31,8 @@ import {FormControl, FormGroup} from '@angular/forms';
         </form>
     </app-list-header-layout>
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="page" [count]="count" (onChangePage)="onChangePage($event)">
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                     [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col">{{ item.getLabel() }}</div>
@@ -42,8 +45,11 @@ export class TipoEntitaOrganizzativaListComponent extends CommonListComponent<Ti
 
   public items: TipoEntitaOrganizzativa[] = [];
 
-  public constructor(public service: TipoEntitaOrganizzativaService, protected route: ActivatedRoute) {
-    super(service, route);
+  public constructor(public service: TipoEntitaOrganizzativaService,
+                     protected route: ActivatedRoute,
+                     protected changeDetector: ChangeDetectorRef,
+                     protected navigationService: NavigationService) {
+    super(service, route, changeDetector, navigationService);
   }
 
   public setItems(items: TipoEntitaOrganizzativa[]) {
