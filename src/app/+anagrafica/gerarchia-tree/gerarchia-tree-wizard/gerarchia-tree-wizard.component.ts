@@ -231,14 +231,16 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         );
       }
       const tipoGerarchiaId = queryParams['tipoGerarchiaId'];
-      this.tipoGerarchiaService.getById(tipoGerarchiaId).subscribe(
-        (entity: TipoGerarchia) => {
-          this.tipoGerarchia = entity;
-          if (this.tipoGerarchia && this.dataRif) {
-            this.initializeForms();
+      if (tipoGerarchiaId) {
+        this.tipoGerarchiaService.getById(tipoGerarchiaId).subscribe(
+          (entity: TipoGerarchia) => {
+            this.tipoGerarchia = entity;
+            if (this.tipoGerarchia && this.dataRif) {
+              this.initializeForms();
+            }
           }
-        }
-      );
+        );
+      }
     });
 
     this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
