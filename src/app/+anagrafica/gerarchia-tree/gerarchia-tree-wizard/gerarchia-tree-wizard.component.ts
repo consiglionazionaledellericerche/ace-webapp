@@ -162,7 +162,11 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
 
         </app-wizard>
 
-    <br>
+    <div class="row">
+      <div class="container">
+        <button class="btn btn-secondary float-left mt-2 mb-2" (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
+      </div>
+    </div>
 
   `
 })
@@ -464,6 +468,17 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         }
       }
     );
+  }
+
+  public onBack() {
+    if (this.gerarchia) {
+      return this.router.navigate(['../../'],
+        { relativeTo: this.route });
+    }
+    if (this.tipoGerarchia) {
+      return this.router.navigate(['../'],
+        { relativeTo: this.route });
+    }
   }
 
 

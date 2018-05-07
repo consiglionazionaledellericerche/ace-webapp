@@ -6,19 +6,22 @@ import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angula
      `
     <!-- FORM -->
       <ng-content></ng-content>
-      <button *ngIf="wizard.hasPrevious()"
-              (click)="back()"
-              [disabled]="!valid"
-              class="btn btn-secondary float-left mt-2 mb-2">Precedente</button>
-      <button *ngIf="wizard.hasNext()"
-              (click)="next()"
-              [disabled]="!valid"
-              class="btn btn-secondary float-right mt-2 mb-2">Successivo</button>
+      <div class="row">
+        <div class="container">
+          <button *ngIf="wizard.hasPrevious()"
+                  (click)="back()"
+                  [disabled]="!valid"
+                  class="btn btn-info float-left mt-2 mb-2">Precedente</button>
+          <button *ngIf="wizard.hasNext()"
+                  (click)="next()"
+                  [disabled]="!valid"
+                  class="btn btn-info float-right mt-2 mb-2">Successivo</button>
 
-      <button *ngIf="!wizard.hasNext() && wizardValid" class="btn btn-primary float-right mt-2 mb-2"
-        (click)="onWizardSubmit.emit()">
-        Salva In Gerarchia</button>
-
+          <button *ngIf="!wizard.hasNext() && wizardValid" class="btn btn-primary float-right mt-2 mb-2"
+            (click)="onWizardSubmit.emit()">
+            Salva In Gerarchia</button>
+        </div>
+      </div>
     `,
   styles:
       [],
