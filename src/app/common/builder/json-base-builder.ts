@@ -17,7 +17,7 @@ import {GeoCap} from '../../+geo/geocap/geo-cap.model';
 import {Stradario} from '../../+geo/stradario/stradario.model';
 import {GeoComune} from '../../+geo/geocomune/geo-comune.model';
 import {GeoProvincia} from '../../+geo/geocomune/geo-provincia.model';
-import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
+import {TipoContratto} from '../../+anagrafica/persona/tipocontratto.enum';
 import {CategoriaGerarchia} from '../../+configurazione/tipogerarchia/categoria-gerarchia.enum';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.model';
@@ -192,7 +192,7 @@ export class JsonBaseBuilder {
       json.username,
       json.dataCessazione ? new Date(json.dataCessazione) : null,
       json.dataPrevistaCessazione ? new Date(json.dataPrevistaCessazione) : null,
-      json.tipoContrattoId ? new TipoContrattoId(json.tipoContrattoId) : null,
+      json.tipoContratto ? new TipoContratto(json.tipoContratto) : null,
       sede);
   }
 

@@ -3,7 +3,7 @@ import {Helpers} from '../../common/helpers/helpers';
 import {Genere} from './genere.enum';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
-import {TipoContrattoId} from './tipocontrattoid.enum';
+import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 export class Persona extends Base {
@@ -18,13 +18,13 @@ export class Persona extends Base {
               public username: string,
               public dataCessazione: Date,
               public dataPrevistaCessazione: Date,
-              public tipoContrattoId: TipoContrattoId,
+              public tipoContratto: TipoContratto,
               public sede: EntitaOrganizzativa) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'username'];
+    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'tipoContrattoId'];
   }
 
   public getDataCessazione() {
@@ -41,9 +41,9 @@ export class Persona extends Base {
     rowValues.set('matricola', new TableRowValue(this.matricola, null));
     rowValues.set('nome', new TableRowValue(this.nome, null));
     rowValues.set('cognome', new TableRowValue(this.cognome, null));
-    rowValues.set('username', new TableRowValue(this.username, null));
-    rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
     rowValues.set('sede', new TableRowValue(this.sede ? this.sede.getSigla() : null, null));
+    rowValues.set('tipoContrattoId', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null));
+    rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
     return new TableRow(this, rowValues);
   }
 

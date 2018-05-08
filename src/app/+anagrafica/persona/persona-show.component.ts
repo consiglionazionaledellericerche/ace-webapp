@@ -25,6 +25,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'codiceFiscale'" [value]="entity.codiceFiscale"></app-show-text>
 
+      <app-show-text [label]="'tipoContratto'" [value]="entity.tipoContratto.getEnumValue()"></app-show-text>
+
       <app-show-text [label]="'dataNascita'" [value]="entity.dataNascita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'username'" [value]="entity.username"></app-show-text>
