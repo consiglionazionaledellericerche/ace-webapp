@@ -28,15 +28,33 @@ import {TipoGerarchiaStrutturaListComponent} from './tipogerarchiastruttura/tipo
 import {TipoGerarchiaStrutturaEditComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-edit.component';
 import {TipoGerarchiaStrutturaShowComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-show.component';
 import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {UtenteService} from './utente/utente.service';
+import {UtenteShowComponent} from './utente/utente-show.component';
+import {UtenteListComponent} from './utente/utente-list.component';
+import {UtenteEditComponent} from './utente/utente-edit.component';
+import {PersonaService} from '../+anagrafica/persona/persona.service';
+import {RuoloUtenteListComponent} from './ruoloutente/ruoloutente-list.component';
+import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component';
+import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
+import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
+import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 
 @NgModule({
   declarations: [
     ConfigurazioneComponent,
     ConfigurazioneItemComponent,
 
+    UtenteShowComponent,
+    UtenteListComponent,
+    UtenteEditComponent,
+
     RuoloListComponent,
     RuoloEditComponent,
     RuoloShowComponent,
+
+    RuoloUtenteListComponent,
+    RuoloUtenteEditComponent,
+    RuoloUtenteShowComponent,
 
     ContestoListComponent,
     ContestoEditComponent,
@@ -71,11 +89,17 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarc
   providers: [
     // Servizi necessari solo al ConfigurazioneModule.
     TipoGerarchiaService,
+    UtenteService,
     RuoloService,
     ContestoService,
     TipoEntitaOrganizzativaService,
     TipoEntitaLocaleService,
-    TipoGerarchiaStrutturaService
+    TipoGerarchiaStrutturaService,
+    RuoloUtenteService,
+
+    PersonaService,
+    EntitaOrganizzativaService
+
   ]
 
 })

@@ -17,6 +17,8 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service'
 
       <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
+      <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+
       <app-show-text [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>

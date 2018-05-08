@@ -17,7 +17,7 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura.service';
 
       <app-show-text [label]="'tipoGerarchia'" [value]="entity.tipoGerarchia.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'padre'" [value]="entity.padre.getLabel()"></app-show-text>
+      <app-show-text *ngIf="entity.padre" [label]="'padre'" [value]="entity.padre.getLabel()"></app-show-text>
 
       <app-show-text [label]="'figlio'" [value]="entity.figlio.getLabel()"></app-show-text>
 

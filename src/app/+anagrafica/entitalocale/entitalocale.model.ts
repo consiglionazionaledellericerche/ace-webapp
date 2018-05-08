@@ -16,7 +16,7 @@ export class EntitaLocale extends Period {
                 public inizioValidita: string,
                 public fineValidita: string,
                 public indirizzi: IndirizzoEntitaLocale[],
-                public entOrganizzative: EntitaOrganizzativa[],
+                public entitaOrganizzative: EntitaOrganizzativa[],
   ) {
     super(id, inizioValidita, fineValidita);
   }
@@ -31,7 +31,7 @@ export class EntitaLocale extends Period {
     rowValues.set('tipologia', new TableRowValue(this.tipo.getLabel(), null));
     rowValues.set('indirizzo', new TableRowValue(this.getIndirizzoPrincipale(), Select2Template.stradario));
     rowValues.set('descr', new TableRowValue(this.descr, null));
-    rowValues.set('entitaOrganizzative', new TableRowValue(this.entOrganizzative.length, null));
+    rowValues.set('entitaOrganizzative', new TableRowValue(this.entitaOrganizzative.length, null));
     rowValues.set('inizioValidita', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('fineValidita', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     return new TableRow(this, rowValues);

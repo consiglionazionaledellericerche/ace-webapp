@@ -360,7 +360,7 @@ export abstract class CommonService<T extends Base> {
     Object.keys(entity).forEach((key) => {
       const value = entity[key];
       if (value instanceof Base) {
-        key = key + 'Id';
+        key = key;
       }
       if (value instanceof Array) {
         obj[key] = [];

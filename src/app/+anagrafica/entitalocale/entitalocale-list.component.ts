@@ -52,8 +52,8 @@ import {Observable} from 'rxjs/Observable';
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
           <div class="col-1">
-            <span *ngIf="item.entOrganizzative.length > 0" class="badge badge-pill badge-light">
-              {{ item.entOrganizzative.length }}
+            <span *ngIf="item.entitaOrganizzative.length > 0" class="badge badge-pill badge-light">
+              {{ item.entitaOrganizzative.length }}
             </span>
           </div>
           <div class="col-6">

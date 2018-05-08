@@ -87,7 +87,7 @@ export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchi
           descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
           sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(descrUnique)]),
           categoria: new FormControl(entity.categoria, [Validators.required]),
-          tipiEntitaOrganizzativa: new FormControl(entity.tipiEntOrganizzativa)
+          tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
         });
       }
     );

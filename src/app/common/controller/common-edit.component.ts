@@ -106,7 +106,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     }
 
     if (this.isEdit()) {
-      return this.router.navigate([editRoute], extras);
+      return this.router.navigate([editRoute + value.getId()], extras);
     }
 
     if (this.isCreate()) {

@@ -11,13 +11,14 @@ export class TipoEntitaOrganizzativa extends Period {
 
   constructor(protected id: number,
               public descr: string,
+              public sigla: string,
               public inizioValidita: Date,
               public fineValidita: Date) {
     super(id, inizioValidita, fineValidita);
   }
 
   public static getTableKeys() {
-    return ['id', 'descr', 'inizioValidita', 'fineValidita'];
+    return ['id', 'descr', 'sigla', 'inizioValidita', 'fineValidita'];
   }
 
   public getLabel() {
@@ -32,6 +33,7 @@ export class TipoEntitaOrganizzativa extends Period {
     const rowValues = new Map();
     rowValues.set('id', new TableRowValue(this.id, null));
     rowValues.set('descr', new TableRowValue(this.descr, null));
+    rowValues.set('sigla', new TableRowValue(this.sigla, null));
     rowValues.set('inizioValidita', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('fineValidita', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     return new TableRow(this, rowValues);

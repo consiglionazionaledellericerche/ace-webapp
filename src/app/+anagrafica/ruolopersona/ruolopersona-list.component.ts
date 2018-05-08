@@ -76,7 +76,7 @@ import {Observable} from 'rxjs/Observable';
           <div class="col-sm">
             {{ item.ruolo.getLabel() }}
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6" *ngIf="item.entitaOrganizzativa">
             <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
           </div>
 

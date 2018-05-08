@@ -13,10 +13,10 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
-import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
-import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.component';
-import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
-import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
+import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
+import {RuoloUtenteListComponent} from '../+configurazione/ruoloutente/ruoloutente-list.component';
+import {RuoloUtenteEditComponent} from '../+configurazione/ruoloutente/ruoloutente-edit.component';
+import {RuoloUtenteShowComponent} from '../+configurazione/ruoloutente/ruoloutente-show.component';
 import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-list.component';
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
@@ -29,6 +29,10 @@ import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.compon
 import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.component';
 import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
+import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
+import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.component';
+import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
+import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
 
 const adminRoutes: Routes = [
 

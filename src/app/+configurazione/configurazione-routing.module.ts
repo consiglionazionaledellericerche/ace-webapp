@@ -25,6 +25,14 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarc
 import {TipoGerarchiaStrutturaListComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-list.component';
 import {TipoGerarchiaStrutturaEditComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-edit.component';
 import {TipoGerarchiaStrutturaShowComponent} from './tipogerarchiastruttura/tipogerarchiastruttura-show.component';
+import {UtenteListComponent} from './utente/utente-list.component';
+import {UtenteEditComponent} from './utente/utente-edit.component';
+import {UtenteShowComponent} from './utente/utente-show.component';
+import {UtenteService} from './utente/utente.service';
+import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
+import {RuoloUtenteListComponent} from './ruoloutente/ruoloutente-list.component';
+import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component';
+import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -34,6 +42,16 @@ const configurazioneRoutes: Routes = [
   { path: RuoloService.ROUTE + '/create', component: RuoloEditComponent },
   { path: RuoloService.ROUTE + '/edit/:id', component: RuoloEditComponent },
   { path: RuoloService.ROUTE + '/show/:id', component: RuoloShowComponent },
+
+  { path: UtenteService.ROUTE, component: UtenteListComponent },
+  { path: UtenteService.ROUTE + '/create', component: UtenteEditComponent },
+  { path: UtenteService.ROUTE + '/edit/:id', component: UtenteEditComponent },
+  { path: UtenteService.ROUTE + '/show/:id', component: UtenteShowComponent },
+
+  { path: RuoloUtenteService.ROUTE, component: RuoloUtenteListComponent },
+  { path: RuoloUtenteService.ROUTE + '/create', component: RuoloUtenteEditComponent },
+  { path: RuoloUtenteService.ROUTE + '/edit/:id', component: RuoloUtenteEditComponent },
+  { path: RuoloUtenteService.ROUTE + '/show/:id', component: RuoloUtenteShowComponent },
 
   { path: ContestoService.ROUTE, component: ContestoListComponent },
   { path: ContestoService.ROUTE + '/create', component: ContestoEditComponent },

@@ -55,7 +55,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
         tipo: new FormControl(entity.tipo),
         indirizzoPrincipale: new FormControl(entity.getIndirizzoPrincipale()),
         altriIndirizzi: new FormControl(entity.getAltriIndirizzi()),
-        entitaOrganizzative: new FormControl(entity.entOrganizzative),
+        entitaOrganizzative: new FormControl(entity.entitaOrganizzative),
         codiceIstat: new FormControl(entity.codiceIstat),
         inizioValidita: new FormControl(entity.getInizio()),
         fineValidita: new FormControl(entity.getFine())

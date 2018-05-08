@@ -19,7 +19,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'ruolo'" [value]="entity.ruolo.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
+      <app-show-text *ngIf="entity.entitaOrganizzativa"
+                     [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
 
       <app-show-text [label]="'provvedimento'" [value]="entity.provvedimento"></app-show-text>
 

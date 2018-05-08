@@ -4,7 +4,7 @@ import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Persona} from '../../+anagrafica/persona/persona.model';
-import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
+import {RuoloUtente} from '../../+configurazione/ruoloutente/ruoloutente.model';
 import {PersonaEntitaOrganizzativa} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
 import {Genere} from '../../+anagrafica/persona/genere.enum';
 import {TipoAppartenenza} from '../../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
@@ -21,6 +21,8 @@ import {TipoContrattoId} from '../../+anagrafica/persona/tipocontrattoid.enum';
 import {CategoriaGerarchia} from '../../+configurazione/tipogerarchia/categoria-gerarchia.enum';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.model';
+import {Utente} from '../../+configurazione/utente/utente.model';
+import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
 
 export class JsonBaseBuilder {
 
@@ -101,6 +103,7 @@ export class JsonBaseBuilder {
     JsonBaseBuilder.jsonRequirements(json);
     return new TipoEntitaOrganizzativa(json.id,
       json.descr,
+      json.sigla,
       json.inizioValidita,
       json.fineValidita);
   }
@@ -193,12 +196,54 @@ export class JsonBaseBuilder {
       sede);
   }
 
+  public static jsonToUtente(json: any): Utente {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    let persona = null;
+    if (json.persona) {
+      persona = JsonBaseBuilder.jsonToPersona(json.persona);
+    }
+
+    return new Utente(json.id,
+      json.username,
+      json.email,
+      json.inattivo,
+      persona);
+  }
+
+
+  public static jsonToRuoloUtente(json: any): RuoloUtente {
+
+    JsonBaseBuilder.jsonRequirements(json);
+
+    let entitaOrganizzativa = null;
+    if (json.entitaOrganizzativa) {
+      entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
+    }
+
+    return new RuoloUtente(json.id,
+      JsonBaseBuilder.jsonToUtente(json.utente),
+      JsonBaseBuilder.jsonToRuolo(json.ruolo),
+      entitaOrganizzativa,
+      json.note,
+      json.provvedimento,
+      json.admin,
+      json.inizioValidita,
+      json.fineValidita);
+  }
+
   public static jsonToRuoloPersona(json: any): RuoloPersona {
     JsonBaseBuilder.jsonRequirements(json);
+
+    let entitaOrganizzativa = null;
+    if (json.entitaOrganizzativa) {
+      entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
+    }
+
     return new RuoloPersona(json.id,
-      JsonBaseBuilder.jsonToPersona(json.persona),
+      JsonBaseBuilder.jsonToPersona(json.utente.persona),
       JsonBaseBuilder.jsonToRuolo(json.ruolo),
-      JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
+      entitaOrganizzativa,
       json.note,
       json.provvedimento,
       json.admin,

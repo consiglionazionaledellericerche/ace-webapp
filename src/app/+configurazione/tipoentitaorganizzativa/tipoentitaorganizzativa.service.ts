@@ -42,14 +42,20 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
     return TipoEntitaOrganizzativaService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<boolean> {
-    return this.getBoolean('/existing', new HttpParams()
+  public getTable(items: TipoEntitaOrganizzativa[]): Table {
+    return Table.buildBaseTable(TipoEntitaOrganizzativa.getTableKeys(), items);
+  }
+
+  public existingDescr(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }
 
-  public getTable(items: TipoEntitaOrganizzativa[]): Table {
-    return Table.buildBaseTable(TipoEntitaOrganizzativa.getTableKeys(), items);
+  public existingSigla(sigla: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingsigla', new HttpParams()
+      .set('sigla', sigla)
+      .set('id', id ? id + '' : ''));
   }
 
 

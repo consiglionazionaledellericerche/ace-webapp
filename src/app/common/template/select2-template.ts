@@ -224,4 +224,36 @@ export class Select2Template {
     }
   }
 
+  public static utente(entity, selection: boolean, placeholder: string): string {
+
+    if (entity instanceof Array) {
+      return placeholder;
+    }
+
+    if (selection) {
+      return Select2Template.personaIcon(entity, 'primary') + ' ' + entity.getLabel();
+    } else {
+
+      let html =
+        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
+        +   '<div class=\"mr-1\">'
+        +    Select2Template.personaIcon(entity, 'primary') + '</div><div>';
+      html = html + '<span><small> ' + entity.getLabel() + '</small></span>';
+      if (entity.persona) {
+        html = html + '<br>';
+        html = html + '<span><small>  ' + entity.persona.getLabel() + '</small> </span>';
+      }
+      if (entity.persona && entity.persona.sede) {
+        html = html + '<br>';
+        html = html + '<span><small>  ' + entity.persona.sede.getSigla() + '</small> </span>';
+      }
+      if (entity.persona && entity.persona.matricola) {
+        html = html + '<br><span><small>  ' + entity.persona.matricola + '</small> </span>';
+      }
+      html = html + '</div></div>';
+
+      return html;
+    }
+  }
+
 }
