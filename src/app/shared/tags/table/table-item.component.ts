@@ -20,7 +20,7 @@ import {TableRow} from '../../../common/model/table-row.model';
            <app-button-delete [disable]="!getItem().hasId() || noEdit"
                               [entity]="getItem()"
                               [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
-                              (confirm)="onDelete.emit()"
+                              (confirm)="delete.emit(getItem().getId())"
            >
            </app-button-delete>
          </div>
@@ -51,7 +51,7 @@ export class TableItemComponent {
 
   @Input() noEdit = false;
 
-  @Output() onDelete = new EventEmitter();
+  @Output() delete = new EventEmitter();
 
   @Input() filterForm;
 

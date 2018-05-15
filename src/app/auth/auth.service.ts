@@ -150,10 +150,7 @@ export class AuthService {
    * @returns {any}
    */
   public getUser(): User {
-    if (this.getToken() == null) {
-      return null;
-    }
-    return this.getToken().user;
+    return this.getToken() ? this.getToken().user : null;
   }
 
   /**
@@ -161,9 +158,14 @@ export class AuthService {
    * @returns {any}
    */
   public getAuthorities(): Authority[] {
-    if (this.getToken() == null) {
-      return null;
-    }
-    return this.getToken().auth;
+    return this.getToken() ? this.getToken().auth : null;
+  }
+
+  /**
+   * Authenticate username.
+   * @returns {string}
+   */
+  public getUsername(): string {
+    return this.getUser() ? null : this.getUser().username;
   }
 }

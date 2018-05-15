@@ -36,8 +36,8 @@ export class RuoloUtente extends Period {
   }
 
   public getLabel() {
-    return 'Assegnazione ' + this.ruolo.getLabel() + ' - ' + this.utente.getLabel()
-      + ' - ' + this.entitaOrganizzativa ? this.entitaOrganizzativa.getLabel() : 'globale';
+    const entitaLabel = this.entitaOrganizzativa ?  ' - ' + this.entitaOrganizzativa.getLabel() : '';
+    return 'Assegnazione ' + this.ruolo.getLabel() + ' - ' + this.utente.getLabel() + entitaLabel;
   }
 
 }

@@ -42,9 +42,12 @@ import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.compon
 import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
 import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
 import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
+import {AnagraficaSectionComponent} from './anagrafica-section.component';
 
 @NgModule({
   declarations: [
+
+    AnagraficaSectionComponent,
 
     PersonaListComponent,
     PersonaEditComponent,

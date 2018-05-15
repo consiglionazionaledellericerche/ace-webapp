@@ -9,15 +9,18 @@ import {Table} from '../../../common/model/table.model';
     <div class="row">
       <div class="container">
         <div *ngIf="items.length > 0; else nessun_item" >
+
           <ul class="list-group" [ngClass]="classForDisplayList()">
             <ng-content></ng-content>
           </ul>
+
           <table *ngIf="table" class="table table-hover table-bordered table-light" [ngClass]="classForDisplayTable()">
             <thead class="table-secondary">
             <th *ngFor="let key of table.keys"> {{ key | translate }}</th>
             </thead>
             <tbody>
-            <tr *ngFor="let row of table.rows" app-table-item [queryparams]="queryparams" [keys]="table.keys" [row]="row">
+            <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)"
+                [queryparams]="queryparams" [keys]="table.keys" [row]="row">
             </tr>
             </tbody>
           </table>
@@ -47,6 +50,8 @@ export class ListLayoutComponent {
 
   @Output() onChangePage = new EventEmitter();
 
+  @Output() delete = new EventEmitter();
+
   public select(i: number) {
     this.onChangePage.emit(i);
   }
@@ -69,6 +74,10 @@ export class ListLayoutComponent {
       };
     }
     return {};
+  }
+
+  public onDelete(event) {
+    this.delete.emit(event);
   }
 }
 

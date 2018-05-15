@@ -12,7 +12,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
           [entity]="entity"
           [showLabel]="true"
           [classes]="{ 'float-right': true}"
-          (confirm)="onDelete.emit()"
+          (confirm)="onDelete()"
         ></app-button-delete>
 
       </app-buttons-layout>
@@ -28,7 +28,12 @@ export class ButtonCrudComponent {
 
   @Input() valid = true;
 
-  @Output() onDelete = new EventEmitter();
+  @Output() delete = new EventEmitter();
+
+  public onDelete() {
+    debugger;
+    this.delete.emit();
+  }
 
 }
 

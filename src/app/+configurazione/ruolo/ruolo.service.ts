@@ -54,6 +54,14 @@ export class RuoloService extends CommonService<Ruolo> {
       .set('id', id ? id + '' : ''));
   }
 
+  public activeByUsername(username: string): Observable<Ruolo[]> {
+    return this.getArray('/ruoliattivi/' + username, new HttpParams());
+  }
+
+  public permittedForUrl(urls: string): Observable<Ruolo[]> {
+    return Observable.of([]);
+  }
+
   public getTable(items: Ruolo[]): Table {
     return Table.buildBaseTable(Ruolo.getTableKeys(), items);
   }

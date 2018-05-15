@@ -74,7 +74,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                        <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
@@ -83,7 +83,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                        <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
@@ -95,7 +95,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                       <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
 
                       <li role="menuitem">
-                        <a [routerLink]="['tree-wizard/' + node.gerarchiaId]"
+                        <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.GENERALE,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"

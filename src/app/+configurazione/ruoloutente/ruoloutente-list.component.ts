@@ -66,7 +66,8 @@ import {Observable} from 'rxjs/Observable';
 
     <!-- List -->
     <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)">
+                     [count]="count" (onChangePage)="onChangePage($event)" (delete)="onDelete($event)">
+
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
@@ -82,6 +83,7 @@ import {Observable} from 'rxjs/Observable';
 
         </app-list-item>
       </li>
+
     </app-list-layout>
   `
 })

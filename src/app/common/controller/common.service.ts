@@ -299,6 +299,39 @@ export abstract class CommonService<T extends Base> {
    * @param {HttpParams} params
    * @returns {Observable<any>}
    */
+  public getArray(relativePath: string, params: HttpParams): Observable<T[]> {
+
+    return this.httpClient.get<T[]>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
+      {params: params}).map( (result: T[]) => {
+
+      const items: T[] = result.map((item) => {
+        const instance: T = this._buildInstance(item);
+        return instance;
+      });
+
+      return items;
+
+    }).catch((responseError: HttpErrorResponse) => {
+
+      if (responseError.status === 204) {  // No Content
+        return Observable.of(null);
+      }
+
+      const springError = new SpringError(responseError);
+
+      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+      return Observable.throw(responseError);
+
+    });
+  }
+
+  /**
+   * Get programmabile. Fornire il path relativo e i queryParams.
+   * @param {string} relativePath
+   * @param {HttpParams} params
+   * @returns {Observable<any>}
+   */
   public getBoolean(relativePath: string, params: HttpParams): Observable<boolean> {
     return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
       {params: params}).map( (result) => {

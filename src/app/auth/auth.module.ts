@@ -5,6 +5,7 @@ import {SigninComponent} from './signin/signin.component';
 import {AuthRoutingModule} from './auth-routing.module';
 import {AuthService} from './auth.service';
 import {AuthGuard} from './auth-guard.service';
+import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
 
 @NgModule({
   declarations: [
@@ -16,7 +17,8 @@ import {AuthGuard} from './auth-guard.service';
   ],
   providers: [
     AuthService,
-    AuthGuard
+    AuthGuard,
+    RuoloService
   ]
 })
 export class AuthModule {}

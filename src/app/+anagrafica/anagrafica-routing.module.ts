@@ -13,10 +13,6 @@ import {GerarchiaService} from './gerarchia/gerarchia.service';
 import {GerarchiaListComponent} from './gerarchia/gerarchia-list.component';
 import {GerarchiaEditComponent} from './gerarchia/gerarchia-edit.component';
 import {GerarchiaShowComponent} from './gerarchia/gerarchia-show.component';
-import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
-import {RuoloUtenteListComponent} from '../+configurazione/ruoloutente/ruoloutente-list.component';
-import {RuoloUtenteEditComponent} from '../+configurazione/ruoloutente/ruoloutente-edit.component';
-import {RuoloUtenteShowComponent} from '../+configurazione/ruoloutente/ruoloutente-show.component';
 import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-list.component';
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
@@ -29,42 +25,57 @@ import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.compon
 import {GerarchiaTreeWizardComponent} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.component';
 import {GerarchiaTreeService} from './gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeWizardService} from './gerarchia-tree/gerarchia-tree-wizard/gerarchia-tree-wizard.service';
-import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
+
 import {RuoloPersonaListComponent} from './ruolopersona/ruolopersona-list.component';
 import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.component';
 import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
+import {AnagraficaSectionComponent} from './anagrafica-section.component';
+import {AuthGuard} from '../auth/auth-guard.service';
+import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 
 const adminRoutes: Routes = [
 
-  { path: PersonaService.ROUTE, component: PersonaListComponent },
-  { path: PersonaService.ROUTE + '/create', component: PersonaEditComponent },
-  { path: PersonaService.ROUTE + '/edit/:id', component: PersonaEditComponent },
-  { path: PersonaService.ROUTE + '/show/:id', component: PersonaShowComponent },
+  { path: PersonaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: PersonaListComponent },
+    { path: 'create', component: PersonaEditComponent },
+    { path: 'edit/:id', component: PersonaEditComponent,  canActivate: [AuthGuard] },
+    { path: 'show/:id', component: PersonaShowComponent },
+  ] },
 
-  { path: EntitaOrganizzativaService.ROUTE, component: EntitaOrganizzativaListComponent },
-  { path: EntitaOrganizzativaService.ROUTE + '/create', component: EntitaOrganizzativaEditComponent },
-  { path: EntitaOrganizzativaService.ROUTE + '/edit/:id', component: EntitaOrganizzativaEditComponent },
-  { path: EntitaOrganizzativaService.ROUTE + '/show/:id', component: EntitaOrganizzativaShowComponent },
+  { path: EntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: EntitaOrganizzativaListComponent },
+    { path: 'create', component: EntitaOrganizzativaEditComponent },
+    { path: 'edit/:id', component: EntitaOrganizzativaEditComponent },
+    { path: 'show/:id', component: EntitaOrganizzativaShowComponent },
+  ], canActivate: [AuthGuard] },
 
-  { path: EntitaLocaleService.ROUTE, component: EntitaLocaleListComponent },
-  { path: EntitaLocaleService.ROUTE + '/create', component: EntitaLocaleEditComponent },
-  { path: EntitaLocaleService.ROUTE + '/edit/:id', component: EntitaLocaleEditComponent },
-  { path: EntitaLocaleService.ROUTE + '/show/:id', component: EntitaLocaleShowComponent },
+  { path: EntitaLocaleService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: EntitaLocaleListComponent },
+    { path: 'create', component: EntitaLocaleEditComponent },
+    { path: 'edit/:id', component: EntitaLocaleEditComponent },
+    { path: 'show/:id', component: EntitaLocaleShowComponent },
+  ], canActivate: [AuthGuard] },
 
-  { path: GerarchiaService.ROUTE, component: GerarchiaListComponent },
-  { path: GerarchiaService.ROUTE + '/create', component: GerarchiaEditComponent },
-  { path: GerarchiaService.ROUTE + '/edit/:id', component: GerarchiaEditComponent },
-  { path: GerarchiaService.ROUTE + '/show/:id', component: GerarchiaShowComponent },
+  { path: GerarchiaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: GerarchiaListComponent },
+    { path: 'create', component: GerarchiaEditComponent },
+    { path: 'edit/:id', component: GerarchiaEditComponent },
+    { path: 'show/:id', component: GerarchiaShowComponent },
+  ], canActivate: [AuthGuard] },
 
-  { path: RuoloPersonaService.ROUTE, component: RuoloPersonaListComponent },
-  { path: RuoloPersonaService.ROUTE + '/create', component: RuoloPersonaEditComponent },
-  { path: RuoloPersonaService.ROUTE + '/edit/:id', component: RuoloPersonaEditComponent },
-  { path: RuoloPersonaService.ROUTE + '/show/:id', component: RuoloPersonaShowComponent },
+  { path: RuoloPersonaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: RuoloPersonaListComponent },
+    { path: 'create', component: RuoloPersonaEditComponent },
+    { path: 'edit/:id', component: RuoloPersonaEditComponent },
+    { path: 'show/:id', component: RuoloPersonaShowComponent },
+  ], canActivate: [AuthGuard] },
 
-  { path: PersonaEntitaOrganizzativaService.ROUTE, component: PersonaEntitaOrganizzativaListComponent },
-  { path: PersonaEntitaOrganizzativaService.ROUTE + '/create', component: PersonaEntitaOrganizzativaEditComponent },
-  { path: PersonaEntitaOrganizzativaService.ROUTE + '/edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
-  { path: PersonaEntitaOrganizzativaService.ROUTE + '/show/:id', component: PersonaEntitaOrganizzativaShowComponent },
+  { path: PersonaEntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: PersonaEntitaOrganizzativaListComponent },
+    { path: 'create', component: PersonaEntitaOrganizzativaEditComponent },
+    { path: 'edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
+    { path: 'show/:id', component: PersonaEntitaOrganizzativaShowComponent },
+  ], canActivate: [AuthGuard] },
 
   { path: GerarchiaTreeService.INTERNAL_ROUTE, component: GerarchiaTreeComponent },
 
