@@ -160,3 +160,7 @@ body {
   width: 20px;
   text-align: center;
 }
+
+.select2-results__options {
+  max-height: 350px !important;
+}

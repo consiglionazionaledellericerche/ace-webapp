@@ -114,7 +114,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         </a>
                       </li>
 
-                      <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
+                      <li *ngIf="node.entity.isRsu() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
 
                       <!-- NUOVA ENTITA GENERICA -->
 
