@@ -32,5 +32,9 @@ export abstract class Period extends Base {
     return !this.getFine() || (!date || this.getFine() >= date);
   }
 
+  periodBelongToPeriod(from, to) {
+    return this.belongToPeriod(from) && this.belongToPeriod(to);
+  }
+
 
 }

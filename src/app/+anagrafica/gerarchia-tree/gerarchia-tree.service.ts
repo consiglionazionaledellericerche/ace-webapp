@@ -77,14 +77,16 @@ export class GerarchiaTreeService {
     if (tipoGerarchiaId) {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
     }
-    return this.httpClient.get<Node[]>(this.configService.getGateway()
-      + GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
-      .map( (rootsDto) => {
-        const tree = new TreeView();
-        tree.withNodes(rootsDto.map(root => GerarchiaTreeService
-          .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
-        return tree;
-      });
+    return this.configService.getGateway().switchMap( gateway => {
+      return this.httpClient.get<Node[]>(gateway
+        + GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
+        .map( (rootsDto) => {
+          const tree = new TreeView();
+          tree.withNodes(rootsDto.map(root => GerarchiaTreeService
+            .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
+          return tree;
+        });
+    });
   }
 
 

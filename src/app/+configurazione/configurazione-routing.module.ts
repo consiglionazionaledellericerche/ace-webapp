@@ -33,51 +33,69 @@ import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {RuoloUtenteListComponent} from './ruoloutente/ruoloutente-list.component';
 import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component';
 import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
+import {ConfigurazioneSectionComponent} from './configurazione-section.component';
+import {AuthGuard} from '../auth/auth-guard.service';
+import {ServiceReg} from '../auth/auth.module';
 
 const configurazioneRoutes: Routes = [
 
   { path: '', component: ConfigurazioneComponent },
 
-  { path: RuoloService.ROUTE, component: RuoloListComponent },
-  { path: RuoloService.ROUTE + '/create', component: RuoloEditComponent },
-  { path: RuoloService.ROUTE + '/edit/:id', component: RuoloEditComponent },
-  { path: RuoloService.ROUTE + '/show/:id', component: RuoloShowComponent },
+  { path: RuoloService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: RuoloListComponent },
+    { path: 'create', component: RuoloEditComponent },
+    { path: 'edit/:id', component: RuoloEditComponent },
+    { path: 'show/:id', component: RuoloShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO} },
 
-  { path: UtenteService.ROUTE, component: UtenteListComponent },
-  { path: UtenteService.ROUTE + '/create', component: UtenteEditComponent },
-  { path: UtenteService.ROUTE + '/edit/:id', component: UtenteEditComponent },
-  { path: UtenteService.ROUTE + '/show/:id', component: UtenteShowComponent },
+  { path: UtenteService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: UtenteListComponent },
+    { path: 'create', component: UtenteEditComponent },
+    { path: 'edit/:id', component: UtenteEditComponent },
+    { path: 'show/:id', component: UtenteShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.UTENTE} },
 
-  { path: RuoloUtenteService.ROUTE, component: RuoloUtenteListComponent },
-  { path: RuoloUtenteService.ROUTE + '/create', component: RuoloUtenteEditComponent },
-  { path: RuoloUtenteService.ROUTE + '/edit/:id', component: RuoloUtenteEditComponent },
-  { path: RuoloUtenteService.ROUTE + '/show/:id', component: RuoloUtenteShowComponent },
+  { path: RuoloUtenteService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: RuoloUtenteListComponent },
+    { path: 'create', component: RuoloUtenteEditComponent },
+    { path: 'edit/:id', component: RuoloUtenteEditComponent },
+    { path: 'show/:id', component: RuoloUtenteShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_UTENTE} },
 
-  { path: ContestoService.ROUTE, component: ContestoListComponent },
-  { path: ContestoService.ROUTE + '/create', component: ContestoEditComponent },
-  { path: ContestoService.ROUTE + '/edit/:id', component: ContestoEditComponent },
-  { path: ContestoService.ROUTE + '/show/:id', component: ContestoShowComponent },
+  { path: ContestoService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: ContestoListComponent },
+    { path: 'create', component: ContestoEditComponent },
+    { path: 'edit/:id', component: ContestoEditComponent },
+    { path: 'show/:id', component: ContestoShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.CONTESTO} },
 
-  { path: TipoGerarchiaService.ROUTE, component: TipoGerarchiaListComponent },
-  { path: TipoGerarchiaService.ROUTE + '/create', component: TipoGerarchiaEditComponent },
-  { path: TipoGerarchiaService.ROUTE + '/edit/:id', component: TipoGerarchiaEditComponent },
-  { path: TipoGerarchiaService.ROUTE + '/show/:id', component: TipoGerarchiaShowComponent },
+  { path: TipoGerarchiaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: TipoGerarchiaListComponent },
+    { path: 'create', component: TipoGerarchiaEditComponent },
+    { path: 'edit/:id', component: TipoGerarchiaEditComponent },
+    { path: 'show/:id', component: TipoGerarchiaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_GERARCHIA} },
 
-  { path: TipoEntitaOrganizzativaService.ROUTE, component: TipoEntitaOrganizzativaListComponent },
-  { path: TipoEntitaOrganizzativaService.ROUTE + '/create', component: TipoEntitaOrganizzativaEditComponent },
-  { path: TipoEntitaOrganizzativaService.ROUTE + '/edit/:id', component: TipoEntitaOrganizzativaEditComponent },
-  { path: TipoEntitaOrganizzativaService.ROUTE + '/show/:id', component: TipoEntitaOrganizzativaShowComponent },
+  { path: TipoEntitaOrganizzativaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: TipoEntitaOrganizzativaListComponent },
+    { path: 'create', component: TipoEntitaOrganizzativaEditComponent },
+    { path: 'edit/:id', component: TipoEntitaOrganizzativaEditComponent },
+    { path: 'show/:id', component: TipoEntitaOrganizzativaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA} },
 
-  { path: TipoGerarchiaStrutturaService.ROUTE, component: TipoGerarchiaStrutturaListComponent },
-  { path: TipoGerarchiaStrutturaService.ROUTE + '/create', component: TipoGerarchiaStrutturaEditComponent },
-  { path: TipoGerarchiaStrutturaService.ROUTE + '/edit/:id', component: TipoGerarchiaStrutturaEditComponent },
-  { path: TipoGerarchiaStrutturaService.ROUTE + '/show/:id', component: TipoGerarchiaStrutturaShowComponent },
+  { path: TipoGerarchiaStrutturaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: TipoGerarchiaStrutturaListComponent },
+    { path: 'create', component: TipoGerarchiaStrutturaEditComponent },
+    { path: 'edit/:id', component: TipoGerarchiaStrutturaEditComponent },
+    { path: 'show/:id', component: TipoGerarchiaStrutturaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_GERARCHIA_STRUTTURA} },
 
-  { path: TipoEntitaLocaleService.ROUTE, component: TipoEntitaLocaleListComponent },
-  { path: TipoEntitaLocaleService.ROUTE + '/create', component: TipoEntitaLocaleEditComponent },
-  { path: TipoEntitaLocaleService.ROUTE + '/edit/:id', component: TipoEntitaLocaleEditComponent },
-  { path: TipoEntitaLocaleService.ROUTE + '/show/:id', component: TipoEntitaLocaleShowComponent }
-
+  { path: TipoEntitaLocaleService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: TipoEntitaLocaleListComponent },
+    { path: 'create', component: TipoEntitaLocaleEditComponent },
+    { path: 'edit/:id', component: TipoEntitaLocaleEditComponent },
+    { path: 'show/:id', component: TipoEntitaLocaleShowComponent }
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_ENTITA_LOCALE} },
 ];
 
 @NgModule({

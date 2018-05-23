@@ -1,4 +1,4 @@
-import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
@@ -56,11 +56,11 @@ export abstract class CommonService<T extends Base> {
   }
 
   public saveMessage(): string {
-    return 'Entity salvata correttamente.';
+    return 'Elemento salvato correttamente.';
   }
 
   public deleteMessage(): string {
-    return 'Entity eliminata correttamente.';
+    return 'Elemento cancellato correttamente.';
   }
 
   /**
@@ -73,33 +73,37 @@ export abstract class CommonService<T extends Base> {
 
     params = this.appendToImmutableHttpParams(filter, params);
 
-    return this.httpClient.get<Page<T>>(this.configService.getApiBase() + this.getRequestMapping(), {params: params}).map(
-      (result: Page<T>) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-        try {
-          const items: T[] = result.items.map((item) => {
-            const instance: T = this._buildInstance(item);
-            return instance;
-          });
+      return this.httpClient.get<Page<T>>( apiBase + this.getRequestMapping(), {params: params}).map(
+        (result) => {
 
-          return items;
+          try {
+            const items: T[] = result.items.map((item) => {
+              const instance: T = this._buildInstance(item);
+              return instance;
+            });
 
-        } catch (ex) {
+            return items;
 
-          console.log(ex);
+          } catch (ex) {
 
-          this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
+            console.log(ex);
 
-          Observable.throw(ex);
-        }
+            this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
 
-    }).catch( (httpErrorResponse: HttpErrorResponse) => {
+            Observable.throw(ex);
+          }
 
-      const springError = new SpringError(httpErrorResponse);
+        }).catch( (httpErrorResponse: HttpErrorResponse) => {
 
-      this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+        const springError = new SpringError(httpErrorResponse);
 
-      return Observable.throw(springError);
+        this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+
+        return Observable.throw(springError);
+
+      });
 
     });
   }
@@ -115,33 +119,37 @@ export abstract class CommonService<T extends Base> {
 
     params = this.appendToImmutableHttpParams(filter, params);
 
-    return this.httpClient.get<Page<T>>(this.configService.getApiBase() + this.getRequestMapping(), {params: params})
-      .map((result) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-        try {
-          const items: T[] = result.items.map((item) => {
-            const instance: T = this._buildInstance(item);
-            return instance;
-          });
+      return this.httpClient.get<Page<T>>(apiBase + this.getRequestMapping(), {params: params})
+        .map((result) => {
 
-          return new Page(items, result.count, result.offset, result.page);
+          try {
+            const items: T[] = result.items.map((item) => {
+              const instance: T = this._buildInstance(item);
+              return instance;
+            });
 
-        } catch (ex) {
+            return new Page(items, result.count, result.offset, result.page);
 
-          console.log(ex);
+          } catch (ex) {
 
-          this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
+            console.log(ex);
 
-          Observable.throw(ex);
-        }
+            this.apiMessageService.sendMessage(MessageType.ERROR, ex.message);
 
-    }).catch( (error: HttpErrorResponse) => {
+            Observable.throw(ex);
+          }
 
-        const springError = new SpringError(error);
+        }).catch( (error: HttpErrorResponse) => {
 
-        this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+          const springError = new SpringError(error);
 
-        return Observable.throw(error.error);
+          this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+
+          return Observable.throw(error.error);
+
+        });
 
     });
   }
@@ -158,30 +166,34 @@ export abstract class CommonService<T extends Base> {
       Observable.throw(null);
     }
 
-    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + '/' + id).map(
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-      (item) => {
+      return this.httpClient.get<T>(apiBase + this.getRequestMapping() + '/' + id).map(
 
-        try {
-          const instance: T = this._buildInstance(item);
-          return instance;
+        (item) => {
 
-        } catch (ex) {
+          try {
+            const instance: T = this._buildInstance(item);
+            return instance;
 
-          console.log(ex);
+          } catch (ex) {
 
-          this.apiMessageService.sendMessage(MessageType.ERROR, ex);
+            console.log(ex);
 
-          Observable.throw(ex);
-        }
+            this.apiMessageService.sendMessage(MessageType.ERROR, ex);
 
-    }).catch( (httpErrorResponse: HttpErrorResponse) => {
+            Observable.throw(ex);
+          }
 
-      const springError = new SpringError(httpErrorResponse);
+        }).catch( (httpErrorResponse: HttpErrorResponse) => {
 
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+        const springError = new SpringError(httpErrorResponse);
 
-      return Observable.throw(springError);
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+        return Observable.throw(springError);
+
+      });
 
     });
 
@@ -194,21 +206,26 @@ export abstract class CommonService<T extends Base> {
    */
   public create(entity: T): Observable<T> {
 
-    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.entityToJson(entity))
-      .map((result) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-        this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', this.entityToJson(entity))
+        .map((result) => {
 
-        return this._buildInstance(result);
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
 
-      }).catch((httpErrorResponse: HttpErrorResponse) => {
+          return this._buildInstance(result);
 
-        const springError = new SpringError(httpErrorResponse);
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+          // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
+          // const springError = new SpringError(httpErrorResponse);
+          this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
+          // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+          return Observable.throw(httpErrorResponse);
+          // return Observable.throw(springError);
+        });
 
-        return Observable.throw(springError);
-      });
+    });
   }
 
   /**
@@ -222,20 +239,24 @@ export abstract class CommonService<T extends Base> {
       return this.create(entity);
     }
 
-    return this.httpClient.put<T>(this.configService.getApiBase() + this.getRequestMapping() + '/save', this.entityToJson(entity))
-      .map((result) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-      this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', this.entityToJson(entity))
+        .map((result) => {
 
-      return this._buildInstance(result);
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
 
-    }).catch((httpErrorResponse: HttpErrorResponse) => {
+          return this._buildInstance(result);
 
-      const springError = new SpringError(httpErrorResponse);
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-
-      return Observable.throw(springError);
+          // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
+          // const springError = new SpringError(httpErrorResponse);
+          this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
+          // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+          return Observable.throw(httpErrorResponse);
+          // return Observable.throw(springError);
+        });
     });
   }
 
@@ -246,20 +267,25 @@ export abstract class CommonService<T extends Base> {
    */
   public delete(id: number) {
 
-    return this.httpClient.delete<any>(this.configService.getApiBase() + this.getRequestMapping() + '/delete/' + id).map(
-      (deletedEntity) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-        this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
+      return this.httpClient.delete<any>(apiBase + this.getRequestMapping() + '/delete/' + id).map(
+        (deletedEntity) => {
 
-        // return this._buildInstance(deletedEntity);
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, this.deleteMessage());
 
-     }).catch((httpErrorResponse: HttpErrorResponse) => {
+          // return this._buildInstance(deletedEntity);
 
-      const springError = new SpringError(httpErrorResponse);
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+        // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
+        // const springError = new SpringError(httpErrorResponse);
+        this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
+        // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+        return Observable.throw(httpErrorResponse);
+        // return Observable.throw(springError);
+      });
 
-      return Observable.throw(springError);
     });
   }
 
@@ -271,24 +297,28 @@ export abstract class CommonService<T extends Base> {
    */
   public getEntity(relativePath: string, params: HttpParams): Observable<T> {
 
-    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
-      {params: params}).map( (result) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.get<T>(apiBase + this.getRequestMapping() + relativePath,
+        {params: params}).map( (result) => {
 
         const instance: T = this._buildInstance(result);
 
         return instance;
 
-    }).catch((responseError: HttpErrorResponse) => {
+      }).catch((responseError: HttpErrorResponse) => {
 
-      if (responseError.status === 204) {  // No Content
-        return Observable.of(null);
-      }
+        if (responseError.status === 204) {  // No Content
+          return Observable.of(null);
+        }
 
-      const springError = new SpringError(responseError);
+        const springError = new SpringError(responseError);
 
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
 
-      return Observable.throw(responseError);
+        return Observable.throw(responseError);
+
+      });
 
     });
   }
@@ -301,27 +331,31 @@ export abstract class CommonService<T extends Base> {
    */
   public getArray(relativePath: string, params: HttpParams): Observable<T[]> {
 
-    return this.httpClient.get<T[]>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
-      {params: params}).map( (result: T[]) => {
+    return this.configService.getApiBase().switchMap((apiBase) => {
 
-      const items: T[] = result.map((item) => {
-        const instance: T = this._buildInstance(item);
-        return instance;
+      return this.httpClient.get<T[]>(apiBase + this.getRequestMapping() + relativePath,
+        {params: params}).map( (result: T[]) => {
+
+        const items: T[] = result.map((item) => {
+          const instance: T = this._buildInstance(item);
+          return instance;
+        });
+
+        return items;
+
+      }).catch((responseError: HttpErrorResponse) => {
+
+        if (responseError.status === 204) {  // No Content
+          return Observable.of(null);
+        }
+
+        const springError = new SpringError(responseError);
+
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+        return Observable.throw(responseError);
+
       });
-
-      return items;
-
-    }).catch((responseError: HttpErrorResponse) => {
-
-      if (responseError.status === 204) {  // No Content
-        return Observable.of(null);
-      }
-
-      const springError = new SpringError(responseError);
-
-      this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-
-      return Observable.throw(responseError);
 
     });
   }
@@ -333,11 +367,16 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<any>}
    */
   public getBoolean(relativePath: string, params: HttpParams): Observable<boolean> {
-    return this.httpClient.get<T>(this.configService.getApiBase() + this.getRequestMapping() + relativePath,
-      {params: params}).map( (result) => {
-      return result;
-    }).catch((responseError: HttpErrorResponse) => {
-      return Observable.throw(responseError);
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.get<T>(apiBase + this.getRequestMapping() + relativePath,
+        {params: params}).map( (result) => {
+        return result;
+      }).catch((responseError: HttpErrorResponse) => {
+        return Observable.throw(responseError);
+      });
+
     });
   }
 
@@ -422,6 +461,48 @@ export abstract class CommonService<T extends Base> {
       return Helpers.formatDate(value);
     }
     return value;
+  }
+
+  /**
+   * Check Get All.
+   * @returns {Observable<boolean>}
+   */
+  public checkGetAll(): Observable<boolean> {
+    const requestOptions = {
+      headers: new HttpHeaders({
+        'permission-check': 'true'
+      }),
+    };
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.get<void>(apiBase + this.getRequestMapping(), requestOptions).map(
+        () => {
+          return true;
+        }).catch( (result) => {
+        return Observable.of(result.status === 200);
+      });
+
+    });
+
+  }
+
+  /**
+   * Check Get By Id.
+   * @returns {Observable<boolean>}
+   */
+  public checkGetById(id: number): Observable<boolean> {
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.get<Page<T>>(apiBase + this.getRequestMapping() + '/' + id).map(
+        () => {
+          return true;
+        }).catch( () => {
+        return Observable.of(false);
+      });
+
+    });
   }
 
 }

@@ -81,7 +81,7 @@ class SpringRestError {
   constructor(public timestamp: string,
               private message: string,
               private path: string,
-              private errors: SpringValidationError[]
+              private errors: SpringValidationError[],
   ) {}
 
   public getMessage() {

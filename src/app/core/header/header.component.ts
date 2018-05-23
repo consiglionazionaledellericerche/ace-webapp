@@ -4,6 +4,7 @@ import { User } from '../../auth/model/user.model';
 import { Subscription } from 'rxjs/Subscription';
 import {ApiMessage, ApiMessageService, MessageType} from '../api-message.service';
 import {NotificationsService} from 'angular2-notifications';
+import {ServiceReg} from '../../auth/auth.module';
 
 @Component({
     selector: 'app-header1',
@@ -16,6 +17,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
     public user: User = null;
     public spinner = false;
+
+    public services = ServiceReg;
 
     public notificationOptions = {
         timeOut: 5000,

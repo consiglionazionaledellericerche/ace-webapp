@@ -66,4 +66,11 @@ export class RuoloService extends CommonService<Ruolo> {
     return Table.buildBaseTable(Ruolo.getTableKeys(), items);
   }
 
+  public byContesto(contestoId: number): Observable<Ruolo[]> {
+    return this.getAll({ 'contestoId': contestoId});
+  }
+
+  public byTipoEntitaOrganizzativa(tipoEntitaOrganizzativaId: number): Observable<Ruolo[]> {
+    return this.getAll({ 'tipoEntitaOrganizzativaId': tipoEntitaOrganizzativaId});
+  }
 }

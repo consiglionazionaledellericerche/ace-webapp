@@ -181,11 +181,17 @@
   "tipoGerarchia": "Tipo Gerarchia",
   "padre": "Padre",
   "figlio": "Figlio",
+  "entitaOrganizzativa": "Entita Organizzativa",
 
   "M": "Uomo",
   "F": "Donna",
   "SEDE": "Sede",
   "AFFERENZA_UO": "Afferenza UO",
+  "TEMPO_INDETERMINATO": "Tempo indeterminato",
+  "TEMPO_DETERMINATO": "Tempo determinato",
+  "TRIMESTRALE": "Trimestrale",
+  "CONTRATTO_LAVORO_DIR_PRIVATO": "Contratto lavoro dir privato",
+  "PERSONALE_COMANDATO_ESTERNO": "Personale comandato esterno",
   "not_assigned": "Non assegnato",
 
   "cancel": "Annulla",

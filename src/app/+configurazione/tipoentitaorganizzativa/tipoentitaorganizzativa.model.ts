@@ -8,6 +8,7 @@ export class TipoEntitaOrganizzativa extends Period {
 
   public static DIPARTIMENTO = 21;
   public static ISTITUTO = 1;
+  public static RSU = 33;
 
   constructor(protected id: number,
               public descr: string,

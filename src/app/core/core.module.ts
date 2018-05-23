@@ -10,6 +10,7 @@ import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.compone
 import {BadRequestComponent} from './badrequest/badrequest.component';
 import {ConfigService} from './config.service';
 import {NavigationService} from './navigation.service';
+import {AuthModule} from '../auth/auth.module';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -31,11 +32,13 @@ import {NavigationService} from './navigation.service';
   imports: [
     AppRoutingModule,
     SharedModule,                       // Componenti condivisi da tutta l'applicazione (ex. Tags).
+    AuthModule,
 
     SimpleNotificationsModule.forRoot() // Le notifiche (per ora) vengono tutte generate nell'header component.
   ],
 
   exports: [
+    AuthModule,
     SharedModule,
 
     HomeComponent,

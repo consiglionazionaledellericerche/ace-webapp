@@ -10,19 +10,20 @@ import {TableRow} from '../../../common/model/table-row.model';
        <span *ngIf="row.getRowValue(key).template"
              [innerHtml]="row.getRowValue(key).template(row.getRowValue(key).value)">
        </span>
-       <span *ngIf="!row.getRowValue(key).template">{{ row.getRowValue(key).value }}</span>
+       <span *ngIf="!row.getRowValue(key).template && row.getRowValue(key).translate">{{ row.getRowValue(key).value | translate }}</span>
+       <span *ngIf="!row.getRowValue(key).template && !row.getRowValue(key).translate">{{ row.getRowValue(key).value }}</span>
        <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"
                    (click)="navigateShow()"><i class="fa fa-eye"></i></button>
            <button class="btn btn-primary btn-sm" [disabled]="!getItem().hasId() || noEdit" [routerLink]="[editRoute + getItem().getId()]">
              <i class="fa fa-edit"></i></button>
-           <app-button-delete [disable]="!getItem().hasId() || noEdit"
+<!--           <app-button-delete [disable]="!getItem().hasId() || noEdit"
                               [entity]="getItem()"
                               [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
                               (confirm)="delete.emit(getItem().getId())"
            >
-           </app-button-delete>
+           </app-button-delete>-->
          </div>
        </div>
      </td>

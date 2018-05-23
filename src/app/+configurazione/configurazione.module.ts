@@ -38,9 +38,13 @@ import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component
 import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
 import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
+import {ConfigurazioneSectionComponent} from './configurazione-section.component';
 
 @NgModule({
   declarations: [
+
+    ConfigurazioneSectionComponent,
+
     ConfigurazioneComponent,
     ConfigurazioneItemComponent,
 

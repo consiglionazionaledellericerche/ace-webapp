@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {Location, PopStateEvent} from '@angular/common';
-import {ConfigService} from './core/config.service';
 
 @Component({
   selector: 'app-root',
@@ -19,9 +18,9 @@ export class AppComponent implements OnInit {
 
   constructor(private router: Router,
               private location: Location,
-              private translate: TranslateService,
-              private configService: ConfigService) {
+              private translate: TranslateService) {
     translate.setDefaultLang('it');
+
   }
 
   ngOnInit() {
@@ -45,7 +44,6 @@ export class AppComponent implements OnInit {
       }
     });
 
-    this.configService.initializeConfiguration();
   }
 
 }

@@ -13,6 +13,10 @@ import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
 import {TipoGerarchiaStruttura} from './tipogerarchiastruttura.model';
+import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
+import {EntitaOrganizzativa} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
+import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
 
 @Injectable()
 export class TipoGerarchiaStrutturaService extends CommonService<TipoGerarchiaStruttura> {
@@ -46,5 +50,29 @@ export class TipoGerarchiaStrutturaService extends CommonService<TipoGerarchiaSt
     return Table.buildBaseTable(TipoGerarchiaStruttura.getTableKeys(), items);
   }
 
+  public byTipoEntitaOrganizzativa(tipoEntitaOrganizzativaId: number): Observable<TipoGerarchiaStruttura[]> {
+    return this.getAll({ 'tipoEntitaOrganizzativaId': tipoEntitaOrganizzativaId});
+  }
 
+  public tipiEntitaOrganizzativa(tipoGerarchia: TipoGerarchia,
+                                 gerarchia: Gerarchia,
+                                 inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
+
+    const tipoGerarchiaId = tipoGerarchia ? tipoGerarchia.getId() : gerarchia.tipo.getId();
+    const padreId = gerarchia && gerarchia.figlio ? gerarchia.figlio.tipo.getId() : null;
+
+    return this.getAll(
+      { 'tipoEntitaOrganizzativaId': padreId, 'tipoGerarchia': tipoGerarchiaId}).map( (items) => {
+      const result: TipoEntitaOrganizzativa[] = [];
+      items.forEach( tipoGerarchiaStruttura => {
+        const bothNull = !padreId && !tipoGerarchiaStruttura.padre;
+        const sameId = tipoGerarchiaStruttura.padre && tipoGerarchiaStruttura.padre.getId() === padreId;
+        const periodOk = tipoGerarchiaStruttura.figlio.periodBelongToPeriod(inizio, fine);
+        if ((bothNull || sameId) && periodOk) {
+          result.push(tipoGerarchiaStruttura.figlio);
+        }
+      });
+      return result;
+    });
+  }
 }

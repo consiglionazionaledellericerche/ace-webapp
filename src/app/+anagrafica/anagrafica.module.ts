@@ -43,6 +43,7 @@ import {RuoloPersonaEditComponent} from './ruolopersona/ruolopersona-edit.compon
 import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.component';
 import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {AnagraficaSectionComponent} from './anagrafica-section.component';
+import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-wizard.component';
 
 @NgModule({
   declarations: [
@@ -55,6 +56,7 @@ import {AnagraficaSectionComponent} from './anagrafica-section.component';
 
     GerarchiaTreeComponent,
     GerarchiaTreeWizardComponent,
+    GerarchiaTreeEntitaOrganizzativaComponent,
 
     TreeViewHeaderComponent,
     TreeViewNodeComponent,

@@ -6,10 +6,42 @@ import {AuthRoutingModule} from './auth-routing.module';
 import {AuthService} from './auth.service';
 import {AuthGuard} from './auth-guard.service';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
+import {PersonaService} from '../+anagrafica/persona/persona.service';
+import {PersonaEntitaOrganizzativaService} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {RuoloPersonaService} from '../+anagrafica/ruolopersona/ruolopersona.service';
+import {GerarchiaService} from '../+anagrafica/gerarchia/gerarchia.service';
+import {EntitaLocaleService} from '../+anagrafica/entitalocale/entitalocale.service';
+import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
+import {TipoEntitaLocaleService} from '../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {TipoGerarchiaStrutturaService} from '../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoEntitaOrganizzativaService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
+import {ContestoService} from '../+configurazione/contesto/contesto.service';
+import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
+import {UtenteService} from '../+configurazione/utente/utente.service';
+import {AuthDirective} from './auth.directive';
+
+export enum ServiceReg {
+  PERSONA = 'persona',
+  ENTITA_ORGANIZZATIVA = 'entitaOrganizzativa',
+  ENTITA_LOCALE = 'entitaLocale',
+  GERARCHIA = 'gerarchia',
+  RUOLO_PERSONA = 'ruoloPersona',
+  PERSONA_ENTITA_ORGANIZZATIVA = 'personaEntitaOrganizzativa',
+  RUOLO = 'ruolo',
+  UTENTE = 'utente',
+  RUOLO_UTENTE = 'ruoloUtente',
+  CONTESTO = 'contesto',
+  TIPO_GERARCHIA = 'tipoGerarchia',
+  TIPO_ENTITA_ORGANIZZATIVA = 'tipoEntitaOrganizzativa',
+  TIPO_GERARCHIA_STRUTTURA = 'tipoGerarchiaStruttura',
+  TIPO_ENTITA_LOCALE = 'tipoEntitaLocale'
+}
 
 @NgModule({
   declarations: [
-    SigninComponent
+    SigninComponent,
+    AuthDirective
   ],
   imports: [
     FormsModule,
@@ -18,7 +50,27 @@ import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
   providers: [
     AuthService,
     AuthGuard,
-    RuoloService
+
+    PersonaService, {provide: ServiceReg.PERSONA, useExisting: PersonaService},
+    EntitaOrganizzativaService, {provide: ServiceReg.ENTITA_ORGANIZZATIVA, useExisting: EntitaOrganizzativaService},
+    EntitaLocaleService, {provide: ServiceReg.ENTITA_LOCALE, useExisting: EntitaLocaleService},
+    GerarchiaService, {provide: ServiceReg.GERARCHIA, useExisting: GerarchiaService},
+    RuoloPersonaService, {provide: ServiceReg.RUOLO_PERSONA, useExisting: RuoloPersonaService},
+    PersonaEntitaOrganizzativaService, {provide: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA,
+      useExisting: PersonaEntitaOrganizzativaService},
+
+    RuoloService, {provide: ServiceReg.RUOLO, useExisting: RuoloService},
+    UtenteService, {provide: ServiceReg.UTENTE, useExisting: UtenteService},
+    RuoloUtenteService, {provide: ServiceReg.RUOLO_UTENTE, useExisting: RuoloUtenteService},
+    ContestoService, {provide: ServiceReg.CONTESTO, useExisting: ContestoService},
+    TipoGerarchiaService, {provide: ServiceReg.TIPO_GERARCHIA, useExisting: TipoGerarchiaService},
+    TipoEntitaOrganizzativaService, {provide: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA,
+      useExisting: TipoEntitaOrganizzativaService},
+    TipoGerarchiaStrutturaService, {provide: ServiceReg.TIPO_GERARCHIA_STRUTTURA, useExisting: TipoGerarchiaStrutturaService},
+    TipoEntitaLocaleService, {provide: ServiceReg.TIPO_ENTITA_LOCALE, useExisting: TipoEntitaLocaleService}
+  ],
+  exports: [
+    AuthDirective
   ]
 })
 export class AuthModule {}

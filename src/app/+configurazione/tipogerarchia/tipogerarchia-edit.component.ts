@@ -40,16 +40,6 @@ import {CategoriaGerarchia} from './categoria-gerarchia.enum';
                                 [ttip]="'required' | translate"
       ></app-control-select-model>
 
-      <app-control-select-model
-        [multiple]="true"
-        [label]="'Tipo'"
-        [placeholder]="'Associa tipi entità organizzativa'"
-        [allowClear]="true"
-        [items]="tipiEntitaOrganizzativa"
-        formControlName="tipiEntitaOrganizzativa"
-      >
-      </app-control-select-model>
-
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -60,12 +50,9 @@ export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchi
 
   public entity: TipoGerarchia;
 
-  public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
-
   public categorie = CategoriaGerarchia.values();
 
   public constructor(protected service: TipoGerarchiaService,
-                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      protected injector: Injector) {
@@ -77,36 +64,24 @@ export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchi
   }
 
   public buildUpdateForm(id: number, entity: TipoGerarchia) {
-    this.tipoEntitaOrganizzativaService.getAll().subscribe(
-      (result) => {
-        this.tipiEntitaOrganizzativa = result;
-        const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingDescr');
-        const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingSigla');
-        this.form = new FormGroup({
-          id: new FormControl(id),
-          descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-          sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(descrUnique)]),
-          categoria: new FormControl(entity.categoria, [Validators.required]),
-          tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
-        });
-      }
-    );
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingSigla');
+    this.form = new FormGroup({
+      id: new FormControl(id),
+      descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(descrUnique)]),
+      categoria: new FormControl(entity.categoria, [Validators.required])
+    });
   }
 
   public buildCreateForm() {
-    this.tipoEntitaOrganizzativaService.getAll().subscribe(
-      (result) => {
-        this.tipiEntitaOrganizzativa = result;
-        const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingDescr');
-        const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingSigla');
-        this.form = new FormGroup({
-          descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-          sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
-          categoria: new FormControl(null, [Validators.required]),
-          tipiEntitaOrganizzativa: new FormControl([])
-        });
-      }
-    );
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, TipoGerarchiaService, 'existingSigla');
+    this.form = new FormGroup({
+      descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      categoria: new FormControl(null, [Validators.required]),
+    });
   }
 
   public buildInstance(): TipoGerarchia {
@@ -114,7 +89,6 @@ export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchi
       this.form.value.descr,
       this.form.value.sigla,
       this.form.value.categoria,
-      this.form.value.tipiEntitaOrganizzativa,
       null);
   }
 

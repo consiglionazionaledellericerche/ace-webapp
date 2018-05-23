@@ -3,8 +3,7 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
-import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Wizard} from '../../../common/model/wizard.model';
 import {WizardItem} from '../../../common/model/wizard-item.model';
@@ -29,6 +28,7 @@ import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
@@ -182,10 +182,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public wizard: Wizard;
 
-  public formCalendar: FormGroup;
-  public formEntitaOrganizzativa: FormGroup;
-  public formEntitaLocale: FormGroup;
-  public formEntitaLocaleCreate: FormGroup;
+  public formCalendar: FormGroup;                  // form sulle date
+  public formEntitaOrganizzativa: FormGroup;       // form se si deve creare una nuova entita organizzativa
+  public formEntitaLocale: FormGroup;              // form selezione entità locale
+  public formEntitaLocaleCreate: FormGroup;        // form creazione entità locale
 
   public tipoGerarchia: TipoGerarchia;
   public gerarchia: Gerarchia;
@@ -203,7 +203,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
                      protected entitaLocaleService: EntitaLocaleService,
                      protected tipoGerarchiaService: TipoGerarchiaService,
                      protected tipoEntitaLocaleService: TipoEntitaLocaleService,
-                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
+                     protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
                      protected router: Router, protected route: ActivatedRoute,
                      private changeDetector: ChangeDetectorRef,
@@ -254,6 +254,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
         GerarchiaTreeWizardService.INTERNAL_ROUTE, true);
   }
 
+  // ------------------------------
+  // Build forms
+  // ------------------------------
+
   private initializeForms() {
     const fineValidita = this.gerarchia ? this.gerarchia.fineValidita : null;
     this.buildFormCalendar(this.dataRif, fineValidita);
@@ -262,7 +266,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
   public buildFormEntitaOrganizzativa(inizio, fine) {
-    this.tipoEntitaOrganizzativaService.getAll({'inizio': inizio, 'fine': fine}).subscribe( (result) => {
+
+    this.tipoGerarchiaStrutturaService
+      .tipiEntitaOrganizzativa(this.tipoGerarchia, this.gerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
       if (this.mode === WizardMode.GENERALE) {
@@ -333,7 +339,6 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   }
 
-
   public buildFormEntitaLocale() {
     if (this.gerarchia || this.tipoGerarchia) {
       this.formEntitaLocale = new FormGroup({
@@ -341,6 +346,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       });
     }
   }
+
+// ------------------------------
+// Modale creazione entità locale
+// ------------------------------
 
   public creaEntitaLocale() {
 
@@ -405,6 +414,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     });
   }
 
+// ------------------------------
+// Metodi check status forms
+// ------------------------------
+
   public isFormCalendarActive() {
     return this.wizard.active.id === 1 && this.formCalendar;
   }
@@ -423,9 +436,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       && this.formEntitaLocale && this.formEntitaLocale.valid;
   }
 
-  /**
-   * Submit della form.
-   */
+// ------------------------------
+// Submit
+// ------------------------------
+
   public onWizardSubmit() {
 
     const entity = new GerarchiaTreeWizard(null);
@@ -470,6 +484,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
 
+// ------------------------------
+// Metodi di supporto
+// ------------------------------
+
   /**
    * Quando vengono modificate le date scarico i tipi attivi.
    * Quello preselezionato resta solo se appartiene alla nuova lista.
@@ -477,8 +495,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
    * @param fine
    */
   private updateTipo(inizio, fine) {
+
     // prelevare i nuovi, ricreare il form control, assegnare come valore quello precedente se ancora presente.
-    this.tipoEntitaOrganizzativaService.getAll({'inizio': inizio, 'fine': fine}).subscribe( (result) => {
+    this.tipoGerarchiaStrutturaService
+      .tipiEntitaOrganizzativa(this.tipoGerarchia, this.gerarchia, inizio, fine).subscribe( (result) => {
       if (result.length === 0) {
         // TODO: errore a livello di form, non esistono tipi attivi per le date specificate
         throw new Error('non esistono tipi attivi per le date specificate');

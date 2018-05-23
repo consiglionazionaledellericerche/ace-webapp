@@ -20,8 +20,8 @@ import {NavigationService} from '../../core/navigation.service';
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-          <app-control-text formControlName="descr" [inline]="true"
-                            [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
+          <app-control-text formControlName="username" [inline]="true"
+                            [noLabel]="true" [prepend]="'search'" [placeholder]="'username'" [showValidation]="false">
           </app-control-text>
 
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
@@ -56,7 +56,7 @@ export class UtenteListComponent extends CommonListComponent<Utente> implements 
 
   public buildFilterForm(): FormGroup {
     return new FormGroup({
-      descr: new FormControl('')
+      username: new FormControl('')
     });
   }
 

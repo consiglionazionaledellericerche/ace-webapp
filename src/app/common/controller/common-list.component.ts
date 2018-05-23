@@ -55,7 +55,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
     // Sottoscrivo la modifica dei valori in filterForm
     this.filterForm.valueChanges.debounceTime(300).subscribe((changes) => {
-      this.filterFormOnChange();
+      this.onChangePage(0);
     });
 
     // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
@@ -145,7 +145,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   }
 
   /**
-   * Metodo richiamato per ricaricare gli items, da richiamare ogni volta che cambia qualcosa.
+   * Metodo richiamato per ricaricare gli items, da richiamare ogni volta che cambia qualcosa (filtro o pagina)
    */
   private filterFormOnChange() {
     this.filterFormOnChangeHook();

@@ -17,6 +17,7 @@ export class GerarchiaTreeWizardService extends CommonService<GerarchiaTreeWizar
   public static INTERNAL_ROUTE = 'tree-wizard';
 
   public static ROUTE = 'gerarchia/tree';
+  public static RUOTE_ENTITA_ORGANIZZATIVA = 'entitaorganizzativa';
 
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,

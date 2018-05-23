@@ -10,16 +10,12 @@ export class TipoContratto extends Enum {
 
   public static values(): TipoContratto[] {
     return [
+      new TipoContratto('TRIMESTRALE'),
+      new TipoContratto('CONTRATTO_LAVORO_DIR_PRIVATO'),
+      new TipoContratto('PERSONALE_COMANDATO_ESTERNO'),
       new TipoContratto('TEMPO_INDETERMINATO'),
       new TipoContratto('TEMPO_DETERMINATO')
     ];
-  }
-
-  public getEnumValue() {
-    /**
-     * FIXME: finchè non c'è una entity la label è derivata dal value.
-     */
-    return Helpers.capitalizeName(this.value.replace('_', ' '));
   }
 
 }

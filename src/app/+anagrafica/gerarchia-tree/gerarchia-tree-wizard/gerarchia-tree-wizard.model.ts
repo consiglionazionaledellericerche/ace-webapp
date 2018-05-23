@@ -11,11 +11,13 @@ export class GerarchiaTreeWizard extends Base {
 
   public padre: EntitaOrganizzativa;
   public tipoGerarchia: TipoGerarchia;
+  public figlioguida: boolean;
 
   public inizioValidita: string;
   public fineValidita: string;
 
   public tipo: TipoEntitaOrganizzativa;
+  public entitaOrganizzativa: EntitaOrganizzativa;
   public denominazione: string;
   public denominazionebreve: string;
   public sigla: string;

@@ -1,11 +1,12 @@
 import {CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlSegment} from '@angular/router';
-import { Injectable } from '@angular/core';
+import {Injectable, Injector} from '@angular/core';
 
 import { AuthService } from './auth.service';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
 import {Observable} from 'rxjs/Observable';
 import {Ruolo} from '../+configurazione/ruolo/ruolo.model';
+import {CommonService} from '../common/controller/common.service';
 
 
 
@@ -15,27 +16,37 @@ export class AuthGuard implements CanActivate {
   constructor(private authService: AuthService,
               private ruoloService: RuoloService,
               private router: Router,
+              protected injector: Injector,
               protected apiMessageService: ApiMessageService) {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
 
-    if (!this.authService.isAuthenticated()) {
-      return Observable.of(false);
-    }
-
-    return this.ruoloService.permittedForUrl(this.buildUrl(route)).switchMap( ruoliUrl => {
-      return this.ruoloService.activeByUsername(this.authService.getUsername()).map( ruoliUtente => {
-        if (this.matchRuolo(ruoliUrl, ruoliUtente)) {
-          return true;
-        }
-        this.router.navigate(['/']);
-        this.apiMessageService.sendMessage(MessageType.WARNING, 'Dove credi di andare?');
-        return false;
-      });
+    const service: CommonService<any> = this.injector.get(route.data['service']);
+    return this.authService.pCheck(service).map( (result) => {
+      if (result) {
+        return true;
+      }
+      this.router.navigate(['/']);
+      this.apiMessageService.sendMessage(MessageType.ERROR, 'Permessi non sufficienti');
     });
+
+
+    // if (!this.authService.isAuthenticated()) {
+    //   return Observable.of(false);
+    // }
+    //
+    // return this.ruoloService.permittedForUrl(this.buildUrl(route)).switchMap( ruoliUrl => {
+    //   return this.ruoloService.activeByUsername(this.authService.getUsername()).map( ruoliUtente => {
+    //     if (this.matchRuolo(ruoliUrl, ruoliUtente)) {
+    //       return true;
+    //     }
+    //
+    //     return false;
+    //   });
+    // });
   }
 
-  public matchRuolo(ruoliUrl: Ruolo[], ruoliUtente: Ruolo[]) {
+  private matchRuolo(ruoliUrl: Ruolo[], ruoliUtente: Ruolo[]) {
     let match = false;
     ruoliUrl.forEach(ruoloUrl => {
       ruoliUtente.forEach(ruoloUtente => {

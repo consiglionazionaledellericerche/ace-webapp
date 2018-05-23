@@ -19,6 +19,7 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
       this.service.getById(params['id']).subscribe(
         (entity) => {
           this.setEntity(entity);
+          this.onEntityFetch();
         }
       );
     });
@@ -26,6 +27,8 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
       .withList().withShow(true);
   }
+
+  public onEntityFetch() {}
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;

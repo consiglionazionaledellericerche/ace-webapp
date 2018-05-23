@@ -24,7 +24,7 @@ export class Persona extends Base {
   }
 
   public static getTableKeys() {
-    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'tipoContrattoId'];
+    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'tipoContratto'];
   }
 
   public getDataCessazione() {
@@ -42,7 +42,7 @@ export class Persona extends Base {
     rowValues.set('nome', new TableRowValue(this.nome, null));
     rowValues.set('cognome', new TableRowValue(this.cognome, null));
     rowValues.set('sede', new TableRowValue(this.sede ? this.sede.getSigla() : null, null));
-    rowValues.set('tipoContrattoId', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null));
+    rowValues.set('tipoContratto', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null, true));
     rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
     return new TableRow(this, rowValues);
   }

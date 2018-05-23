@@ -3,6 +3,10 @@ import {ActivatedRoute} from '@angular/router';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
+import {Ruolo} from '../ruolo/ruolo.model';
+import {RuoloService} from '../ruolo/ruolo.service';
+import {TipoGerarchiaStruttura} from '../tipogerarchiastruttura/tipogerarchiastruttura.model';
+import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerarchiastruttura.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-show',
@@ -19,9 +23,13 @@ import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service'
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
-      <app-show-text [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
 
-      <app-show-text [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
+      <app-show-multi [label]="'tipiGerarchiaStruttura'" [values]="tipiGerarchiaStruttura"></app-show-multi>
+
+      <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -34,13 +42,28 @@ export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<Ti
 
   entity: TipoEntitaOrganizzativa;
 
+  ruoli: Ruolo[] = [];
+
+  tipiGerarchiaStruttura: TipoGerarchiaStruttura[] = [];
+
   public constructor(protected service: TipoEntitaOrganizzativaService,
+                     protected ruoloService: RuoloService,
+                     protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
 
   public setEntity(entity: TipoEntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public onEntityFetch() {
+    this.ruoloService.byTipoEntitaOrganizzativa(this.entity.getId()).subscribe( (list) => {
+      this.ruoli = list;
+    });
+    this.tipoGerarchiaStrutturaService.byTipoEntitaOrganizzativa(this.entity.getId()).subscribe( (list) => {
+      this.tipiGerarchiaStruttura = list;
+    });
   }
 
 }

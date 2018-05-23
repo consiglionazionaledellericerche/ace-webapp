@@ -11,6 +11,8 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Injectable} from '@angular/core';
 import {ConfigService} from '../core/config.service';
+import {ServiceReg} from './auth.module';
+import {CommonService} from '../common/controller/common.service';
 
 
 @Injectable()
@@ -71,22 +73,25 @@ export class AuthService {
    */
   public signinUser(username: string, password: string): Observable<any> {
     const post = 'grant_type=password&scope=webclient&username=' + username + '&password=' + password;
-    return this.httpClient.post<Token>(this.configService.getGateway()
-      + ConfigService.URL_OAUTH, post, {headers: AuthService.tokenHeaders})
-      .map(
-        (token) => {
-          token.valid_until = new Date().getTime() + (token.expires_in * 1000);
-          this.setToken(token);
-          this.userActivated.next(this.token.user); // ex. per notifica all'headerComponent.
-          return this.getToken();
-        }
-      )
-      .catch(
-        (error: HttpErrorResponse) => {
-          this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
-          return Observable.throw(error);
-        }
-      );
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.post<Token>(apiBase + ConfigService.URL_OAUTH, post,
+        {headers: AuthService.tokenHeaders})
+        .map(
+          (token) => {
+            token.valid_until = new Date().getTime() + (token.expires_in * 1000);
+            this.setToken(token);
+            this.userActivated.next(this.token.user); // ex. per notifica all'headerComponent.
+            return this.getToken();
+          })
+        .catch(
+          (error: HttpErrorResponse) => {
+            this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
+            return Observable.throw(error);
+          });
+    });
+
   }
 
   private refreshToken(): Observable<any> {
@@ -95,21 +100,22 @@ export class AuthService {
 
     const post = 'grant_type=refresh_token&scope=webclient&refresh_token=' + this.getToken().refresh_token;
 
-    return this.httpClient.post<Token>(this.configService.getGateway()
-      + ConfigService.URL_OAUTH, post, {headers: AuthService.tokenHeaders})
-      .map(
-        (token) => {
-          // this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');
-          token.valid_until = new Date().getTime() + (token.expires_in * 1000);
-          this.setToken(token);
-          return this.getToken();
-        }
-      )
-      .catch(
-        (error: HttpErrorResponse) => {
-          return Observable.throw(error);
-        }
-      );
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.post<Token>(apiBase + ConfigService.URL_OAUTH, post,
+        {headers: AuthService.tokenHeaders})
+        .map(
+          (token) => {
+            // this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');
+            token.valid_until = new Date().getTime() + (token.expires_in * 1000);
+            this.setToken(token);
+            return this.getToken();
+          })
+        .catch(
+          (error: HttpErrorResponse) => {
+            return Observable.throw(error);
+          });
+    });
 
   }
 
@@ -167,5 +173,9 @@ export class AuthService {
    */
   public getUsername(): string {
     return this.getUser() ? null : this.getUser().username;
+  }
+
+  public pCheck(service: CommonService<any>): Observable<boolean> {
+    return service.checkGetAll();
   }
 }

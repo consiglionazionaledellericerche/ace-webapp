@@ -6,6 +6,7 @@ import 'rxjs/add/observable/timer';
 import {PersonaService} from '../persona/persona.service';
 import {Persona} from '../persona/persona.model';
 import {Genere} from './genere.enum';
+import {TipoContratto} from './tipocontratto.enum';
 
 @Component({
   selector: 'app-persona-edit',
@@ -38,6 +39,13 @@ import {Genere} from './genere.enum';
                                 [enums]="generi"
                                 ></app-control-select-model>
 
+
+      <app-control-select-model formControlName="tipoContratto"
+                                [allowClear]="true"
+                                [placeholder]="'Seleziona tipo contratto'"
+                                [enums]="tipiContratto"
+      ></app-control-select-model>
+
       <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>
 
       <app-control-text formControlName="codiceFiscale"></app-control-text>
@@ -54,6 +62,8 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
   public entity: Persona;
 
   public generi = Genere.values();
+
+  public tipiContratto = TipoContratto.values();
 
   public constructor(protected service: PersonaService,
                      protected router: Router,
@@ -74,7 +84,8 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             sesso: new FormControl(entity.sesso),
             dataNascita: new FormControl(entity.dataNascita),
             codiceFiscale: new FormControl(entity.codiceFiscale),
-            username: new FormControl(entity.username)
+            username: new FormControl(entity.username),
+            tipoContratto: new FormControl(entity.tipoContratto)
           });
   }
 
@@ -87,7 +98,8 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             sesso: new FormControl(null),
             dataNascita: new FormControl(null),
             codiceFiscale: new FormControl(null),
-            username: new FormControl(null)
+            username: new FormControl(null),
+            tipoContratto: new FormControl(null)
           });
   }
 
@@ -103,7 +115,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.username,
       null,
       null,
-      null,
+      this.form.value.tipoContratto,
       null
     );
   }

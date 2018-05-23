@@ -45,6 +45,8 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
 
+                      <!-- MODIFICA ENTITA ORGANIZZATIVA -->
+
                       <li role="menuitem">
                         <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
                            [queryParams]="{back: '1'}"
@@ -54,6 +56,8 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                       </li>
 
                       <li class="divider dropdown-divider"></li>
+
+                      <!-- AZIONI DIPARTIMENTO -->
 
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
                         <a [routerLink]="['tree-wizard']"
@@ -73,6 +77,9 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             Aggiungi istituto
                         </a>
                       </li>
+
+                      <!-- AZIONI ISTITUTO -->
+
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
                         <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
@@ -94,6 +101,23 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 
                       <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
 
+
+                      <!-- AZIONI RSU -->
+
+                      <li role="menuitem" *ngIf="node.entity.isRsu()">
+                        <a [routerLink]="['entitaorganizzativa']"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_IN_RSU,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          Aggiungi sede a RSU
+                        </a>
+                      </li>
+
+                      <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
+
+                      <!-- NUOVA ENTITA GENERICA -->
+
                       <li role="menuitem">
                         <a [routerLink]="['tree-wizard']"
                            [queryParams]="{wizardMode: wizardMode.GENERALE,
@@ -104,9 +128,11 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         </a>
                       </li>
 
+                      <!-- DISATTIVA GERARCHIA -->
+
                       <li class="divider dropdown-divider"></li>
                       <li role="menuitem">
-                      <a class="dropdown-item disabled text-danger" href="#"> <i class="fa fa-trash"></i> Elimina ramificazione
+                      <a class="dropdown-item disabled text-danger" href="#"> <i class="fa fa-trash"></i> Disattiva ramo gerarchia
                       </a>
                       </li>
                     </ul>

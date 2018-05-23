@@ -90,5 +90,6 @@ export class Helpers {
   public static buildDate(value): Date {
     return !value || value instanceof Date ? value : new Date(value);
   }
+
 }
 

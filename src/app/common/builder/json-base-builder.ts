@@ -116,17 +116,10 @@ export class JsonBaseBuilder {
 
   public static jsonToTipoGerarchia(json): TipoGerarchia {
     JsonBaseBuilder.jsonRequirements(json);
-    let tipiEntOrganizzativa = null;
-    if (json.tipiEntitaOrganizzativa) {
-       tipiEntOrganizzativa = json.tipiEntitaOrganizzativa.map(item => {
-        return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
-      });
-    }
     return new TipoGerarchia(json.id,
       json.descr,
       json.sigla,
       json.categoria ? new CategoriaGerarchia(json.categoria) : null,
-      tipiEntOrganizzativa,
       json.utilizzo);
   }
 

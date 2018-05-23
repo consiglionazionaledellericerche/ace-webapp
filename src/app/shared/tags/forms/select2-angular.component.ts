@@ -20,6 +20,8 @@ export abstract class Select2AngularComponent {
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
 
+  @Input() pathParamsToAppend = '';
+
   @Input() template: () => string;
 
   @Input() baseBuilder;
@@ -85,33 +87,32 @@ export abstract class Select2AngularComponent {
 
       // console.log('Programmo la parte ajax');
 
-      const base = this.configService.getApiBase();
+      this.configService.getApiBase().subscribe( apiBase => {
+        this.authService.getRefreshedToken().subscribe(
+          (token) => {
+            obj['ajax'] = {
+              'url': apiBase + this.path + '?' + $.param(this.pathParams) + '' + this.pathParamsToAppend,
+              'delay': '600',
+              'headers': {
+                'Authorization': 'Bearer' + token.access_token
+              },
+              'dataType': 'json',
+            };
+            obj['minimumInputLength'] = 2;
 
-      this.authService.getRefreshedToken().subscribe(
+            // console.log(obj);
 
-        (token) => {
-          obj['ajax'] = {
-            'url': base + this.path + '?' + $.param(this.pathParams),
-            'delay': '600',
-            'headers': {
-              'Authorization': 'Bearer' + token.access_token
-            },
-            'dataType': 'json',
-          };
-          obj['minimumInputLength'] = 2;
+            // l'inizializzazione async deve avvenire prima di costruire la select2, altrimenti si crea la option
+            // visualizzata duplicata. Indagare se serve.
+            this.asyncInitialValue();
+            this.asyncInitialized = true;
 
-          // console.log(obj);
-
-          // l'inizializzazione async deve avvenire prima di costruire la select2, altrimenti si crea la option
-          // visualizzata duplicata. Indagare se serve.
-          this.asyncInitialValue();
-          this.asyncInitialized = true;
-
-          $(selector).select2(obj);
-          $(selector).on('select2:select', this.select.bind(this));
-          $(selector).on('select2:unselecting', this.unselect.bind(this));
-        }
-      );
+            $(selector).select2(obj);
+            $(selector).on('select2:select', this.select.bind(this));
+            $(selector).on('select2:unselecting', this.unselect.bind(this));
+          }
+        );
+      });
 
     } else {
       $(selector).select2(obj);

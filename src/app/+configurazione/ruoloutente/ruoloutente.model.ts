@@ -28,7 +28,7 @@ export class RuoloUtente extends Period {
   public toTableRow(): TableRow {
     const rowValues = new Map();
     rowValues.set('utente', new TableRowValue(this.utente.getLabel(), null));
-    rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa ? this.entitaOrganizzativa.getSigla() : null, null));
+    rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa ? this.entitaOrganizzativa.getLabel() : null, null));
     rowValues.set('ruolo', new TableRowValue(this.ruolo.getLabel(), null));
     rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));

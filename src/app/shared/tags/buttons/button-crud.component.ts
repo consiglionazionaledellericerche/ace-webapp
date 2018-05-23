@@ -31,7 +31,6 @@ export class ButtonCrudComponent {
   @Output() delete = new EventEmitter();
 
   public onDelete() {
-    debugger;
     this.delete.emit();
   }
 

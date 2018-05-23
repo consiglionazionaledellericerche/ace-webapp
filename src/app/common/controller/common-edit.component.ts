@@ -92,7 +92,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     this.service.delete(this.form.value.id).subscribe(
       (response) => {
         this.router.navigate(['../..'], {relativeTo: this.route});
-      }
+      },
     );
   }
 

@@ -26,7 +26,12 @@ export class Select2Template {
     const color = Legend.tipoEoLegend(entity.tipo.id, entity.tipo.descr).color;
 
     if (selection) {
-      return Select2Template.entitaOrganizzativaIcon(entity) + ' ' + entity.idnsip + ' - ' + entity.denominazione;
+      let html = Select2Template.entitaOrganizzativaIcon(entity);
+      if (entity.idnsip) {
+        html = html + ' ' + entity.idnsip;
+      }
+      html = html + ' - ' + entity.denominazione;
+      return  html;
     } else {
 
       let html =
@@ -180,8 +185,8 @@ export class Select2Template {
     }
     html = html + Select2Template.indirizzo(entity.getIndirizzoDisponibile()) + '<br>';
 
-    const times = entity.entOrganizzative.length === 1 ? ' volta' : ' volte';
-    html = html + '<small class="text-secondary">' + 'Utilizzata ' + entity.entOrganizzative.length + times + '</small>';
+    const times = entity.entitaOrganizzative.length === 1 ? ' volta' : ' volte';
+    html = html + '<small class="text-secondary">' + 'Utilizzata ' + entity.entitaOrganizzative.length + times + '</small>';
 
     html = html + '</div>';
 

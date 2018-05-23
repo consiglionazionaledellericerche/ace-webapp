@@ -65,5 +65,9 @@ export class EntitaOrganizzativa extends Period {
     return this.tipo.getId() === TipoEntitaOrganizzativa.ISTITUTO;
   }
 
+  public isRsu() {
+    return this.tipo.getId() === TipoEntitaOrganizzativa.RSU;
+  }
+
 }
 

@@ -28,7 +28,7 @@ export class PersonaEntitaOrganizzativa extends Period {
     const rowValues = new Map();
     rowValues.set('persona', new TableRowValue(this.persona.getLabel(), null));
     rowValues.set('entitaOrganizzativa', new TableRowValue(this.entitaOrganizzativa.getSigla(), null));
-    rowValues.set('tipologia', new TableRowValue(this.tipoAppartenenza.getEnumValue(), null));
+    rowValues.set('tipologia', new TableRowValue(this.tipoAppartenenza.getEnumValue(), null, true));
     rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     return new TableRow(this, rowValues);
