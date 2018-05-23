@@ -139,7 +139,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     if (+this.back === 1) {
       // in caso di back1 sono in /anagrafica/entitaorganizzativa/edit/1 e voglio andare in
       // /anagrafica/gerarchia-tree
-      return '../../../gerarchia-tree';
+      return '../../../gerarchia-tree/';
     }
     return null;
   }

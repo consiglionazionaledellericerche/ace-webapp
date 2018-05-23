@@ -58,7 +58,6 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     if (this.isCreate()) {
       return '..';
     }
-
     const backRoute = this.editBackRoute() ? this.editBackRoute() : '../..';
     return backRoute;
   }
@@ -97,7 +96,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public onSuccess(value) {
-    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../../show/';
+    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../../show/' + value.getId();
     const editFragment = this.editBackFragment() ? this.editBackFragment() : null;
     const extras = { relativeTo: this.route};
 
@@ -106,7 +105,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     }
 
     if (this.isEdit()) {
-      return this.router.navigate([editRoute + value.getId()], extras);
+      return this.router.navigate([editRoute], extras);
     }
 
     if (this.isCreate()) {
