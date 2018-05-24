@@ -264,7 +264,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public buildFormEntitaOrganizzativa(inizio, fine) {
 
-    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, inizio, fine).subscribe( (result) => {
+    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
       if (this.mode === WizardMode.GENERALE) {
@@ -493,7 +493,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   private updateTipo(inizio, fine) {
 
     // prelevare i nuovi, ricreare il form control, assegnare come valore quello precedente se ancora presente.
-    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, inizio, fine).subscribe( (result) => {
+    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       if (result.length === 0) {
         // TODO: errore a livello di form, non esistono tipi attivi per le date specificate
         throw new Error('non esistono tipi attivi per le date specificate');

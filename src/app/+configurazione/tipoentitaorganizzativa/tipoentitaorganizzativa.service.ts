@@ -14,6 +14,7 @@ import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
 import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
+import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
 
 @Injectable()
 export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrganizzativa> {
@@ -62,8 +63,13 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
   /**
    * I tipi entita organizzativa che posso agganciare sotto il nodo gerarchia.
    */
-  public forChild(gerarchia: Gerarchia, inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
-    const params = new HttpParams().set('gerarchiaId', '' + gerarchia.getId());
+  public forChild(gerarchia: Gerarchia, tipoGerarchia: TipoGerarchia, inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
+    let params = new HttpParams();
+    if (gerarchia) {
+      params = new HttpParams().set('gerarchiaId', '' + gerarchia.getId());
+    } else {
+      params = new HttpParams().set('tipoGerarchiaId', '' + tipoGerarchia.getId());
+    }
     return this.getArray('/forchild', params).map( (items) => {
       return items;
     });

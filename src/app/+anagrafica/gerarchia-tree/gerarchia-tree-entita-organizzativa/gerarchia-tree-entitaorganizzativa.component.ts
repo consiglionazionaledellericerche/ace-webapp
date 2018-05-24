@@ -108,7 +108,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
         (entity: Gerarchia) => {
           this.gerarchia = entity;
           const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
-          this.tipoEntitaOrganizzativaService.forChild(this.gerarchia,
+          this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, null,
             this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
 
             this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
