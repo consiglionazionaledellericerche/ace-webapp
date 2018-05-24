@@ -6,7 +6,6 @@ import {RuoloUtente} from './ruoloutente.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {EntitaOrganizzativaService} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
-import {PersonaService} from '../../+anagrafica/persona/persona.service';
 import {RuoloService} from '../ruolo/ruolo.service';
 import {Ruolo} from '../ruolo/ruolo.model';
 import {Select2Template} from '../../common/template/select2-template';
@@ -54,6 +53,7 @@ import {UtenteService} from '../utente/utente.service';
                 [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
                 [ttipAppend]="'required' | translate"
+                [allowClear]="true"
                 formControlName="entitaorganizzativa"
       >
       </app-control-select-model>

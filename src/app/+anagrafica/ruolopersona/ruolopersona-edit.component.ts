@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {RuoloPersona} from './ruolopersona.model';
@@ -53,6 +53,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
                 [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
                 [ttipAppend]="'required' | translate"
+                [allowClear]="true"
                 formControlName="entitaorganizzativa"
       >
       </app-control-select-model>
@@ -101,8 +102,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         this.ruoli = result2;
           this.form = new FormGroup({
             id: new FormControl(id),
-            persona: new FormControl(entity.persona),
-            ruolo: new FormControl(entity.ruolo),
+            persona: new FormControl(entity.persona, [Validators.required]),
+            ruolo: new FormControl(entity.ruolo, [Validators.required]),
             entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
@@ -118,8 +119,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         this.ruoli = result2;
           this.form = new FormGroup({
             id: new FormControl(''),
-            persona: new FormControl(null),
-            ruolo: new FormControl(this.ruoli[0]),
+            persona: new FormControl(null,  [Validators.required]),
+            ruolo: new FormControl(this.ruoli[0], [Validators.required]),
             entitaorganizzativa: new FormControl(null),
             note: new FormControl(''),
             provvedimento: new FormControl(''),
