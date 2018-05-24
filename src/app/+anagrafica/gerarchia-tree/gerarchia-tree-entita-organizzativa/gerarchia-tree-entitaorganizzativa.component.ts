@@ -88,7 +88,6 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
   public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
 
-  public tipoGerarchia: TipoGerarchia;
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
   public gerarchia: Gerarchia;
   public dataRif: Date;
@@ -110,7 +109,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
         (entity: Gerarchia) => {
           this.gerarchia = entity;
           const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
-          this.tipoGerarchiaStrutturaService.tipiEntitaOrganizzativa(this.tipoGerarchia, this.gerarchia,
+          this.tipoGerarchiaStrutturaService.tipiEntitaOrganizzativa(this.gerarchia.tipo, this.gerarchia,
             this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
 
             this.tipiEntitaOrganizzativa = result;
@@ -121,7 +120,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
               figlioguida: new FormControl(false),
               inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required,
                 periodValidator.validator.bind(periodValidator)]),
-              fineValidita: new FormControl(this.gerarchia.getFine()),
+              fineValidita: new FormControl(this.gerarchia.getFine(), [periodValidator.validator.bind(periodValidator)]),
             });
           });
         }

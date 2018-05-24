@@ -11,8 +11,14 @@ export class SpringError {
   public restError: SpringRestError;
 
   public constructor(public httpErrorResponse: HttpErrorResponse) {
+
+    let message = this.httpErrorResponse.error.error;
+    if (httpErrorResponse.error.message) {
+      message = httpErrorResponse.error.message;
+    }
+
     this.restError = new SpringRestError(this.httpErrorResponse.error.timestamp,
-      this.httpErrorResponse.error.error, this.httpErrorResponse.error.path, this.httpErrorResponse.error.errors);
+      message, this.httpErrorResponse.error.path, this.httpErrorResponse.error.errors);
   }
 
   public isZuulGeneralException() {

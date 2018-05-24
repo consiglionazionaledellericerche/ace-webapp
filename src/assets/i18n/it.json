@@ -136,6 +136,8 @@
   "nuovo.istituto.in.gerarchia": "Nuovo istituto in gerarchia",
   "nuova.sedeprincipale.in.gerarchia": "Nuova sede principale in gerarchia",
   "nuova.sedesecondaria.in.gerarchia": "Nuova sede secondaria in gerarchia",
+  "spostamento.ramo.in.gerarchia": "Spostamento ramo in gerarchia",
+  "disassociazione.ramo.in.gerarchia": "Disassociazione ramo da gerarchia",
 
   "id": "Id",
   "descr" : "Descrizione",
@@ -182,6 +184,8 @@
   "padre": "Padre",
   "figlio": "Figlio",
   "entitaOrganizzativa": "Entita Organizzativa",
+  "dataDisassociazione": "Data Disassociazione",
+  "dataSpostamento": "Data Spostamento",
 
   "M": "Uomo",
   "F": "Donna",

@@ -16,7 +16,52 @@ import {NavigationService} from '../../core/navigation.service';
 
 @Component({
   selector: 'app-gerarchia-tree',
-  templateUrl: './gerarchia-tree.component.html'
+  template: `
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+    <!-- Title -->
+    <app-layout-title [title]="'gerarchia-tree'"></app-layout-title>
+
+    <!-- Form -->
+    <div *ngIf="form">
+
+      <app-list-header-layout>
+        <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
+
+          <app-control-select-model
+            [inline]="true"
+            label="tipogerarchia"
+            [noLabel]="true"
+            [prepend]="'sitemap'"
+            [ttip]="'tipogerarchia'"
+            [items]="tipiGerarchia"
+            [showValidation]="false"
+            formControlName="tipoGerarchia"
+          >
+          </app-control-select-model>
+
+          <app-control-datepicker
+            [inline]="true"
+            [noLabel]="true"
+            [ttip]="'validita'"
+            [showValidation]="false"
+            formControlName="data"
+          >
+          </app-control-datepicker>
+
+          <app-button-new class="ml-auto" [title]="'Nuova radice'" [route]="'tree-wizard'"
+                          [queryParams]="getNewRootQueryParams()"></app-button-new>
+
+        </form>
+      </app-list-header-layout>
+
+    </div>
+
+    <!--<app-list-header-layout [legend]="getLegend()"></app-list-header-layout>-->
+    <app-list-header-layout></app-list-header-layout>
+
+    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment"></app-ng-tree-view>`
 })
 export class GerarchiaTreeComponent implements OnInit {
 
@@ -80,7 +125,7 @@ export class GerarchiaTreeComponent implements OnInit {
     const data = this.form.value.data;
     if (id && data) {
       this.gerarchiaTreeService
-        .getTree(id, data, true, this.fragment).subscribe(tree => {
+        .getTree(id, null, data, true, this.fragment).subscribe(tree => {
         this.tree = tree;
       });
     }

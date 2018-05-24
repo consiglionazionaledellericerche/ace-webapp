@@ -27,18 +27,21 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
               </div>
             </div>
 
-            <div class="col-md-5" [ngClass]="hoverClass()">
+            <div class="col-md-3">
+              <div class="col-lg-12">
+                <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
+                <span *ngIf="node.gerarchiaTo">
+                  <small class="text-danger"> <i class="fa fa-ban d-inline-block pl-2" aria-hidden="true"></i>
+                    {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}</small>
+                </span>
+              </div>
+            </div>
+            <div class="col-md-2" [ngClass]="hoverClass()">
 
               <div class="row">
-                <div class="col-lg-6 d-none d-md-block">
-                  <em class="mr-1"><small> in questa gerarchia <br> dal </small></em> {{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}
-                  <div *ngIf="node.gerarchiaTo">
-                    <br><em><small> al </small> </em> {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}
-                  </div>
-                </div>
-                <div class="col-lg-6">
+                <div class="col-lg-12">
 
-                  <div *ngIf="hover" class="btn-group float-right" dropdown placement="bottom right">
+                  <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right">
                     <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
                       Azioni <span class="caret"></span>
                     </button>
@@ -51,7 +54,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                         <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
                            [queryParams]="{back: '1'}"
                            class="dropdown-item">
-                          Modifica entità organizzativa
+                          <i class="fa fa-edit"></i> Modifica entità organizzativa
                         </a>
                       </li>
 
@@ -65,7 +68,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          Aggiungi istituto con sede principale
+                          <i class="fa fa-plus"></i> Aggiungi istituto con sede principale
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isDepartment()">
@@ -74,7 +77,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                           class="dropdown-item">
-                            Aggiungi istituto
+                          <i class="fa fa-plus"></i> Aggiungi istituto
                         </a>
                       </li>
 
@@ -86,7 +89,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          Aggiungi sede principale
+                          <i class="fa fa-plus"></i> Aggiungi sede principale
                         </a>
                       </li>
                       <li role="menuitem" *ngIf="node.entity.isInstitute()">
@@ -95,7 +98,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          Aggiungi sede secondaria
+                          <i class="fa fa-plus"></i> Aggiungi sede secondaria
                         </a>
                       </li>
 
@@ -110,11 +113,11 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          Aggiungi sede a RSU
+                          <i class="fa fa-plus"></i> Aggiungi sede a RSU
                         </a>
                       </li>
 
-                      <li *ngIf="node.entity.isRsu() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
+                      <li *ngIf="node.entity.isRsu()" class="divider dropdown-divider"></li>
 
                       <!-- NUOVA ENTITA GENERICA -->
 
@@ -124,17 +127,32 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          Aggiungi altra entita organizzativa
+                          <i class="fa fa-plus"></i> Aggiungi altra entita organizzativa
+                        </a>
+                      </li>
+
+                      <!-- SPOSTA GERARCHIA -->
+
+                      <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
+                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                        <a [routerLink]="['spostamento']"
+                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
                         </a>
                       </li>
 
                       <!-- DISATTIVA GERARCHIA -->
 
-                      <li class="divider dropdown-divider"></li>
-                      <li role="menuitem">
-                      <a class="dropdown-item disabled text-danger" href="#"> <i class="fa fa-trash"></i> Disattiva ramo gerarchia
-                      </a>
+                      <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
+                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                        <a [routerLink]="['disassociazione']"
+                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                           class="dropdown-item disabled text-danger" href="#">
+                          <i class="fa fa-trash"></i> Disassocia entità dalla gerarchia
+                        </a>
                       </li>
+
                     </ul>
                   </div>
 
@@ -152,6 +170,7 @@ import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
           <app-ng-tree-view-node
             [node]="child"
             [focusId]="focusId"
+            [showAction]="showAction"
           ></app-ng-tree-view-node>
         </div>
       </div>
@@ -162,6 +181,8 @@ export class TreeViewNodeComponent {
     @Input() node: TreeViewNodeAce;
 
     @Input() focusId;
+
+    @Input() showAction = true;
 
     wizardMode = WizardMode;
 

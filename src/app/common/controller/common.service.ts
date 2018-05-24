@@ -217,12 +217,11 @@ export abstract class CommonService<T extends Base> {
 
         }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-          // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
-          // const springError = new SpringError(httpErrorResponse);
-          this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
-          // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-          return Observable.throw(httpErrorResponse);
-          // return Observable.throw(springError);
+          const springError = new SpringError(httpErrorResponse);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+          return Observable.throw(springError);
         });
 
     });
@@ -250,12 +249,11 @@ export abstract class CommonService<T extends Base> {
 
         }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-          // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
-          // const springError = new SpringError(httpErrorResponse);
-          this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
-          // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-          return Observable.throw(httpErrorResponse);
-          // return Observable.throw(springError);
+          const springError = new SpringError(httpErrorResponse);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+          return Observable.throw(springError);
         });
     });
   }
@@ -278,12 +276,12 @@ export abstract class CommonService<T extends Base> {
 
         }).catch((httpErrorResponse: HttpErrorResponse) => {
 
-        // TODO: con daniele uniformare l'errore nella delete con il formato di validazione
-        // const springError = new SpringError(httpErrorResponse);
-        this.apiMessageService.sendMessage(MessageType.ERROR, httpErrorResponse.error.message);
-        // this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-        return Observable.throw(httpErrorResponse);
-        // return Observable.throw(springError);
+        const springError = new SpringError(httpErrorResponse);
+
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+        return Observable.throw(springError);
+
       });
 
     });
@@ -376,6 +374,29 @@ export abstract class CommonService<T extends Base> {
       }).catch((responseError: HttpErrorResponse) => {
         return Observable.throw(responseError);
       });
+
+    });
+  }
+
+  public postEntity(relativePath: string, obj): Observable<T> {
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/' + relativePath, this.entityToJson(obj))
+        .map((result) => {
+
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
+
+          return this._buildInstance(result);
+
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
+
+          const springError = new SpringError(httpErrorResponse);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+          return Observable.throw(springError);
+        });
 
     });
   }

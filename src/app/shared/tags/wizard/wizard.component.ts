@@ -5,18 +5,18 @@ import {Wizard} from '../../../common/model/wizard.model';
   selector: 'app-wizard',
   template:
      `
-    <div class="card">
-      <div class="card-body p-4">
-        <ul class="nav nav-pills nav-fill">
+    <!--<div class="card">-->
+      <!--<div class="card-body p-4">-->
+        <ul class="nav nav-pills nav-fill mb-3">
           <li *ngFor="let item of wizard.items" class="nav-item"
               app-wizard-item
               [icon]="item.icon"
               [active]="wizard.isActive(item.id)">
         </ul>
-        <hr>
+        <!--<hr>-->
         <ng-content></ng-content>
-      </div>
-    </div>
+      <!--</div>-->
+    <!--</div>-->
     `,
   styles:
       [],

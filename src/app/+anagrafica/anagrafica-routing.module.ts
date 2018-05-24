@@ -33,7 +33,9 @@ import {AnagraficaSectionComponent} from './anagrafica-section.component';
 import {AuthGuard} from '../auth/auth-guard.service';
 import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {ServiceReg} from '../auth/auth.module';
-import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-wizard.component';
+import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
+import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
+import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
 
 const adminRoutes: Routes = [
 
@@ -82,7 +84,9 @@ const adminRoutes: Routes = [
   { path: GerarchiaTreeService.INTERNAL_ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: GerarchiaTreeComponent },
     { path: GerarchiaTreeWizardService.INTERNAL_ROUTE, component: GerarchiaTreeWizardComponent },
-    { path: GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, component: GerarchiaTreeEntitaOrganizzativaComponent}
+    { path: GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, component: GerarchiaTreeEntitaOrganizzativaComponent},
+    { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
+    { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
   ]},
 ];
 

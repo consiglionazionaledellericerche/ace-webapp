@@ -11,6 +11,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {Table} from '../../common/model/table.model';
 
 @Injectable()
 export class GerarchiaService extends CommonService<Gerarchia> {
@@ -38,6 +39,10 @@ export class GerarchiaService extends CommonService<Gerarchia> {
 
   public getRoute(): string {
     return GerarchiaService.ROUTE;
+  }
+
+  public getTable(items: Gerarchia[]): Table {
+    return Table.buildBaseTable(Gerarchia.getTableKeys(), items);
   }
 
 }

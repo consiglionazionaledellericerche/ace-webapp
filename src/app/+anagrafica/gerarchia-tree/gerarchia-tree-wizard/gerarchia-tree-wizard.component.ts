@@ -70,6 +70,7 @@ import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarc
       <app-wizard-item-content
         *ngIf="isFormCalendarActive()"
         [wizard]="wizard"
+        (onWizardExit)="onBack()"
         [valid]="formCalendar && formCalendar.valid">
         <form [formGroup]="formCalendar">
           <app-control-datepicker formControlName="inizioValidita"
@@ -84,6 +85,7 @@ import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarc
       <app-wizard-item-content
         *ngIf="isFormEntitaOrganizzativaActive()"
         [wizard]="wizard"
+        (onWizardExit)="onBack()"
         [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
         <form [formGroup]="formEntitaOrganizzativa">
 
@@ -143,6 +145,7 @@ import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarc
         [wizard]="wizard"
         [wizardValid]="isWizardValid()"
         [valid]="formEntitaLocale && formEntitaLocale.valid"
+        (onWizardExit)="onBack()"
         (onWizardSubmit)="onWizardSubmit()">
         <button class="btn btn-sm btn-light float-right mb-2 mr-4"
                 (click)="creaEntitaLocale()">Nuova entita locale</button>
@@ -161,12 +164,6 @@ import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarc
       </app-wizard-item-content>
 
     </app-wizard>
-
-    <div class="row">
-      <div class="container">
-        <button class="btn btn-secondary float-left mt-2 mb-2" (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-      </div>
-    </div>
 
   `
 })

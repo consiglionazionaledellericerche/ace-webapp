@@ -10,6 +10,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {TreeViewNodeAce} from './tree-view-node-ace.model';
 import {ConfigService} from '../../core/config.service';
 import {TreeView} from './tree-view/model/tree-view-default.model';
+import {Gerarchia} from '../gerarchia/gerarchia.model';
 
 @Injectable()
 export class GerarchiaTreeService {
@@ -68,24 +69,27 @@ export class GerarchiaTreeService {
   /**
    * La gerarchia-tree delle entità organizzative. Più che un albero è una foresta!.
    * @param tipoGerarchiaId
-   * @param forcenpm
+   * @param force
    * @param id
    * @returns {Observable<R|T>}
    */
-  public getTree(tipoGerarchiaId: number, dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
+  public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
+                 dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
     let params = new HttpParams();
     if (tipoGerarchiaId) {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
     }
     return this.configService.getGateway().switchMap( gateway => {
-      return this.httpClient.get<Node[]>(gateway
-        + GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId, { params: params })
-        .map( (rootsDto) => {
-          const tree = new TreeView();
-          tree.withNodes(rootsDto.map(root => GerarchiaTreeService
-            .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
-          return tree;
-        });
+      let path = GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId;
+      if (rootNode) {
+        path = path + '/' + rootNode.getId();
+      }
+      return this.httpClient.get<Node[]>(gateway + path, { params: params }).map( (rootsDto) => {
+        const tree = new TreeView();
+        tree.withNodes(rootsDto.map(root => GerarchiaTreeService
+          .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
+        return tree;
+      });
     });
   }
 

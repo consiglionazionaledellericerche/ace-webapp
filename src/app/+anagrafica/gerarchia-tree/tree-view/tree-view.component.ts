@@ -5,7 +5,7 @@ import {TreeViewModel} from './model/tree-view.model';
   selector: 'app-ng-tree-view',
   template: `
     <!-- HEADER -->
-    <div *ngIf="tree">
+    <div *ngIf="tree && showHeader">
       <app-ng-tree-view-header
         [filter]="filter"
         [tree]="tree"
@@ -21,6 +21,7 @@ import {TreeViewModel} from './model/tree-view.model';
         <app-ng-tree-view-node
           [node]="node"
           [focusId]="focusId"
+          [showAction]="showAction"
         ></app-ng-tree-view-node>
       </div>
     </div>
@@ -31,6 +32,10 @@ import {TreeViewModel} from './model/tree-view.model';
 export class TreeViewComponent implements OnInit {
 
   @Input() tree: TreeViewModel;
+
+  @Input() showHeader = true;
+
+  @Input() showAction = true;
 
   @Input() focusId;
 

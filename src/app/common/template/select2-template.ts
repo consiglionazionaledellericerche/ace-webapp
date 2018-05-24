@@ -64,6 +64,16 @@ export class Select2Template {
     return html;
   }
 
+  public static entitaOrganizzativaSiglaCityRow(entity) {
+    let html = '<div ' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '> ';
+    html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + entity.sigla;
+    if (entity.indirizzoPrincipale) {
+      html = html + ' - ' + entity.indirizzoPrincipale.getLabelComune();
+    }
+    html = html + '</div>';
+    return html;
+  }
+
 
   public static icon(faicon, color) {
     return '<i class=\"fa fa-' + faicon + ' text-' + color + ' aria-hidden=\"true\"></i>';
