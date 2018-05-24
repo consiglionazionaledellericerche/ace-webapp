@@ -11,6 +11,7 @@ export class TreeViewNodeAce extends TreeViewNode {
   public gerarchiaFrom: Date;
   public gerarchiaTo: Date;
   public gerarchiaId: number;
+  public figlioguida: boolean;
 
   public tipoGerarchiaId: number;
   public dataRif: Date;

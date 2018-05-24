@@ -40,6 +40,7 @@ export class GerarchiaTreeService {
     node.gerarchiaFrom = item.from ? new Date(item.from) : null;
     node.gerarchiaTo = item.to ? new Date(item.to) : null;
     node.gerarchiaId = item.gerarchiaId;
+    node.figlioguida = item.figlioguida;
 
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 

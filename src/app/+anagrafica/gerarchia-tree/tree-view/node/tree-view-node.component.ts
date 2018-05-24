@@ -1,199 +1,226 @@
 import {Component, Input} from '@angular/core';
 import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
 import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
+import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 
 @Component({
-    selector: 'app-ng-tree-view-node',
-    template: `
-      <div *ngIf="node.isFiltered()"
-           class="list-group-item alessandro-row"
-           id="n{{ node.getId() }}"
-           [ngClass]="node.classes(focusId)"
-           (mouseenter)="hover = true"
-           (mouseleave)="hover = false"
-      >
+  selector: 'app-ng-tree-view-node',
+  template: `
+    <div *ngIf="node.isFiltered()"
+         class="list-group-item alessandro-row"
+         id="n{{ node.getId() }}"
+         [ngClass]="node.classes(focusId)"
+         (mouseenter)="hover = true"
+         (mouseleave)="hover = false"
+    >
 
 
-        <div class="container">
-          <div class="row">
+      <div class="container">
+        <div class="row">
 
-            <div class="col-md-7">
-              <div [ngStyle]="node.styles(node.getLevel())">
-                <app-entitaorganizzativa-label [entity]="node.entity"
-                                               [tree]="true"
-                                               [expanded]="node.isExpanded()"
-                                               [hasChildren]="node.getChildren().length > 0"
-                                               (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
-              </div>
+          <div class="col-md-7">
+            <div [ngStyle]="node.styles(node.getLevel())">
+              <app-entitaorganizzativa-label [entity]="node.entity"
+                                             [tree]="true"
+                                             [expanded]="node.isExpanded()"
+                                             [hasChildren]="node.getChildren().length > 0"
+                                             (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
             </div>
+          </div>
 
-            <div class="col-md-3">
-              <div class="col-lg-12">
-                <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
-                <span *ngIf="node.gerarchiaTo">
+          <div class="col-md-3">
+            <div class="col-lg-12">
+              <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
+              <span *ngIf="node.gerarchiaTo">
                   <small class="text-danger"> <i class="fa fa-ban d-inline-block pl-2" aria-hidden="true"></i>
                     {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}</small>
                 </span>
+              <div *ngIf="node.figlioguida">
+                <span tooltip="Figlio Guida"
+                      placement="right"
+                      triggers="mouseenter:mouseleave"><i class="fa fa-star-half-o text-secondary" aria-hidden="true"></i></span>
               </div>
             </div>
-            <div class="col-md-2" [ngClass]="hoverClass()">
+          </div>
+          <div class="col-md-2">
 
-              <div class="row">
-                <div class="col-lg-12">
+            <div class="row">
+              <div class="col-lg-12">
+                <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right" [ngClass]="hoverClass()">
+                  <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
+                    Azioni <span class="caret"></span>
+                  </button>
 
-                  <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-                      Azioni <span class="caret"></span>
-                    </button>
+                  <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
 
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+                    <!-- MODIFICA ENTITA ORGANIZZATIVA -->
 
-                      <!-- MODIFICA ENTITA ORGANIZZATIVA -->
+                    <li *ngIf="showModificaEntitaOrganizzativa()" role="menuitem">
+                      <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
+                         [queryParams]="{back: '1'}"
+                         class="dropdown-item">
+                        <i class="fa fa-edit"></i> Modifica entità organizzativa
+                      </a>
+                    </li>
+                    <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">
+                      <div class="dropdown-item disabled">
+                        <i class="fa fa-edit"></i> Modifica entità organizzativa
+                      </div>
+                    </li>
 
-                      <li role="menuitem">
-                        <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item">
-                          <i class="fa fa-edit"></i> Modifica entità organizzativa
-                        </a>
-                      </li>
-
-                      <li class="divider dropdown-divider"></li>
-
-                      <!-- AZIONI DIPARTIMENTO -->
-
-                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
+                    <!-- AZIONI DIPARTIMENTO -->
+                    <li *ngIf="node.entity.isDepartment()" class="divider dropdown-divider"></li>
+                    <li *ngIf="node.entity.isDepartment()" role="menuitem">
+                      <a [routerLink]="['tree-wizard']"
+                         [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi istituto con sede principale
-                        </a>
-                      </li>
-                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a [routerLink]="['tree-wizard']"
-                          [queryParams]="{wizardMode: wizardMode.ISTITUTO,
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi istituto con sede principale
+                      </a>
+                    </li>
+                    <li role="menuitem" *ngIf="node.entity.isDepartment()">
+                      <a [routerLink]="['tree-wizard']"
+                         [queryParams]="{wizardMode: wizardMode.ISTITUTO,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                          class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi istituto
-                        </a>
-                      </li>
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi istituto
+                      </a>
+                    </li>
 
-                      <!-- AZIONI ISTITUTO -->
-
-                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
+                    <!-- AZIONI ISTITUTO -->
+                    <li *ngIf="node.entity.isInstitute()" class="divider dropdown-divider"></li>
+                    <li *ngIf="node.entity.isInstitute()" role="menuitem">
+                      <a [routerLink]="['tree-wizard']"
+                         [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi sede principale
-                        </a>
-                      </li>
-                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi sede principale
+                      </a>
+                    </li>
+                    <li role="menuitem" *ngIf="node.entity.isInstitute()">
+                      <a [routerLink]="['tree-wizard']"
+                         [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi sede secondaria
-                        </a>
-                      </li>
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi sede secondaria
+                      </a>
+                    </li>
 
-                      <li *ngIf="node.entity.isDepartment() || node.entity.isInstitute()" class="divider dropdown-divider"></li>
-
-
-                      <!-- AZIONI RSU -->
-
-                      <li role="menuitem" *ngIf="node.entity.isRsu()">
-                        <a [routerLink]="['entitaorganizzativa']"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_IN_RSU,
+                    <!-- AZIONI RSU -->
+                    <li *ngIf="node.entity.isRsu()" class="divider dropdown-divider"></li>
+                    <li *ngIf="node.entity.isRsu()" role="menuitem" >
+                      <a [routerLink]="['entitaorganizzativa']"
+                         [queryParams]="{wizardMode: wizardMode.SEDE_IN_RSU,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi sede a RSU
-                        </a>
-                      </li>
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi sede a RSU
+                      </a>
+                    </li>
 
-                      <li *ngIf="node.entity.isRsu()" class="divider dropdown-divider"></li>
-
-                      <!-- NUOVA ENTITA GENERICA -->
-
-                      <li role="menuitem">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.GENERALE,
+                    <!-- NUOVA ENTITA GENERICA -->
+                    <li *ngIf="showAltraEntitaOrganizzativa()" class="divider dropdown-divider"></li>
+                    <li *ngIf="showAltraEntitaOrganizzativa()" role="menuitem">
+                      <a [routerLink]="['tree-wizard']"
+                         [queryParams]="{wizardMode: wizardMode.GENERALE,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Aggiungi altra entita organizzativa
-                        </a>
-                      </li>
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Aggiungi altra entita organizzativa
+                      </a>
+                    </li>
 
-                      <!-- SPOSTA GERARCHIA -->
+                    <!-- SPOSTA GERARCHIA -->
 
-                      <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
-                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
-                        <a [routerLink]="['spostamento']"
-                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
-                        </a>
-                      </li>
+                    <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
+                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                      <a [routerLink]="['spostamento']"
+                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                         class="dropdown-item" href="#">
+                        <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
+                      </a>
+                    </li>
 
-                      <!-- DISATTIVA GERARCHIA -->
+                    <!-- DISATTIVA GERARCHIA -->
 
-                      <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
-                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
-                        <a [routerLink]="['disassociazione']"
-                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                           class="dropdown-item disabled text-danger" href="#">
-                          <i class="fa fa-trash"></i> Disassocia entità dalla gerarchia
-                        </a>
-                      </li>
+                    <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
+                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                      <a [routerLink]="['disassociazione']"
+                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                         class="dropdown-item disabled text-danger" href="#">
+                        <i class="fa fa-trash"></i> Disassocia entità dalla gerarchia
+                      </a>
+                    </li>
 
-                    </ul>
-                  </div>
-
+                  </ul>
                 </div>
-              </div>
 
+              </div>
             </div>
 
           </div>
-        </div>
 
-      </div>
-      <div  *ngIf="node.isExpanded()" >
-        <div *ngFor="let child of node.getChildren()">
-          <app-ng-tree-view-node
-            [node]="child"
-            [focusId]="focusId"
-            [showAction]="showAction"
-          ></app-ng-tree-view-node>
         </div>
       </div>
-    `
+
+    </div>
+    <div  *ngIf="node.isExpanded()" >
+      <div *ngFor="let child of node.getChildren()">
+        <app-ng-tree-view-node
+          [node]="child"
+          [focusId]="focusId"
+          [showAction]="showAction"
+        ></app-ng-tree-view-node>
+      </div>
+    </div>
+  `
 })
 export class TreeViewNodeComponent {
 
-    @Input() node: TreeViewNodeAce;
+  @Input() node: TreeViewNodeAce;
 
-    @Input() focusId;
+  @Input() focusId;
 
-    @Input() showAction = true;
+  @Input() showAction = true;
 
-    wizardMode = WizardMode;
+  wizardMode = WizardMode;
 
-    hover = false;
+  hover = false;
 
-    constructor() {}
+  constructor() {}
 
-    public hoverClass() {
-      return {
-        'd-none': !this.hover
-      };
+  // ---------------------------
+  // Utils
+  // ---------------------------
+
+  public hoverClass() {
+    return {
+      'd-none': !this.hover
+    };
+  }
+
+  // FIXME formalizzare questi controlli
+  public showAltraEntitaOrganizzativa() {
+    if (this.node.tipoGerarchiaId === 3) {
+      return false;
     }
+    return true;
+  }
+
+  public showModificaEntitaOrganizzativa() {
+    if (this.node.tipoGerarchiaId !== 3) {
+      return true;
+    }
+    if (this.node.entity.tipo.getId() === TipoEntitaOrganizzativa.RSU) {
+      return true;
+    }
+    return false;
+  }
+
+
 
 }
