@@ -208,7 +208,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', this.entityToJson(entity))
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -240,7 +240,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', this.entityToJson(entity))
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -382,7 +382,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/' + relativePath, this.entityToJson(obj))
+      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/' + relativePath, Helpers.objToJsonObj(obj))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -438,50 +438,6 @@ export abstract class CommonService<T extends Base> {
       httpParams = httpParams.append(key, value);
     });
     return httpParams;
-  }
-
-  /**
-   * Converte in json l'entity di tipo T, compatibile con il suo DTO.
-   *
-   * La chiave che relaziona una Base viene costruita appendendo 'Id'.
-   *
-   * @param params
-   * @returns {{}}
-   */
-  private entityToJson(entity: T): {} {
-    const obj = {};
-    Object.keys(entity).forEach((key) => {
-      const value = entity[key];
-      if (value instanceof Base) {
-        key = key;
-      }
-      if (value instanceof Array) {
-        obj[key] = [];
-        value.forEach( item => {
-          obj[key].push(this.valueToJson(item));
-        });
-        return;
-      } else {
-        obj[key] = this.valueToJson(value);
-      }
-    });
-    return obj;
-  }
-
-  private valueToJson(value) {
-    if (value === null || value === undefined) {
-      return;
-    }
-    if (value instanceof Base) {
-      return value.referenceValue();
-    }
-    if (value instanceof Enum) {
-      return value.getEnumValue();
-    }
-    if (value instanceof Date) {
-      return Helpers.formatDate(value);
-    }
-    return value;
   }
 
   /**

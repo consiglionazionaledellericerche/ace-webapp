@@ -2,6 +2,7 @@
 import {AbstractControlDirective, NgControl} from '@angular/forms';
 import {HttpParams} from '@angular/common/http';
 import {Base} from '../model/base.model';
+import {Enum} from '../model/enum.model';
 
 export class Helpers {
 
@@ -89,6 +90,64 @@ export class Helpers {
 
   public static buildDate(value): Date {
     return !value || value instanceof Date ? value : new Date(value);
+  }
+
+  /**
+   * Stesso oggetto ma con:
+   * Base value: id
+   * Enum value: enumValue
+   * Applicazione: Post e Put Http.
+   */
+  public static objToJsonObj(obj): {} {
+    const jsonObj = {};
+    Object.keys(obj).forEach((key) => {
+      const value = obj[key];
+      if (value instanceof Array) {
+        jsonObj[key] = [];
+        value.forEach( item => {
+          jsonObj[key].push(Helpers.valueToJson(item));
+        });
+        return;
+      } else {
+        jsonObj[key] = Helpers.valueToJson(value);
+      }
+    });
+    return jsonObj;
+  }
+
+  public static objToQueryParam(obj) {
+    let s = '';
+    if (!obj) {
+      return s;
+    }
+    Object.keys(obj).forEach((key) => {
+      const value = obj[key];
+      if (value instanceof Array) {
+        value.forEach( item => {
+          s = s + '&' + key + '=' + Helpers.valueToJson(item);
+        });
+        return;
+      } else {
+        s = s + '&' + key + '=' + Helpers.valueToJson(value);
+      }
+    });
+    return s;
+  }
+
+  public static valueToJson(value) {
+    if (value === null || value === undefined) {
+      return;
+    }
+    if (value instanceof Base) {
+      return value.referenceValue();
+    }
+    if (value instanceof Enum) {
+      return value.getEnumValue();
+    }
+    if (value instanceof Date) {
+      return Helpers.formatDate(value);
+    }
+    return value;
   }
 
 }

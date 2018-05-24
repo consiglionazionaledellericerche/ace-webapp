@@ -54,25 +54,5 @@ export class TipoGerarchiaStrutturaService extends CommonService<TipoGerarchiaSt
     return this.getAll({ 'tipoEntitaOrganizzativaId': tipoEntitaOrganizzativaId});
   }
 
-  public tipiEntitaOrganizzativa(tipoGerarchia: TipoGerarchia,
-                                 gerarchia: Gerarchia,
-                                 inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
 
-    const tipoGerarchiaId = tipoGerarchia ? tipoGerarchia.getId() : gerarchia.tipo.getId();
-    const padreId = gerarchia && gerarchia.figlio ? gerarchia.figlio.tipo.getId() : null;
-
-    return this.getAll(
-      { 'tipoEntitaOrganizzativaId': padreId, 'tipoGerarchia': tipoGerarchiaId}).map( (items) => {
-      const result: TipoEntitaOrganizzativa[] = [];
-      items.forEach( tipoGerarchiaStruttura => {
-        const bothNull = !padreId && !tipoGerarchiaStruttura.padre;
-        const sameId = tipoGerarchiaStruttura.padre && tipoGerarchiaStruttura.padre.getId() === padreId;
-        const periodOk = tipoGerarchiaStruttura.figlio.periodBelongToPeriod(inizio, fine);
-        if ((bothNull || sameId) && periodOk) {
-          result.push(tipoGerarchiaStruttura.figlio);
-        }
-      });
-      return result;
-    });
-  }
 }

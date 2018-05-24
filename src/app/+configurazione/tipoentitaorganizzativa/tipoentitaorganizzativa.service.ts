@@ -13,6 +13,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
 
 @Injectable()
 export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrganizzativa> {
@@ -57,6 +58,27 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
       .set('sigla', sigla)
       .set('id', id ? id + '' : ''));
   }
+
+  /**
+   * I tipi entita organizzativa che posso agganciare sotto il nodo gerarchia.
+   */
+  public forChild(gerarchia: Gerarchia, inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
+    const params = new HttpParams().set('gerarchiaId', '' + gerarchia.getId());
+    return this.getArray('/forchild', params).map( (items) => {
+      return items;
+    });
+  }
+
+  /**
+   * I tipi entita organizzativa che possono sostutuire il padre del nodo gerarchia.
+   */
+  public forParent(gerarchia: Gerarchia, inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
+    const params = new HttpParams().set('gerarchiaId', '' + gerarchia.getId());
+    return this.getArray('/forparent', params).map( (items) => {
+      return items;
+    });
+  }
+
 
 
 }

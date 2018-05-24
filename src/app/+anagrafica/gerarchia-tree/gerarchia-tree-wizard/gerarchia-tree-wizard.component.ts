@@ -28,7 +28,7 @@ import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
-import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
@@ -193,18 +193,18 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public entitaLocaleCreateModalRef: BsModalRef;
   public onCreateEntitaLocale = new Subject<any>();
-  public onCancelEntitaLocale = new Subject<any>();
-
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected tipoGerarchiaService: TipoGerarchiaService,
                      protected tipoEntitaLocaleService: TipoEntitaLocaleService,
-                     protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
+                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
                      protected router: Router, protected route: ActivatedRoute,
                      private changeDetector: ChangeDetectorRef,
                      private modalService: BsModalService) {}
+
+  public onCancelEntitaLocale = new Subject<any>();
 
   public ngOnInit() {
 
@@ -264,8 +264,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public buildFormEntitaOrganizzativa(inizio, fine) {
 
-    this.tipoGerarchiaStrutturaService
-      .tipiEntitaOrganizzativa(this.tipoGerarchia, this.gerarchia, inizio, fine).subscribe( (result) => {
+    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
       if (this.mode === WizardMode.GENERALE) {
@@ -433,9 +432,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       && this.formEntitaLocale && this.formEntitaLocale.valid;
   }
 
-// ------------------------------
-// Submit
-// ------------------------------
+  // ------------------------------
+  // Submit
+  // ------------------------------
 
   public onWizardSubmit() {
 
@@ -494,8 +493,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   private updateTipo(inizio, fine) {
 
     // prelevare i nuovi, ricreare il form control, assegnare come valore quello precedente se ancora presente.
-    this.tipoGerarchiaStrutturaService
-      .tipiEntitaOrganizzativa(this.tipoGerarchia, this.gerarchia, inizio, fine).subscribe( (result) => {
+    this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, inizio, fine).subscribe( (result) => {
       if (result.length === 0) {
         // TODO: errore a livello di form, non esistono tipi attivi per le date specificate
         throw new Error('non esistono tipi attivi per le date specificate');

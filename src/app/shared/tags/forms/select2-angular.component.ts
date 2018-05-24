@@ -4,6 +4,7 @@ import {
 import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
 import {ConfigService} from '../../../core/config.service';
+import {Helpers} from '../../../common/helpers/helpers';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
@@ -19,8 +20,6 @@ export abstract class Select2AngularComponent {
   @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
 
   @Input() pathParams: {} = {};     // ajax params oltre il term di ricerca ex. { 'userId': '1'}
-
-  @Input() pathParamsToAppend = '';
 
   @Input() template: () => string;
 
@@ -91,7 +90,7 @@ export abstract class Select2AngularComponent {
         this.authService.getRefreshedToken().subscribe(
           (token) => {
             obj['ajax'] = {
-              'url': apiBase + this.path + '?' + $.param(this.pathParams) + '' + this.pathParamsToAppend,
+              'url': apiBase + this.path + '?' + Helpers.objToQueryParam(this.pathParams),
               'delay': '600',
               'headers': {
                 'Authorization': 'Bearer' + token.access_token
@@ -145,10 +144,12 @@ export abstract class Select2AngularComponent {
     }
   }
 
-  /**
-   * FIX https://github.com/select2/select2/issues/4614
-   */
+  // -----------------------------
+  // Utils
+  // -----------------------------
+
   private fixDropDown() {
+    // FIX https://github.com/select2/select2/issues/4614
     const selector = this.cssSelector();
     const select2Instance = $(selector).data('select2');
     select2Instance.on('results:message', function(params){
@@ -166,14 +167,9 @@ export abstract class Select2AngularComponent {
     return '.' + this.id;
   }
 
-  /**
-   * FIXME: integrare la traduzione select2.
-   *
-   * Questa traduzione è copiata dalla dist di select2.
-   *
-   * @returns
-   */
   protected language() {
+    // FIXME: integrare la traduzione select2.
+    // * Questa traduzione è copiata dalla dist di select2.
     // Italian
     return {
       errorLoading: function () {

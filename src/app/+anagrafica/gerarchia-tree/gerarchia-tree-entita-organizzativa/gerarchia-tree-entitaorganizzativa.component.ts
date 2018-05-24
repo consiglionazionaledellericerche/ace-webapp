@@ -4,7 +4,6 @@ import 'rxjs/add/operator/distinctUntilChanged';
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
-import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Gerarchia} from '../../gerarchia/gerarchia.model';
 import {GerarchiaService} from '../../gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../../entitalocale/entitalocale.service';
@@ -14,11 +13,10 @@ import {PeriodValidator} from '../../../common/validation/period-validator.model
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
-import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
-import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
 import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
+import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-tree-entita-organizzativa',
@@ -53,7 +51,7 @@ import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
       <app-control-select-model
         [label]="'entitaOrganizzativa'"
         [path]="service.getSelect2Mapping()"
-        [pathParamsToAppend]="'tipi=23&tipi=24'"
+        [pathParams]="tipiEntitaOrganizzativaObj"
         [baseBuilder]="entitaOrganizzativaBuilder"
         [template]="entitaOrganizzativaTemplate"
         [placeholder]="'Seleziona sede da associare alla RSU'"
@@ -88,14 +86,15 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
   public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
 
-  public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
+  public tipiEntitaOrganizzativaObj = {}
+
   public gerarchia: Gerarchia;
   public dataRif: Date;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
-                     protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
+                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
                      protected router: Router, protected route: ActivatedRoute) {}
 
@@ -109,13 +108,12 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
         (entity: Gerarchia) => {
           this.gerarchia = entity;
           const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
-          this.tipoGerarchiaStrutturaService.tipiEntitaOrganizzativa(this.gerarchia.tipo, this.gerarchia,
+          this.tipoEntitaOrganizzativaService.forChild(this.gerarchia,
             this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
 
-            this.tipiEntitaOrganizzativa = result;
+            this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
 
             this.form = new FormGroup({
-              tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required]),
               entitaOrganizzativa: new FormControl(null, [Validators.required]),
               figlioguida: new FormControl(false),
               inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required,
@@ -137,13 +135,11 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
 
 
-// ------------------------------
-// Submit
-// ------------------------------
+  // ------------------------------
+  // Submit
+  // ------------------------------
 
   public onSubmit() {
-
-    debugger;
 
     const entity = new GerarchiaTreeWizard(null);
 

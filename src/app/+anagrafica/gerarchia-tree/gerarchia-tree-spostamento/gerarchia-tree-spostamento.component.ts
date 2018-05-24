@@ -4,7 +4,6 @@ import 'rxjs/add/operator/distinctUntilChanged';
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
-import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {Gerarchia} from '../../gerarchia/gerarchia.model';
 import {GerarchiaService} from '../../gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../../entitalocale/entitalocale.service';
@@ -14,13 +13,9 @@ import {PeriodValidator} from '../../../common/validation/period-validator.model
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
-import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
-import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
-import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
-import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
 import {TreeView} from '../tree-view/model/tree-view-default.model';
-import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
+import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-tree-spostamento',
@@ -68,6 +63,7 @@ import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa
         [path]="service.getSelect2Mapping()"
         [template]="entitaOrganizzativaTemplate"
         [baseBuilder]="entitaOrganizzativaBuilder"
+        [pathParams]="tipiEntitaOrganizzativaObj"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         [placeholder]="'Seleziona il nuovo padre'"
@@ -102,7 +98,7 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
 
   public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
 
-  public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
+  public tipiEntitaOrganizzativaObj = {}
   public gerarchia: Gerarchia;
   public dataRif: Date;
 
@@ -112,28 +108,37 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
+                     protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected router: Router, protected route: ActivatedRoute) {}
 
   public ngOnInit() {
     this.route.queryParams.subscribe((queryParams) => {
+      // 0) I Query params
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       const gerarchiaId = queryParams['gerarchiaId'];
+      // 1) Prelevo la gerarchia
       this.gerarchiaService.getById(gerarchiaId).subscribe(
         (entity: Gerarchia) => {
           this.gerarchia = entity;
-          this.gerarchiaTreeService
-            .getTree(this.gerarchia.tipo.getId(),
-              this.gerarchia,
-              this.dataRif, true, null).subscribe(tree => {
+          // 2) Prelevo il sotto albero
+          this.gerarchiaTreeService.getTree(this.gerarchia.tipo.getId(), this.gerarchia,
+            this.dataRif, true, null).subscribe(tree => {
             this.tree = tree;
             this.tree.onExpandTree();
-            const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
-            this.form = new FormGroup({
-              id: new FormControl(this.gerarchia.getId()),
-              entitaorganizzativa: new FormControl(null),
-              inizioValidita: new FormControl(this.gerarchia.getInizio()),
-              fineValidita: new FormControl(this.dataRif,
-                [Validators.required, periodValidator.validator.bind(periodValidator)]),
+            // 3 Prelevo i tipi permessi per la gerarchia
+            this.tipoEntitaOrganizzativaService.forParent(this.gerarchia,
+              this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
+              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+
+              // Costruisco la form
+              const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
+              this.form = new FormGroup({
+                id: new FormControl(this.gerarchia.getId()),
+                entitaorganizzativa: new FormControl(null),
+                inizioValidita: new FormControl(this.gerarchia.getInizio()),
+                fineValidita: new FormControl(this.dataRif,
+                  [Validators.required, periodValidator.validator.bind(periodValidator)]),
+              });
             });
           });
         }
