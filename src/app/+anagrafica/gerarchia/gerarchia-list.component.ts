@@ -87,7 +87,7 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
 
   public tipigerarchia: TipoGerarchia[];
 
-  public constructor(protected service: GerarchiaService,
+  public constructor(public service: GerarchiaService,
                      protected tipoService: TipoGerarchiaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,

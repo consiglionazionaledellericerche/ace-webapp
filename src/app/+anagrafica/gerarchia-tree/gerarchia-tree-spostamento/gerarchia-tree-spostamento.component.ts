@@ -153,14 +153,11 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
 
   public onSubmit() {
 
-    debugger;
-
     this.gerarchia.fineValidita = this.form.value.fineValidita;
     const spostamentoDto = {};
     spostamentoDto['gerarchiaId'] = this.gerarchia.getId();
     spostamentoDto['data'] = this.form.value.fineValidita;
     spostamentoDto['padreId'] = this.form.value.entitaorganizzativa;
-
 
     this.gerarchiaService.postEntity('spostamento', spostamentoDto).subscribe(
       (instance) => {
