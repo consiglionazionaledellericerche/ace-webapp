@@ -122,7 +122,7 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
           this.gerarchia = entity;
           // 2) Prelevo il sotto albero
           this.gerarchiaTreeService.getTree(this.gerarchia.tipo.getId(), this.gerarchia,
-            this.dataRif, true, null).subscribe(tree => {
+            this.dataRif, true, null, null).subscribe(tree => {
             this.tree = tree;
             this.tree.onExpandTree();
             // 3 Prelevo i tipi permessi per la gerarchia

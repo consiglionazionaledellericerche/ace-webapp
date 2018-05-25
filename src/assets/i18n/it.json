@@ -159,7 +159,8 @@
   "subIdnsip": "Id NSIP",
   "subCdsuo": "Cdsuo",
   "carattere": "Carattere",
-  "figlioguida": "Figlio Guida",
+  "figlioGuida": "Figlio Guida",
+  "guida": "Guida",
   "provvedimento": "Provvedimento",
   "note": "Note",
   "admin": "Admin",
@@ -186,6 +187,7 @@
   "entitaOrganizzativa": "Entita Organizzativa",
   "dataDisassociazione": "Data Disassociazione",
   "dataSpostamento": "Data Spostamento",
+  "tipo": "Tipo",
 
   "M": "Uomo",
   "F": "Donna",

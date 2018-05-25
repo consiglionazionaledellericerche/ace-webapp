@@ -1,4 +1,4 @@
-import {Component, Input, OnInit, ViewEncapsulation} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation} from '@angular/core';
 import {TreeViewModel} from './model/tree-view.model';
 
 @Component({
@@ -9,6 +9,7 @@ import {TreeViewModel} from './model/tree-view.model';
       <app-ng-tree-view-header
         [filter]="filter"
         [tree]="tree"
+        (filterChanged)="filterChanged.emit($event)"
       ></app-ng-tree-view-header>
     </div>
 
@@ -39,7 +40,9 @@ export class TreeViewComponent implements OnInit {
 
   @Input() focusId;
 
-  filter;
+  @Input() filter;
+
+  @Output() filterChanged = new EventEmitter();
 
   constructor() {}
 

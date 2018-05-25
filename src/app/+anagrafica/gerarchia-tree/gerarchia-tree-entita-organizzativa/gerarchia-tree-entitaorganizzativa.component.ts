@@ -61,8 +61,8 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
       >
       </app-control-select-model>
 
-      <app-control-checkbox formControlName="figlioguida"
-                            [label]="'figlioguida'"></app-control-checkbox>
+      <app-control-checkbox formControlName="figlioGuida"
+                            [label]="'figlioGuida'"></app-control-checkbox>
 
       <button class="btn btn-primary float-right mt-2 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
         Salva In Gerarchia</button>
@@ -115,7 +115,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
             this.form = new FormGroup({
               entitaOrganizzativa: new FormControl(null, [Validators.required]),
-              figlioguida: new FormControl(false),
+              figlioGuida: new FormControl(false),
               inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required,
                 periodValidator.validator.bind(periodValidator)]),
               fineValidita: new FormControl(this.gerarchia.getFine(), [periodValidator.validator.bind(periodValidator)]),
@@ -148,7 +148,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
     entity.tipoGerarchia = this.gerarchia.tipo;
     entity.padre = this.gerarchia.figlio;
 
-    entity.figlioguida = this.form.value.figlioguida;
+    entity.figlioGuida = this.form.value.figlioGuida;
 
     entity.inizioValidita = this.form.value.inizioValidita;
     entity.fineValidita = this.form.value.fineValidita;

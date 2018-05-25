@@ -61,7 +61,7 @@ import {NavigationService} from '../../core/navigation.service';
     <!--<app-list-header-layout [legend]="getLegend()"></app-list-header-layout>-->
     <app-list-header-layout></app-list-header-layout>
 
-    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment"></app-ng-tree-view>`
+    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" (filterChanged)="filter = $event"></app-ng-tree-view>`
 })
 export class GerarchiaTreeComponent implements OnInit {
 
@@ -70,6 +70,7 @@ export class GerarchiaTreeComponent implements OnInit {
   tree: TreeView;
   tipiGerarchia: TipoGerarchia[] = [];
   fragment;
+  filter;
 
   form: FormGroup;
 
@@ -125,7 +126,7 @@ export class GerarchiaTreeComponent implements OnInit {
     const data = this.form.value.data;
     if (id && data) {
       this.gerarchiaTreeService
-        .getTree(id, null, data, true, this.fragment).subscribe(tree => {
+        .getTree(id, null, data, true, this.fragment, this.filter).subscribe(tree => {
         this.tree = tree;
       });
     }

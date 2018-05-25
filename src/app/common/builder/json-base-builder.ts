@@ -126,7 +126,7 @@ export class JsonBaseBuilder {
   public static jsonToGerarchia(json): Gerarchia {
     JsonBaseBuilder.jsonRequirements(json);
     return new Gerarchia(json.id,
-      json.figlioguida,
+      json.figlioGuida,
       json.padre ? JsonBaseBuilder.jsonToEntitaOrganizzativa(json.padre) : null,
       JsonBaseBuilder.jsonToEntitaOrganizzativa(json.figlio),
       JsonBaseBuilder.jsonToTipoGerarchia(json.tipo),

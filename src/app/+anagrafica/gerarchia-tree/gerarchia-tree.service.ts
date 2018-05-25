@@ -40,7 +40,7 @@ export class GerarchiaTreeService {
     node.gerarchiaFrom = item.from ? new Date(item.from) : null;
     node.gerarchiaTo = item.to ? new Date(item.to) : null;
     node.gerarchiaId = item.gerarchiaId;
-    node.figlioguida = item.figlioguida;
+    node.figlioGuida = item.figlioGuida;
 
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
@@ -75,7 +75,7 @@ export class GerarchiaTreeService {
    * @returns {Observable<R|T>}
    */
   public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
-                 dataRif: Date, force: Boolean = false, selectedId): Observable<TreeView> {
+                 dataRif: Date, force: Boolean = false, selectedId, filter): Observable<TreeView> {
     let params = new HttpParams();
     if (tipoGerarchiaId) {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
@@ -89,6 +89,9 @@ export class GerarchiaTreeService {
         const tree = new TreeView();
         tree.withNodes(rootsDto.map(root => GerarchiaTreeService
           .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
+        if (filter) {
+          tree.onFilterInput(filter);
+        }
         return tree;
       });
     });

@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {TreeViewModel} from '../model/tree-view.model';
 
 @Component({
@@ -13,7 +13,7 @@ import {TreeViewModel} from '../model/tree-view.model';
           <input class="form-control form-control-sm"
                  #input [ngModel]="filter"
                  [placeholder]="'search' | translate"
-                 (input)="tree.onFilterInput($event)">
+                 (input)="onFilterInput($event)">
           <button (click)="tree.onExpandTree()"
                   class="btn btn-info btn-sm mr-0">
             <i class="fa fa-plus text-white"
@@ -38,8 +38,15 @@ export class TreeViewHeaderComponent {
 
   @Input() filter: string;
 
+  @Output() filterChanged = new EventEmitter();
+
   @Input() tree: TreeViewModel;
 
   constructor() {}
+
+  public onFilterInput(event) {
+    this.tree.onFilterInput(event);
+    this.filterChanged.emit(event);
+  }
 
 }

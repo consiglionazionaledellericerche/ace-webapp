@@ -109,7 +109,7 @@ export class GerarchiaTreeDisassociazioneComponent implements OnInit {
           this.gerarchiaTreeService
             .getTree(this.gerarchia.tipo.getId(),
               this.gerarchia,
-              this.dataRif, true, null).subscribe(tree => {
+              this.dataRif, true, null, null).subscribe(tree => {
             this.tree = tree;
             this.tree.onExpandTree();
             const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());

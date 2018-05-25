@@ -65,8 +65,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <app-control-checkbox formControlName="figlioguida"
-                            [label]="'figlioguida'"></app-control-checkbox>
+      <app-control-checkbox formControlName="figlioGuida"
+                            [label]="'figlioGuida'"></app-control-checkbox>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -99,7 +99,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
         this.tipi = result2;
         this.form = new FormGroup({
           id: new FormControl(id),
-          figlioguida: new FormControl(entity.figlioguida),
+          figlioGuida: new FormControl(entity.figlioGuida),
           tipo: new FormControl(entity.tipo, [Validators.required]),
           padre: new FormControl(entity.padre),
           figlio: new FormControl(entity.figlio, [Validators.required]),
@@ -114,7 +114,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
         this.tipi = result2;
         this.form = new FormGroup({
           id: new FormControl(''),
-          figlioguida: new FormControl(false),
+          figlioGuida: new FormControl(false),
           tipo: new FormControl(this.tipi[0], [Validators.required]),
           padre: new FormControl(null),
           figlio: new FormControl(null),
@@ -126,7 +126,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public buildInstance(): Gerarchia {
     return new Gerarchia(this.form.value.id,
-      this.form.value.figlioguida,
+      this.form.value.figlioGuida,
       this.form.value.padre,
       this.form.value.figlio,
       this.form.value.tipo,

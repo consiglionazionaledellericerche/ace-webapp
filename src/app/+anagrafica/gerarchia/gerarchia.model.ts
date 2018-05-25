@@ -9,7 +9,7 @@ import {Select2Template} from '../../common/template/select2-template';
 export class Gerarchia extends Period {
 
   constructor(protected id: number,
-                public figlioguida: boolean,
+                public figlioGuida: boolean,
                 public padre: EntitaOrganizzativa,
                 public figlio: EntitaOrganizzativa,
                 public tipo: TipoGerarchia,
@@ -20,7 +20,7 @@ export class Gerarchia extends Period {
   }
 
   public static getTableKeys() {
-    return ['id', 'tipo', 'padre', 'figlio', 'inizioValidita', 'fineValidita'];
+    return ['id', 'tipo', 'padre', 'figlio', 'inizioValidita', 'fineValidita', 'guida'];
   }
 
   public toTableRow(): TableRow {
@@ -35,6 +35,7 @@ export class Gerarchia extends Period {
     rowValues.set('figlio', new TableRowValue(this.figlio, Select2Template.entitaOrganizzativaSiglaCityRow));
     rowValues.set('inizioValidita', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('fineValidita', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
+    rowValues.set('guida', new TableRowValue(this.figlioGuida, null));
     return new TableRow(this, rowValues);
   }
 

@@ -35,7 +35,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                   <small class="text-danger"> <i class="fa fa-ban d-inline-block pl-2" aria-hidden="true"></i>
                     {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}</small>
                 </span>
-              <div *ngIf="node.figlioguida">
+              <div *ngIf="node.figlioGuida">
                 <span tooltip="Figlio Guida"
                       placement="right"
                       triggers="mouseenter:mouseleave"><i class="fa fa-star-half-o text-secondary" aria-hidden="true"></i></span>

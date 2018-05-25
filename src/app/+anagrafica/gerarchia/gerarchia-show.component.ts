@@ -15,23 +15,18 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-layout-title [title]="'gerarchia.show'" [subTitle]="entity.getLabel()"></app-layout-title>
 
-      <!--<app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>-->
+      <app-show-text [label]="'tipogerarchia'" [value]="entity.tipo.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'denominazionebreve'" [value]="entity.denominazionebreve"></app-show-text>-->
+      <app-show-text *ngIf="entity.padre" [label]="'padre'" [value]="entity.padre.getLabel()"></app-show-text>
+      <app-show-text *ngIf="!entity.padre" [label]="'padre'" [value]="'radice.gerarchia'"></app-show-text>
 
-      <!--<app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>-->
+      <app-show-text [label]="'figlio'" [value]="entity.figlio.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'idnsip'" [value]="entity.idnsip"></app-show-text>-->
+      <app-show-text [label]="'figlioGuida'" [value]="entity.figlioGuida"></app-show-text>
 
-      <!--<app-show-text [label]="'cdsuo'" [value]="entity.cdsuo"></app-show-text>-->
+      <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <!--<app-show-text [label]="'carattere'" [value]="entity.carattere"></app-show-text>-->
-
-      <!--<app-show-text [label]="'tipoentitaorganizzativa'" [value]="entity.tipo.getLabel()"></app-show-text>-->
-
-      <!--<app-show-text [label]="'iniziovalidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
-
-      <!--<app-show-text [label]="'finevalidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
+      <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>

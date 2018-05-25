@@ -27,7 +27,16 @@ import {CheckboxModel} from '../../../common/model/checkbox.model';
           <div #checkbox>
 
             <div class="d-inline" *ngFor="let option of options">
-              <input class="form-check-input"
+              <input *ngIf="option.selected"
+                class="form-check-input"
+                checked
+                [disabled]="disabled"
+                type="checkbox"
+                value="{{ option.value }}"
+                (change)="change($event.target.checked, option)"
+                id="defaultCheck1{{ option.id }}">
+              <input *ngIf="!option.selected"
+                     class="form-check-input"
                      [disabled]="disabled"
                      type="checkbox"
                      value="{{ option.value }}"
@@ -70,8 +79,6 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
   @Input() placeholder = '';
 
   @Input() showValidation = true;
-
-  @ViewChild('input') input: ElementRef;
 
   @Input() options: CheckboxModel[];
 
@@ -124,7 +131,7 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
   onTouched = () => {};
 
   writeValue(value: any): void {
-    if (typeof(value) === 'boolean'){
+    if (typeof(value) === 'boolean') {
       // trasformo il valore boolean nella checkbox
       this.booleanBox = true;
       this.options = CheckboxModel.booleanBox(value, this.booleanBoxDisabled);
