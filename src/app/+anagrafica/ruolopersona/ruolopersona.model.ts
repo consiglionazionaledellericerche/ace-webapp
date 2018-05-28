@@ -36,8 +36,11 @@ export class RuoloPersona extends Period {
   }
 
   public getLabel() {
-    return 'Assegnazione ' + this.ruolo.getLabel() + ' - ' + this.persona.getLabel()
-      + ' - ' + this.entitaOrganizzativa.getLabel();
+    let label = 'Assegnazione ' + this.ruolo.getLabel() + ' - ' + this.persona.getLabel();
+    if (this.entitaOrganizzativa) {
+      label = label + ' - ' + this.entitaOrganizzativa.getLabel();
+    }
+    return label;
   }
 
 }

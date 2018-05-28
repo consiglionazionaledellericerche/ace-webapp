@@ -50,9 +50,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
                 [path]="entitaOrganizzativaService.getSelect2Mapping()"
                 [template]="entitaOrganizzativaSelect2"
                 [baseBuilder]="entitaOrganizzativaBuilder"
-                [appendText]="'*'"
                 [placeholder]="'Seleziona entita organizzativa'"
-                [ttipAppend]="'required' | translate"
                 [allowClear]="true"
                 formControlName="entitaorganizzativa"
       >
