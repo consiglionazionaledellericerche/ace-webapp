@@ -46,6 +46,12 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
             <div class="row">
               <div class="col-lg-12">
+
+                <i *ngIf="!node.valid" tooltip="Vincoli strutturali violati"
+                   placement="right"
+                   triggers="mouseenter:mouseleave"
+                   class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+
                 <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right" [ngClass]="hoverClass()">
                   <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
                     Azioni <span class="caret"></span>
@@ -60,6 +66,11 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                          [queryParams]="{back: '1'}"
                          class="dropdown-item">
                         <i class="fa fa-edit"></i> Modifica entità organizzativa
+                      </a>
+                      <a [routerLink]="['validita']"
+                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                         class="dropdown-item" href="#">
+                        <i class="fa fa-calendar"></i> Modifica validita
                       </a>
                     </li>
                     <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">

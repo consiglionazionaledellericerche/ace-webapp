@@ -31,7 +31,7 @@
                 <a *appCheck="services.RUOLO_PERSONA" class="dropdown-item" [routerLink]="['/anagrafica/ruolopersona']" >
                   <div class="menuitem_icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div> Ruoli Assegnati
                 </a>
-                <div class="dropdown-divider"></div>
+                <!--<div class="dropdown-divider"></div>-->
 
                 <a *appCheck="services.ENTITA_ORGANIZZATIVA" class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzativa']">
                   <div class="menuitem_icon"><i class="fa fa-cube" aria-hidden="true"></i></div> Entita Organizzative</a>
@@ -40,7 +40,7 @@
                 <a *appCheck="services.PERSONA_ENTITA_ORGANIZZATIVA" class="dropdown-item" [routerLink]="['/anagrafica/personaentitaorganizzativa']">
                   <div class="menuitem_icon"><i class="fa fa-users" aria-hidden="true"></i></div> Appartenenza</a>
 
-                <div class="dropdown-divider"></div>
+                <!--<div class="dropdown-divider"></div>-->
 
                 <a class="dropdown-item" [routerLink]="['/anagrafica/gerarchia-tree']">
                   <div class="menuitem_icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div> Gerarchia
@@ -53,7 +53,7 @@
              <app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">
                <a *appCheck="services.RUOLO" class="dropdown-item" [routerLink]="['/configurazione']">
                  <div class="menuitem_icon"><i class="fa fa-th-list" aria-hidden="true"></i></div> Tutte</a>
-               <div class="dropdown-divider"></div>
+               <!--<div class="dropdown-divider"></div>-->
                <a *appCheck="services.RUOLO" class="dropdown-item" [routerLink]="['/configurazione/ruolo']">
                  <div class="menuitem_icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div> {{ 'ruoli' | translate }}
                </a>
@@ -72,7 +72,7 @@
                <a *appCheck="services.TIPO_GERARCHIA_STRUTTURA" class="dropdown-item" [routerLink]="['/configurazione/tipogerarchiastruttura']">
                  <div class="menuitem_icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div> {{ 'tipigerarchiastruttura' | translate }}
                </a>
-               <div class="dropdown-divider"></div>
+               <!--<div class="dropdown-divider"></div>-->
                <a *appCheck="services.UTENTE" class="dropdown-item" [routerLink]="['/configurazione/utente']">
                  <div class="menuitem_icon"><i class="fa fa-users" aria-hidden="true"></i></div> {{ 'utenti' | translate }}
                </a>

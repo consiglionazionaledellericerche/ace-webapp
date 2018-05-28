@@ -42,6 +42,8 @@ export class GerarchiaTreeService {
     node.gerarchiaId = item.gerarchiaId;
     node.figlioGuida = item.figlioGuida;
 
+    node.valid = item.valid;
+
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
     node.setId(item.entitaOrganizzativa.id);

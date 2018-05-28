@@ -51,6 +51,12 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
       >
       </app-control-select-model>
 
+      <app-control-checkbox formControlName="modifica"
+                            [label]="'modifica'"></app-control-checkbox>
+
+
+      <app-control-text [type]="'number'" formControlName="ordine"></app-control-text>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -89,7 +95,9 @@ export class TipoGerarchiaStrutturaEditComponent extends CommonEditComponent<Tip
               id: new FormControl(id),
               tipoGerarchia: new FormControl(entity.tipoGerarchia, [Validators.required]),
               padre: new FormControl(entity.padre),
-              figlio: new FormControl(entity.figlio, [Validators.required])
+              figlio: new FormControl(entity.figlio, [Validators.required]),
+              modifica: new FormControl(entity.modifica),
+              ordine: new FormControl(entity.ordine)
             });
           }
         );
@@ -107,7 +115,9 @@ export class TipoGerarchiaStrutturaEditComponent extends CommonEditComponent<Tip
             this.form = new FormGroup({
               tipoGerarchia: new FormControl(null, [Validators.required]),
               padre: new FormControl(null),
-              figlio: new FormControl(null, [Validators.required])
+              figlio: new FormControl(null, [Validators.required]),
+              modifica: new FormControl(true),
+              ordine: new FormControl(0)
             });
           }
         );
@@ -119,7 +129,9 @@ export class TipoGerarchiaStrutturaEditComponent extends CommonEditComponent<Tip
     return new TipoGerarchiaStruttura(this.form.value.id,
       this.form.value.tipoGerarchia,
       this.form.value.padre,
-      this.form.value.figlio);
+      this.form.value.figlio,
+      this.form.value.modifica,
+      this.form.value.ordine);
   }
 
 }

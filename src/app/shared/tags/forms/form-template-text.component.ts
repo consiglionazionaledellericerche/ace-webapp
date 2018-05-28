@@ -27,6 +27,7 @@ import {Helpers} from '../../../common/helpers/helpers';
       >
 
         <input class="form-control"
+             type="{{ type }}"
              #input
              (input)="onChange($event.target.value)"
              (blur)="onTouched()"
@@ -69,6 +70,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
   @Input() showValidation = true;
 
   @Input() focus = false;
+
+  @Input() type = 'text';
 
   @ViewChild('input') input: ElementRef;
 

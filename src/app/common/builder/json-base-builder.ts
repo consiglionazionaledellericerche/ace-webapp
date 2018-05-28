@@ -164,7 +164,9 @@ export class JsonBaseBuilder {
     return new TipoGerarchiaStruttura(json.id,
       JsonBaseBuilder.jsonToTipoGerarchia(json.tipoGerarchia),
       padre,
-      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.figlio));
+      JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.figlio),
+      json.modifica,
+      json.ordine);
   }
 
   public static jsonToPersona(json: any): Persona {

@@ -21,6 +21,10 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura.service';
 
       <app-show-text [label]="'figlio'" [value]="entity.figlio.getLabel()"></app-show-text>
 
+      <app-show-text [label]="'modifica'" [value]="entity.modifica"></app-show-text>
+
+      <app-show-text [label]="'ordine'" [value]="entity.ordine"></app-show-text>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

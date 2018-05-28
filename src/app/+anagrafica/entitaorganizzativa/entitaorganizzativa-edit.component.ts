@@ -18,6 +18,11 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
+    <alert>
+      <i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita procedura
+      <a href="#"> <em>Modifica Validità</em></a>
+    </alert>
+
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
@@ -49,14 +54,17 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
       <app-control-text formControlName="carattere"></app-control-text>
 
-      <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
+      <!--<app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>-->
 
-      <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
+      <!--<app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>-->
 
       <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()"
-                       [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+                       [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
+      </app-button-crud>
 
     </form>
+
+
   `
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
@@ -90,8 +98,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(entity.sigla),
         idnsip: new FormControl(entity.idnsip, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(entity.cdsuo, [Validators.minLength(6), Validators.maxLength(6)]),
-        inizioValidita: new FormControl(entity.getInizio()),
-        fineValidita: new FormControl(entity.getFine()),
+        // inizioValidita: new FormControl(entity.getInizio()),
+        // fineValidita: new FormControl(entity.getFine()),
         carattere: new FormControl(entity.carattere),
         tipo: new FormControl(entity.tipo)
       });
@@ -107,8 +115,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(''),
         idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(null,  [Validators.minLength(6), Validators.maxLength(6)]),
-        inizioValidita: new FormControl(''),
-        fineValidita: new FormControl(''),
+        // inizioValidita: new FormControl(''),
+        // fineValidita: new FormControl(''),
         carattere: new FormControl(''),
         tipo: new FormControl(this.tipi[0])
       });
@@ -122,8 +130,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.sigla,
       this.form.value.idnsip,
       this.form.value.cdsuo,
-      this.form.value.inizioValidita,
-      this.form.value.fineValidita,
+      this.entity.inizioValidita,
+      this.entity.fineValidita,
       this.form.value.carattere,
       this.form.value.tipo,
       null

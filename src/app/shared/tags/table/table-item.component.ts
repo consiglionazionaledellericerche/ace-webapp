@@ -7,11 +7,16 @@ import {TableRow} from '../../../common/model/table-row.model';
   template:
      `
      <td class="pl-2" *ngFor="let key of keys">
-       <span *ngIf="row.getRowValue(key).template"
-             [innerHtml]="row.getRowValue(key).template(row.getRowValue(key).value)">
-       </span>
-       <span *ngIf="!row.getRowValue(key).template && row.getRowValue(key).translate">{{ row.getRowValue(key).value | translate }}</span>
-       <span *ngIf="!row.getRowValue(key).template && !row.getRowValue(key).translate">{{ row.getRowValue(key).value }}</span>
+
+       <!-- print value -->
+
+       <span *ngIf="printTemplate(row, key)" [innerHtml]="templateValue(row, key)"></span>
+       <span *ngIf="printTranslate(row, key)">{{ row.getRowValue(key).value | translate }}</span>
+       <span *ngIf="printRaw(row, key)">{{ row.getRowValue(key).value }}</span>
+       <span *ngIf="printBoolean(row, key)"><i *ngIf="booleanValue(row, key)" class="fa fa-check"></i></span>
+
+       <!-- side buttons -->
+
        <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"
@@ -86,6 +91,30 @@ export class TableItemComponent {
 
   public isLastKey(key) {
     return this.keys.indexOf(key) === this.keys.length - 1;
+  }
+
+  public printTemplate(row, key) {
+    return row.getRowValue(key).template;
+  }
+
+  public printTranslate(row, key) {
+    return !this.printTemplate(row, key) && !this.printBoolean(row, key) && row.getRowValue(key).translate;
+  }
+
+  public printRaw(row, key) {
+    return !this.printTemplate(row, key) && !this.printBoolean(row, key) && !this.printTranslate(row, key);
+  }
+
+  public printBoolean(row, key) {
+    return typeof(row.getRowValue(key).value) === 'boolean';
+  }
+
+  public templateValue(row, key) {
+    return row.getRowValue(key).template(row.getRowValue(key).value);
+  }
+
+  public booleanValue(row, key) {
+    return row.getRowValue(key).value;
   }
 
 }

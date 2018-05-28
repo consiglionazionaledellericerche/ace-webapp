@@ -188,6 +188,8 @@
   "dataDisassociazione": "Data Disassociazione",
   "dataSpostamento": "Data Spostamento",
   "tipo": "Tipo",
+  "modifica": "Modifica",
+  "ordine": "Ordine",
 
   "M": "Uomo",
   "F": "Donna",

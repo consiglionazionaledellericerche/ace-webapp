@@ -28,6 +28,7 @@ import {CheckboxModel} from '../../../common/model/checkbox.model';
 
             <div class="d-inline" *ngFor="let option of options">
               <input *ngIf="option.selected"
+                [ngStyle]="styles()"
                 class="form-check-input"
                 checked
                 [disabled]="disabled"
@@ -150,5 +151,11 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
     this.onTouched = fn;
   }
 
+  public styles() {
+    return {
+      'position': 'absolute',
+      'top': '-5px'
+    };
+  }
 }
 

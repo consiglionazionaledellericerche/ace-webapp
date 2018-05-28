@@ -46,6 +46,7 @@ import {AnagraficaSectionComponent} from './anagrafica-section.component';
 import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
 import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
 import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
+import {GerarchiaTreeValiditaComponent} from './gerarchia-tree/gerarchia-tree-validita/gerarchia-tree-disassociazione.component';
 
 @NgModule({
   declarations: [
@@ -61,6 +62,7 @@ import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree
     GerarchiaTreeEntitaOrganizzativaComponent,
     GerarchiaTreeDisassociazioneComponent,
     GerarchiaTreeSpostamentoComponent,
+    GerarchiaTreeValiditaComponent,
 
     TreeViewHeaderComponent,
     TreeViewNodeComponent,

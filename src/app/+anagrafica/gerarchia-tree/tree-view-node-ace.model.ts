@@ -13,6 +13,8 @@ export class TreeViewNodeAce extends TreeViewNode {
   public gerarchiaId: number;
   public figlioGuida: boolean;
 
+  public valid: boolean;
+
   public tipoGerarchiaId: number;
   public dataRif: Date;
 
