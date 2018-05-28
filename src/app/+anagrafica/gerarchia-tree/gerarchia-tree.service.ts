@@ -11,6 +11,7 @@ import {TreeViewNodeAce} from './tree-view-node-ace.model';
 import {ConfigService} from '../../core/config.service';
 import {TreeView} from './tree-view/model/tree-view-default.model';
 import {Gerarchia} from '../gerarchia/gerarchia.model';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 @Injectable()
 export class GerarchiaTreeService {
@@ -20,6 +21,7 @@ export class GerarchiaTreeService {
 
   // Urls
   static URL_GERARCHIA = '/api/ace/v1/gerarchia/tree';
+  static URL_GERARCHIA_ENTITA_ORGANIZZATIVA = '/api/ace/v1/gerarchia/tree/entitaorganizzativa';
 
   public constructor(private httpClient: HttpClient,
                      private configService: ConfigService) {}
@@ -94,6 +96,28 @@ export class GerarchiaTreeService {
         if (filter) {
           tree.onFilterInput(filter);
         }
+        return tree;
+      });
+    });
+  }
+
+  /**
+   * La gerarchia-tree delle entità organizzative. Più che un albero è una foresta!.
+   * @param tipoGerarchiaId
+   * @param force
+   * @param id
+   * @returns {Observable<R|T>}
+   */
+  public treeByEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa, dataRif: Date): Observable<TreeView> {
+    let params = new HttpParams();
+    params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
+
+    return this.configService.getGateway().switchMap( gateway => {
+      const path = GerarchiaTreeService.URL_GERARCHIA_ENTITA_ORGANIZZATIVA + '/' + entitaOrganizzativa.getId();
+      return this.httpClient.get<Node[]>(gateway + path, { params: params }).map( (rootsDto) => {
+        const tree = new TreeView();
+        tree.withNodes(rootsDto.map(root => GerarchiaTreeService.buildForEntitaorganizzativa(
+          root, 0, null, null, dataRif)));
         return tree;
       });
     });

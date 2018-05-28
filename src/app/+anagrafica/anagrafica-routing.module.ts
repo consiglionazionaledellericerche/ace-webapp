@@ -36,7 +36,7 @@ import {ServiceReg} from '../auth/auth.module';
 import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
 import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
 import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
-import {GerarchiaTreeValiditaComponent} from './gerarchia-tree/gerarchia-tree-validita/gerarchia-tree-disassociazione.component';
+import {GerarchiaTreeValiditaComponent} from './gerarchia-tree/gerarchia-tree-validita/gerarchia-tree-validita.component';
 
 const adminRoutes: Routes = [
 

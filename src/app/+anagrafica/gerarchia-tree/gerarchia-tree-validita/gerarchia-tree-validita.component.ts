@@ -27,29 +27,30 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="'disassociazione.ramo.in.gerarchia'"></app-layout-title>
+    <app-layout-title [title]="'validita.entitaorganizzativa'"></app-layout-title>
+
+    <alert type="warning">
+      <p>
+        FUNZIONE DA COMPLETARE.
+      </p>
+    </alert>
 
     <alert type="info">
       <div *ngIf="gerarchia">
         <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+          <strong>Entità organizzativa </strong> {{ gerarchia.figlio.getLabel() }}.
         </p>
         <p>
-          <strong> <i class="fa fa-cube"></i> Entita Organizzativa da disassociare</strong>
-          <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+          <strong>Estensione validità</strong> <i class="fa fa-long-arrow-left"></i>
+          <i class="fa fa-calendar"></i> <i class="fa fa-long-arrow-right"></i><br>
+          E' possibile <em>estendere</em> la validità di una entità organizzativa, purchè i nuovi
+          valori non eccedano le validità dei nodi ascendenti nelle gerarchie in cui l'entità organizzativa è presente.
         </p>
         <p>
-          <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-          <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
-        </p>
-      </div>
-    </alert>
-
-    <alert type="danger">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong>Attenzione!</strong><br>La disassociazione alla <em>data riportata</em>
-          verrà applicata al ramo selezionato ed a tutti quelli discendenti sotto riportati.
+          <strong>Riduzione validità</strong> <i class="fa fa-long-arrow-right"></i>
+          <i class="fa fa-calendar"></i> <i class="fa fa-long-arrow-left"></i><br>
+          E' possibile <em>ridurre</em> la validità di una entità organizzativa, compreso disattivarla impostandone la data di fine validità.<br>
+          Tutti i nodi discendenti nelle gerarchie in cui l'entità organizzativa è presente saranno adeguati in modo da rispettare i nuovi vincoli temporali.
         </p>
       </div>
     </alert>
@@ -58,10 +59,13 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 
     <form *ngIf="form" [formGroup]="form" class="mt-4">
 
-      <app-control-datepicker formControlName="fineValidita"
-                              [label]="'dataDisassociazione'"
+      <app-control-datepicker formControlName="inizioValidita"
+                              [label]="'inizioValidita'"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"></app-control-datepicker>
+
+      <app-control-datepicker formControlName="fineValidita"
+                              [label]="'fineValidita'"></app-control-datepicker>
 
       <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
 
@@ -69,8 +73,8 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
         <div class="container">
           <button class="btn btn-secondary float-left mt-4 mb-2"
                   (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-          <button class="btn btn-danger float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
-            Disassocia</button>
+          <!--<button class="btn btn-primary float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">-->
+            <!--Salva</button>-->
         </div>
       </div>
 
@@ -106,18 +110,14 @@ export class GerarchiaTreeValiditaComponent implements OnInit {
       this.gerarchiaService.getById(gerarchiaId).subscribe(
         (entity: Gerarchia) => {
           this.gerarchia = entity;
-          this.gerarchiaTreeService
-            .getTree(this.gerarchia.tipo.getId(),
-              this.gerarchia,
-              this.dataRif, true, null, null).subscribe(tree => {
+          this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.gerarchia.figlio, this.dataRif).subscribe(tree => {
             this.tree = tree;
             this.tree.onExpandTree();
-            const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
+            // const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
             this.form = new FormGroup({
               id: new FormControl(this.gerarchia.getId()),
               inizioValidita: new FormControl(this.gerarchia.getInizio()),
-              fineValidita: new FormControl(this.gerarchia.getFine(),
-                [Validators.required, periodValidator.validator.bind(periodValidator)]),
+              fineValidita: new FormControl(this.gerarchia.getFine()), // [Validators.required, periodValidator.validator.bind(periodValidator)]),
             });
           });
         }
