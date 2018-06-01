@@ -17,7 +17,7 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
-      <app-show-text [label]="'denominazionebreve'" [value]="entity.denominazionebreve"></app-show-text>
+      <app-show-text [label]="'denominazioneBreve'" [value]="entity.denominazioneBreve"></app-show-text>
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 

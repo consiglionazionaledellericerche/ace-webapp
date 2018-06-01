@@ -87,7 +87,7 @@ export class JsonBaseBuilder {
 
     return new EntitaOrganizzativa(json.id,
       json.denominazione,
-      json.denominazionebreve,
+      json.denominazioneBreve,
       json.sigla,
       json.idnsip,
       json.cdsuo,

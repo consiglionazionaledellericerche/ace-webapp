@@ -15,6 +15,9 @@ export class TreeViewNodeAce extends TreeViewNode {
 
   public valid: boolean;
 
+  public eoPathTop: boolean;
+  public eoPathBottom: boolean;
+
   public tipoGerarchiaId: number;
   public dataRif: Date;
 

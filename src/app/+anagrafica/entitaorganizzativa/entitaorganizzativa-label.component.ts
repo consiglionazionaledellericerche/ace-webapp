@@ -12,7 +12,7 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
            triggers="mouseenter:mouseleave">
         <i class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>
       </div>
-      <div>
+      <div [ngClass]="ngClass()">
         <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
         {{ separator() }}
         <span *ngIf="entity.indirizzoPrincipale"> {{entity.indirizzoPrincipale.comune}} </span>
@@ -39,6 +39,10 @@ export class EntitaOrganizzativaLabelComponent {
 
   @Output() onClickIcon = new EventEmitter();
 
+  @Input() top;
+
+  @Input() bottom;
+
   public constructor() {}
 
   public hasCode() {
@@ -57,6 +61,20 @@ export class EntitaOrganizzativaLabelComponent {
       return ' - ';
     }
     return '';
+  }
+
+  public ngClass() {
+    if (this.top) {
+      return {
+        'bg-warning': true
+      };
+    }
+    if (this.bottom) {
+      return {
+        'bg-info': true
+      };
+    }
+
   }
 
 }

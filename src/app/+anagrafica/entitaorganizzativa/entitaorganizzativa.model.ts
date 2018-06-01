@@ -9,7 +9,7 @@ export class EntitaOrganizzativa extends Period {
 
   constructor(protected id: number,
                 public denominazione: string,
-                public denominazionebreve: string,
+                public denominazioneBreve: string,
                 public sigla: string,
                 public idnsip: string,
                 public cdsuo: string,
