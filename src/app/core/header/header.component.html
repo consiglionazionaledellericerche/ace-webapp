@@ -24,77 +24,14 @@
         <ul class="navbar-nav mr-auto">
 
           <div *ngIf="navbarMenu">
-            <app-dropdown-navbar *ngFor="let menu of navbarMenu.menus"
+            <app-dropdown-navbar *ngFor="let menu of navbarMenu.menus" [active]="menu.isActive()"
                                  [dropdownTitle]="menu.name" [fa]="menu.icon">
               <a *ngFor="let item of menu.items" class="dropdown-item" [routerLink]="[item.path]" >
                 <div class="menuitem_icon"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></div>
-                {{ item.name }}
+                {{ item.label | translate}}
               </a>
             </app-dropdown-navbar>
-        </div>
-         <!--<div *ngSwitchCase="true">-->
-
-            <!---->
-
-            <!--<app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Anagrafiche" [fa]="'table'">-->
-                <!--<a *appCheck="services.PERSONA" class="dropdown-item" [routerLink]="['/anagrafica/persona']" >-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-users" aria-hidden="true"></i></div> Persone-->
-                <!--</a>-->
-                <!--<a *appCheck="services.RUOLO_PERSONA" class="dropdown-item" [routerLink]="['/anagrafica/ruolopersona']" >-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div> Ruoli Assegnati-->
-                <!--</a>-->
-                <!--&lt;!&ndash;<div class="dropdown-divider"></div>&ndash;&gt;-->
-
-                <!--<a *appCheck="services.ENTITA_ORGANIZZATIVA" class="dropdown-item" [routerLink]="['/anagrafica/entitaorganizzativa']">-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-cube" aria-hidden="true"></i></div> Entita Organizzative</a>-->
-                <!--<a *appCheck="services.ENTITA_LOCALE" class="dropdown-item" [routerLink]="['/anagrafica/entitalocale']">-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-map-marker" aria-hidden="true"></i></div> Entita Locali</a>-->
-                <!--<a *appCheck="services.PERSONA_ENTITA_ORGANIZZATIVA" class="dropdown-item" [routerLink]="['/anagrafica/personaentitaorganizzativa']">-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-users" aria-hidden="true"></i></div> Appartenenza</a>-->
-
-                <!--&lt;!&ndash;<div class="dropdown-divider"></div>&ndash;&gt;-->
-
-                <!--<a class="dropdown-item" [routerLink]="['/anagrafica/gerarchia-tree']">-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div> Gerarchia-->
-                <!--</a>-->
-                <!--<a class="dropdown-item" [routerLink]="['/anagrafica/gerarchia']">-->
-                  <!--<div class="menuitem_icon"><i class="fa fa-code-fork" aria-hidden="true"></i></div> Rami Gerarchia-->
-                <!--</a>-->
-             <!--</app-dropdown-navbar>-->
-
-             <!--<app-dropdown-navbar dropdownId="accountAdmin" dropdownTitle="Configurazione" [fa]="'cogs'">-->
-               <!--<a *appCheck="services.RUOLO" class="dropdown-item" [routerLink]="['/configurazione']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-th-list" aria-hidden="true"></i></div> Tutte</a>-->
-               <!--&lt;!&ndash;<div class="dropdown-divider"></div>&ndash;&gt;-->
-               <!--<a *appCheck="services.RUOLO" class="dropdown-item" [routerLink]="['/configurazione/ruolo']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div> {{ 'ruoli' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.CONTESTO" class="dropdown-item" [routerLink]="['/configurazione/contesto']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-object-group" aria-hidden="true"></i></div> {{ 'contesti' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.TIPO_ENTITA_ORGANIZZATIVA" class="dropdown-item" [routerLink]="['/configurazione/tipoentitaorganizzativa']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-cubes" aria-hidden="true"></i></div>  {{ 'tipientitaorganizzativa' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.TIPO_ENTITA_LOCALE" class="dropdown-item" [routerLink]="['/configurazione/tipoentitalocale']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-map-marker" aria-hidden="true"></i></div> {{ 'tipientitalocale' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.TIPO_GERARCHIA" class="dropdown-item" [routerLink]="['/configurazione/tipogerarchia']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div> {{ 'tipigerarchia' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.TIPO_GERARCHIA_STRUTTURA" class="dropdown-item" [routerLink]="['/configurazione/tipogerarchiastruttura']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div> {{ 'tipigerarchiastruttura' | translate }}-->
-               <!--</a>-->
-               <!--&lt;!&ndash;<div class="dropdown-divider"></div>&ndash;&gt;-->
-               <!--<a *appCheck="services.UTENTE" class="dropdown-item" [routerLink]="['/configurazione/utente']">-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-users" aria-hidden="true"></i></div> {{ 'utenti' | translate }}-->
-               <!--</a>-->
-               <!--<a *appCheck="services.RUOLO_UTENTE" class="dropdown-item" [routerLink]="['/configurazione/ruoloutente']" >-->
-                 <!--<div class="menuitem_icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></div> Ruoli Utente-->
-               <!--</a>-->
-
-
-             <!--</app-dropdown-navbar>-->
-          <!--</div>-->
+          </div>
 
           <i *ngIf="spinner" class="fa fa-spinner fa-spin fa-2x fa-fw" [ngStyle]="{'color': 'white'}"></i>
         </ul>

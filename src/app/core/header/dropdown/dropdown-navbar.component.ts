@@ -2,37 +2,38 @@ import {AfterContentInit, Component, ContentChild, ElementRef, HostListener, Inp
 import {RouterLinkActive} from '@angular/router';
 
 @Component({
-    selector: 'app-dropdown-navbar',
-    template: `
-    <div class="dropdown my-0 pt-0 pb-0 d-inline">
-    <button
-            class="btn btn-navbar py-0"
-            [ngClass]="{ 'active': isActive()}"
-            (click)="onDropdownClick()"
-            >
+  selector: 'app-dropdown-navbar',
+  template: `
+    <div *ngIf="active" class="dropdown my-0 pt-0 pb-0 d-inline">
+      <button
+        class="btn btn-navbar py-0"
+        [ngClass]="{ 'active': isActive()}"
+        (click)="onDropdownClick()"
+      >
 
-      <i *ngIf="fa" class="fa fa-{{ fa }}" aria-hidden="true"></i>
+        <i *ngIf="fa" class="fa fa-{{ fa }}" aria-hidden="true"></i>
 
-      <span class="d-none d-sm-inline" *ngIf="user">{{ user.username }}</span>
+        <span class="d-none d-sm-inline" *ngIf="user">{{ user.username }}</span>
 
-      <div class="d-none d-sm-inline"> {{ getTitle() }} </div>
-      <!--<i class="fa fa-caret-down" aria-hidden="true"></i> -->
+        <div class="d-none d-sm-inline"> {{ getTitle() | translate }} </div>
+        <!--<i class="fa fa-caret-down" aria-hidden="true"></i> -->
 
-    </button>
+      </button>
 
-    <div class="dropdown-menu dropdown-menu-navbar-cnr"
-         [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}"
-         [ngStyle]="{'min-width': width}">
-      <ng-content></ng-content>
+      <div class="dropdown-menu dropdown-menu-navbar-cnr"
+           [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}"
+           [ngStyle]="{'min-width': width}">
+        <ng-content></ng-content>
+      </div>
     </div>
-    </div>
 
-    `
+  `
 })
 export class DropdownNavbarComponent implements AfterContentInit {
 
   @Input() width = '10rem';
 
+  @Input() active = true;
   @Input() dropdownTitle;
   @Input() rightAlignment;
   @Input() user;

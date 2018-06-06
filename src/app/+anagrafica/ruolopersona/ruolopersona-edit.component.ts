@@ -22,8 +22,6 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     <!-- Header -->
     <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
 
-    <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
-
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 

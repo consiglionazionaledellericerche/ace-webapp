@@ -2,10 +2,8 @@
 import {Injectable, Injector} from '@angular/core';
 import {Menu} from './model/menu.model';
 import {MenuItem} from './model/menuitem.model';
-import {AuthService} from '../../auth/auth.service';
 import {ServiceReg} from '../../auth/auth.module';
 import {NavbarMenu} from './model/navbar-menu.model';
-import {CommonService} from '../../common/controller/common.service';
 import {Subject} from 'rxjs/Subject';
 
 @Injectable()
@@ -23,35 +21,56 @@ export class MenuService {
   public buildNavbar() {
 
     const anagraficaItems = [];
-    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA, 'users', '/anagrafica/persona'));
-    anagraficaItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona'));
-    anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_ORGANIZZATIVA, 'cube', '/anagrafica/entitaorganizzativa'));
-    anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_LOCALE, 'map-marker', '/anagrafica/entitalocale'));
-    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA, 'users', '/anagrafica/personaentitaorganizzativa'));
-    anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA, 'code-fork', '/anagrafica/gerarchia'));
-    anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA_TREE, 'sitemap', '/anagrafica/gerarchia-tree'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA, 'users', '/anagrafica/persona', 'Persone'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Ruoli Assegnati'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_ORGANIZZATIVA, 'cube', '/anagrafica/entitaorganizzativa', 'Entita Organizzative'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_LOCALE, 'map-marker', '/anagrafica/entitalocale', 'Entita Locali'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA, 'users',
+      '/anagrafica/personaentitaorganizzativa', 'Appartenenza'));
+
+    anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA_TREE, 'sitemap', '/anagrafica/gerarchia-tree', 'Gerarchia'));
 
     const confItems = [];
 
-    const allConfItem = new MenuItem('Tutte le configurazioni', 'th-list', '/configurazione');
+    const allConfItem = new MenuItem(null, 'th-list', '/configurazione', 'Tutte le configurazioni');
     allConfItem.setDepentent();
 
     confItems.push(allConfItem);
-    confItems.push(new MenuItem(ServiceReg.RUOLO, 'graduation-cap', '/configurazione/ruolo', [allConfItem]));
-    confItems.push(new MenuItem(ServiceReg.CONTESTO, 'object-group', '/configurazione/contesto', [allConfItem]));
-    confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_ORGANIZZATIVA, 'cubes', '/configurazione/tipoentitaorganizzativa', [allConfItem]));
-    confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_LOCALE, 'map-marker', '/configurazione/tipoentitalocale', [allConfItem]));
-    confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA, 'sitemap', '/configurazione/tipogerarchia', [allConfItem]));
-    confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA_STRUTTURA, 'sitemap', '/configurazione/tipogerarchiastruttura', [allConfItem]));
 
-    confItems.push(new MenuItem(ServiceReg.UTENTE, 'users', '/configurazione/utente'));
-    confItems.push(new MenuItem(ServiceReg.RUOLO_UTENTE, 'graduation-cap', '/configurazione/ruoloutente'));
+    confItems.push(new MenuItem(ServiceReg.RUOLO, 'graduation-cap', '/configurazione/ruolo', 'Ruoli', [allConfItem]));
+
+    confItems.push(new MenuItem(ServiceReg.CONTESTO, 'object-group', '/configurazione/contesto', 'Contesti', [allConfItem]));
+
+    confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_ORGANIZZATIVA, 'cubes',
+      '/configurazione/tipoentitaorganizzativa', 'Tipi Entita Organizzative', [allConfItem]));
+
+    confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_LOCALE, 'map-marker',
+      '/configurazione/tipoentitalocale', 'Tipi Entita Locale', [allConfItem]));
+    confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA, 'sitemap', '/configurazione/tipogerarchia', 'Tipi Gerarchia', [allConfItem]));
+
+    confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA_STRUTTURA, 'sitemap',
+      '/configurazione/tipogerarchiastruttura', 'Struttura Tipi Gerarchia', [allConfItem]));
+
+    confItems.push(new MenuItem(ServiceReg.GERARCHIA, 'code-fork', '/anagrafica/gerarchia', 'Rami Gerarchia'));
+
+    const usersItems = [];
+
+    usersItems.push(new MenuItem(ServiceReg.UTENTE, 'users', '/configurazione/utente', 'Utenti'));
+
+    usersItems.push(new MenuItem(ServiceReg.RUOLO_UTENTE, 'graduation-cap', '/configurazione/ruoloutente', 'Ruoli Utente'));
 
     const anagrafica = new Menu('anagrafica', 'table', anagraficaItems);
 
     const configurazione = new Menu('configurazione', 'cogs', confItems);
 
-    this.navbarMenu = new NavbarMenu([anagrafica, configurazione]);
+    const utenti = new Menu('utenti', 'users', usersItems);
+
+    this.navbarMenu = new NavbarMenu([anagrafica, configurazione, utenti]);
 
   }
 
