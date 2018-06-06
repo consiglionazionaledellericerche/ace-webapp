@@ -15,9 +15,7 @@ export class MenuService {
 
   public navbarMenu: NavbarMenu = null;
 
-  public constructor(private injector: Injector,
-                     private authService: AuthService) {
-  }
+  public constructor(private injector: Injector) {}
 
   /**
    * Costruisce gli oggetti del menu.
@@ -31,9 +29,7 @@ export class MenuService {
     anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_LOCALE, 'map-marker', '/anagrafica/entitalocale'));
     anagraficaItems.push(new MenuItem(ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA, 'users', '/anagrafica/personaentitaorganizzativa'));
     anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA, 'code-fork', '/anagrafica/gerarchia'));
-
-    const treeItem = new MenuItem('Gerarchia', 'sitemap', '/anagrafica/gerarchia-tree');
-    treeItem.setCustomEvaluator(null);
+    anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA_TREE, 'sitemap', '/anagrafica/gerarchia-tree'));
 
     const confItems = [];
 
@@ -51,7 +47,6 @@ export class MenuService {
     confItems.push(new MenuItem(ServiceReg.UTENTE, 'users', '/configurazione/utente'));
     confItems.push(new MenuItem(ServiceReg.RUOLO_UTENTE, 'graduation-cap', '/configurazione/ruoloutente'));
 
-
     const anagrafica = new Menu('anagrafica', 'table', anagraficaItems);
 
     const configurazione = new Menu('configurazione', 'cogs', confItems);
@@ -65,26 +60,24 @@ export class MenuService {
    */
   public evaluateNavbar() {
 
+    // build
     if (!this.navbarMenu) {
       this.buildNavbar();
     }
 
+    // reset
     this.navbarMenu.setEvaluating();
 
     this.navbarMenu.menus.forEach( menu => {
       menu.items.forEach( item => {
-        if (item.dependent) {
-          return;
+        // per ogni item indipendente eseguo la valutazione.
+        if (!item.dependent) {
+          item.evaluate(this.injector).subscribe((result) => {
+            this.completeEvaluation(result, item);
+          });
         }
-        // TODO: integrare il caso del custom evaluator
-        const service: CommonService<any> = this.injector.get(item.name);
-        this.authService.pCheck(service).subscribe((result) => {
-          this.completeEvaluation(result, item);
-        });
-
       });
     });
-
   }
 
   private completeEvaluation(result: boolean, item: MenuItem) {

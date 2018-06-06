@@ -208,7 +208,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -444,7 +444,7 @@ export abstract class CommonService<T extends Base> {
    * Check Get All.
    * @returns {Observable<boolean>}
    */
-  public checkGetAll(): Observable<boolean> {
+  public pCheck(): Observable<boolean> {
     const requestOptions = {
       headers: new HttpHeaders({
         'permission-check': 'true'
@@ -464,10 +464,10 @@ export abstract class CommonService<T extends Base> {
 
   }
 
-  /**
+/*  /!**
    * Check Get By Id.
    * @returns {Observable<boolean>}
-   */
+   *!/
   public checkGetById(id: number): Observable<boolean> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
@@ -480,6 +480,6 @@ export abstract class CommonService<T extends Base> {
       });
 
     });
-  }
+  }*/
 
 }

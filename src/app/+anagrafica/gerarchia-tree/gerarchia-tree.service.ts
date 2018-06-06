@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
@@ -129,7 +129,26 @@ export class GerarchiaTreeService {
     });
   }
 
+  /**
+   * Tree pCheck.
+   * @returns {Observable<boolean>}
+   */
+  public pCheck(): Observable<boolean> {
 
+    const requestOptions = {
+      headers: new HttpHeaders({
+        'permission-check': 'true'
+      }),
+    };
 
+    return this.configService.getGateway().switchMap((gateway) => {
+      return this.httpClient.get<void>(gateway + GerarchiaTreeService.URL_GERARCHIA, requestOptions).map( () => {
+          return true;
+        }).catch( (result) => {
+        return Observable.of(result.status === 200);
+      });
+    });
+
+  }
 
 }

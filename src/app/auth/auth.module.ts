@@ -19,7 +19,7 @@ import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarch
 import {ContestoService} from '../+configurazione/contesto/contesto.service';
 import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
 import {UtenteService} from '../+configurazione/utente/utente.service';
-import {AuthDirective} from './auth.directive';
+import {GerarchiaTreeService} from '../+anagrafica/gerarchia-tree/gerarchia-tree.service';
 
 export enum ServiceReg {
   PERSONA = 'persona',
@@ -35,13 +35,13 @@ export enum ServiceReg {
   TIPO_GERARCHIA = 'tipoGerarchia',
   TIPO_ENTITA_ORGANIZZATIVA = 'tipoEntitaOrganizzativa',
   TIPO_GERARCHIA_STRUTTURA = 'tipoGerarchiaStruttura',
-  TIPO_ENTITA_LOCALE = 'tipoEntitaLocale'
+  TIPO_ENTITA_LOCALE = 'tipoEntitaLocale',
+  GERARCHIA_TREE = 'gerarchia-tree'
 }
 
 @NgModule({
   declarations: [
-    SigninComponent,
-    AuthDirective
+    SigninComponent
   ],
   imports: [
     FormsModule,
@@ -67,10 +67,8 @@ export enum ServiceReg {
     TipoEntitaOrganizzativaService, {provide: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA,
       useExisting: TipoEntitaOrganizzativaService},
     TipoGerarchiaStrutturaService, {provide: ServiceReg.TIPO_GERARCHIA_STRUTTURA, useExisting: TipoGerarchiaStrutturaService},
-    TipoEntitaLocaleService, {provide: ServiceReg.TIPO_ENTITA_LOCALE, useExisting: TipoEntitaLocaleService}
-  ],
-  exports: [
-    AuthDirective
+    TipoEntitaLocaleService, {provide: ServiceReg.TIPO_ENTITA_LOCALE, useExisting: TipoEntitaLocaleService},
+    GerarchiaTreeService, {provide: ServiceReg.GERARCHIA_TREE, useExisting: GerarchiaTreeService}
   ]
 })
 export class AuthModule {}

@@ -24,6 +24,7 @@ export class AuthService {
   // Emesso quando l'utente effettua login
   public userActivated = new Subject<User>();
 
+
   // Stored Token
   private token: Token;
 
@@ -171,10 +172,6 @@ export class AuthService {
    */
   public getUsername(): string {
     return this.getUser() ? null : this.getUser().username;
-  }
-
-  public pCheck(service: CommonService<any>): Observable<boolean> {
-    return service.checkGetAll();
   }
 
   // public fetchRoles() {
