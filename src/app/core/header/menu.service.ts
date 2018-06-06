@@ -15,6 +15,11 @@ export class MenuService {
 
   public constructor(private injector: Injector) {}
 
+  public destroyNavbar() {
+    this.navbarMenu = null;
+    this.navbarEvaluated.next(this.navbarMenu);
+  }
+
   /**
    * Costruisce gli oggetti del menu.
    */

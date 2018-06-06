@@ -19,7 +19,7 @@ export class GerarchiaTreeWizard extends Base {
   public tipo: TipoEntitaOrganizzativa;
   public entitaOrganizzativa: EntitaOrganizzativa;
   public denominazione: string;
-  public denominazionebreve: string;
+  public denominazioneBreve: string;
   public sigla: string;
   public idnsip: string;
   public cdsuo: string;

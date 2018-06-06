@@ -98,8 +98,8 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
                             [appendText]="'*'"
                             [ttipAppend]="'required' | translate"></app-control-text>
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazionebreve')"
-                            formControlName="denominazionebreve"></app-control-text>
+          <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazioneBreve')"
+                            formControlName="denominazioneBreve"></app-control-text>
 
           <app-control-select-model *ngIf="formEntitaOrganizzativa.contains('tipo')"
                                     [label]="'Tipo'"
@@ -270,7 +270,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       if (this.mode === WizardMode.GENERALE) {
         this.formEntitaOrganizzativa = new FormGroup({
           denominazione: new FormControl(null, [Validators.required]),
-          denominazionebreve: new FormControl(null),
+          denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
           idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
           cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
@@ -281,7 +281,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       if (this.mode === WizardMode.ISTITUTO) {
         this.formEntitaOrganizzativa = new FormGroup({
           denominazione: new FormControl(null, [Validators.required]),
-          denominazionebreve: new FormControl(null),
+          denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
           idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
           cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
@@ -299,7 +299,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
         this.formEntitaOrganizzativa = new FormGroup({
           denominazione: new FormControl(null, [Validators.required]),
-          denominazionebreve: new FormControl(null),
+          denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
           idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
           cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
@@ -456,7 +456,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
     entity.entitaLocale = this.formEntitaLocale.value.entitaLocale;
     entity.denominazione = this.formEntitaOrganizzativa.value.denominazione;
-    entity.denominazionebreve = this.formEntitaOrganizzativa.value.denominazionebreve;
+    entity.denominazioneBreve = this.formEntitaOrganizzativa.value.denominazioneBreve;
     entity.sigla = this.formEntitaOrganizzativa.value.sigla;
     entity.idnsip = this.formEntitaOrganizzativa.value.idnsip;
     entity.cdsuo = this.formEntitaOrganizzativa.value.cdsuo;

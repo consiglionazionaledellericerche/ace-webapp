@@ -10,6 +10,8 @@ import {ContestoService} from './contesto/contesto.service';
 import {TipoEntitaLocaleService} from './tipoentitalocale/tipoentitalocale.service';
 import {Contesto} from './contesto/contesto.model';
 import {TipoEntitaLocale} from './tipoentitalocale/tipoentitalocale.model';
+import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoGerarchiaStruttura} from './tipogerarchiastruttura/tipogerarchiastruttura.model';
 
 @Component({
   selector: 'app-configurazione',
@@ -38,6 +40,10 @@ import {TipoEntitaLocale} from './tipoentitalocale/tipoentitalocale.model';
           <app-configurazione-item [count]="tipiEntitaLocale" [label]="'tipientitalocale'"
                                    [route]="'tipoentitalocale'" [icon]="'map-marker'"></app-configurazione-item>
         </div>
+        <div class="col-lg-4 col-md-6 mb-3">
+          <app-configurazione-item [count]="tipiGerarchiaStruttura" [label]="'tipigerarchiastruttura'"
+                                   [route]="'tipogerarchiastruttura'" [icon]="'sitemap'"></app-configurazione-item>
+        </div>
       </div>
   `
 })
@@ -48,12 +54,14 @@ export class ConfigurazioneComponent implements OnInit {
   public tipiEntitaOrganizzativa: number;
   public contesti: number;
   public tipiEntitaLocale: number;
+  public tipiGerarchiaStruttura: number;
 
   constructor(protected ruoloService: RuoloService,
               protected tipoGerarchiaService: TipoGerarchiaService,
               protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
               protected contestoService: ContestoService,
-              protected tipoEntitaLocaleService: TipoEntitaLocaleService) {}
+              protected tipoEntitaLocaleService: TipoEntitaLocaleService,
+              protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService) {}
 
   ngOnInit() {
     this.ruoloService.getPageable(0, '').subscribe( (result: Page<Ruolo>) => {
@@ -71,6 +79,10 @@ export class ConfigurazioneComponent implements OnInit {
     });
     this.tipoEntitaLocaleService.getPageable(0, '').subscribe( (result: Page<TipoEntitaLocale>) => {
       this.tipiEntitaLocale = result.count;
+    });
+    this.tipoGerarchiaStrutturaService.getPageable(0, '').subscribe(
+      (result: Page<TipoGerarchiaStruttura>) => {
+      this.tipiGerarchiaStruttura = result.count;
     });
   }
 

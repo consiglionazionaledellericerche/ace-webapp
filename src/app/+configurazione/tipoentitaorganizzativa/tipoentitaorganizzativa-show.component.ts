@@ -25,7 +25,9 @@ import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerar
 
       <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
 
-      <app-show-multi [label]="'tipiGerarchiaStruttura'" [values]="tipiGerarchiaStruttura"></app-show-multi>
+      <!--
+      FIXME popolare correttamente questo campo (adesso vengono prese tutte le triple esistenti)
+      <app-show-multi [label]="'tipiGerarchiaStruttura'" [values]="tipiGerarchiaStruttura"></app-show-multi>-->
 
       <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 

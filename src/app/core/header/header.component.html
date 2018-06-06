@@ -26,10 +26,13 @@
           <div *ngIf="navbarMenu">
             <app-dropdown-navbar *ngFor="let menu of navbarMenu.menus" [active]="menu.isActive()"
                                  [dropdownTitle]="menu.name" [fa]="menu.icon">
-              <a *ngFor="let item of menu.items" class="dropdown-item" [routerLink]="[item.path]" >
-                <div class="menuitem_icon"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></div>
-                {{ item.label | translate}}
-              </a>
+              <div *ngFor="let item of menu.items">
+                <a *ngIf="item.active" class="dropdown-item" [routerLink]="[item.path]" >
+                  <div class="menuitem_icon"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></div>
+                  {{ item.label | translate}}
+                </a>
+              </div>
+
             </app-dropdown-navbar>
           </div>
 

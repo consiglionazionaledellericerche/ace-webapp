@@ -90,7 +90,7 @@ export class UtenteEditComponent extends CommonEditComponent<Utente> implements 
     this.form = new FormGroup({
       username: new FormControl(null, [Validators.required], [usernameUnique.validator.bind(usernameUnique)]),
       email: new FormControl(null, [], [emailUnique.validator.bind(emailUnique)]),
-      inattivo: new FormControl(true),
+      inattivo: new FormControl(false),
       persona: new FormControl(null)
     });
   }

@@ -16,13 +16,7 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
-
-    <alert>
-      <i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita
-      procedura
-      <a href="#"> <em>Modifica Validità</em></a>
-    </alert>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -71,6 +65,11 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
     </form>
 
+    <alert>
+      <i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita
+      procedura
+      <a href="#"> <em>Modifica Validità</em></a>
+    </alert>
 
   `
 })
@@ -122,7 +121,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(null),
         idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-        inizioValidita: new FormControl(null),
+        inizioValidita: new FormControl(null, [Validators.required]),
         fineValidita: new FormControl(null),
         carattere: new FormControl(null),
         tipo: new FormControl(this.tipi[0])

@@ -208,7 +208,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
+      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());

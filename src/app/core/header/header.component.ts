@@ -74,6 +74,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   public onLogout() {
     this.authService.logout();
     this.notificationService.success('Success', 'Logout effettuato');
+    this.menuService.destroyNavbar();
   }
 
     public isAuthenticated() {
@@ -83,6 +84,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     public ngOnDestroy() {
         this.onUserActivated.unsubscribe();
         this.onLoad.unsubscribe();
+        this.onNavbarEvaluated.unsubscribe();
     }
 
   private showNotification(messageType: MessageType, message: string) {
