@@ -1,5 +1,6 @@
 import { Authority } from './authority.model';
 import { User } from './user.model';
+import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 
 export class Token {
 
@@ -11,6 +12,8 @@ export class Token {
               public auth: Authority[],
               public user: User,
               public jti: string,
-              public valid_until: number
+              public valid_until: number,
+
+              public ruoli: string[]
 ) {}
 }

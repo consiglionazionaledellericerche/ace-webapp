@@ -11,7 +11,6 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Injectable} from '@angular/core';
 import {ConfigService} from '../core/config.service';
-import {ServiceReg} from './auth.module';
 import {CommonService} from '../common/controller/common.service';
 
 
@@ -139,7 +138,6 @@ export class AuthService {
     if (!this.isTokenExpired()) {
       return Observable.of(this.getToken());
     }
-    // return Observable.of(this.getToken());
     return this.refreshToken();
   }
 
@@ -178,4 +176,22 @@ export class AuthService {
   public pCheck(service: CommonService<any>): Observable<boolean> {
     return service.checkGetAll();
   }
+
+  // public fetchRoles() {
+  //
+  //   if (!this.getToken()) {
+  //     return Observable.of([]);
+  //   }
+  //
+  //   return this.configService.getApiBase().subscribe((apiBase) => {
+  //
+  //     return this.httpClient.get<any>(apiBase + ConfigService.ACE + ConfigService.USER_ROLES_URL
+  //       + this.getToken().user.username + '/username').subscribe(
+  //       (result: any[]) => {
+  //         this.roleChanges.next(result.map(ruolo => ruolo.sigla));
+  //       });
+  //   });
+  // }
+
+
 }

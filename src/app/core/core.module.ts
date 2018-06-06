@@ -11,6 +11,7 @@ import {BadRequestComponent} from './badrequest/badrequest.component';
 import {ConfigService} from './config.service';
 import {NavigationService} from './navigation.service';
 import {AuthModule} from '../auth/auth.module';
+import {MenuService} from './header/menu.service';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -51,7 +52,8 @@ import {AuthModule} from '../auth/auth.module';
     ApiMessageService,
     NotificationsService,
     ConfigService,
-    NavigationService
+    NavigationService,
+    MenuService
   ]
 })
 export class CoreModule {}

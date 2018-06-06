@@ -82,15 +82,19 @@ export class GerarchiaTreeService {
    */
   public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
                  dataRif: Date, force: Boolean = false, selectedId, filter): Observable<TreeView> {
+
+    let path = GerarchiaTreeService.URL_GERARCHIA;
+    if (rootNode) {
+      path = path + '/' + tipoGerarchiaId + '/' + rootNode.getId();
+    }
+
     let params = new HttpParams();
     if (tipoGerarchiaId) {
-      params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
+      params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', Helpers.formatDate(dataRif));
     }
+
     return this.configService.getGateway().switchMap( gateway => {
-      let path = GerarchiaTreeService.URL_GERARCHIA + '/' + tipoGerarchiaId;
-      if (rootNode) {
-        path = path + '/' + rootNode.getId();
-      }
+
       return this.httpClient.get<Node[]>(gateway + path, { params: params }).map( (rootsDto) => {
         const tree = new TreeView();
         tree.withNodes(rootsDto.map(root => GerarchiaTreeService

@@ -11,6 +11,8 @@ export class ConfigService {
 
   public static URL_OAUTH = '/authentication/auth/oauth/token';
 
+  public static USER_ROLES_URL = '/v1/ruolo/ruoliattivi/'
+
   public static API_BASE = '/api';
 
   public static ACE = '/ace';
