@@ -1,21 +1,36 @@
 <app-header1></app-header1>
 
 <!-- Begin page content -->
-<main role="main" class="container ace-main pl-0 pr-0">
+<div class="wrapper">
 
-  <div class="container pl-0 pr-0 mb-3">
-    <img class="banner-ace-small" src="../assets/images/ACE-small.png">
+  <div class="ace-content container pl-0 pr-0">
+    <div class="container mb-3 pl-0 pr-0">
+      <img class="banner-ace-small" src="../assets/images/ACE-small.png">
+    </div>
+
+    <div class="container mb-2">
+      <router-outlet></router-outlet>
+    </div>
   </div>
 
-  <div class="container mb-2">
-    <router-outlet></router-outlet>
-  </div>
-  &nbsp;
-</main>
+  <div class="push"></div>
+
+</div>
+
 
 <footer class="footer">
-  <div class="container">
     <span class="text-muted d-none d-sm-block">copyright ©2017 Consiglio Nazionale delle Ricerche</span>
     <span class="text-muted d-block d-sm-none">copyright ©2017 Cnr</span>
-  </div>
 </footer>
+
+<!--
+<body>
+<div class="wrapper">
+
+  content
+
+  <div class="push"></div>
+</div>
+<footer class="footer"></footer>
+</body>
+-->

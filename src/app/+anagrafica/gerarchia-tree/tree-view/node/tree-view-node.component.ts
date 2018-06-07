@@ -149,8 +149,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                     <!-- SPOSTA GERARCHIA -->
 
-                    <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
-                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                    <li class="divider dropdown-divider"></li>
+                    <li role="menuitem">
                       <a [routerLink]="['spostamento']"
                          [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
                          class="dropdown-item" href="#">
