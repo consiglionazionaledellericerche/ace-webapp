@@ -29,7 +29,7 @@ import {Helpers} from '../../../common/helpers/helpers';
         <input class="form-control"
              type="{{ type }}"
              #input
-             (input)="onChange($event.target.value)"
+             (input)="change($event.target.value)"
              (blur)="onTouched()"
              [disabled]="disabled"
              placeholder="{{ placeholder | translate }}"
@@ -73,6 +73,8 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
 
   @Input() type = 'text';
 
+  @Input() nullIfEmpty = false;
+
   @ViewChild('input') input: ElementRef;
 
   // no-prepend o prepend (default italic)
@@ -100,6 +102,14 @@ export class FormTemplateTextComponent implements ControlValueAccessor, OnInit {
       this.input.nativeElement.focus();
     }
 
+  }
+
+  change(value: string) {
+    if (this.nullIfEmpty && value === '') {
+      this.onChange(null);
+      return;
+    }
+    this.onChange(value);
   }
 
   /*

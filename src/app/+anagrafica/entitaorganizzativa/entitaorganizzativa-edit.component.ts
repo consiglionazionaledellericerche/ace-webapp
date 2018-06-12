@@ -39,11 +39,11 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
       <app-control-text formControlName="sigla"></app-control-text>
 
-      <app-control-text formControlName="idnsip"
+      <app-control-text formControlName="idnsip" [nullIfEmpty]="true"
                         [append]="'info'" [ttipAppend]="'nsip.info' | translate"
       ></app-control-text>
 
-      <app-control-text formControlName="cdsuo"
+      <app-control-text formControlName="cdsuo" [nullIfEmpty]="true"
                         [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
       ></app-control-text>
 
