@@ -23,8 +23,10 @@ import {Observable} from 'rxjs/Observable';
     <app-layout-title [title]="'gerarchia.list'"></app-layout-title>
 
     <!-- Header : filtro e tasto new -->
-    <app-list-header-layout [legend]="getLegend()">
+    <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
+
+          <app-layout-legend [legend]="getLegend()"></app-layout-legend>
 
           <app-control-select-model
             [allowClear]="true"

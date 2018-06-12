@@ -29,6 +29,8 @@ import {NavigationService} from '../../core/navigation.service';
       <app-list-header-layout>
         <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
 
+          <app-layout-legend [legend]="getLegend()"></app-layout-legend>
+
           <app-control-select-model
             [inline]="true"
             label="tipogerarchia"
@@ -58,7 +60,6 @@ import {NavigationService} from '../../core/navigation.service';
 
     </div>
 
-    <!--<app-list-header-layout [legend]="getLegend()"></app-list-header-layout>-->
     <app-list-header-layout></app-list-header-layout>
 
     <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" (filterChanged)="filter = $event"></app-ng-tree-view>`

@@ -37,6 +37,7 @@ import {WizardItemContentComponent} from './wizard/wizard-item-content.component
 import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-layout.component';
 import {ShowMultiComponent} from './show/show-multi.component';
 import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component';
+import {LayoutLegendComponent} from './layout/layout-legend.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component'
     // Layout
     LayoutTitleComponent,
     LayoutBreadcrumbsComponent,
+    LayoutLegendComponent,
 
     // Form
     FormLayoutComponent,
@@ -116,6 +118,7 @@ import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component'
     // Layout
     LayoutTitleComponent,
     LayoutBreadcrumbsComponent,
+    LayoutLegendComponent,
 
     // Form
     FormTemplateTextComponent,

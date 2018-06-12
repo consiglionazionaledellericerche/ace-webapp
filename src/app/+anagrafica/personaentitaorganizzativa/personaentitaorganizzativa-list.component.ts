@@ -25,20 +25,14 @@ import {NavigationService} from '../../core/navigation.service';
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
-          <app-control-select-model
-            [inline]="true"
-            [noLabel]="true"
-            [prepend]="'user'"
-            [path]="personaService.getSelect2Mapping()"
-            [template]="personaSelect2"
-            [baseBuilder]="personaBuilder"
-            [showValidation]="false"
-            [allowClear]="true"
-            [placeholder]="'Tutte le persone'"
-            [ttip]="'persona'"
-            formControlName="persona"
-          >
-          </app-control-select-model>
+          <app-control-text formControlName="persona"
+                            [inline]="true"
+                            [showValidation]="false"
+                            [noLabel]="true"
+                            [prepend]="'users'"
+                            [ttip]="'persone'"
+                            [placeholder]="'persone'">
+          </app-control-text>
 
           <app-control-select-model
                   [path]="entitaOrganizzativaService.getSelect2Mapping()"

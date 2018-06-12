@@ -55,6 +55,15 @@ import {Observable} from 'rxjs/Observable';
           >
           </app-control-select-model>
 
+          <app-control-text formControlName="persona"
+                            [inline]="true"
+                            [showValidation]="false"
+                            [noLabel]="true"
+                            [prepend]="'users'"
+                            [ttip]="'persone'"
+                            [placeholder]="'persone'">
+          </app-control-text>
+
           <app-control-datepicker formControlName="data"
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'ruolopersona'"></app-control-datepicker>
@@ -112,6 +121,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       ruolo: new FormControl(null),
+      persona: new FormControl(null),
       entitaorganizzativa: new FormControl(null),
       data: new FormControl(new Date()),
     });
