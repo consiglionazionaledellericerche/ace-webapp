@@ -17,6 +17,9 @@ import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tre
 import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
 import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
 import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
+import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
 
 @Component({
   selector: 'app-gerarchia-tree-entita-organizzativa',
@@ -24,29 +27,34 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="'nuovasede.in.gerarchia.rsu'"></app-layout-title>
+    <app-layout-title [title]="'associazione.entita.in.gerarchia'"></app-layout-title>
 
     <alert type="info">
-      <div *ngIf="gerarchia">
+      <div *ngIf="figlio">
         <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
         </p>
         <p>
-          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ figlio.getLabel() }}</em>
         </p>
         <p>
           <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-          <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+          <em class="pl-1">dal {{ figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
         </p>
       </div>
+
+      <div *ngIf="!figlio && tipo">
+        <p>
+          <strong>Nuovo elemento radice</strong>
+        </p>
+        <p>
+          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
+        </p>
+      </div>
+
     </alert>
 
     <form *ngIf="form" [formGroup]="form">
-
-      <app-control-datepicker formControlName="inizioValidita"
-                              [appendText]="'*'"
-                              [ttipAppend]="'required' | translate"></app-control-datepicker>
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
       <app-control-select-model
         [label]="'entitaOrganizzativa'"
@@ -54,12 +62,17 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
         [pathParams]="tipiEntitaOrganizzativaObj"
         [baseBuilder]="entitaOrganizzativaBuilder"
         [template]="entitaOrganizzativaTemplate"
-        [placeholder]="'Seleziona sede da associare alla RSU'"
+        [placeholder]="'Seleziona entita organizzativa'"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         formControlName="entitaOrganizzativa"
       >
       </app-control-select-model>
+
+      <app-control-datepicker formControlName="inizioValidita"
+                              [appendText]="'*'"
+                              [ttipAppend]="'required' | translate"></app-control-datepicker>
+      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
       <app-control-checkbox formControlName="figlioGuida"
                             [label]="'figlioGuida'"></app-control-checkbox>
@@ -84,14 +97,17 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
   public entitaOrganizzativaTemplate = Select2Template.entitaOrganizzativa;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
 
-  public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
+  public form: FormGroup;
 
   public tipiEntitaOrganizzativaObj = {}
 
-  public gerarchia: Gerarchia;
   public dataRif: Date;
 
+  public tipo: TipoGerarchia;
+  public figlio: EntitaOrganizzativa;
+
   public constructor(protected service: EntitaOrganizzativaService,
+                     protected tipoGerarchiaService: TipoGerarchiaService,
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
@@ -104,25 +120,47 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
 
       const gerarchiaId = queryParams['gerarchiaId'];
-      this.gerarchiaService.getById(gerarchiaId).subscribe(
-        (entity: Gerarchia) => {
-          this.gerarchia = entity;
-          const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
-          this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, null,
-            this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
+      const tipoGerarchiaId = queryParams['tipoGerarchiaId'];
 
-            this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+      // caso di associazione a ramo esistente
+      if (gerarchiaId) {
+        this.gerarchiaService.getById(gerarchiaId).subscribe(
+          (gerarchia: Gerarchia) => {
+            this.tipo = gerarchia.tipo;
+            this.figlio = gerarchia.figlio;
+            const periodValidator = new PeriodValidator(gerarchia.getInizio(), gerarchia.getFine());
+            this.tipoEntitaOrganizzativaService.forChild(gerarchia, null,
+              this.dataRif, gerarchia.fineValidita).subscribe( (result) => {
+              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+              this.form = new FormGroup({
+                entitaOrganizzativa: new FormControl(null, [Validators.required]),
+                figlioGuida: new FormControl(false),
+                inizioValidita: new FormControl(gerarchia.getInizio(), [Validators.required,
+                  periodValidator.validator.bind(periodValidator)]),
+                fineValidita: new FormControl(gerarchia.getFine(), [periodValidator.validator.bind(periodValidator)]),
+              });
+            });
+          }
+        );
 
-            this.form = new FormGroup({
-              entitaOrganizzativa: new FormControl(null, [Validators.required]),
-              figlioGuida: new FormControl(false),
-              inizioValidita: new FormControl(this.gerarchia.getInizio(), [Validators.required,
-                periodValidator.validator.bind(periodValidator)]),
-              fineValidita: new FormControl(this.gerarchia.getFine(), [periodValidator.validator.bind(periodValidator)]),
+      // caso di associazione a radice della gerarchia
+      } else if (tipoGerarchiaId) {
+        this.tipoGerarchiaService.getById(tipoGerarchiaId).subscribe(
+          (tipoGerarchia: TipoGerarchia) => {
+            this.tipo = tipoGerarchia;
+            this.tipoEntitaOrganizzativaService.forChild(null, tipoGerarchia,
+              this.dataRif, null).subscribe( (result) => {
+              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+              this.form = new FormGroup({
+                entitaOrganizzativa: new FormControl(null, [Validators.required]),
+                figlioGuida: new FormControl(false),
+                inizioValidita: new FormControl(null, [Validators.required]),
+                fineValidita: new FormControl(null)
+              });
             });
           });
-        }
-      );
+      }
+
 
     });
 
@@ -143,10 +181,10 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
     const entity = new GerarchiaTreeWizard(null);
 
-    entity.mode = WizardMode.SEDE_IN_RSU;
+    entity.mode = WizardMode.ENTITA_ESISTENTE_IN_GERARCHIA;
 
-    entity.tipoGerarchia = this.gerarchia.tipo;
-    entity.padre = this.gerarchia.figlio;
+    entity.tipoGerarchia = this.tipo;
+    entity.padre = this.figlio;
 
     entity.figlioGuida = this.form.value.figlioGuida;
 

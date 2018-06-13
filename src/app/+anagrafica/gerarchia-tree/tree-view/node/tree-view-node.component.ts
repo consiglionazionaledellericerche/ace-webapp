@@ -81,6 +81,18 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                       </div>
                     </li>
 
+                    <!-- ASSOCIA ENTITÀ ESISTENTE -->
+                    <li class="divider dropdown-divider"></li>
+                    <li role="menuitem" >
+                      <a [routerLink]="['entitaorganizzativa']"
+                         [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                         class="dropdown-item">
+                        <i class="fa fa-link"></i> Associa entità esistente
+                      </a>
+                    </li>
+
                     <!-- AZIONI DIPARTIMENTO -->
                     <li *ngIf="node.entity.isDepartment()" class="divider dropdown-divider"></li>
                     <li *ngIf="node.entity.isDepartment()" role="menuitem">
@@ -120,18 +132,6 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
                         <i class="fa fa-plus"></i> Aggiungi sede secondaria
-                      </a>
-                    </li>
-
-                    <!-- AZIONI RSU -->
-                    <li *ngIf="node.entity.isRsu()" class="divider dropdown-divider"></li>
-                    <li *ngIf="node.entity.isRsu()" role="menuitem" >
-                      <a [routerLink]="['entitaorganizzativa']"
-                         [queryParams]="{wizardMode: wizardMode.SEDE_IN_RSU,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi sede a RSU
                       </a>
                     </li>
 

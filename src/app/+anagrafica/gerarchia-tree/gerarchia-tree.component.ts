@@ -52,8 +52,34 @@ import {NavigationService} from '../../core/navigation.service';
           >
           </app-control-datepicker>
 
-          <app-button-new class="ml-auto" [title]="'Nuova radice'" [route]="'tree-wizard'"
-                          [queryParams]="getNewRootQueryParams()"></app-button-new>
+          <div class="btn-group ml-auto" dropdown placement="bottom right">
+            <button id="button-basic" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+                    aria-controls="dropdown-basic">
+              <i class="fa fa-plus"></i> Nuova radice
+            </button>
+
+            <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                role="menu" aria-labelledby="button-basic">
+              <li role="menuitem">
+                <a [routerLink]="['tree-wizard']"
+                   [queryParams]="nuovaEntitaParams()"
+                   class="dropdown-item">
+                  <i class="fa fa-plus"></i> Crea nuova entita organizzativa
+                </a>
+              </li>
+              <li class="divider dropdown-divider"></li>
+              <li role="menuitem">
+                <a [routerLink]="['entitaorganizzativa']"
+                   [queryParams]="entitaEsistenteParams()"
+                   class="dropdown-item">
+                  <i class="fa fa-link"></i> Associa entita organizzativa esistente
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!--<app-button-new class="" [title]="'Nuova radice'" [route]="'tree-wizard'"-->
+                          <!--[queryParams]="getNewRootQueryParams()"></app-button-new>-->
 
         </form>
       </app-list-header-layout>
@@ -66,10 +92,13 @@ import {NavigationService} from '../../core/navigation.service';
 })
 export class GerarchiaTreeComponent implements OnInit {
 
+  wizardMode = WizardMode;
+
   breadcrumbs: Breadcrumbs;
 
   tree: TreeView;
   tipiGerarchia: TipoGerarchia[] = [];
+  tipoGerarchia: TipoGerarchia;
   fragment;
   filter;
 
@@ -91,10 +120,11 @@ export class GerarchiaTreeComponent implements OnInit {
     this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
 
       this.tipiGerarchia = tipigerarchia;
+      this.tipoGerarchia = tipigerarchia[0];
 
       this.form = new FormGroup({
         data: new FormControl(new Date(), [Validators.required]),
-        tipoGerarchia: new FormControl(this.tipiGerarchia[0], [Validators.required])
+        tipoGerarchia: new FormControl(this.tipoGerarchia, [Validators.required])
       });
 
       this.form.valueChanges.subscribe(val => {
@@ -121,8 +151,10 @@ export class GerarchiaTreeComponent implements OnInit {
 
   private update() {
     if (this.form.value.tipoGerarchia == null) {
+      this.tipoGerarchia = null;
       return;
     }
+    this.tipoGerarchia = this.form.value.tipoGerarchia;
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
     if (id && data) {
@@ -144,12 +176,19 @@ export class GerarchiaTreeComponent implements OnInit {
     return this.breadcrumbs;
   }
 
-  public getNewRootQueryParams() {
+  public nuovaEntitaParams() {
     if (!this.form || !this.form.value.tipoGerarchia) {
       return {};
     }
     return {
       'wizardMode': WizardMode.GENERALE,
+      'tipoGerarchiaId': this.form.value.tipoGerarchia.id,
+      'dataRif': Helpers.formatDate(this.form.value.data)
+    };
+  }
+
+  public entitaEsistenteParams() {
+    return {
       'tipoGerarchiaId': this.form.value.tipoGerarchia.id,
       'dataRif': Helpers.formatDate(this.form.value.data)
     };
