@@ -53,9 +53,9 @@ export class Indirizzo extends Base {
     if (this.civico) {
       label = label + ' ' + this.civico;
     }
-    if (this.comune) {
-      label = label + ' ' + this.comune;
-    }
+    // if (this.comune) {
+    //   label = label + ' ' + this.comune;
+    // }
     label = Helpers.capitalizeName(label);
     label = label + Indirizzo.getLabelComune(this.comune, this.siglaProvincia);
     return label;

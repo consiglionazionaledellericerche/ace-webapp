@@ -6,6 +6,7 @@ import {SpringError} from '../model/spring-error.model';
 import {ValidationHelper} from '../validation/validation-helper';
 import {OnInit} from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
+import {Observable} from 'rxjs/Observable';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
@@ -25,7 +26,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
           this.service.getById(id).subscribe(
             (entity: T) => {
               this.setEntity(entity);
-              this.buildUpdateForm(id, entity);
+              this.completeEntityFetch().subscribe( () => {
+                this.buildUpdateForm(id, entity);
+              });
             }
           );
         } else {
@@ -45,6 +48,14 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   public abstract buildCreateForm();
 
   public abstract buildInstance(): T;
+
+  /**
+   * Utile quando il fetch della entity da modificare richiede altre chiamate asincrone.
+   * @returns {Observable<any>}
+   */
+  public completeEntityFetch(): Observable<any> {
+    return Observable.of(null);
+  }
 
   public isEdit() {
     return this.form.value.id;

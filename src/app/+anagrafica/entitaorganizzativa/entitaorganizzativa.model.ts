@@ -17,7 +17,8 @@ export class EntitaOrganizzativa extends Period {
                 public fineValidita: string,
                 public carattere: string,
                 public tipo: TipoEntitaOrganizzativa,
-                public indirizzoPrincipale: Indirizzo
+                public indirizzoPrincipale: Indirizzo,
+                public entitaLocaleId: number
   ) {
     super(id, inizioValidita, fineValidita);
   }
@@ -67,6 +68,10 @@ export class EntitaOrganizzativa extends Period {
 
   public isRsu() {
     return this.tipo.getId() === TipoEntitaOrganizzativa.RSU;
+  }
+
+  public getLabelIndirizzoPrincipale(): string {
+    return this.indirizzoPrincipale ? this.indirizzoPrincipale.getLabel() : null;
   }
 
 }

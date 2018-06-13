@@ -95,7 +95,8 @@ export class JsonBaseBuilder {
       json.fineValidita,
       json.carattere,
       JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo),
-      indirizzoPrincipale
+      indirizzoPrincipale,
+      json.entitaLocaleId
       );
   }
 

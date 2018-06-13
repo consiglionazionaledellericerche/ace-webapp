@@ -28,7 +28,7 @@ export class TreeViewNodeAce extends TreeViewNode {
    */
   protected filterCondition(term): boolean {
 
-    const tokens = term.split(' ');
+    const tokens = term.toLowerCase().split(' ');
 
     let finded = true;
 

@@ -7,6 +7,11 @@ import {CommonEditComponent} from '../../common/controller/common-edit.component
 import 'rxjs/add/observable/timer';
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {Select2Template} from '../../common/template/select2-template';
+import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
+import {Observable} from 'rxjs/Observable';
+import {EntitaLocale} from '../entitalocale/entitalocale.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -49,6 +54,17 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
       <app-control-text formControlName="carattere"></app-control-text>
 
+      <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
+      <app-control-select-model
+        [path]="entitaLocaleService.getSelect2Mapping()"
+        [placeholder]="'Nessuna entita locale selezionata'"
+        [baseBuilder]="entitaLocaleBuilder"
+        [template]="entitaLocaleTemplate"
+        formControlName="entitaLocale"
+        [showAsList]="true"
+      >
+      </app-control-select-model>
+
       <div *ngIf="isCreate()">
 
         <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"
@@ -65,15 +81,19 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 
     </form>
 
-    <alert>
-      <i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita
-      procedura
-      <a href="#"> <em>Modifica Validità</em></a>
-    </alert>
+    <!--<alert>-->
+      <!--<i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita-->
+      <!--procedura-->
+      <!--<a href="#"> <em>Modifica Validità</em></a>-->
+    <!--</alert>-->
 
   `
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
+
+  public entitaLocaleBuilder = JsonBaseBuilder.jsonToEntitaLocale;
+  public entitaLocaleTemplate = Select2Template.entitaLocale;
+  public entitaLocale: EntitaLocale;
 
   public dataRif;
 
@@ -83,8 +103,10 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public back;
 
+
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,
+                     protected entitaLocaleService: EntitaLocaleService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
@@ -92,6 +114,17 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public setEntity(entity: EntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public completeEntityFetch(): Observable<any> {
+    if (this.entity.entitaLocaleId) {
+      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).map((entitaLocale) => {
+        this.entitaLocale = entitaLocale;
+        return entitaLocale;
+      });
+    } else {
+      return Observable.of(null);
+    }
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
@@ -104,10 +137,9 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         sigla: new FormControl(entity.sigla),
         idnsip: new FormControl(entity.idnsip, [Validators.minLength(6), Validators.maxLength(6)]),
         cdsuo: new FormControl(entity.cdsuo, [Validators.minLength(6), Validators.maxLength(6)]),
-        // inizioValidita: new FormControl(entity.getInizio()),
-        // fineValidita: new FormControl(entity.getFine()),
         carattere: new FormControl(entity.carattere),
-        tipo: new FormControl(entity.tipo)
+        tipo: new FormControl(entity.tipo),
+        entitaLocale: new FormControl(this.entitaLocale)
       });
     });
   }
@@ -124,13 +156,19 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         inizioValidita: new FormControl(null, [Validators.required]),
         fineValidita: new FormControl(null),
         carattere: new FormControl(null),
-        tipo: new FormControl(this.tipi[0])
+        tipo: new FormControl(this.tipi[0]),
+        entitaLocale: new FormControl(null)
       });
     });
   }
 
+  public onEntitaLocaleCreate(entitaLocale: EntitaLocale) {
+    this.entitaLocale = entitaLocale;
+    this.form.patchValue({'entitaLocale': entitaLocale});
+  }
+
   public buildInstance(): EntitaOrganizzativa {
-    return new EntitaOrganizzativa(this.form.value.id,
+    const instance = new EntitaOrganizzativa(this.form.value.id,
       this.form.value.denominazione,
       this.form.value.denominazioneBreve,
       this.form.value.sigla,
@@ -140,8 +178,11 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.isCreate() ? this.form.value.fineValidita : this.entity.fineValidita,
       this.form.value.carattere,
       this.form.value.tipo,
+      null,
       null
     );
+    instance['entitaLocale'] = this.form.value.entitaLocale;
+    return instance;
   }
 
   public parseQueryParams(params) {
@@ -165,4 +206,5 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     }
     return null;
   }
+
 }

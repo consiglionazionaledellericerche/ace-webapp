@@ -147,8 +147,7 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
         [valid]="formEntitaLocale && formEntitaLocale.valid"
         (onWizardExit)="onBack()"
         (onWizardSubmit)="onWizardSubmit()">
-        <button class="btn btn-sm btn-light float-right mb-2 mr-4"
-                (click)="creaEntitaLocale()">Nuova entita locale</button>
+        <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
         <form [formGroup]="formEntitaLocale">
           <app-control-select-model
             [path]="entitaLocaleService.getSelect2Mapping()"
@@ -182,29 +181,21 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public formCalendar: FormGroup;                  // form sulle date
   public formEntitaOrganizzativa: FormGroup;       // form se si deve creare una nuova entita organizzativa
   public formEntitaLocale: FormGroup;              // form selezione entità locale
-  public formEntitaLocaleCreate: FormGroup;        // form creazione entità locale
 
   public tipoGerarchia: TipoGerarchia;
   public gerarchia: Gerarchia;
   public dataRif: Date;
 
-  public tipiEntitaLocale: TipoEntitaLocale[];
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
 
-  public entitaLocaleCreateModalRef: BsModalRef;
-  public onCreateEntitaLocale = new Subject<any>();
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaService: GerarchiaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected tipoGerarchiaService: TipoGerarchiaService,
-                     protected tipoEntitaLocaleService: TipoEntitaLocaleService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
                      protected router: Router, protected route: ActivatedRoute,
-                     private changeDetector: ChangeDetectorRef,
-                     private modalService: BsModalService) {}
-
-  public onCancelEntitaLocale = new Subject<any>();
+                     private changeDetector: ChangeDetectorRef) {}
 
   public ngOnInit() {
 
@@ -343,76 +334,19 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     }
   }
 
-// ------------------------------
-// Modale creazione entità locale
-// ------------------------------
+  // ------------------------------
+  // Creazione entità locale
+  // ------------------------------
 
-  public creaEntitaLocale() {
-
-    this.openModal();
-
-    this.onCreateEntitaLocale.subscribe( () => {
-
-      const entitaLocale = new EntitaLocale(
-        null,
-        this.formEntitaLocaleCreate.value.descr,
-        this.formEntitaLocaleCreate.value.tipo,
-        this.formEntitaLocaleCreate.value.codiceIstat,
-        this.formEntitaLocaleCreate.value.inizioValidita,
-        this.formEntitaLocaleCreate.value.fineValidita,
-        null,
-        this.formEntitaLocaleCreate.value.entitaOrganizzative
-      );
-      entitaLocale['indirizzoPrincipale'] = this.formEntitaLocaleCreate.value.indirizzoPrincipale;
-      entitaLocale['altriIndirizzi'] = this.formEntitaLocaleCreate.value.altriIndirizzi;
-
-      this.entitaLocaleService.save(entitaLocale).subscribe(
-        (entity) => {
-          this.formEntitaLocale.patchValue({'entitaLocale': entity});
-          this.changeDetector.detectChanges();
-        },
-        (springError: SpringError) => {
-          console.log('ERRORE');
-          console.log(springError);           // messaggio di errore in notifica
-        });
-    });
-
+  public onEntitaLocaleCreate(entitaLocale: EntitaLocale) {
+    this.formEntitaLocale.patchValue({'entitaLocale': entitaLocale});
+    this.changeDetector.detectChanges();
   }
 
-  private openModal() {
 
-    this.tipoEntitaLocaleService.getAll().subscribe( (result) => {
-      this.tipiEntitaLocale = result;
-
-      const config = {
-        ignoreBackdropClick: true,
-        keyboard: false,
-        class: 'modal-dialog-centered modal-lg'
-      };
-      this.entitaLocaleCreateModalRef = this.modalService.show(EntitaLocaleEditFormComponent, config);
-      this.entitaLocaleCreateModalRef.content.onCreateEntitaLocale = this.onCreateEntitaLocale;
-      this.entitaLocaleCreateModalRef.content.onCancelEntitaLocale = this.onCancelEntitaLocale;
-
-      this.formEntitaLocaleCreate = new FormGroup({
-        descr: new FormControl(null),
-        tipo: new FormControl(result[0]),
-        entitaOrganizzative: new FormControl([]),
-        indirizzoPrincipale: new FormControl(null),
-        altriIndirizzi: new FormControl([]),
-        codiceIstat: new FormControl(null),
-        inizioValidita: new FormControl(null),
-        fineValidita: new FormControl(null),
-      });
-      this.entitaLocaleCreateModalRef.content.form = this.formEntitaLocaleCreate;
-      this.entitaLocaleCreateModalRef.content.tipi = this.tipiEntitaLocale;
-      this.entitaLocaleCreateModalRef.content.noEntitaOrganizzative = true;
-      this.entitaLocaleCreateModalRef.content.asModal = true;
-    });
-  }
-
-// ------------------------------
-// Metodi check status forms
-// ------------------------------
+  // ------------------------------
+  // Metodi check status forms
+  // ------------------------------
 
   public isFormCalendarActive() {
     return this.wizard.active.id === 1 && this.formCalendar;
@@ -480,9 +414,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
 
-// ------------------------------
-// Metodi di supporto
-// ------------------------------
+  // ------------------------------
+  // Metodi di supporto
+  // ------------------------------
 
   /**
    * Quando vengono modificate le date scarico i tipi attivi.
