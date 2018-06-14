@@ -101,7 +101,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi istituto con sede principale
+                        <i class="fa fa-plus"></i> Crea istituto con sede principale
                       </a>
                     </li>
                     <li role="menuitem" *ngIf="node.entity.isDepartment()">
@@ -110,7 +110,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi istituto
+                        <i class="fa fa-plus"></i> Crea istituto
                       </a>
                     </li>
 
@@ -122,7 +122,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi sede principale
+                        <i class="fa fa-plus"></i> Crea sede principale
                       </a>
                     </li>
                     <li role="menuitem" *ngIf="node.entity.isInstitute()">
@@ -131,7 +131,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi sede secondaria
+                        <i class="fa fa-plus"></i> Crea sede secondaria
                       </a>
                     </li>
 
@@ -143,7 +143,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
-                        <i class="fa fa-plus"></i> Aggiungi altra entita organizzativa
+                        <i class="fa fa-plus"></i> Crea entita organizzativa
                       </a>
                     </li>
 
