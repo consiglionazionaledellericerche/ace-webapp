@@ -30,7 +30,7 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
     <app-layout-title [title]="'associazione.entita.in.gerarchia'"></app-layout-title>
 
     <alert type="info">
-      <div *ngIf="figlio">
+      <div *ngIf="associaARamo()">
         <p>
           <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
         </p>
@@ -43,7 +43,7 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
         </p>
       </div>
 
-      <div *ngIf="!figlio && tipo">
+      <div *ngIf="associaRadice()">
         <p>
           <strong>Nuovo elemento radice</strong>
         </p>
@@ -206,6 +206,17 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
       { relativeTo: this.route });
   }
 
+  // ------------------------------
+  // Utils.
+  // ------------------------------
+
+  public associaRadice() {
+    return !this.figlio && this.tipo;
+  }
+
+  public associaARamo() {
+    return this.figlio && this.tipo;
+  }
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
