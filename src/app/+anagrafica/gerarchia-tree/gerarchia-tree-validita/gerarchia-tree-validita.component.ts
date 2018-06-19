@@ -3,23 +3,15 @@ import 'rxjs/add/operator/debounceTime';
 import 'rxjs/add/operator/distinctUntilChanged';
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormControl, FormGroup, NgForm, Validators} from '@angular/forms';
+import {FormControl, FormGroup } from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {Gerarchia} from '../../gerarchia/gerarchia.model';
-import {GerarchiaService} from '../../gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../../entitalocale/entitalocale.service';
-import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
-import {Select2Template} from '../../../common/template/select2-template';
-import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
-import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
-import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
-import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
-import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
 import {TreeView} from '../tree-view/model/tree-view-default.model';
+import {EntitaOrganizzativa} from '../../entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
   selector: 'app-gerarchia-tree-validita',
@@ -29,43 +21,41 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 
     <app-layout-title [title]="'validita.entitaorganizzativa'"></app-layout-title>
 
-    <alert type="warning">
-      <p>
-        FUNZIONE DA COMPLETARE.
-      </p>
+    <div *ngIf="entitaOrganizzativa">
+
+    <alert type="success">
+          <strong>Estensione validità</strong><br>
+          E' possibile <em>estendere</em> la validità sia iniziale che finale di una entità organizzativa liberamente.
     </alert>
 
-    <alert type="info">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong>Entità organizzativa </strong> {{ gerarchia.figlio.getLabel() }}.
-        </p>
-        <p>
-          <strong>Estensione validità</strong> <i class="fa fa-long-arrow-left"></i>
-          <i class="fa fa-calendar"></i> <i class="fa fa-long-arrow-right"></i><br>
-          E' possibile <em>estendere</em> la validità di una entità organizzativa, purchè i nuovi
-          valori non eccedano le validità dei nodi ascendenti nelle gerarchie in cui l'entità organizzativa è presente.
-        </p>
-        <p>
-          <strong>Riduzione validità</strong> <i class="fa fa-long-arrow-right"></i>
-          <i class="fa fa-calendar"></i> <i class="fa fa-long-arrow-left"></i><br>
-          E' possibile <em>ridurre</em> la validità di una entità organizzativa, compreso disattivarla impostandone la data di fine validità.<br>
-          Tutti i nodi discendenti nelle gerarchie in cui l'entità organizzativa è presente saranno adeguati in modo da rispettare i nuovi vincoli temporali.
-        </p>
-      </div>
-    </alert>
+      <alert type="warning">
+        <i class="fa fa-warning"></i> <strong>Disattivazione entità / Riduzione validità</strong><br>
+        E' possibile disattivare una entità impostandone la data di fine validità oppure <em>ridurne</em>
+        la validità sia inziale che finale.<br>
+        <i class="fa fa-arrow-right"></i> <em>Rami diretti</em><br>
+        La validità dei rami direttamente coinvolti con l'entità organizzativa saranno disattivati o ridotti
+        conseguentemente.<br>
+        <i class="fa fa-arrow-down"></i> <em>Rami discendenti</em><br>
+        Le validità dei rami discendenti nelle gerarchie in cui l'entità organizzativa è presente
+        saranno disattivati o ridotti conseguentemente.<br>
+      </alert>
 
-    <!--<app-list-header-layout></app-list-header-layout>-->
+      <app-show-text [strong]='false' [label]="'denominazione'" [value]="entitaOrganizzativa.denominazione"></app-show-text>
+
+      <app-show-text [strong]='false' [label]="'sigla'" [value]="entitaOrganizzativa.sigla"></app-show-text>
+
+      <app-show-text *ngIf="entitaOrganizzativa.idnsip"
+                     [strong]='false'[label]="'idnsip'" [value]="entitaOrganizzativa.idnsip"></app-show-text>
 
     <form *ngIf="form" [formGroup]="form" class="mt-4">
 
       <app-control-datepicker formControlName="inizioValidita"
-                              [label]="'inizioValidita'"
+                              [label]="'nuovoInizioValidita'"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"></app-control-datepicker>
 
       <app-control-datepicker formControlName="fineValidita"
-                              [label]="'fineValidita'"></app-control-datepicker>
+                              [label]="'nuovaFineValidita'"></app-control-datepicker>
 
       <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
 
@@ -73,8 +63,8 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
         <div class="container">
           <button class="btn btn-secondary float-left mt-4 mb-2"
                   (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-          <!--<button class="btn btn-primary float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">-->
-            <!--Salva</button>-->
+          <button class="btn btn-primary float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
+            Salva</button>
         </div>
       </div>
 
@@ -82,6 +72,7 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 
 
     <br>
+    </div>
 
   `
 })
@@ -92,13 +83,15 @@ export class GerarchiaTreeValiditaComponent implements OnInit {
   public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
 
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
-  public gerarchia: Gerarchia;
+
+  public entitaOrganizzativa: EntitaOrganizzativa;
+
   public dataRif: Date;
 
   tree: TreeView;
 
   public constructor(protected service: EntitaOrganizzativaService,
-                     protected gerarchiaService: GerarchiaService,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
                      protected router: Router, protected route: ActivatedRoute) {}
@@ -106,18 +99,20 @@ export class GerarchiaTreeValiditaComponent implements OnInit {
   public ngOnInit() {
     this.route.queryParams.subscribe((queryParams) => {
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
-      const gerarchiaId = queryParams['gerarchiaId'];
-      this.gerarchiaService.getById(gerarchiaId).subscribe(
-        (entity: Gerarchia) => {
-          this.gerarchia = entity;
-          this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.gerarchia.figlio, this.dataRif).subscribe(tree => {
+      const entitaOrganizzativaId = queryParams['entitaOrganizzativaId'];
+      this.entitaOrganizzativaService.getById(entitaOrganizzativaId).subscribe(
+        (entity: EntitaOrganizzativa) => {
+          this.entitaOrganizzativa = entity;
+          this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entitaOrganizzativa, this.dataRif).subscribe(tree => {
             this.tree = tree;
             this.tree.onExpandTree();
             // const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
             this.form = new FormGroup({
-              id: new FormControl(this.gerarchia.getId()),
-              inizioValidita: new FormControl(this.gerarchia.getInizio()),
-              fineValidita: new FormControl(this.gerarchia.getFine()), // [Validators.required, periodValidator.validator.bind(periodValidator)]),
+              entitaOrganizzativa: new FormControl(this.entitaOrganizzativa.getId()),
+              inizioValidita: new FormControl(this.entitaOrganizzativa.getInizio()),
+              fineValidita: new FormControl(this.entitaOrganizzativa.getFine()),
+                // [Validators.required, periodValidator.validator.bind(periodValidator)]),
+              dataRif: new FormControl(this.dataRif)
             });
           });
         }
@@ -137,12 +132,10 @@ export class GerarchiaTreeValiditaComponent implements OnInit {
 
   public onSubmit() {
 
-    this.gerarchia.fineValidita = this.form.value.fineValidita;
-
-    this.gerarchiaService.postEntity('disassocia', this.gerarchia).subscribe(
+    this.entitaOrganizzativaService.postEntity('modificavalidita', this.form.value).subscribe(
       (instance) => {
         return this.router.navigate(['../'],
-          { relativeTo: this.route, fragment: '' + this.gerarchia.padre.getId() });
+          { relativeTo: this.route, fragment: '' + this.entitaOrganizzativa.getId() });
       }
     );
   }

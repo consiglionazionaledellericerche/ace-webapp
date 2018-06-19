@@ -24,6 +24,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                                              [tree]="true"
                                              [top]="node.eoPathTop"
                                              [bottom]="node.eoPathBottom"
+                                             [right]="node.eoNode"
                                              [expanded]="node.isExpanded()"
                                              [hasChildren]="node.getChildren().length > 0"
                                              (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
@@ -49,10 +50,15 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
             <div class="row">
               <div class="col-lg-12">
 
-                <i *ngIf="!node.valid" tooltip="Vincoli strutturali violati"
+                <i *ngIf="node.structError" tooltip="Vincoli strutturali violati"
                    placement="right"
                    triggers="mouseenter:mouseleave"
                    class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
+
+                <i *ngIf="node.dateError" tooltip="Incongruenza con la validità del ramo genitore"
+                   placement="right"
+                   triggers="mouseenter:mouseleave"
+                   class="fa fa-calendar text-danger" aria-hidden="true"></i>
 
                 <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right" [ngClass]="hoverClass()">
                   <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
@@ -70,9 +76,9 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                         <i class="fa fa-edit"></i> Modifica entità organizzativa
                       </a>
                       <a [routerLink]="['validita']"
-                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                         [queryParams]="{ entitaOrganizzativaId: node.entity.getId(), dataRif: node.getDataRif()}"
                          class="dropdown-item" href="#">
-                        <i class="fa fa-calendar"></i> Modifica validita
+                        <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
                       </a>
                     </li>
                     <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">
@@ -81,16 +87,11 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                       </div>
                     </li>
 
-                    <!-- ASSOCIA ENTITÀ ESISTENTE -->
                     <li class="divider dropdown-divider"></li>
-                    <li role="menuitem" >
-                      <a [routerLink]="['entitaorganizzativa']"
-                         [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-link"></i> Associa entità esistente
-                      </a>
+                    <li role="menuitem">
+                      <div class="dropdown-item">
+                        <i class="fa fa-code-fork"></i> Modifica ramo gerarchia
+                      </div>
                     </li>
 
                     <!-- AZIONI DIPARTIMENTO -->
@@ -144,6 +145,16 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             dataRif: node.getDataRif()}"
                          class="dropdown-item">
                         <i class="fa fa-plus"></i> Crea entita organizzativa
+                      </a>
+                    </li>
+
+                    <li role="menuitem" >
+                      <a [routerLink]="['entitaorganizzativa']"
+                         [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                         class="dropdown-item">
+                        <i class="fa fa-plus"></i> Associa entità esistente
                       </a>
                     </li>
 

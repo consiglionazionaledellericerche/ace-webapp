@@ -6,13 +6,37 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
   template:
     `
     <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
+
+      <div class="pl-1 mr-1" *ngIf="bottom">
+        <i class="fa fa-arrow-down text-secondary"></i>
+      </div>
+
+      <div class="pl-1 mr-1" *ngIf="top">
+        <i class="fa fa-arrow-top text-secondary"></i>
+      </div>
+
+      <div class="pl-1 mr-1" *ngIf="right">
+        <i class="fa fa-arrow-right text-secondary"></i>
+      </div>
+
+
+      <!--&lt;!&ndash; top / bottom &ndash;&gt;-->
+      <!--<div class="mr-1" *ngIf="bottom">-->
+        <!--<i class="fa fa-arrow-down"></i>-->
+      <!--</div>-->
+
+      <!-- icon -->
       <div class="mr-1"
            tooltip="{{ entity.tipo.getLabel() }}"
            placement="right"
            triggers="mouseenter:mouseleave">
         <i class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>
+        <!--<i *ngIf="!topOrBottom()" class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>-->
+        <!--<i *ngIf="topOrBottom()" class="fa fa-{{ icon() }}" [ngClass]="ngClass()" aria-hidden="true"></i>-->
       </div>
-      <div [ngClass]="ngClass()">
+
+      <!-- labels -->
+      <div [ngClass]="ngClass()" class="">
         <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
         {{ separator() }}
         <span *ngIf="entity.indirizzoPrincipale"> {{entity.indirizzoPrincipale.comune}} </span>
@@ -22,6 +46,8 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
           <span><small>{{ entity.idnsip }}</small></span>
         </div>
       </div>
+
+
     </div>
   `
 })
@@ -40,6 +66,8 @@ export class EntitaOrganizzativaLabelComponent {
   @Output() onClickIcon = new EventEmitter();
 
   @Input() top;
+
+  @Input() right;
 
   @Input() bottom;
 
@@ -63,18 +91,17 @@ export class EntitaOrganizzativaLabelComponent {
     return '';
   }
 
-  public ngClass() {
-    if (this.top) {
-      return {
-        'bg-warning': true
-      };
-    }
-    if (this.bottom) {
-      return {
-        'bg-info': true
-      };
-    }
+  public topOrBottom() {
+    return this.top || this.bottom;
+  }
 
+  public ngClass() {
+    if (this.bottom || this.top) {
+      return {
+        'text-secondary': true
+      };
+    }
+    return {};
   }
 
 }

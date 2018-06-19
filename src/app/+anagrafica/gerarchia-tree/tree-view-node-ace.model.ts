@@ -1,7 +1,6 @@
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {TreeViewNode} from './tree-view/model/tree-view-node-default.model';
 import {Helpers} from '../../common/helpers/helpers';
-import {Gerarchia} from '../gerarchia/gerarchia.model';
 
 export class TreeViewNodeAce extends TreeViewNode {
 
@@ -13,10 +12,12 @@ export class TreeViewNodeAce extends TreeViewNode {
   public gerarchiaId: number;
   public figlioGuida: boolean;
 
-  public valid: boolean;
+  public structError: boolean;
+  public dateError: boolean;
 
   public eoPathTop: boolean;
   public eoPathBottom: boolean;
+  public eoNode: boolean;
 
   public tipoGerarchiaId: number;
   public dataRif: Date;

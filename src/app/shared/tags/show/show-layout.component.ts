@@ -6,7 +6,8 @@ import {Component, Input} from '@angular/core';
      `
     <div class="row mt-3 mb-3">
       <div class="col-sm-2 text-right">
-        <strong> {{ label | translate }} </strong>
+        <strong *ngIf="strong"> {{ label | translate }} </strong>
+        <span *ngIf="!strong"> {{ label | translate }} </span>
       </div>
       <div class="col-sm-10">
         <ng-content></ng-content>
@@ -17,6 +18,7 @@ import {Component, Input} from '@angular/core';
 export class ShowLayoutComponent {
 
   @Input() label = 'Field';
+  @Input() strong = true;
 
 }
 

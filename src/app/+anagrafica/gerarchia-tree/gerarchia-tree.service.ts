@@ -44,9 +44,11 @@ export class GerarchiaTreeService {
     node.gerarchiaId = item.gerarchiaId;
     node.figlioGuida = item.figlioGuida;
 
-    node.valid = item.valid;
+    node.structError = item.structError;
+    node.dateError = item.dateError;
     node.eoPathBottom = item.eoPathBottom;
     node.eoPathTop = item.eoPathTop;
+    node.eoNode = item.eoNode;
 
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
