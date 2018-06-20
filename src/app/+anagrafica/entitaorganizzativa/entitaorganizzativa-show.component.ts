@@ -3,6 +3,8 @@ import {ActivatedRoute} from '@angular/router';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
+import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
+import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-show',
@@ -38,6 +40,17 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
 
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
+          </p>
+          <app-ng-tree-view *ngIf="tree" [tree]="tree"
+                            [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+        </div>
+      </div>
+
     </div>
   `
 })
@@ -45,13 +58,25 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   entity: EntitaOrganizzativa;
 
+  public tree: TreeView;
+
   public constructor(protected service: EntitaOrganizzativaService,
+                     protected gerarchiaTreeService: GerarchiaTreeService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
 
   public setEntity(entity: EntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public onEntityFetch() {
+    if (this.entity) {
+      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date()).subscribe(tree => {
+        this.tree = tree;
+        this.tree.onExpandTree();
+      });
+    }
   }
 
 }

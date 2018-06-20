@@ -46,8 +46,8 @@ import {AnagraficaSectionComponent} from './anagrafica-section.component';
 import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
 import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
 import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
-import {GerarchiaTreeValiditaComponent} from './gerarchia-tree/gerarchia-tree-validita/gerarchia-tree-validita.component';
 import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-create-modal.component';
+import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
 
 @NgModule({
   declarations: [
@@ -63,7 +63,6 @@ import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-crea
     GerarchiaTreeEntitaOrganizzativaComponent,
     GerarchiaTreeDisassociazioneComponent,
     GerarchiaTreeSpostamentoComponent,
-    GerarchiaTreeValiditaComponent,
 
     TreeViewHeaderComponent,
     TreeViewNodeComponent,
@@ -73,6 +72,7 @@ import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-crea
     EntitaOrganizzativaEditComponent,
     EntitaOrganizzativaShowComponent,
     EntitaOrganizzativaLabelComponent,
+    EntitaOrganizzativaEditValiditaComponent,
 
     EntitaLocaleListComponent,
     EntitaLocaleEditComponent,

@@ -63,7 +63,7 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
         [path]="service.getSelect2Mapping()"
         [template]="entitaOrganizzativaTemplate"
         [baseBuilder]="entitaOrganizzativaBuilder"
-        [pathParams]="tipiEntitaOrganizzativaObj"
+        [pathParams]="select2Obj"
         [appendText]="'*'"
         [ttipAppend]="'required' | translate"
         [placeholder]="'Seleziona il nuovo padre'"
@@ -98,7 +98,7 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
 
   public form: FormGroup;       // form se si deve creare una nuova entita organizzativa
 
-  public tipiEntitaOrganizzativaObj = {}
+  public select2Obj = {}
   public gerarchia: Gerarchia;
   public dataRif: Date;
 
@@ -128,7 +128,10 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
             // 3 Prelevo i tipi permessi per la gerarchia
             this.tipoEntitaOrganizzativaService.forParent(this.gerarchia,
               this.dataRif, this.gerarchia.fineValidita).subscribe( (result) => {
-              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+              this.select2Obj = {
+                'tipi' : result,
+                'data' : this.dataRif
+              };
 
               // Costruisco la form
               const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());

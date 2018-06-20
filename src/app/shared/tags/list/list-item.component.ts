@@ -12,16 +12,28 @@ import {ActivatedRoute, Router} from '@angular/router';
 
            <div class="ddd">
              <div class="btn-group" [ngStyle]="buttonStyle()">
+
                <button class="btn btn-secondary btn-sm" [disabled]="!item.hasId()"
                       (click)="navigateShow()"><i class="fa fa-eye"></i></button>
+
                <button class="btn btn-primary btn-sm" [disabled]="!item.hasId() || noEdit" [routerLink]="[editRoute + item.getId()]">
-               <i class="fa fa-edit"></i></button>
+                 <i class="fa fa-calendar"></i>
+               </button>
+
+               <button *ngIf="hasEditValidita"
+                       class="btn btn-primary btn-sm"
+                       [disabled]="!item.hasId() || noEdit"
+                       [routerLink]="[editValiditaRoute + item.getId()]">
+                 <i class="fa fa-calendar"></i>
+               </button>
+
                <app-button-delete [disable]="!item.hasId() || noEdit"
                                   [entity]="item"
                [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
                (confirm)="onDelete.emit()"
                >
                </app-button-delete>
+
              </div>
            </div>
          </div>
@@ -44,6 +56,10 @@ export class ListItemComponent {
   @Input() editRoute = 'edit/';
 
   @Input() deleteRoute = 'delete/';
+
+  @Input() editValiditaRoute = 'editvalidita/';
+
+  @Input() hasEditValidita = false;
 
   @Input() noEdit = false;
 

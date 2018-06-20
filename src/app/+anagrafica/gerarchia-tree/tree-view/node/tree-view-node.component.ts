@@ -75,8 +75,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                          class="dropdown-item">
                         <i class="fa fa-edit"></i> Modifica entità organizzativa
                       </a>
-                      <a [routerLink]="['validita']"
-                         [queryParams]="{ entitaOrganizzativaId: node.entity.getId(), dataRif: node.getDataRif()}"
+                      <a [routerLink]="['/anagrafica/entitaorganizzativa/editvalidita/' + node.entity.getId()]"
+                         [queryParams]="{back: '1'}"
                          class="dropdown-item" href="#">
                         <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
                       </a>
@@ -176,7 +176,14 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                       <a [routerLink]="['disassociazione']"
                          [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
                          class="dropdown-item disabled text-danger" href="#">
-                        <i class="fa fa-trash"></i> Disassocia entità dalla gerarchia
+                        <i class="fa fa-ban"></i> Disassocia entità dalla gerarchia
+                      </a>
+                    </li>
+                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                      <a [routerLink]="['disassociazione']"
+                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                         class="dropdown-item disabled text-danger" href="#">
+                        <i class="fa fa-trash"></i> Cancella ramo dalla gerarchia
                       </a>
                     </li>
 

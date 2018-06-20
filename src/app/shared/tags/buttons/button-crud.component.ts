@@ -8,7 +8,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
         <app-button-cancel [route]="backRoute" [fragment]="fragment"></app-button-cancel>
         <app-button-save [disable]="!valid"></app-button-save>
 
-        <app-button-delete *ngIf="entity"
+        <app-button-delete *ngIf="showDelete()"
           [entity]="entity"
           [showLabel]="true"
           [classes]="{ 'float-right': true}"
@@ -28,10 +28,16 @@ export class ButtonCrudComponent {
 
   @Input() valid = true;
 
+  @Input() noDelete = false;
+
   @Output() delete = new EventEmitter();
 
   public onDelete() {
     this.delete.emit();
+  }
+
+  public showDelete() {
+    return this.entity && !this.noDelete;
   }
 
 }

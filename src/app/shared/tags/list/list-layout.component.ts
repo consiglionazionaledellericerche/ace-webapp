@@ -20,7 +20,7 @@ import {Table} from '../../../common/model/table.model';
             </thead>
             <tbody>
             <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)"
-                [queryparams]="queryparams" [keys]="table.keys" [row]="row">
+                [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita">
             </tr>
             </tbody>
           </table>
@@ -48,9 +48,12 @@ export class ListLayoutComponent {
 
   @Input() queryparams = {};
 
+  @Input() hasEditValidita = false;
+
   @Output() onChangePage = new EventEmitter();
 
   @Output() delete = new EventEmitter();
+
 
   public select(i: number) {
     this.onChangePage.emit(i);

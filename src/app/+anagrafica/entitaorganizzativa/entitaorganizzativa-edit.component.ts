@@ -12,6 +12,8 @@ import {Select2Template} from '../../common/template/select2-template';
 import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
 import {Observable} from 'rxjs/Observable';
 import {EntitaLocale} from '../entitalocale/entitalocale.model';
+import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
+import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -81,12 +83,16 @@ import {EntitaLocale} from '../entitalocale/entitalocale.model';
 
     </form>
 
-    <!--<alert>-->
-      <!--<i class="fa fa-calendar"></i> Puoi modificare la validità dell'entità organizzativa attraverso questa apposita-->
-      <!--procedura-->
-      <!--<a href="#"> <em>Modifica Validità</em></a>-->
-    <!--</alert>-->
-
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+        <p>
+          L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
+        </p>
+        <app-ng-tree-view *ngIf="tree" [tree]="tree"
+                        [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+        </div>
+    </div>
   `
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
@@ -103,10 +109,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public back;
 
+  public tree: TreeView;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,
                      protected entitaLocaleService: EntitaLocaleService,
+                     protected gerarchiaTreeService: GerarchiaTreeService,
                      protected router: Router,
                      protected route: ActivatedRoute) {
     super(service, router, route);
@@ -118,9 +126,13 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public completeEntityFetch(): Observable<any> {
     if (this.entity.entitaLocaleId) {
-      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).map((entitaLocale) => {
+      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).switchMap((entitaLocale) => {
         this.entitaLocale = entitaLocale;
-        return entitaLocale;
+        return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date()).map(tree => {
+          this.tree = tree;
+          this.tree.onExpandTree();
+          return;
+        });
       });
     } else {
       return Observable.of(null);

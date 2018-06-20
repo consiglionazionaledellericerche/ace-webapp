@@ -19,10 +19,22 @@ import {TableRow} from '../../../common/model/table-row.model';
 
        <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
+
            <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"
                    (click)="navigateShow()"><i class="fa fa-eye"></i></button>
-           <button class="btn btn-primary btn-sm" [disabled]="!getItem().hasId() || noEdit" [routerLink]="[editRoute + getItem().getId()]">
+
+           <button class="btn btn-primary btn-sm"
+                   [disabled]="!getItem().hasId() || noEdit"
+                   [routerLink]="[editRoute + getItem().getId()]">
              <i class="fa fa-edit"></i></button>
+
+           <button *ngIf="hasEditValidita"
+                   class="btn btn-info btn-sm"
+                   [disabled]="!getItem().hasId() || noEdit"
+                   [routerLink]="[editValiditaRoute + getItem().getId()]">
+             <i class="fa fa-calendar"></i>
+           </button>
+
 <!--           <app-button-delete [disable]="!getItem().hasId() || noEdit"
                               [entity]="getItem()"
                               [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
@@ -54,6 +66,10 @@ export class TableItemComponent {
   @Input() editRoute = 'edit/';
 
   @Input() deleteRoute = 'delete/';
+
+  @Input()  editValiditaRoute = 'editvalidita/';
+
+  @Input() hasEditValidita = false;
 
   @Input() noEdit = false;
 

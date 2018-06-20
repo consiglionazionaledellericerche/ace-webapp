@@ -33,10 +33,13 @@ import {AnagraficaSectionComponent} from './anagrafica-section.component';
 import {AuthGuard} from '../auth/auth-guard.service';
 import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {ServiceReg} from '../auth/auth.module';
-import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
-import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
-import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
-import {GerarchiaTreeValiditaComponent} from './gerarchia-tree/gerarchia-tree-validita/gerarchia-tree-validita.component';
+import {GerarchiaTreeEntitaOrganizzativaComponent
+} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
+import {GerarchiaTreeDisassociazioneComponent
+} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
+import {GerarchiaTreeSpostamentoComponent
+} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
+import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
 
 const adminRoutes: Routes = [
 
@@ -51,6 +54,7 @@ const adminRoutes: Routes = [
     { path: '', component: EntitaOrganizzativaListComponent },
     { path: 'create', component: EntitaOrganizzativaEditComponent },
     { path: 'edit/:id', component: EntitaOrganizzativaEditComponent },
+    { path: 'editvalidita/:id', component: EntitaOrganizzativaEditValiditaComponent },
     { path: 'show/:id', component: EntitaOrganizzativaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.ENTITA_ORGANIZZATIVA} },
 
@@ -87,8 +91,7 @@ const adminRoutes: Routes = [
     { path: GerarchiaTreeWizardService.INTERNAL_ROUTE, component: GerarchiaTreeWizardComponent },
     { path: GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, component: GerarchiaTreeEntitaOrganizzativaComponent},
     { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
-    { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent},
-    { path: 'validita', component: GerarchiaTreeValiditaComponent}
+    { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
   ]},
 ];
 

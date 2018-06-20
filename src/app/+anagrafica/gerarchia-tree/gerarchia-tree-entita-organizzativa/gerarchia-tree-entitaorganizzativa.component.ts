@@ -59,7 +59,7 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
       <app-control-select-model
         [label]="'entitaOrganizzativa'"
         [path]="service.getSelect2Mapping()"
-        [pathParams]="tipiEntitaOrganizzativaObj"
+        [pathParams]="select2Obj"
         [baseBuilder]="entitaOrganizzativaBuilder"
         [template]="entitaOrganizzativaTemplate"
         [placeholder]="'Seleziona entita organizzativa'"
@@ -99,7 +99,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
   public form: FormGroup;
 
-  public tipiEntitaOrganizzativaObj = {}
+  public select2Obj = {}
 
   public dataRif: Date;
 
@@ -131,7 +131,10 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
             const periodValidator = new PeriodValidator(gerarchia.getInizio(), gerarchia.getFine());
             this.tipoEntitaOrganizzativaService.forChild(gerarchia, null,
               this.dataRif, gerarchia.fineValidita).subscribe( (result) => {
-              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+              this.select2Obj = {
+                'tipi' : result,
+                'data' : this.dataRif
+              };
               this.form = new FormGroup({
                 entitaOrganizzativa: new FormControl(null, [Validators.required]),
                 figlioGuida: new FormControl(false),
@@ -150,7 +153,10 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
             this.tipo = tipoGerarchia;
             this.tipoEntitaOrganizzativaService.forChild(null, tipoGerarchia,
               this.dataRif, null).subscribe( (result) => {
-              this.tipiEntitaOrganizzativaObj = { 'tipi' : result};
+              this.select2Obj = {
+                'tipi' : result,
+                'data' : this.dataRif
+              };
               this.form = new FormGroup({
                 entitaOrganizzativa: new FormControl(null, [Validators.required]),
                 figlioGuida: new FormControl(false),

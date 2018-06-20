@@ -37,8 +37,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       });
     });
 
-    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
-      .withList().withEdit(true);
+    this.setBreadcrums();
   }
 
   public abstract setEntity(entity: T);
@@ -48,6 +47,11 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   public abstract buildCreateForm();
 
   public abstract buildInstance(): T;
+
+  public setBreadcrums() {
+    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
+      .withList().withEdit(true);
+  }
 
   /**
    * Utile quando il fetch della entity da modificare richiede altre chiamate asincrone.
@@ -84,7 +88,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
       const entity = this.buildInstance();
 
-      this.service.save(entity).subscribe(
+      this.saveCall(entity).subscribe(
 
         // success
         (value) => {
@@ -96,6 +100,14 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
           ValidationHelper.formAddErrors(this.form, springError);}
         );
     }
+  }
+
+  /**
+   * Utile quando voglio chiamare un metodo particolare per effettuare save.
+   * @returns {Observable<any>}
+   */
+  public saveCall(entity): Observable<any> {
+    return this.service.save(entity);
   }
 
   public onDelete() {
