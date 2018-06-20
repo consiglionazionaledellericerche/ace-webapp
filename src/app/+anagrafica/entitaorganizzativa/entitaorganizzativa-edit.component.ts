@@ -125,14 +125,16 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public completeEntityFetch(): Observable<any> {
+    if (this.entity) {
+      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date()).subscribe(tree => {
+        this.tree = tree;
+        this.tree.onExpandTree();
+      });
+    }
     if (this.entity.entitaLocaleId) {
-      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).switchMap((entitaLocale) => {
+      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).map((entitaLocale) => {
         this.entitaLocale = entitaLocale;
-        return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date()).map(tree => {
-          this.tree = tree;
-          this.tree.onExpandTree();
-          return;
-        });
+        return entitaLocale;
       });
     } else {
       return Observable.of(null);

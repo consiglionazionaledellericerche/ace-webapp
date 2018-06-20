@@ -7,15 +7,15 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
     `
     <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
 
-      <div class="pl-1 mr-1" *ngIf="bottom">
+      <div class="pl-1 mr-1" *ngIf="node && node.eoPathBottom">
         <i class="fa fa-arrow-down text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="top">
+      <div class="pl-1 mr-1" *ngIf="node && node.eoPathTop">
         <i class="fa fa-arrow-top text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="right">
+      <div class="pl-1 mr-1" *ngIf="node && node.eoNode">
         <i class="fa fa-arrow-right text-secondary"></i>
       </div>
 
@@ -65,11 +65,7 @@ export class EntitaOrganizzativaLabelComponent {
 
   @Output() onClickIcon = new EventEmitter();
 
-  @Input() top;
-
-  @Input() right;
-
-  @Input() bottom;
+  @Input() node;
 
   public constructor() {}
 
@@ -91,12 +87,15 @@ export class EntitaOrganizzativaLabelComponent {
     return '';
   }
 
-  public topOrBottom() {
-    return this.top || this.bottom;
+  public isEo() {
+    if (!this.node) {
+      return false;
+    }
+    return this.node.eoPath || this.node.eoPathTop || this.node.eoPathBottom || this.node.eoNode;
   }
 
   public ngClass() {
-    if (this.bottom || this.top) {
+    if (this.isEo() && !this.node.eoNode) {
       return {
         'text-secondary': true
       };

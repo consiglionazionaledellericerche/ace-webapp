@@ -21,10 +21,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
           <div class="col-md-7">
             <div [ngStyle]="node.styles(node.getLevel())">
               <app-entitaorganizzativa-label [entity]="node.entity"
+                                             [node]="node"
                                              [tree]="true"
-                                             [top]="node.eoPathTop"
-                                             [bottom]="node.eoPathBottom"
-                                             [right]="node.eoNode"
                                              [expanded]="node.isExpanded()"
                                              [hasChildren]="node.getChildren().length > 0"
                                              (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
