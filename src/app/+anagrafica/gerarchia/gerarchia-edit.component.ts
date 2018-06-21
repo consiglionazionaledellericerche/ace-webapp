@@ -118,7 +118,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public isLoaded() {
-    return this.isCreate() || (this.tree && super.isLoaded());
+    return (this.form && this.isCreate()) || (this.tree && super.isLoaded());
   }
 
   public completeEntityFetch(): Observable<any> {
