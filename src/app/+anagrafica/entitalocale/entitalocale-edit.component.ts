@@ -17,7 +17,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'entitalocale'"></app-edit-header-layout>
+    <app-edit-header-layout [form]="form"  [entity]="entity" [translationPrefix]="'entitalocale'"></app-edit-header-layout>
 
     <app-entitalocale-edit-form *ngIf="form" [form]="form" [tipi]="tipi" (onSubmit)="onSubmit()">
 

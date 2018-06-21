@@ -20,9 +20,7 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
-
-    <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolo'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">

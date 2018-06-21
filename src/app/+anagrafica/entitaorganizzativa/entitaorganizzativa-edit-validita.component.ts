@@ -24,7 +24,10 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="'validita.entitaorganizzativa'"></app-layout-title>
+    <app-edit-header-layout [form]="form"
+                            [entity]="entity"
+                            [showAlert]="false"
+                            [translationPrefix]="'entitaorganizzativa.validita'"></app-edit-header-layout>
 
     <div *ngIf="entity">
 

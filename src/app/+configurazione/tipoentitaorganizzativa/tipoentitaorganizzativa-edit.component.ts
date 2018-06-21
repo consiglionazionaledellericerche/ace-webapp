@@ -15,7 +15,7 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'tipoentitaorganizzativa'"></app-edit-header-layout>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'tipoentitaorganizzativa'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">

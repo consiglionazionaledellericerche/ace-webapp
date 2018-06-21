@@ -40,6 +40,7 @@ import {GerarchiaTreeDisassociazioneComponent
 import {GerarchiaTreeSpostamentoComponent
 } from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
 import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
+import {GerarchiaEditValiditaComponent} from './gerarchia/gerarchia-edit-validita.component';
 
 const adminRoutes: Routes = [
 
@@ -69,6 +70,7 @@ const adminRoutes: Routes = [
     { path: '', component: GerarchiaListComponent },
     { path: 'create', component: GerarchiaEditComponent },
     { path: 'edit/:id', component: GerarchiaEditComponent },
+    { path: 'editvalidita/:id', component: GerarchiaEditValiditaComponent },
     { path: 'show/:id', component: GerarchiaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.GERARCHIA} },
 

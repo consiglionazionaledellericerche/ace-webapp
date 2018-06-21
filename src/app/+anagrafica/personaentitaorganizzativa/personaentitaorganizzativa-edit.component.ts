@@ -19,7 +19,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">

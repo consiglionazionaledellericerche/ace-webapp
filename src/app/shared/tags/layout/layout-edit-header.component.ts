@@ -10,7 +10,7 @@ import {Base} from '../../../common/model/base.model';
       <app-layout-title [title]="translationPrefix + '.create'">
       </app-layout-title>
 
-      <alert type="info"> {{ translationPrefix + '.create.info' | translate }}
+      <alert type="info" *ngIf="showAlert"> {{ translationPrefix + '.create.info' | translate }}
         <strong>{{ translationPrefix | translate }}</strong>.
       </alert>
 
@@ -18,10 +18,10 @@ import {Base} from '../../../common/model/base.model';
 
     <div *ngIf="entity">
 
-      <app-layout-title [title]="translationPrefix + '.edit'"> <!-- [subTitle]="entity.getLabel()"> -->
+      <app-layout-title [title]="translationPrefix + '.edit'">
       </app-layout-title>
 
-      <alert type="info"> {{ translationPrefix + '.edit.info' | translate }}
+      <alert type="info" *ngIf="showAlert"> {{ translationPrefix + '.edit.info' | translate }}
         <strong>{{ entity.getLabel() }}</strong>.
       </alert>
 
@@ -39,6 +39,7 @@ export class EditHeaderLayoutComponent {
 
   @Input() translationPrefix;
 
+  @Input() showAlert = true;
 
 
 }

@@ -16,7 +16,7 @@ import {TipoContratto} from './tipocontratto.enum';
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
 
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
