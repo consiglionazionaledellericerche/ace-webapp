@@ -127,7 +127,7 @@ export class GerarchiaTreeDisassociazioneComponent implements OnInit {
       .withRoute(GerarchiaTreeService.INTERNAL_ROUTE) // gerarchia-tree
       .addFromRoute('', GerarchiaTreeService.INTERNAL_ROUTE)
       .addFromRoute(GerarchiaTreeWizardService.INTERNAL_ROUTE,
-        'disassociazione', true);
+        'disassociazione.ramo.in.gerarchia', true);
   }
 
   // ------------------------------

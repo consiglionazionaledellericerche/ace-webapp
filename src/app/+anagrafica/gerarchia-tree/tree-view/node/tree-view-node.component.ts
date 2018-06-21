@@ -121,8 +121,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                     <li *ngIf="!node.gerarchiaTo" role="menuitem">
                       <a [routerLink]="['disassociazione']"
                          [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                         class="dropdown-item disabled text-danger" href="#">
-                        <i class="fa fa-ban"></i> Disassocia entità dalla gerarchia
+                         class="dropdown-item" href="#">
+                        <i class="fa fa-ban"></i> Disassocia entità organizzativa dalla gerarchia
                       </a>
                     </li>
 
@@ -225,7 +225,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                            class="dropdown-item">
-                          <i class="fa fa-plus"></i> Associa entità esistente
+                          <i class="fa fa-link"></i> Associa entità esistente
                         </a>
                       </li>
 

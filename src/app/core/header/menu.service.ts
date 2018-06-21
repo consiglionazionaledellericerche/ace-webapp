@@ -40,6 +40,8 @@ export class MenuService {
 
     anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA_TREE, 'sitemap', '/anagrafica/gerarchia-tree', 'Gerarchia'));
 
+    anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA, 'code-fork', '/anagrafica/gerarchia', 'Rami Gerarchia'));
+
     const confItems = [];
 
     const allConfItem = new MenuItem(null, 'th-list', '/configurazione', 'Tutte le configurazioni');
@@ -60,8 +62,6 @@ export class MenuService {
 
     confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA_STRUTTURA, 'sitemap',
       '/configurazione/tipogerarchiastruttura', 'Struttura Tipi Gerarchia', [allConfItem]));
-
-    confItems.push(new MenuItem(ServiceReg.GERARCHIA, 'code-fork', '/anagrafica/gerarchia', 'Rami Gerarchia'));
 
     const usersItems = [];
 

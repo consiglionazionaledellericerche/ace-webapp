@@ -88,7 +88,10 @@ import {NavigationService} from '../../core/navigation.service';
 
     <app-list-header-layout></app-list-header-layout>
 
-    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" (filterChanged)="filter = $event"></app-ng-tree-view>`
+    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" (filterChanged)="filter = $event"></app-ng-tree-view>
+    <br>
+    <br>
+  `
 })
 export class GerarchiaTreeComponent implements OnInit {
 
