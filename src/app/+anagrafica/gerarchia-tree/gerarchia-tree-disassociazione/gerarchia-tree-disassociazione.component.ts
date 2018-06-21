@@ -8,17 +8,11 @@ import {TipoEntitaOrganizzativa} from '../../../+configurazione/tipoentitaorgani
 import {Gerarchia} from '../../gerarchia/gerarchia.model';
 import {GerarchiaService} from '../../gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../../entitalocale/entitalocale.service';
-import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
-import {Select2Template} from '../../../common/template/select2-template';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
 import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
-import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
-import {TipoGerarchiaStrutturaService} from '../../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
-import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
-import {WizardMode} from '../gerarchia-tree-wizard/wizard-mode.enum';
 import {TreeView} from '../tree-view/model/tree-view-default.model';
 
 @Component({
@@ -45,15 +39,6 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
       </div>
     </alert>
 
-    <alert type="danger">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong>Attenzione!</strong><br>La disassociazione alla <em>data riportata</em>
-          verrà applicata al ramo selezionato ed a tutti quelli discendenti sotto riportati.
-        </p>
-      </div>
-    </alert>
-
     <!--<app-list-header-layout></app-list-header-layout>-->
 
     <form *ngIf="form" [formGroup]="form" class="mt-4">
@@ -62,8 +47,6 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
                               [label]="'dataDisassociazione'"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"></app-control-datepicker>
-
-      <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
 
       <div class="row class="mt-2>
         <div class="container">
@@ -75,6 +58,22 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
       </div>
 
     </form>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
+
+        <p>
+          <strong>Disassociazione</strong><br>
+          E' possibile <em>disassociare</em> una entità dalla gerarchia impostandone la data di disassociazione.<br>
+
+          <i class="fa fa-arrow-down"></i> <em>Rami discendenti</em><br>
+          La disassociazione alla data riportata si propagherà su tutti i rami discendenti.<br>
+        </p>
+
+        <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+      </div>
+    </div>
 
 
     <br>

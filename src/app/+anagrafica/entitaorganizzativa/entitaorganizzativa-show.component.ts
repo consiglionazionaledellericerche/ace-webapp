@@ -72,7 +72,7 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   public onEntityFetch() {
     if (this.entity) {
-      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date()).subscribe(tree => {
+      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
       });

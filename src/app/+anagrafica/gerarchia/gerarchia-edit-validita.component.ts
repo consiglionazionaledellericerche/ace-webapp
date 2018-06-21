@@ -17,7 +17,10 @@ import {GerarchiaService} from './gerarchia.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="'validita.entitaorganizzativa'"></app-layout-title>
+    <app-edit-header-layout [form]="form"
+                            [entity]="entity"
+                            [showAlert]="false"
+                            [translationPrefix]="'gerarchia.validita'"></app-edit-header-layout>
 
     <div *ngIf="entity">
 
@@ -112,7 +115,7 @@ export class GerarchiaEditValiditaComponent extends CommonEditComponent<Gerarchi
   public completeEntityFetch(): Observable<any> {
     this.dataRif = new Date();
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, this.dataRif).map(tree => {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, this.dataRif, this.entity.tipo).map(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
           return;
@@ -152,8 +155,6 @@ export class GerarchiaEditValiditaComponent extends CommonEditComponent<Gerarchi
 
   public editBackRoute() {
     if (+this.back === 1) {
-      // in caso di back1 sono in /anagrafica/entitaorganizzativa/editvalidita/1 e voglio andare in
-      // /anagrafica/gerarchia-tree
       return '../../../gerarchia-tree';
     }
     return null;

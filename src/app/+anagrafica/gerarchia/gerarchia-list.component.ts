@@ -57,10 +57,10 @@ import {Observable} from 'rxjs/Observable';
     </app-list-header-layout>
 
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items"
+    <app-list-layout [table]="service.getTable(items)" [items]="items" [hasEditValidita]="true"
                      [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+        <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
 
           <!-- Padre -->
           <div class="col-sm-5 lello">

@@ -122,7 +122,7 @@ export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponen
   public completeEntityFetch(): Observable<any> {
     this.dataRif = new Date();
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, this.dataRif).map(tree => {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, this.dataRif, null).map(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
           return;

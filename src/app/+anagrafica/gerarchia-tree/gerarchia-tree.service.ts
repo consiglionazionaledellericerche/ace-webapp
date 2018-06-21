@@ -12,6 +12,7 @@ import {ConfigService} from '../../core/config.service';
 import {TreeView} from './tree-view/model/tree-view-default.model';
 import {Gerarchia} from '../gerarchia/gerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 
 @Injectable()
 export class GerarchiaTreeService {
@@ -116,9 +117,14 @@ export class GerarchiaTreeService {
    * @param id
    * @returns {Observable<R|T>}
    */
-  public treeByEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa, dataRif: Date): Observable<TreeView> {
+  public treeByEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa,
+                                   dataRif: Date, tipoGerarchia: TipoGerarchia): Observable<TreeView> {
     let params = new HttpParams();
-    params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
+    if (tipoGerarchia) {
+      params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif)).set('tipo', tipoGerarchia.getId() + '');
+    } else {
+      params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
+    }
 
     return this.configService.getGateway().switchMap( gateway => {
       const path = GerarchiaTreeService.URL_GERARCHIA_ENTITA_ORGANIZZATIVA + '/' + entitaOrganizzativa.getId();

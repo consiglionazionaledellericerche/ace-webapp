@@ -58,12 +58,43 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                    triggers="mouseenter:mouseleave"
                    class="fa fa-calendar text-danger" aria-hidden="true"></i>
 
-                <div *ngIf="hover && showAction" class="btn-group float-right" dropdown placement="bottom right" [ngClass]="hoverClass()">
-                  <button dropdownToggle type="button" class="btn btn-light dropdown-toggle">
-                    Azioni <span class="caret"></span>
-                  </button>
 
-                  <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div *ngIf="hover && showAction" class="btn-group float-right" [ngClass]="hoverClass()">
+                  <div dropdown placement="bottom right">
+                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                      <i class="fa fa-cube"></i> 
+                    </button>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
 
                     <!-- MODIFICA ENTITA ORGANIZZATIVA -->
 
@@ -85,91 +116,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                       </div>
                     </li>
 
-                    <li class="divider dropdown-divider"></li>
-                    <li role="menuitem">
-                      <div class="dropdown-item">
-                        <i class="fa fa-code-fork"></i> Modifica ramo gerarchia
-                      </div>
-                    </li>
+                    <!-- DISASSOCIA ENTITA ORGANIZZATIVA -->
 
-                    <!-- AZIONI DIPARTIMENTO -->
-                    <li *ngIf="node.entity.isDepartment()" class="divider dropdown-divider"></li>
-                    <li *ngIf="node.entity.isDepartment()" role="menuitem">
-                      <a [routerLink]="['tree-wizard']"
-                         [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Crea istituto con sede principale
-                      </a>
-                    </li>
-                    <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                      <a [routerLink]="['tree-wizard']"
-                         [queryParams]="{wizardMode: wizardMode.ISTITUTO,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Crea istituto
-                      </a>
-                    </li>
-
-                    <!-- AZIONI ISTITUTO -->
-                    <li *ngIf="node.entity.isInstitute()" class="divider dropdown-divider"></li>
-                    <li *ngIf="node.entity.isInstitute()" role="menuitem">
-                      <a [routerLink]="['tree-wizard']"
-                         [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Crea sede principale
-                      </a>
-                    </li>
-                    <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                      <a [routerLink]="['tree-wizard']"
-                         [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Crea sede secondaria
-                      </a>
-                    </li>
-
-                    <!-- NUOVA ENTITA GENERICA -->
-                    <li *ngIf="showAltraEntitaOrganizzativa()" class="divider dropdown-divider"></li>
-                    <li *ngIf="showAltraEntitaOrganizzativa()" role="menuitem">
-                      <a [routerLink]="['tree-wizard']"
-                         [queryParams]="{wizardMode: wizardMode.GENERALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Crea entita organizzativa
-                      </a>
-                    </li>
-
-                    <li role="menuitem" >
-                      <a [routerLink]="['entitaorganizzativa']"
-                         [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                         class="dropdown-item">
-                        <i class="fa fa-plus"></i> Associa entità esistente
-                      </a>
-                    </li>
-
-                    <!-- SPOSTA GERARCHIA -->
-
-                    <li class="divider dropdown-divider"></li>
-                    <li role="menuitem">
-                      <a [routerLink]="['spostamento']"
-                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                         class="dropdown-item" href="#">
-                        <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
-                      </a>
-                    </li>
-
-                    <!-- DISATTIVA GERARCHIA -->
-
-                    <li *ngIf="!node.gerarchiaTo" class="divider dropdown-divider"></li>
                     <li *ngIf="!node.gerarchiaTo" role="menuitem">
                       <a [routerLink]="['disassociazione']"
                          [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
@@ -177,16 +125,136 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                         <i class="fa fa-ban"></i> Disassocia entità dalla gerarchia
                       </a>
                     </li>
-                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
-                      <a [routerLink]="['disassociazione']"
-                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                         class="dropdown-item disabled text-danger" href="#">
-                        <i class="fa fa-trash"></i> Cancella ramo dalla gerarchia
-                      </a>
-                    </li>
 
                   </ul>
+                  </div>
+
+
+                  <div dropdown placement="bottom right">
+                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                      <i class="fa fa-code-fork"></i>
+                    </button>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+
+                      <!-- MODIFICA RAMO -->
+                      <li role="menuitem">
+                        <a [routerLink]="['/anagrafica/gerarchia/edit/' + node.gerarchiaId]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item">
+                          <i class="fa fa-edit"></i> Modifica ramo gerarchia
+                        </a>
+                        <a [routerLink]="['/anagrafica/gerarchia/editvalidita/' + node.gerarchiaId]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-calendar"></i> Modifica validità ramo gerarchia
+                        </a>
+                      </li>
+
+                      <!-- SPOSTA GERARCHIA -->
+
+                      <li role="menuitem">
+                        <a [routerLink]="['spostamento']"
+                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
+                        </a>
+                      </li>
+
+                    </ul>
+                  </div>
+                  <div dropdown placement="bottom right">
+                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                      <i class="fa fa-plus"></i>
+                    </button>
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+
+                      <!-- AZIONI DIPARTIMENTO -->
+                      <li *ngIf="node.entity.isDepartment()" role="menuitem">
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Crea istituto con sede principale
+                        </a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.ISTITUTO,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Crea istituto
+                        </a>
+                      </li>
+
+                      <!-- AZIONI ISTITUTO -->
+                      <li *ngIf="node.entity.isInstitute()" role="menuitem">
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Crea sede principale
+                        </a>
+                      </li>
+                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Crea sede secondaria
+                        </a>
+                      </li>
+
+                      <!-- NUOVA ENTITA GENERICA -->
+                      <li *ngIf="showAltraEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['tree-wizard']"
+                           [queryParams]="{wizardMode: wizardMode.GENERALE,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Crea entita organizzativa
+                        </a>
+                      </li>
+
+                      <li role="menuitem" >
+                        <a [routerLink]="['entitaorganizzativa']"
+                           [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
+                            gerarchiaId: node.gerarchiaId,
+                            dataRif: node.getDataRif()}"
+                           class="dropdown-item">
+                          <i class="fa fa-plus"></i> Associa entità esistente
+                        </a>
+                      </li>
+
+                    </ul>
+                  </div>
                 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
               </div>
             </div>

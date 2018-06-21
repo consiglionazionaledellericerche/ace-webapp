@@ -186,3 +186,11 @@ body {
 .select2-results__options {
   max-height: 350px !important;
 }
+
+// ---------------------------------
+// 5) No caret nei dropdown toggle
+// ---------------------------------
+
+.no-caret::after {
+  display: none !important
+}

@@ -3,6 +3,8 @@ import {ActivatedRoute} from '@angular/router';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
+import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
+import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
 @Component({
   selector: 'app-gerarchia-show',
@@ -32,6 +34,17 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
 
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            Attualmente questo ramo compone la seguente gerarchia.
+          </p>
+          <app-ng-tree-view *ngIf="tree" [tree]="tree"
+                            [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+        </div>
+      </div>
+
     </div>
   `
 })
@@ -39,13 +52,25 @@ export class GerarchiaShowComponent extends CommonShowComponent<Gerarchia> imple
 
   entity: Gerarchia;
 
+  public tree: TreeView;
+
   public constructor(protected service: GerarchiaService,
+                     protected gerarchiaTreeService: GerarchiaTreeService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
 
   public setEntity(entity: Gerarchia) {
     this.entity = entity;
+  }
+
+  public onEntityFetch() {
+    if (this.entity) {
+      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), null).subscribe(tree => {
+        this.tree = tree;
+        this.tree.onExpandTree();
+      });
+    }
   }
 
 }

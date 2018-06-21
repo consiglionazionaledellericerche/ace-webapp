@@ -10,6 +10,9 @@ import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.m
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {Observable} from 'rxjs/Observable';
+import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
+import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -71,9 +74,22 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+        <p>
+          Attualmente questo ramo compone la seguente gerarchia.
+        </p>
+        <app-ng-tree-view *ngIf="tree" [tree]="tree"
+                          [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+      </div>
+    </div>
   `
 })
 export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> implements OnInit {
+
+  public dataRif;
 
   public entity: Gerarchia;
 
@@ -82,7 +98,12 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
 
+  public tree: TreeView;
+
+  public back;
+
   public constructor(protected service: GerarchiaService,
+                     protected gerarchiaTreeService: GerarchiaTreeService,
                      protected tipoService: TipoGerarchiaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected router: Router,
@@ -92,6 +113,17 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public setEntity(entity: Gerarchia) {
     this.entity = entity;
+  }
+
+  public completeEntityFetch(): Observable<any> {
+    if (this.entity) {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo).map(tree => {
+        this.tree = tree;
+        this.tree.onExpandTree();
+        return;
+      });
+    }
+    return Observable.of(null);
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {
@@ -133,6 +165,26 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
       this.form.value.inizioValidita,
       this.form.value.fineValidita
     );
+  }
+
+  public parseQueryParams(params) {
+    this.dataRif = params['dataRif'];
+    this.back = params['back'];
+  }
+
+  public editBackRoute() {
+    if (+this.back === 1) {
+      return '../../../gerarchia-tree';
+    }
+    return null;
+  }
+
+  public editBackFragment() {
+    if (+this.back === 1) {
+      // in caso di back1 voglio ritornare anche il fragment
+      return '' + this.entity.getId();
+    }
+    return null;
   }
 
 }

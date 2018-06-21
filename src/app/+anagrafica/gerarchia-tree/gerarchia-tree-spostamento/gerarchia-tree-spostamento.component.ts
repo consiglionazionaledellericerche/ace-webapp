@@ -41,15 +41,6 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
       </div>
     </alert>
 
-    <alert type="warning">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong>Attenzione!</strong><br>Lo spostamento alla <em>data riportata</em>
-          verrà applicata al ramo selezionato ed a tutti quelli discendenti sotto riportati.
-        </p>
-      </div>
-    </alert>
-
     <!--<app-list-header-layout></app-list-header-layout>-->
 
     <form *ngIf="form" [formGroup]="form" class="mt-4">
@@ -68,21 +59,33 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
         [ttipAppend]="'required' | translate"
         [placeholder]="'Seleziona il nuovo padre'"
         formControlName="entitaorganizzativa"
+        [label]="'Nuova entità padre'"
       >
       </app-control-select-model>
-
-      <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
 
       <div class="row class="mt-2>
         <div class="container">
           <button class="btn btn-secondary float-left mt-4 mb-2"
                   (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-          <button class="btn btn-danger float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
+          <button class="btn btn-primary float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
             Sposta</button>
         </div>
       </div>
 
     </form>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
+        <p>
+          <strong>Spostamento ramo</strong><br>
+          Lo spostamento alla <em>data riportata</em>
+          verrà applicata al ramo selezionato ed a tutti quelli discendenti sotto riportati.
+        </p>
+
+        <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+      </div>
+    </div>
 
 
     <br>
@@ -152,7 +155,7 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
       .withRoute(GerarchiaTreeService.INTERNAL_ROUTE) // gerarchia-tree
       .addFromRoute('', GerarchiaTreeService.INTERNAL_ROUTE)
       .addFromRoute(GerarchiaTreeWizardService.INTERNAL_ROUTE,
-        'spostamento', true);
+        'spostamento.ramo.in.gerarchia', true);
   }
 
   // ------------------------------
