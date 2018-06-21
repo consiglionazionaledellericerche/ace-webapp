@@ -23,8 +23,10 @@ import {Observable} from 'rxjs/Observable';
     <!-- Title -->
     <app-layout-title [title]="'ruolipersona'"></app-layout-title>
 
-    <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-control-select-model
@@ -41,17 +43,17 @@ import {Observable} from 'rxjs/Observable';
           </app-control-select-model>
 
           <app-control-select-model
-                  [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                  [template]="entitaOrganizzativaSelect2"
-                  [baseBuilder]="entitaOrganizzativaBuilder"
-                  [inline]="true"
-                  [noLabel]="true"
-                  [prepend]="'cube'"
-                  [showValidation]="false"
-                  [allowClear]="true"
-                  [placeholder]="'Tutte le entità organizzative'"
-                  [ttip]="'entitaorganizzativa'"
-                  formControlName="entitaorganizzativa"
+            [path]="entitaOrganizzativaService.getSelect2Mapping()"
+            [template]="entitaOrganizzativaSelect2"
+            [baseBuilder]="entitaOrganizzativaBuilder"
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'cube'"
+            [showValidation]="false"
+            [allowClear]="true"
+            [placeholder]="'Tutte le entità organizzative'"
+            [ttip]="'entitaorganizzativa'"
+            formControlName="entitaorganizzativa"
           >
           </app-control-select-model>
 
@@ -71,27 +73,30 @@ import {Observable} from 'rxjs/Observable';
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
 
         </form>
-    </app-list-header-layout>
+      </app-list-header-layout>
 
-    <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+      <!-- List -->
+      <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                       [count]="count" (onChangePage)="onChangePage($event)">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 
-          <div class="col-sm">
-            {{ item.persona.getLabel() }}
-          </div>
-          <div class="col-sm">
-            {{ item.ruolo.getLabel() }}
-          </div>
-          <div class="col-sm-6" *ngIf="item.entitaOrganizzativa">
-            <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
-          </div>
+            <div class="col-sm">
+              {{ item.persona.getLabel() }}
+            </div>
+            <div class="col-sm">
+              {{ item.ruolo.getLabel() }}
+            </div>
+            <div class="col-sm-6" *ngIf="item.entitaOrganizzativa">
+              <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
+            </div>
 
-        </app-list-item>
-      </li>
-    </app-list-layout>
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>
+
+
   `
 })
 export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona> implements OnInit {

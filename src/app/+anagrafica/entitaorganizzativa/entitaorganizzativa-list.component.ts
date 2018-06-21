@@ -21,8 +21,10 @@ import {Observable} from 'rxjs/Observable';
     <!-- Title -->
     <app-layout-title [title]="'entitaorganizzativa.list'"></app-layout-title>
 
-    <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
 
           <app-control-select-model
@@ -48,19 +50,21 @@ import {Observable} from 'rxjs/Observable';
           <app-button-new class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
 
         </form>
-    </app-list-header-layout>
+      </app-list-header-layout>
 
-    <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)" [hasEditValidita]="true">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="pl-2">
-            <app-entitaorganizzativa-label [entity]="item"></app-entitaorganizzativa-label>
-          </div>
-        </app-list-item>
-      </li>
-    </app-list-layout>
+      <!-- List -->
+      <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                       [count]="count" (onChangePage)="onChangePage($event)" [hasEditValidita]="true">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
+            <div class="pl-2">
+              <app-entitaorganizzativa-label [entity]="item"></app-entitaorganizzativa-label>
+            </div>
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>
+
   `
 })
 export class EntitaOrganizzativaListComponent extends CommonListComponent<EntitaOrganizzativa> implements OnInit {

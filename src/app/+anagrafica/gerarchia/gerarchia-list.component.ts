@@ -22,8 +22,10 @@ import {Observable} from 'rxjs/Observable';
     <!-- Title -->
     <app-layout-title [title]="'gerarchia.list'"></app-layout-title>
 
-    <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-layout-legend [legend]="getLegend()"></app-layout-legend>
@@ -54,33 +56,35 @@ import {Observable} from 'rxjs/Observable';
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
 
         </form>
-    </app-list-header-layout>
+      </app-list-header-layout>
 
-    <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [hasEditValidita]="true"
-                     [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
+      <!-- List -->
+      <app-list-layout [table]="service.getTable(items)" [items]="items" [hasEditValidita]="true"
+                       [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
 
-          <!-- Padre -->
-          <div class="col-sm-5 lello">
-            <div  *ngIf="item.padre">
-              <app-entitaorganizzativa-label [entity]="item.padre"></app-entitaorganizzativa-label>
+            <!-- Padre -->
+            <div class="col-sm-5 lello">
+              <div  *ngIf="item.padre">
+                <app-entitaorganizzativa-label [entity]="item.padre"></app-entitaorganizzativa-label>
+              </div>
             </div>
-          </div>
 
-          <div class="col-sm-1">
-            <i class="fa fa-chevron-right" aria-hidden="true"></i>
-          </div>
+            <div class="col-sm-1">
+              <i class="fa fa-chevron-right" aria-hidden="true"></i>
+            </div>
 
-          <!-- Figlio -->
-          <div class="col-sm-6 lello">
+            <!-- Figlio -->
+            <div class="col-sm-6 lello">
               <app-entitaorganizzativa-label [entity]="item.figlio"></app-entitaorganizzativa-label>
-          </div>
+            </div>
 
-        </app-list-item>
-      </li>
-    </app-list-layout>
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>
+
   `
 })
 export class GerarchiaListComponent extends CommonListComponent<Gerarchia> implements OnInit {

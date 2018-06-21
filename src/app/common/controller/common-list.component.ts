@@ -19,6 +19,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public subscription;
 
+  public initialized;
+
   // -------------------------------
   // Costruttore
   // -------------------------------
@@ -81,6 +83,9 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
       (pageResult: Page<T>) => {
         this.setItems(pageResult.items);
         this.count = pageResult.count;
+        if (!this.initialized) {
+          this.initialized = true;
+        }
         this.changeDetector.detectChanges();
       }
     );

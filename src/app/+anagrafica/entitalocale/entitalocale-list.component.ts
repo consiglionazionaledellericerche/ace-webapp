@@ -20,8 +20,10 @@ import {Observable} from 'rxjs/Observable';
     <!-- Title -->
     <app-layout-title [title]="'entitalocale.list'"></app-layout-title>
 
-    <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
 
           <app-control-select-model
@@ -44,30 +46,33 @@ import {Observable} from 'rxjs/Observable';
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
 
         </form>
-    </app-list-header-layout>
+      </app-list-header-layout>
 
-    <!-- List -->
-    <app-list-layout [table]="service.getTable(items)"  [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="col-1">
+      <!-- List -->
+      <app-list-layout [table]="service.getTable(items)"  [items]="items" [page]="getPage()"
+                       [count]="count" (onChangePage)="onChangePage($event)">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+            <div class="col-1">
             <span *ngIf="item.entitaOrganizzative.length > 0" class="badge badge-pill badge-light">
               {{ item.entitaOrganizzative.length }}
             </span>
-          </div>
-          <div class="col-6">
+            </div>
+            <div class="col-6">
             <span *ngIf="item.getIndirizzoPrincipale()">
               <i class="fa fa-map-marker"></i> {{ item.getIndirizzoPrincipale().getLabel() }}
             </span>
-          </div>
-          <div class="col-5">
-            <span *ngIf="item.descr">{{ item.descr }}</span>
-            <em class="text-muted" *ngIf="!item.descr"><small>Nessuna descrizione</small></em>
-          </div>
-        </app-list-item>
-      </li>
-    </app-list-layout>
+            </div>
+            <div class="col-5">
+              <span *ngIf="item.descr">{{ item.descr }}</span>
+              <em class="text-muted" *ngIf="!item.descr"><small>Nessuna descrizione</small></em>
+            </div>
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>
+
+
   `
 })
 export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale> implements OnInit {

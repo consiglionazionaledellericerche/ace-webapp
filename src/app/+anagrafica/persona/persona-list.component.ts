@@ -14,11 +14,14 @@ import {NavigationService} from '../../core/navigation.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Title -->
     <app-layout-title [title]="'persona.list'"></app-layout-title>
 
-    <!-- Header : filtro e tasto new -->
-    <app-list-header-layout>
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Title -->
+
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
@@ -30,27 +33,30 @@ import {NavigationService} from '../../core/navigation.service';
 
           <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
         </form>
-    </app-list-header-layout>
+      </app-list-header-layout>
 
-    <!-- List -->
-    <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
-          <div class="col-sm">
-            <em tooltip="{{ 'matricola' | translate }}"
-                placement="right"
-                triggers="mouseenter:mouseleave">{{ item.matricola }}</em>
-          </div>
-          <div class="col-sm-6">
-          {{ item.getLabel() }}
-          </div>
+      <!-- List -->
+      <app-list-layout [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                       [count]="count" (onChangePage)="onChangePage($event)">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
+            <div class="col-sm">
+              <em tooltip="{{ 'matricola' | translate }}"
+                  placement="right"
+                  triggers="mouseenter:mouseleave">{{ item.matricola }}</em>
+            </div>
+            <div class="col-sm-6">
+              {{ item.getLabel() }}
+            </div>
             <div class="col-sm">
               {{ item.username }}
             </div>
-        </app-list-item>
-      </li>
-    </app-list-layout>
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>
+
+
   `
 })
 export class PersonaListComponent extends CommonListComponent<Persona> implements OnInit {
