@@ -17,19 +17,13 @@ import {GerarchiaService} from './gerarchia.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-edit-header-layout [form]="form"
-                            [entity]="entity"
-                            [showAlert]="false"
-                            [translationPrefix]="'gerarchia.validita'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <div *ngIf="entity">
-
-      <!--<app-show-text [strong]='false' [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>-->
-
-      <!--<app-show-text [strong]='false' [label]="'sigla'" [value]="entity.sigla"></app-show-text>-->
-
-      <!--<app-show-text *ngIf="entity.idnsip"-->
-                     <!--[strong]='false'[label]="'idnsip'" [value]="entity.idnsip"></app-show-text>-->
+      <app-edit-header-layout [form]="form"
+                              [entity]="entity"
+                              [showAlert]="false"
+                              [translationPrefix]="'gerarchia.validita'"></app-edit-header-layout>
 
       <app-show-text [strong]='false' [label]="'inizioValidita'"
                      [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
@@ -122,6 +116,10 @@ export class GerarchiaEditValiditaComponent extends CommonEditComponent<Gerarchi
       });
     }
     return Observable.of(null);
+  }
+
+  public isLoaded() {
+    return this.tree && super.isLoaded();
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {

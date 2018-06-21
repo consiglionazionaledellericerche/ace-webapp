@@ -10,10 +10,11 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
   selector: 'app-entitaorganizzativa-show',
   template:
     `
-    <div *ngIf="entity">
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-      <!-- Breadcrumbs -->
-      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
 
@@ -40,7 +41,7 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
 
-      <div class="card">
+      <div class="card" *ngIf="tree">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <p>
@@ -68,6 +69,10 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   public setEntity(entity: EntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public isLoaded() {
+    return this.tree && super.isLoaded();
   }
 
   public onEntityFetch() {

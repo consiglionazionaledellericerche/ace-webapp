@@ -68,7 +68,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public isEdit() {
-    return this.form.value.id;
+    return this.form && this.form.value.id;
   }
 
   public isCreate() {
@@ -157,7 +157,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public isLoaded(): boolean {
-    return this.form && this.isCreate() || this.isEntityFetched();
+    return this.form && (this.isCreate() || this.isEntityFetched());
   }
 
 }

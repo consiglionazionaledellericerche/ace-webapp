@@ -8,6 +8,8 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
   public breadcrumbs;
 
+  public entity: T;
+
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
   public abstract setEntity(entity: T);
@@ -32,6 +34,14 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public isEntityFetched(): boolean {
+    return this.entity ? true : false;
+  }
+
+  public isLoaded(): boolean {
+    return this.isEntityFetched();
   }
 
 }

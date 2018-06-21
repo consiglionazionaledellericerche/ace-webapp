@@ -22,77 +22,84 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity"
+                              [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
-      <app-control-text formControlName="denominazione" [focus]="true"
-                        [appendText]="'*'"
-                        [ttipAppend]="'required' | translate"
-      ></app-control-text>
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="denominazioneBreve"></app-control-text>
+        <app-control-text formControlName="denominazione" [focus]="true"
+                          [appendText]="'*'"
+                          [ttipAppend]="'required' | translate"
+        ></app-control-text>
 
-      <app-control-select-model
-        [label]="'Tipo'"
-        [items]="tipi"
-        [appendText]="'*'"
-        [ttipAppend]="'required' | translate"
-        formControlName="tipo"
-      >
-      </app-control-select-model>
+        <app-control-text formControlName="denominazioneBreve"></app-control-text>
 
-      <app-control-text formControlName="sigla"></app-control-text>
+        <app-control-select-model
+          [label]="'Tipo'"
+          [items]="tipi"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          formControlName="tipo"
+        >
+        </app-control-select-model>
 
-      <app-control-text formControlName="idnsip" [nullIfEmpty]="true"
-                        [append]="'info'" [ttipAppend]="'nsip.info' | translate"
-      ></app-control-text>
+        <app-control-text formControlName="sigla"></app-control-text>
 
-      <app-control-text formControlName="cdsuo" [nullIfEmpty]="true"
-                        [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
-      ></app-control-text>
+        <app-control-text formControlName="idnsip" [nullIfEmpty]="true"
+                          [append]="'info'" [ttipAppend]="'nsip.info' | translate"
+        ></app-control-text>
 
-      <app-control-text formControlName="carattere"></app-control-text>
+        <app-control-text formControlName="cdsuo" [nullIfEmpty]="true"
+                          [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
+        ></app-control-text>
 
-      <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
-      <app-control-select-model
-        [path]="entitaLocaleService.getSelect2Mapping()"
-        [placeholder]="'Nessuna entita locale selezionata'"
-        [baseBuilder]="entitaLocaleBuilder"
-        [template]="entitaLocaleTemplate"
-        formControlName="entitaLocale"
-        [showAsList]="true"
-      >
-      </app-control-select-model>
+        <app-control-text formControlName="carattere"></app-control-text>
 
-      <div *ngIf="isCreate()">
+        <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
+        <app-control-select-model
+          [path]="entitaLocaleService.getSelect2Mapping()"
+          [placeholder]="'Nessuna entita locale selezionata'"
+          [baseBuilder]="entitaLocaleBuilder"
+          [template]="entitaLocaleTemplate"
+          formControlName="entitaLocale"
+          [showAsList]="true"
+        >
+        </app-control-select-model>
 
-        <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"
-                                [appendText]="'*'"
-                                [ttipAppend]="'required' | translate"></app-control-datepicker>
+        <div *ngIf="isCreate()">
 
-        <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
+          <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"
+                                  [appendText]="'*'"
+                                  [ttipAppend]="'required' | translate"></app-control-datepicker>
 
+          <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
+
+        </div>
+
+        <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()"
+                         [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
+        </app-button-crud>
+
+      </form>
+
+      <div class="card" *ngIf="tree">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
+          </p>
+          <app-ng-tree-view *ngIf="tree" [tree]="tree"
+                            [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+        </div>
       </div>
 
-      <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()"
-                       [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
-      </app-button-crud>
-
-    </form>
-
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
-        <p>
-          L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
-        </p>
-        <app-ng-tree-view *ngIf="tree" [tree]="tree"
-                        [showHeader]="false" [showAction]="false"></app-ng-tree-view>
-        </div>
     </div>
+
   `
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
@@ -122,6 +129,10 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public setEntity(entity: EntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public isLoaded() {
+    return (this.form && this.isCreate()) || (this.tree && super.isLoaded());
   }
 
   public completeEntityFetch(): Observable<any> {

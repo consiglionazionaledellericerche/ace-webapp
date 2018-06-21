@@ -16,14 +16,21 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form"  [entity]="entity" [translationPrefix]="'entitalocale'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <app-entitalocale-edit-form *ngIf="form" [form]="form" [tipi]="tipi" (onSubmit)="onSubmit()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form"  [entity]="entity" [translationPrefix]="'entitalocale'"></app-edit-header-layout>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+      <app-entitalocale-edit-form *ngIf="form" [form]="form" [tipi]="tipi" (onSubmit)="onSubmit()">
 
-    </app-entitalocale-edit-form>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+
+      </app-entitalocale-edit-form>
+
+
+    </div>
+
 
   `
 })

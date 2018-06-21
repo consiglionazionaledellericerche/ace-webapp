@@ -10,10 +10,11 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
   selector: 'app-gerarchia-show',
   template:
     `
-    <div *ngIf="entity">
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-      <!-- Breadcrumbs -->
-      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'gerarchia.show'" [subTitle]="entity.getLabel()"></app-layout-title>
 
@@ -50,8 +51,6 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 })
 export class GerarchiaShowComponent extends CommonShowComponent<Gerarchia> implements OnInit {
 
-  entity: Gerarchia;
-
   public tree: TreeView;
 
   public constructor(protected service: GerarchiaService,
@@ -71,6 +70,10 @@ export class GerarchiaShowComponent extends CommonShowComponent<Gerarchia> imple
         this.tree.onExpandTree();
       });
     }
+  }
+
+  public isLoaded() {
+    return this.tree && super.isLoaded();
   }
 
 }

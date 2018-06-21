@@ -5,15 +5,8 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
-import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
-import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
-import {Select2Template} from '../../common/template/select2-template';
 import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
 import {Observable} from 'rxjs/Observable';
-import {EntitaLocale} from '../entitalocale/entitalocale.model';
-import {SpringError} from '../../common/model/spring-error.model';
-import {ValidationHelper} from '../../common/validation/validation-helper';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
@@ -24,12 +17,14 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-edit-header-layout [form]="form"
-                            [entity]="entity"
-                            [showAlert]="false"
-                            [translationPrefix]="'entitaorganizzativa.validita'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <div *ngIf="entity">
+      <app-edit-header-layout [form]="form"
+                              [entity]="entity"
+                              [showAlert]="false"
+                              [translationPrefix]="'entitaorganizzativa.validita'"></app-edit-header-layout>
+
 
       <app-show-text [strong]='false' [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
@@ -117,6 +112,10 @@ export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponen
 
   public setEntity(entity: EntitaOrganizzativa) {
     this.entity = entity;
+  }
+
+  public isLoaded() {
+    return this.tree && super.isLoaded();
   }
 
   public completeEntityFetch(): Observable<any> {

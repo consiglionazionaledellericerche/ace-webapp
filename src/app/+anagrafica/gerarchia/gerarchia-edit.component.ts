@@ -78,7 +78,7 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
       </form>
 
-      <div class="card">
+      <div *ngIf="tree" class="card">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <p>
@@ -118,7 +118,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public isLoaded() {
-    return this.tree && super.isLoaded();
+    return this.isCreate() || (this.tree && super.isLoaded());
   }
 
   public completeEntityFetch(): Observable<any> {
