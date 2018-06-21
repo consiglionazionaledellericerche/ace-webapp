@@ -21,68 +21,72 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'gerarchia'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'gerarchia'"></app-edit-header-layout>
 
-      <app-control-select-model
-        [label]="'Tipo Gerarchia'"
-        [items]="tipi"
-        [appendText]="'*'"
-        [ttipAppend]="'required' | translate"
-        formControlName="tipo"
-      >
-      </app-control-select-model>
+      <!-- Form -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-select-model
-        [label]="'Padre'"
-        [path]="entitaOrganizzativaService.getSelect2Mapping()"
-        [baseBuilder]="entitaOrganizzativaBuilder"
-        [template]="entitaOrganizzativaSelect2"
-        formControlName="padre"
-        [allowClear]="true"
-        [placeholder]="'Nessun padre selezionato'"
-        [append]="'info'"
-        [ttipAppend]="'Se non si seleziona alcun padre il ramo rappresenterà una radice della gerarchia'"
-      >
-      </app-control-select-model>
+        <app-control-select-model
+          [label]="'Tipo Gerarchia'"
+          [items]="tipi"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          formControlName="tipo"
+        >
+        </app-control-select-model>
 
-      <app-control-select-model
-        [label]="'Figlio'"
-        [path]="entitaOrganizzativaService.getSelect2Mapping()"
-        [baseBuilder]="entitaOrganizzativaBuilder"
-        [template]="entitaOrganizzativaSelect2"
-        [placeholder]="'Seleziona figlio'"
-        [appendText]="'*'"
-        [ttipAppend]="'required' | translate"
-        formControlName="figlio"
-      >
-      </app-control-select-model>
+        <app-control-select-model
+          [label]="'Padre'"
+          [path]="entitaOrganizzativaService.getSelect2Mapping()"
+          [baseBuilder]="entitaOrganizzativaBuilder"
+          [template]="entitaOrganizzativaSelect2"
+          formControlName="padre"
+          [allowClear]="true"
+          [placeholder]="'Nessun padre selezionato'"
+          [append]="'info'"
+          [ttipAppend]="'Se non si seleziona alcun padre il ramo rappresenterà una radice della gerarchia'"
+        >
+        </app-control-select-model>
 
-      <app-control-datepicker formControlName="inizioValidita"
-                              [appendText]="'*'"
-                              [ttipAppend]="'required' | translate"
-      ></app-control-datepicker>
+        <app-control-select-model
+          [label]="'Figlio'"
+          [path]="entitaOrganizzativaService.getSelect2Mapping()"
+          [baseBuilder]="entitaOrganizzativaBuilder"
+          [template]="entitaOrganizzativaSelect2"
+          [placeholder]="'Seleziona figlio'"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          formControlName="figlio"
+        >
+        </app-control-select-model>
 
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+        <app-control-datepicker formControlName="inizioValidita"
+                                [appendText]="'*'"
+                                [ttipAppend]="'required' | translate"
+        ></app-control-datepicker>
 
-      <app-control-checkbox formControlName="figlioGuida"
-                            [label]="'figlioGuida'"></app-control-checkbox>
+        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-control-checkbox formControlName="figlioGuida"
+                              [label]="'figlioGuida'"></app-control-checkbox>
 
-    </form>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
-    <div class="card">
-      <div class="card-body">
-        <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
-        <p>
-          Attualmente questo ramo compone la seguente gerarchia.
-        </p>
-        <app-ng-tree-view *ngIf="tree" [tree]="tree"
-                          [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+      </form>
+
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            Attualmente questo ramo compone la seguente gerarchia.
+          </p>
+          <app-ng-tree-view [tree]="tree"
+                            [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+        </div>
       </div>
     </div>
   `
@@ -90,8 +94,6 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> implements OnInit {
 
   public dataRif;
-
-  public entity: Gerarchia;
 
   public tipi: TipoGerarchia[];
 
@@ -113,6 +115,10 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public setEntity(entity: Gerarchia) {
     this.entity = entity;
+  }
+
+  public isLoaded() {
+    return this.tree && super.isLoaded();
   }
 
   public completeEntityFetch(): Observable<any> {

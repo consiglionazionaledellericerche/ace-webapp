@@ -38,6 +38,7 @@ import {FormValidationErrorLayoutComponent} from './forms/form-validation-error-
 import {ShowMultiComponent} from './show/show-multi.component';
 import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component';
 import {LayoutLegendComponent} from './layout/layout-legend.component';
+import {LayoutWaitComponent} from './layout/layout-wait.component';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
     LayoutTitleComponent,
     LayoutBreadcrumbsComponent,
     LayoutLegendComponent,
+    LayoutWaitComponent,
 
     // Form
     FormLayoutComponent,
@@ -119,6 +121,7 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
     LayoutTitleComponent,
     LayoutBreadcrumbsComponent,
     LayoutLegendComponent,
+    LayoutWaitComponent,
 
     // Form
     FormTemplateTextComponent,

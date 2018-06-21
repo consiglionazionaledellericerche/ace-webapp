@@ -10,6 +10,8 @@ import {Observable} from 'rxjs/Observable';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
+  public entity: T;
+
   public form: FormGroup;
 
   public breadcrumbs;
@@ -41,6 +43,10 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public abstract setEntity(entity: T);
+
+  public getEntity(): T {
+    return this.entity;
+  }
 
   public abstract buildUpdateForm(id: number, entity: T);
 
@@ -144,6 +150,14 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public isEntityFetched(): boolean {
+    return this.entity ? true : false;
+  }
+
+  public isLoaded(): boolean {
+    return this.form && this.isCreate() || this.isEntityFetched();
   }
 
 }
