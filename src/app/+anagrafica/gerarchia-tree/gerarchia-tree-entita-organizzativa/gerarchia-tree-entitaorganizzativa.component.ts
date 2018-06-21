@@ -70,9 +70,12 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
       </app-control-select-model>
 
       <app-control-datepicker formControlName="inizioValidita"
+                              [label]="'Inizio Associazione'"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"></app-control-datepicker>
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+
+      <app-control-datepicker formControlName="fineValidita"
+                              [label]="'Fine Associazione'"></app-control-datepicker>
 
       <app-control-checkbox formControlName="figlioGuida"
                             [label]="'figlioGuida'"></app-control-checkbox>
@@ -174,7 +177,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
       .withRoute(GerarchiaTreeService.INTERNAL_ROUTE) // gerarchia-tree
       .addFromRoute('', GerarchiaTreeService.INTERNAL_ROUTE)
       .addFromRoute(GerarchiaTreeWizardService.INTERNAL_ROUTE,
-        GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, true);
+        GerarchiaTreeWizardService.BREADCRUMBS_LABEL, true);
   }
 
 
