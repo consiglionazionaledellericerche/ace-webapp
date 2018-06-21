@@ -36,133 +36,136 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="getTitle()"></app-layout-title>
+    <app-layout-wait [loaded]="formInitialized"></app-layout-wait>
+    <div *ngIf="formInitialized">
+      <app-layout-title [title]="getTitle()"></app-layout-title>
 
-    <alert type="info">
-      <div *ngIf="gerarchia">
-        <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-          <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
-        </p>
-      </div>
+      <alert type="info">
+        <div *ngIf="gerarchia">
+          <p>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+          </p>
+          <p>
+            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+          </p>
+          <p>
+            <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
+            <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+          </p>
+        </div>
 
-      <div *ngIf="tipoGerarchia">
-        <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipoGerarchia.getLabel() }}</em>
-        </p>
-        <p>
-          Difinisci un nuovo nodo radice nella gerarchia.
-        </p>
-      </div>
+        <div *ngIf="tipoGerarchia">
+          <p>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipoGerarchia.getLabel() }}</em>
+          </p>
+          <p>
+            Difinisci un nuovo nodo radice nella gerarchia.
+          </p>
+        </div>
 
-    </alert>
+      </alert>
 
-    <app-wizard [wizard]="wizard">
+      <app-wizard [wizard]="wizard">
 
-      <!-- CALENDAR -->
+        <!-- CALENDAR -->
 
-      <app-wizard-item-content
-        *ngIf="isFormCalendarActive()"
-        [wizard]="wizard"
-        (onWizardExit)="onBack()"
-        [valid]="formCalendar && formCalendar.valid">
-        <form [formGroup]="formCalendar">
-          <app-control-datepicker formControlName="inizioValidita"
-                                  [appendText]="'*'"
-                                  [ttipAppend]="'required' | translate"></app-control-datepicker>
-          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
-        </form>
-      </app-wizard-item-content>
-
-      <!-- ENTITA ORGANIZZATIVA -->
-
-      <app-wizard-item-content
-        *ngIf="isFormEntitaOrganizzativaActive()"
-        [wizard]="wizard"
-        (onWizardExit)="onBack()"
-        [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
-        <form [formGroup]="formEntitaOrganizzativa">
-
-          <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
-            <strong>Dati dell'Istituto</strong>
-          </div>
-
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazione')"
-                            formControlName="denominazione" [focus]="true"
-                            [appendText]="'*'"
-                            [ttipAppend]="'required' | translate"></app-control-text>
-
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazioneBreve')"
-                            formControlName="denominazioneBreve"></app-control-text>
-
-          <app-control-select-model *ngIf="formEntitaOrganizzativa.contains('tipo')"
-                                    [label]="'Tipo'"
-                                    [items]="tipiEntitaOrganizzativa"
+        <app-wizard-item-content
+          *ngIf="isFormCalendarActive()"
+          [wizard]="wizard"
+          (onWizardExit)="onBack()"
+          [valid]="formCalendar && formCalendar.valid">
+          <form [formGroup]="formCalendar">
+            <app-control-datepicker formControlName="inizioValidita"
                                     [appendText]="'*'"
-                                    [ttipAppend]="'required' | translate"
-                                    formControlName="tipo"
-                                    [allowClear]="true"
-                                    [placeholder]="'Seleziona una tipologia'"
-          >
-          </app-control-select-model>
+                                    [ttipAppend]="'required' | translate"></app-control-datepicker>
+            <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+          </form>
+        </app-wizard-item-content>
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('sigla')"
-                            formControlName="sigla"></app-control-text>
+        <!-- ENTITA ORGANIZZATIVA -->
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('idnsip')"
-                            formControlName="idnsip"
-                            [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
+        <app-wizard-item-content
+          *ngIf="isFormEntitaOrganizzativaActive()"
+          [wizard]="wizard"
+          (onWizardExit)="onBack()"
+          [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
+          <form [formGroup]="formEntitaOrganizzativa">
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('cdsuo')"
-                            formControlName="cdsuo"
-                            [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
+            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
+              <strong>Dati dell'Istituto</strong>
+            </div>
 
-          <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
-            <strong>Dati della Sede principale</strong>
-          </div>
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazione')"
+                              formControlName="denominazione" [focus]="true"
+                              [appendText]="'*'"
+                              [ttipAppend]="'required' | translate"></app-control-text>
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('subIdnsip')"
-                            formControlName="subIdnsip"
-                            [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazioneBreve')"
+                              formControlName="denominazioneBreve"></app-control-text>
 
-          <app-control-text *ngIf="formEntitaOrganizzativa.contains('subCdsuo')"
-                            formControlName="subCdsuo"
-                            [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
+            <app-control-select-model *ngIf="formEntitaOrganizzativa.contains('tipo')"
+                                      [label]="'Tipo'"
+                                      [items]="tipiEntitaOrganizzativa"
+                                      [appendText]="'*'"
+                                      [ttipAppend]="'required' | translate"
+                                      formControlName="tipo"
+                                      [allowClear]="true"
+                                      [placeholder]="'Seleziona una tipologia'"
+            >
+            </app-control-select-model>
 
-        </form>
-      </app-wizard-item-content>
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('sigla')"
+                              formControlName="sigla"></app-control-text>
 
-      <!-- ENTITA LOCALE -->
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('idnsip')"
+                              formControlName="idnsip"
+                              [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
 
-      <app-wizard-item-content
-        *ngIf="isFormEntitaLocaleActive()"
-        [wizard]="wizard"
-        [wizardValid]="isWizardValid()"
-        [valid]="formEntitaLocale && formEntitaLocale.valid"
-        (onWizardExit)="onBack()"
-        (onWizardSubmit)="onWizardSubmit()">
-        <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
-        <form [formGroup]="formEntitaLocale">
-          <app-control-select-model
-            [path]="entitaLocaleService.getSelect2Mapping()"
-            [placeholder]="'Nessuna entita locale selezionata'"
-            [baseBuilder]="entitaLocaleBuilder"
-            [template]="entitaLocaleTemplate"
-            formControlName="entitaLocale"
-            [showAsList]="true"
-          >
-          </app-control-select-model>
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('cdsuo')"
+                              formControlName="cdsuo"
+                              [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
 
-        </form>
-      </app-wizard-item-content>
+            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
+              <strong>Dati della Sede principale</strong>
+            </div>
 
-    </app-wizard>
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('subIdnsip')"
+                              formControlName="subIdnsip"
+                              [append]="'info'" [ttipAppend]="'nsip.info' | translate"></app-control-text>
+
+            <app-control-text *ngIf="formEntitaOrganizzativa.contains('subCdsuo')"
+                              formControlName="subCdsuo"
+                              [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
+
+          </form>
+        </app-wizard-item-content>
+
+        <!-- ENTITA LOCALE -->
+
+        <app-wizard-item-content
+          *ngIf="isFormEntitaLocaleActive()"
+          [wizard]="wizard"
+          [wizardValid]="isWizardValid()"
+          [valid]="formEntitaLocale && formEntitaLocale.valid"
+          (onWizardExit)="onBack()"
+          (onWizardSubmit)="onWizardSubmit()">
+          <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
+          <form [formGroup]="formEntitaLocale">
+            <app-control-select-model
+              [path]="entitaLocaleService.getSelect2Mapping()"
+              [placeholder]="'Nessuna entita locale selezionata'"
+              [baseBuilder]="entitaLocaleBuilder"
+              [template]="entitaLocaleTemplate"
+              formControlName="entitaLocale"
+              [showAsList]="true"
+            >
+            </app-control-select-model>
+
+          </form>
+        </app-wizard-item-content>
+
+      </app-wizard>
+    </div>
 
   `
 })
@@ -181,6 +184,8 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public formCalendar: FormGroup;                  // form sulle date
   public formEntitaOrganizzativa: FormGroup;       // form se si deve creare una nuova entita organizzativa
   public formEntitaLocale: FormGroup;              // form selezione entità locale
+
+  public formInitialized: boolean;
 
   public tipoGerarchia: TipoGerarchia;
   public gerarchia: Gerarchia;
@@ -251,6 +256,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.buildFormCalendar(this.dataRif, fineValidita);
     this.buildFormEntitaOrganizzativa(this.dataRif, fineValidita);
     this.buildFormEntitaLocale();
+    this.formInitialized = true;
   }
 
   public buildFormEntitaOrganizzativa(inizio, fine) {

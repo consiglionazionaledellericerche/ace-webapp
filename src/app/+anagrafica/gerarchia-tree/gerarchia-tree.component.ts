@@ -23,8 +23,10 @@ import {NavigationService} from '../../core/navigation.service';
     <!-- Title -->
     <app-layout-title [title]="'gerarchia-tree'"></app-layout-title>
 
+
     <!-- Form -->
-    <div *ngIf="form">
+    <app-layout-wait [loaded]="form && tree"></app-layout-wait>
+    <div *ngIf="form && tree">
 
       <app-list-header-layout>
         <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">

@@ -27,68 +27,74 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-title [title]="'associazione.entita.in.gerarchia'"></app-layout-title>
+    <app-layout-wait [loaded]="form"></app-layout-wait>
+    <div *ngIf="form">
 
-    <alert type="info">
-      <div *ngIf="associaARamo()">
-        <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ figlio.getLabel() }}</em>
-        </p>
-        <p>
-          <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-          <em class="pl-1">dal {{ figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
-        </p>
+      <app-layout-title [title]="'associazione.entita.in.gerarchia'"></app-layout-title>
+
+      <alert type="info">
+        <div *ngIf="associaARamo()">
+          <p>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
+          </p>
+          <p>
+            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ figlio.getLabel() }}</em>
+          </p>
+          <p>
+            <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
+            <em class="pl-1">dal {{ figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+          </p>
+        </div>
+
+        <div *ngIf="associaRadice()">
+          <p>
+            <strong>Nuovo elemento radice</strong>
+          </p>
+          <p>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
+          </p>
+        </div>
+
+      </alert>
+
+      <form [formGroup]="form">
+
+        <app-control-select-model
+          [label]="'entitaOrganizzativa'"
+          [path]="service.getSelect2Mapping()"
+          [pathParams]="select2Obj"
+          [baseBuilder]="entitaOrganizzativaBuilder"
+          [template]="entitaOrganizzativaTemplate"
+          [placeholder]="'Seleziona entita organizzativa'"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          formControlName="entitaOrganizzativa"
+        >
+        </app-control-select-model>
+
+        <app-control-datepicker formControlName="inizioValidita"
+                                [label]="'Inizio Associazione'"
+                                [appendText]="'*'"
+                                [ttipAppend]="'required' | translate"></app-control-datepicker>
+
+        <app-control-datepicker formControlName="fineValidita"
+                                [label]="'Fine Associazione'"></app-control-datepicker>
+
+        <app-control-checkbox formControlName="figlioGuida"
+                              [label]="'figlioGuida'"></app-control-checkbox>
+
+        <button class="btn btn-primary float-right mt-2 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
+          Salva In Gerarchia</button>
+
+      </form>
+
+      <div class="row">
+        <div class="container">
+          <button class="btn btn-secondary float-left mt-2 mb-2" (click)="onBack()">
+            <i class="fa fa-arrow-circle-left"></i> Indietro</button>
+        </div>
       </div>
 
-      <div *ngIf="associaRadice()">
-        <p>
-          <strong>Nuovo elemento radice</strong>
-        </p>
-        <p>
-          <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
-        </p>
-      </div>
-
-    </alert>
-
-    <form *ngIf="form" [formGroup]="form">
-
-      <app-control-select-model
-        [label]="'entitaOrganizzativa'"
-        [path]="service.getSelect2Mapping()"
-        [pathParams]="select2Obj"
-        [baseBuilder]="entitaOrganizzativaBuilder"
-        [template]="entitaOrganizzativaTemplate"
-        [placeholder]="'Seleziona entita organizzativa'"
-        [appendText]="'*'"
-        [ttipAppend]="'required' | translate"
-        formControlName="entitaOrganizzativa"
-      >
-      </app-control-select-model>
-
-      <app-control-datepicker formControlName="inizioValidita"
-                              [label]="'Inizio Associazione'"
-                              [appendText]="'*'"
-                              [ttipAppend]="'required' | translate"></app-control-datepicker>
-
-      <app-control-datepicker formControlName="fineValidita"
-                              [label]="'Fine Associazione'"></app-control-datepicker>
-
-      <app-control-checkbox formControlName="figlioGuida"
-                            [label]="'figlioGuida'"></app-control-checkbox>
-
-      <button class="btn btn-primary float-right mt-2 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
-        Salva In Gerarchia</button>
-
-    </form>
-
-    <div class="row">
-      <div class="container">
-        <button class="btn btn-secondary float-left mt-2 mb-2" (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-      </div>
     </div>
 
   `
