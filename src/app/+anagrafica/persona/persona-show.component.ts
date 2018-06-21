@@ -8,10 +8,11 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
   selector: 'app-persona-show',
   template:
     `
-    <div *ngIf="entity">
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-      <!-- Breadcrumbs -->
-      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'persona.show'"
                         [subTitle]="entity.getLabel()"></app-layout-title>

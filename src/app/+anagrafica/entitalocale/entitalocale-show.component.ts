@@ -8,10 +8,11 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
   selector: 'app-entitalocale-show',
   template:
     `
-    <div *ngIf="entity">
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-      <!-- Breadcrumbs -->
-      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'entitalocale.show'"></app-layout-title>
 

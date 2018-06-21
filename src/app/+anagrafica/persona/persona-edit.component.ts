@@ -15,45 +15,50 @@ import {TipoContratto} from './tipocontratto.enum';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Form -->
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="nome"
-                        [appendText]="'*'"
-                        [ttipAppend]="'required' | translate"
-      ></app-control-text>
+        <app-control-text formControlName="nome"
+                          [appendText]="'*'"
+                          [ttipAppend]="'required' | translate"
+        ></app-control-text>
 
-      <app-control-text formControlName="cognome"
-                        [appendText]="'*'"
-                        [ttipAppend]="'required' | translate"
-      ></app-control-text>
+        <app-control-text formControlName="cognome"
+                          [appendText]="'*'"
+                          [ttipAppend]="'required' | translate"
+        ></app-control-text>
 
-      <app-control-text formControlName="matricola"></app-control-text>
+        <app-control-text formControlName="matricola"></app-control-text>
 
-      <app-control-select-model formControlName="sesso"
-                                [allowClear]="true"
-                                [placeholder]="'Seleziona genere'"
-                                [enums]="generi"
-                                ></app-control-select-model>
+        <app-control-select-model formControlName="sesso"
+                                  [allowClear]="true"
+                                  [placeholder]="'Seleziona genere'"
+                                  [enums]="generi"
+        ></app-control-select-model>
 
 
-      <app-control-select-model formControlName="tipoContratto"
-                                [allowClear]="true"
-                                [placeholder]="'Seleziona tipo contratto'"
-                                [enums]="tipiContratto"
-      ></app-control-select-model>
+        <app-control-select-model formControlName="tipoContratto"
+                                  [allowClear]="true"
+                                  [placeholder]="'Seleziona tipo contratto'"
+                                  [enums]="tipiContratto"
+        ></app-control-select-model>
 
-      <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>
+        <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>
 
-      <app-control-text formControlName="codiceFiscale"></app-control-text>
+        <app-control-text formControlName="codiceFiscale"></app-control-text>
 
-      <app-control-text formControlName="username"></app-control-text>
+        <app-control-text formControlName="username"></app-control-text>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
-    </form>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+      </form>
+
+    </div>
+
 
   `
 })

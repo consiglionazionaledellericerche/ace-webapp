@@ -19,54 +19,58 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
 
-      <app-control-select-model
-        [path]="personaService.getSelect2Mapping()"
-        [baseBuilder]="personaBuilder"
-        [template]="personaSelect2"
-        [appendText]="'*'"
-        [placeholder]="'Seleziona persona'"
-        [ttipAppend]="'required' | translate"
-        formControlName="persona"
-      >
-      </app-control-select-model>
+      <!-- Form -->
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-select-model
-                [items]="ruoli"
-                [appendText]="'*'"
-                [ttipAppend]="'required' | translate"
-                formControlName="ruolo"
-      >
-      </app-control-select-model>
+        <app-control-select-model
+          [path]="personaService.getSelect2Mapping()"
+          [baseBuilder]="personaBuilder"
+          [template]="personaSelect2"
+          [appendText]="'*'"
+          [placeholder]="'Seleziona persona'"
+          [ttipAppend]="'required' | translate"
+          formControlName="persona"
+        >
+        </app-control-select-model>
 
-      <app-control-select-model
-                [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                [template]="entitaOrganizzativaSelect2"
-                [baseBuilder]="entitaOrganizzativaBuilder"
-                [placeholder]="'Seleziona entita organizzativa'"
-                [allowClear]="true"
-                formControlName="entitaorganizzativa"
-      >
-      </app-control-select-model>
+        <app-control-select-model
+          [items]="ruoli"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          formControlName="ruolo"
+        >
+        </app-control-select-model>
 
-      <app-control-text formControlName="provvedimento"></app-control-text>
+        <app-control-select-model
+          [path]="entitaOrganizzativaService.getSelect2Mapping()"
+          [template]="entitaOrganizzativaSelect2"
+          [baseBuilder]="entitaOrganizzativaBuilder"
+          [placeholder]="'Seleziona entita organizzativa'"
+          [allowClear]="true"
+          formControlName="entitaorganizzativa"
+        >
+        </app-control-select-model>
 
-      <app-control-text formControlName="note"></app-control-text>
+        <app-control-text formControlName="provvedimento"></app-control-text>
 
-      <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
+        <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+        <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
 
-      <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
+        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
 
-    </form>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+
+      </form>
+    </div>
   `
 })
 export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona> implements OnInit {

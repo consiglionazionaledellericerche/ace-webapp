@@ -18,11 +18,14 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
+    <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+    <div *ngIf="isLoaded()">
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
+
+      <!-- Form -->
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
         <app-control-select-model
           [path]="personaService.getSelect2Mapping()"
@@ -36,36 +39,39 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         </app-control-select-model>
 
         <app-control-select-model
-                [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                [template]="entitaOrganizzativaTemplate"
-                [baseBuilder]="entitaOrganizzativaBuilder"
-                [appendText]="'*'"
-                [ttipAppend]="'required' | translate"
-                [placeholder]="'Seleziona entita organizzativa'"
-                formControlName="entitaorganizzativa"
+          [path]="entitaOrganizzativaService.getSelect2Mapping()"
+          [template]="entitaOrganizzativaTemplate"
+          [baseBuilder]="entitaOrganizzativaBuilder"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          [placeholder]="'Seleziona entita organizzativa'"
+          formControlName="entitaorganizzativa"
         >
         </app-control-select-model>
 
-      <app-control-select-model formControlName="tipoAppartenenza"
-                                [allowClear]="true"
-                                [placeholder]="'Seleziona tipo relazione'"
-                                [enums]="tipiAppartenenza"
-      ></app-control-select-model>
+        <app-control-select-model formControlName="tipoAppartenenza"
+                                  [allowClear]="true"
+                                  [placeholder]="'Seleziona tipo relazione'"
+                                  [enums]="tipiAppartenenza"
+        ></app-control-select-model>
 
-      <app-control-text formControlName="provvedimento"></app-control-text>
+        <app-control-text formControlName="provvedimento"></app-control-text>
 
-      <app-control-text formControlName="note"></app-control-text>
+        <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker formControlName="inizioValidita"
-                              [appendText]="'*'"
-                              [ttipAppend]="'required' | translate"
-      ></app-control-datepicker>
+        <app-control-datepicker formControlName="inizioValidita"
+                                [appendText]="'*'"
+                                [ttipAppend]="'required' | translate"
+        ></app-control-datepicker>
 
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
-    </form>
+      </form>
+
+    </div>
+
   `
 })
 export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent<PersonaEntitaOrganizzativa> implements OnInit {
