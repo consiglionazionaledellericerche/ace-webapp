@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaLocaleService} from './entitalocale.service';
 import {EntitaLocale} from './entitalocale.model';
@@ -60,7 +60,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
         id: new FormControl(id),
         descr: new FormControl(entity.descr),
         tipo: new FormControl(entity.tipo),
-        indirizzoPrincipale: new FormControl(entity.getIndirizzoPrincipale()),
+        indirizzoPrincipale: new FormControl(entity.getIndirizzoPrincipale(), [Validators.required]),
         altriIndirizzi: new FormControl(entity.getAltriIndirizzi()),
         entitaOrganizzative: new FormControl(entity.entitaOrganizzative),
         codiceIstat: new FormControl(entity.codiceIstat),
@@ -76,7 +76,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
       this.form = new FormGroup({
         descr: new FormControl(null),
         tipo: new FormControl(result[0]),
-        indirizzoPrincipale: new FormControl(null),
+        indirizzoPrincipale: new FormControl(null, [Validators.required]),
         altriIndirizzi: new FormControl([]),
         entitaOrganizzative: new FormControl([]),
         codiceIstat: new FormControl(null),

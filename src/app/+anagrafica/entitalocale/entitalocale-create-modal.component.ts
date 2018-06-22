@@ -88,7 +88,7 @@ export class EntitaLocaleCreateModalComponent {
         descr: new FormControl(null),
         tipo: new FormControl(result[0]),
         entitaOrganizzative: new FormControl([]),
-        indirizzoPrincipale: new FormControl(null),
+        indirizzoPrincipale: new FormControl(null, [Validators.required]),
         altriIndirizzi: new FormControl([]),
         codiceIstat: new FormControl(null),
         inizioValidita: new FormControl(null),

@@ -65,7 +65,7 @@ export class GerarchiaShowComponent extends CommonShowComponent<Gerarchia> imple
 
   public onEntityFetch() {
     if (this.entity) {
-      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), null).subscribe(tree => {
+      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(),  this.entity.tipo).subscribe(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
       });

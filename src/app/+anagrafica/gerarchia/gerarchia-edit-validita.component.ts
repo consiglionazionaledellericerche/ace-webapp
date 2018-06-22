@@ -53,27 +53,16 @@ import {GerarchiaService} from './gerarchia.service';
       <div class="card">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
-          <p>
-            <strong>Estensione validità</strong><br>
-            E' possibile <em>estendere</em> la validità sia iniziale che finale di una entità organizzativa liberamente.
-          </p>
-
-          <p>
-            <strong>Disattivazione entità / Riduzione validità</strong><br>
-            E' possibile <em>disattivare</em> una entità impostandone la data di fine validità oppure <em>ridurne</em>
-            la validità sia inziale che finale.<br>
-
-            Questo comporterà degli effetti collaterali sulle gerarchie in cui l'entità organizzativa è attualmente presente.<br>
-
-            <i class="fa fa-arrow-right"></i> <em>Rami diretti</em><br>
-            La validità dei rami direttamente coinvolti con l'entità organizzativa saranno disattivati o ridotti
-            conseguentemente.<br>
-            <i class="fa fa-arrow-down"></i> <em>Rami discendenti</em><br>
-            Le validità dei rami discendenti nelle gerarchie in cui l'entità organizzativa è presente
-            saranno disattivati o ridotti conseguentemente.<br>
-          </p>
-
-          <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+          <div *ngIf="tree" class="card">
+            <div class="card-body">
+              <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+              <p>
+                Attualmente questo ramo compone la seguente gerarchia.
+              </p>
+              <app-ng-tree-view [tree]="tree"
+                                [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -76,7 +76,7 @@ declare var $: any;   // not required
             [label]="'comune'"
             [path]="comuneService.getSelect2Mapping()"
             formControlName="comune"
-            [placeholder]="comune"
+            [placeholder]="'Seleziona il comune'"
             [appendText]="'*'" [ttipAppend]="'required' | translate"
             [baseBuilder]="comuneBuilder"
           >
@@ -87,7 +87,19 @@ declare var $: any;   // not required
               [label]="'cap'"
               [items]="caps"
               formControlName="cap"
+              [placeholder]="'Seleziona il cap'"
               [appendText]="'*'" [ttipAppend]="'required' | translate"
+            >
+            </app-control-select-model>
+          </div>
+          <div *ngIf="!caps">
+            <app-control-select-model
+              [label]="'cap'"
+              [path]="capService.getSelect2Mapping()"
+              formControlName="cap"
+              [placeholder]="'Seleziona il cap'"
+              [appendText]="'*'" [ttipAppend]="'required' | translate"
+              [baseBuilder]="capBuilder"
             >
             </app-control-select-model>
           </div>
@@ -140,7 +152,7 @@ declare var $: any;   // not required
             [label]="'comuneestero'"
             [path]="comuneService.getSelect2Mapping()"
             formControlName="comune"
-            [placeholder]="comune"
+            [placeholder]="'Seleziona il comune estero'"
             [pathParams]="esteroSelect2PathParams"
             [appendText]="'*'" [ttipAppend]="'required' | translate"
             [baseBuilder]="comuneBuilder"
@@ -173,6 +185,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
   public comuneBuilder = JsonBaseBuilder.jsonToGeoComune;
   public nazioneBuilder = JsonBaseBuilder.jsonToGeoNazione;
+  public capBuilder = JsonBaseBuilder.jsonToGeoCap;
   public stradarioBuilder = JsonBaseBuilder.jsonToStradario;
   public stradarioTemplate = Select2Template.stradario;
 
@@ -184,6 +197,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   public stradarioForm;
 
   public comune: GeoComune;
+  public cap: GeoCap;
 
   public caps: GeoCap[];
 
@@ -248,6 +262,9 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
   public switchItalianoEstero() {
     this.estero = !this.estero;
+    this.caps = null;
+    this.comune = null;
+    this.cap = null;
     this.buildCreateForm();
   }
 
@@ -271,7 +288,6 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
     }
 
     if (this.isEstero()) {
-      debugger;
       const indirizzoEstero = new GeoIndirizzo(
         null,
         this.form.value.denominazione,
@@ -337,9 +353,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
         this.comuneService.byCodiceIstat(codiceIstat).subscribe( c => {
           this.capService.getAll({codiceIstat: codiceIstat}).subscribe( items => {
             this.comune = c;
-            console.log(this.comune);
             this.caps = items;
-            console.log(this.caps);
             this.form.patchValue({comune: this.comune});
             this.form.patchValue({cap: this.caps[0]});
           });
@@ -363,12 +377,15 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
           if (!this.comune || this.comune.getId() !== val.comune.getId()) {
             this.comune = val.comune;
             this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe(items => {
-              console.log(this.comune);
               this.caps = items;
-              console.log(this.caps);
-              // this.form.patchValue({comune: this.comune});
               this.form.patchValue({cap: this.caps[0]});
             });
+          }
+        }
+        if (val.cap) {
+          if (!this.cap || this.cap.getId() !== val.cap.getId()) {
+            this.cap = val.cap;
+            this.form.patchValue({comune: this.cap.comune});
           }
         }
       }

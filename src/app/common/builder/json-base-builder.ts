@@ -290,7 +290,8 @@ export class JsonBaseBuilder {
 
     return new GeoCap(
       json.id,
-      json.cap
+      json.cap,
+      json.comune ? JsonBaseBuilder.jsonToGeoComune(json.comune) : null
     );
   }
 

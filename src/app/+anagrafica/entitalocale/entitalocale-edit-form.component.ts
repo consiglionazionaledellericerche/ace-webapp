@@ -37,7 +37,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-button-event
         formControlName="indirizzoPrincipale"
-        [placeholder]="'Nessun indirizzo principale selezionato'"
+        [placeholder]="'Nessun indirizzo principale selezionato (obbligatorio)'"
         (buttonClick)="selezionaIndirizzoPrincipale()"
         [template]="indirizzoTemplate"
         >
@@ -52,7 +52,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-button-event>
 
-        <app-control-text formControlName="descr" [focus]="true"></app-control-text>
+        <app-control-text [label]="'presso'" formControlName="descr" [focus]="true"></app-control-text>
 
         <app-control-text formControlName="codiceIstat"
         [append]="'info'" [ttipAppend]="'codiceIstat.info' | translate"
@@ -68,15 +68,15 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-select-model>
 
-        <app-control-datepicker formControlName="inizioValidita"></app-control-datepicker>
+        <app-control-datepicker *ngIf="!asModal" formControlName="inizioValidita"></app-control-datepicker>
 
-        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+        <app-control-datepicker *ngIf="!asModal" formControlName="fineValidita"></app-control-datepicker>
 
         <ng-content></ng-content>
 
         <app-buttons-layout *ngIf="asModal">
           <button class="btn btn-sm btn-secondary" (click)="onModalCancel()">Annulla</button>
-          <button class="btn btn-sm btn-info" (click)="onModalCreate()">Salva</button>
+          <button class="btn btn-sm btn-info" [disabled]="!form.valid" (click)="onModalCreate()">Salva</button>
         </app-buttons-layout>
 
       </form>
