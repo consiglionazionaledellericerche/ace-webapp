@@ -10,7 +10,8 @@ export class CategoriaGerarchia extends Enum {
     return [
       new CategoriaGerarchia('SEDI'),
       new CategoriaGerarchia('PROGETTI'),
-      new CategoriaGerarchia('CONTABILE')
+      new CategoriaGerarchia('CONTABILE'),
+      new CategoriaGerarchia('ORGANIZZATIVA')
     ];
   }
 
