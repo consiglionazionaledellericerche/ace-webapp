@@ -312,9 +312,10 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
    */
   public saveCall(entity): Observable<any> {
     if (this.isItaliano()) {
-      super.saveCall(entity);
+      return this.service.save(entity);
+    } else {
+      return this.service.postEntity('creaindirizzoestero', entity);
     }
-    return this.service.postEntity('creaindirizzoestero', entity);
   }
 
   public onSuccess(value) {
