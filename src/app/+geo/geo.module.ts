@@ -6,6 +6,7 @@ import {GeoStradarioService} from './stradario/stradario.service';
 import {GeoIndirizzoService} from './geoindirizzo/geo-indirizzo.service';
 import {GeoCapService} from './geocap/geo-cap.service';
 import {GeoComuneService} from './geocomune/geo-comune.service';
+import {GeoNazioneService} from './geonazione/geo-nazione.service';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import {GeoComuneService} from './geocomune/geo-comune.service';
     GeoStradarioService,
     GeoIndirizzoService,
     GeoCapService,
-    GeoComuneService
+    GeoComuneService,
+    GeoNazioneService
   ],
   exports: [
     GeoIndirizzoCreateComponent

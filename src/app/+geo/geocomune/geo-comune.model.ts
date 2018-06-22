@@ -1,5 +1,6 @@
 import {Base} from '../../common/model/base.model';
 import {GeoProvincia} from './geo-provincia.model';
+import {GeoNazione} from '../geonazione/geo-nazione.model';
 
 export class GeoComune extends Base {
 
@@ -7,6 +8,7 @@ export class GeoComune extends Base {
               public denominazione: string,
               public codiceIstat: string,
               public provincia: GeoProvincia,
+              public nazione: GeoNazione
   ) {
     super(id);
   }

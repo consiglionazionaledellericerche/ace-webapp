@@ -229,7 +229,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
 
     // Update value
-    this.selected = this.baseEntity(data);
+    this.selected = this.buildValue(data);
     this.onChange(this.selected);
     this.ref.detectChanges();
   }
@@ -287,7 +287,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
 
     // update value
-    this.selected.push(this.baseEntity(data));
+    this.selected.push(this.buildValue(data));
 
     this.onChange(this.selected);
     this.ref.detectChanges();
@@ -382,11 +382,11 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     return [];
   }
 
-  baseEntity(data) {
-    if (this.baseBuilder) {
+  buildValue(data) {
+    if (this.baseBuilder && data.entity) {
       return this.baseBuilder(data.entity);
     }
-    throw new RangeError();
+    return data.id;
   }
 }
 

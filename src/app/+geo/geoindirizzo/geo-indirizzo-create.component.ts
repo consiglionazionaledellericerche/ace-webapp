@@ -13,95 +13,171 @@ import {GeoComune} from '../geocomune/geo-comune.model';
 import {Subject} from 'rxjs/Subject';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Select2Template} from '../../common/template/select2-template';
+import {Observable} from 'rxjs/Observable';
+import {GeoNazioneService} from '../geonazione/geo-nazione.service';
 
 declare var $: any;   // not required
 
 @Component({
   selector: 'app-geo-indirizzo-create',
   template: `
-    <!--<div class="modal-header bg-success">-->
-      <!--<h6 class="modal-title pull-left"> <i class="fa fa-map-marker"></i> Selezione indirizzo </h6>-->
-      <!--<button type="button" class="close pull-right" aria-label="Close" (click)="indirizzoModalRef.hide()">-->
-        <!--<span aria-hidden="true">&times;</span>-->
-      <!--</button>-->
-    <!--</div>-->
+
     <div class="modal-body">
-      <alert type="info">
-        <i class="fa fa-search"></i> Cerca l'indirizzo attraverso lo stradario.
-      </alert>
 
-      <form *ngIf="form" [formGroup]="stradarioForm" (ngSubmit)="onSubmit()">
+      <ul class="nav nav-tabs mb-2">
+        <li class="nav-item">
+          <div class="nav-link" [ngClass]="classItaliano()" (click)="switchItalianoEstero()"> Italiano </div>
+        </li>
+        <li class="nav-item">
+          <div class="nav-link" [ngClass]="classEstero()" (click)="switchItalianoEstero()"> Estero </div>
+        </li>
+      </ul>
 
-        <app-control-select-model
-          [label]="'Cerca'"
-          [path]="'/geo/v1/indirizzo/select2'"
-          [baseBuilder]="stradarioBuilder"
-          formControlName="stradario"
-          [placeholder]="'Consulta lo stradario'"
-          [template]="stradarioTemplate"
-        >
-        </app-control-select-model>
+      <!-- Indirizzo Italiano -->
+      <div *ngIf="isItaliano()">
+        <alert type="info">
+          <i class="fa fa-search"></i> Cerca l'indirizzo attraverso lo stradario.
+        </alert>
 
-      </form>
+        <form *ngIf="form" [formGroup]="stradarioForm" (ngSubmit)="onSubmit()">
 
-      <alert type="info">
-        Per crare un nuovo indirizzo fornire i campi richiesti obbligatori.
-      </alert>
-
-      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
-        <app-control-text formControlName="denominazione"
-                        [label]="'denominazione'"
-                        [appendText]="'*'" [ttipAppend]="'required' | translate"
-        ></app-control-text>
-
-        <app-control-text formControlName="civico"
-                          [label]="'civico'"
-                          [appendText]="'*'" [ttipAppend]="'required' | translate"
-        ></app-control-text>
-
-        <app-control-text formControlName="localita"
-                          [label]="'localita'"
-        ></app-control-text>
-
-        <app-control-select-model
-          [label]="'comune'"
-          [path]="comuneService.getSelect2Mapping()"
-          formControlName="comune"
-          [placeholder]="comune"
-          [appendText]="'*'" [ttipAppend]="'required' | translate"
-          [baseBuilder]="comuneBuilder"
-        >
-        </app-control-select-model>
-
-        <div *ngIf="caps">
           <app-control-select-model
-            [label]="'cap'"
-            [items]="caps"
-            formControlName="cap"
-            [appendText]="'*'" [ttipAppend]="'required' | translate"
+            [label]="'Cerca'"
+            [path]="'/geo/v1/indirizzo/select2'"
+            [baseBuilder]="stradarioBuilder"
+            formControlName="stradario"
+            [placeholder]="'Consulta lo stradario'"
+            [template]="stradarioTemplate"
           >
           </app-control-select-model>
-        </div>
 
-        <app-buttons-layout>
+        </form>
 
-          <app-button-cancel (click)="onCancel()"></app-button-cancel>
-          <app-button-save [disable]="!form.valid"></app-button-save>
-        </app-buttons-layout>
-      </form>
+        <alert type="info">
+          Per creare un nuovo indirizzo fornire i campi richiesti obbligatori.
+        </alert>
+
+        <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <app-control-text formControlName="denominazione"
+                            [label]="'via'"
+                            [appendText]="'*'" [ttipAppend]="'required' | translate"
+          ></app-control-text>
+
+          <app-control-text formControlName="civico"
+                            [label]="'civico'"
+                            [appendText]="'*'" [ttipAppend]="'required' | translate"
+          ></app-control-text>
+
+          <app-control-text formControlName="localita"
+                            [label]="'localita'"
+          ></app-control-text>
+
+          <app-control-select-model
+            [label]="'comune'"
+            [path]="comuneService.getSelect2Mapping()"
+            formControlName="comune"
+            [placeholder]="comune"
+            [appendText]="'*'" [ttipAppend]="'required' | translate"
+            [baseBuilder]="comuneBuilder"
+          >
+          </app-control-select-model>
+
+          <div *ngIf="caps">
+            <app-control-select-model
+              [label]="'cap'"
+              [items]="caps"
+              formControlName="cap"
+              [appendText]="'*'" [ttipAppend]="'required' | translate"
+            >
+            </app-control-select-model>
+          </div>
+
+          <app-buttons-layout>
+
+            <app-button-cancel (click)="onCancel()"></app-button-cancel>
+            <app-button-save [disable]="!form.valid"></app-button-save>
+          </app-buttons-layout>
+        </form>
+
+      </div>
+
+      <!-- Indirizzo Estero -->
+      <div *ngIf="isEstero()">
+        <alert type="info">
+          <i class="fa fa-search"></i> Cerca l'indirizzo estero attraverso quelli già esistenti.
+        </alert>
+
+        <form *ngIf="form" [formGroup]="stradarioForm" (ngSubmit)="onSubmit()">
+
+          <app-control-select-model
+            [label]="'Cerca'"
+            [path]="'/geo/v1/indirizzo/select2'"
+            [baseBuilder]="stradarioBuilder"
+            formControlName="stradario"
+            [pathParams]="esteroSelect2PathParams"
+            [placeholder]="'Consulta gli indirizzi esteri'"
+            [template]="stradarioTemplate"
+          >
+          </app-control-select-model>
+
+        </form>
+
+        <alert type="info">
+          Per creare un nuovo indirizzo estero fornire i campi richiesti obbligatori.
+        </alert>
+
+        <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <app-control-text formControlName="denominazione"
+                            [label]="'via'"
+                            [appendText]="'*'" [ttipAppend]="'required' | translate"
+          ></app-control-text>
+
+          <app-control-text formControlName="civico"
+                            [label]="'civico'"
+          ></app-control-text>
+
+          <app-control-select-model
+            [label]="'comuneestero'"
+            [path]="comuneService.getSelect2Mapping()"
+            formControlName="comune"
+            [placeholder]="comune"
+            [pathParams]="esteroSelect2PathParams"
+            [appendText]="'*'" [ttipAppend]="'required' | translate"
+            [baseBuilder]="comuneBuilder"
+          >
+          </app-control-select-model>
+
+          <app-control-select-model
+            [path]="nazioneService.getSelect2Mapping()"
+            formControlName="nazione"
+            [placeholder]="'Seleziona la nazione'"
+            [appendText]="'*'" [ttipAppend]="'required' | translate"
+            [baseBuilder]="nazioneBuilder"
+          >
+          </app-control-select-model>
+
+          <app-buttons-layout>
+
+            <app-button-cancel (click)="onCancel()"></app-button-cancel>
+            <app-button-save [disable]="!form.valid"></app-button-save>
+          </app-buttons-layout>
+        </form>
+
+      </div>
+
     </div>
-    <!--<div class="modal-footer">-->
-      <!--<button type="button" class="btn btn-default" (click)="indirizzoModalRef.hide()"> Close </button>-->
-    <!--</div>-->
-
 
   `
 })
 export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizzo> implements OnInit {
 
   public comuneBuilder = JsonBaseBuilder.jsonToGeoComune;
+  public nazioneBuilder = JsonBaseBuilder.jsonToGeoNazione;
   public stradarioBuilder = JsonBaseBuilder.jsonToStradario;
   public stradarioTemplate = Select2Template.stradario;
+
+  public estero = false;
+  public esteroSelect2PathParams = {'estero' : true};
 
   public entity: GeoIndirizzo;
 
@@ -119,6 +195,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
                      protected route: ActivatedRoute,
                      protected comuneService: GeoComuneService,
                      protected capService: GeoCapService,
+                     protected nazioneService: GeoNazioneService,
                      public indirizzoModalRef: BsModalRef
   ) {
     super(service, router, route);
@@ -136,17 +213,106 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
       stradario: new FormControl(null)
     });
 
-    this.form = new FormGroup({
-      denominazione: new FormControl(null, [Validators.required]),
-      civico: new FormControl(null, [Validators.required]),
-      localita: new FormControl(null),
-      comune: new FormControl(null, [Validators.required]),
-      cap: new FormControl(null, [Validators.required])
-    });
+    if (this.isItaliano()) {
+
+      this.form = new FormGroup({
+        denominazione: new FormControl(null, [Validators.required]),
+        civico: new FormControl(null, [Validators.required]),
+        localita: new FormControl(null),
+        comune: new FormControl(null, [Validators.required]),
+        cap: new FormControl(null, [Validators.required])
+      });
+
+    }
+
+    if (this.isEstero()) {
+      this.form = new FormGroup({
+        denominazione: new FormControl(null, [Validators.required]),
+        civico: new FormControl(null),
+        comune: new FormControl(null, [Validators.required]),
+        nazione: new FormControl(null, [Validators.required]),
+      });
+    }
 
     this.patchForms();
 
   }
+
+  public isItaliano() {
+    return !this.estero;
+  }
+
+  public isEstero() {
+    return this.estero;
+  }
+
+  public switchItalianoEstero() {
+    this.estero = !this.estero;
+    this.buildCreateForm();
+  }
+
+  public classItaliano() {
+    return this.isItaliano() ? {'active': true} : {};
+  }
+
+  public classEstero() {
+    return this.isEstero() ? {'active': true} : {};
+  }
+
+
+  public buildInstance(): GeoIndirizzo {
+    if (this.isItaliano()) {
+      return new GeoIndirizzo(null,
+        this.form.value.denominazione,
+        this.form.value.civico,
+        this.form.value.localita,
+        this.form.value.comune,
+        this.form.value.cap);
+    }
+
+    if (this.isEstero()) {
+      debugger;
+      const indirizzoEstero = new GeoIndirizzo(
+        null,
+        this.form.value.denominazione,
+        this.form.value.civico,
+        null,
+        null,
+        null);
+      indirizzoEstero['nazione'] = this.form.value.nazione;
+      if (this.form.value.comune instanceof GeoComune) {
+        indirizzoEstero['comune'] = this.form.value.comune.denominazione;
+      } else {
+        indirizzoEstero['comune'] = this.form.value.comune;
+      }
+
+      return indirizzoEstero;
+    }
+  }
+
+  /**
+   * Utile quando voglio chiamare un metodo particolare per effettuare save.
+   * @returns {Observable<any>}
+   */
+  public saveCall(entity): Observable<any> {
+    if (this.isItaliano()) {
+      super.saveCall(entity);
+    }
+    return this.service.postEntity('creaindirizzoestero', entity);
+  }
+
+  public onSuccess(value) {
+    this.subject.next(value);
+    this.indirizzoModalRef.hide();
+    return null;
+  }
+
+  public onCancel() {
+    this.cancel.next();
+    this.indirizzoModalRef.hide();
+    return null;
+  }
+
 
   /**
    * Quando cambia lo stradario devo popolare opportunamente i campi dell'indirizzo.
@@ -167,7 +333,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
         });
 
         // prelevo il comune e i suoi cap
-       const codiceIstat = val.stradario.codiceComune;
+        const codiceIstat = val.stradario.codiceComune;
         this.comuneService.byCodiceIstat(codiceIstat).subscribe( c => {
           this.capService.getAll({codiceIstat: codiceIstat}).subscribe( items => {
             this.comune = c;
@@ -184,40 +350,29 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
     this.form.valueChanges.subscribe(val => {
 
-      if (val.comune) {
-        if (!this.comune || this.comune.getId() !== val.comune.getId()) {
-          this.comune = val.comune;
-          this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe( items => {
-            console.log(this.comune);
-            this.caps = items;
-            console.log(this.caps);
-            // this.form.patchValue({comune: this.comune});
-            this.form.patchValue({cap: this.caps[0]});
-          });
+      if (this.isEstero()) {
+        if (val.comune && val.comune instanceof GeoComune) {
+           if (val.comune.nazione && val.comune.nazione !== this.form.value.nazione) {
+             this.form.patchValue( {nazione: val.comune.nazione});
+           }
+        }
+        return;
+      }
+      if (this.isItaliano()) {
+        if (val.comune) {
+          if (!this.comune || this.comune.getId() !== val.comune.getId()) {
+            this.comune = val.comune;
+            this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe(items => {
+              console.log(this.comune);
+              this.caps = items;
+              console.log(this.caps);
+              // this.form.patchValue({comune: this.comune});
+              this.form.patchValue({cap: this.caps[0]});
+            });
+          }
         }
       }
     });
-  }
-
-  public buildInstance(): GeoIndirizzo {
-    return new GeoIndirizzo(this.form.value.id,
-      this.form.value.denominazione,
-      this.form.value.civico,
-      this.form.value.localita,
-      this.form.value.comune,
-      this.form.value.cap);
-  }
-
-  public onSuccess(value) {
-    this.subject.next(value);
-    this.indirizzoModalRef.hide();
-    return null;
-  }
-
-  public onCancel() {
-    this.cancel.next();
-    this.indirizzoModalRef.hide();
-    return null;
   }
 
 }

@@ -23,6 +23,7 @@ import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.model';
 import {Utente} from '../../+configurazione/utente/utente.model';
 import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
+import {GeoNazione} from '../../+geo/geonazione/geo-nazione.model';
 
 export class JsonBaseBuilder {
 
@@ -265,6 +266,7 @@ export class JsonBaseBuilder {
    * @returns {Stradario | GeoIndirizzo}
    */
   public static jsonToStradario(json): Stradario | GeoIndirizzo {
+
     console.log(json);
     JsonBaseBuilder.jsonRequirements(json);
 
@@ -292,6 +294,16 @@ export class JsonBaseBuilder {
     );
   }
 
+  public static jsonToGeoNazione(json): GeoNazione {
+    JsonBaseBuilder.jsonRequirements(json);
+
+    return new GeoNazione(
+      json.id,
+      json.denominazione
+    );
+  }
+
+
   public static jsonToGeoIndirizzo(json): GeoIndirizzo {
 
     JsonBaseBuilder.jsonRequirements(json);
@@ -312,7 +324,8 @@ export class JsonBaseBuilder {
     return new GeoComune(json.id,
       json.denominazione,
       json.codiceIstat,
-      JsonBaseBuilder.jsonToGeoProvincia(json.provincia)
+      json.provincia ? JsonBaseBuilder.jsonToGeoProvincia(json.provincia) : null,
+      json.nazione ? JsonBaseBuilder.jsonToGeoNazione(json.nazione) : null,
     );
   }
 
