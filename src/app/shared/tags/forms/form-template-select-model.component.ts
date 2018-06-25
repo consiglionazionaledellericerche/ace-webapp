@@ -1,5 +1,5 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, Optional, Self
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnChanges, OnInit, Optional, Output, Self
 } from '@angular/core';
 import {
   ControlValueAccessor, NgControl
@@ -98,6 +98,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
   @Input() showAsList: false;
 
+  @Output() onChangeEvent = new EventEmitter<any>();
+
   selected;
 
   /**
@@ -183,8 +185,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
 
     this.controlDir.control.updateValueAndValidity();
-    this.onChange(this.selected);
-    this.ref.detectChanges();
+
+    this.completeOnChange();
   }
 
   protected getSelected() {
@@ -218,8 +220,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
     // update value
     this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
-    this.onChange(this.selected);
-    this.ref.detectChanges();
+
+    this.completeOnChange();
   }
 
   private updateSigleAsync(data) {
@@ -230,8 +232,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
 
     // Update value
     this.selected = this.buildValue(data);
-    this.onChange(this.selected);
-    this.ref.detectChanges();
+
+    this.completeOnChange();
   }
 
   private updateEnum(data) {
@@ -241,8 +243,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
     // update value
     this.selected = this.enums.filter( (en) => en.getEnumValue() === data.id)[0];
-    this.onChange(this.selected);
-    this.ref.detectChanges();
+
+    this.completeOnChange();
   }
 
   private updateMultiSync(data) {
@@ -265,8 +267,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     // update value
     this.selected.push(this.items.filter((item) => item.getId() === +data.id)[0]);
 
-    this.onChange(this.selected);
-    this.ref.detectChanges();
+    this.completeOnChange();
   }
 
   private updateMultiAsync(data) {
@@ -289,8 +290,13 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     // update value
     this.selected.push(this.buildValue(data));
 
+    this.completeOnChange();
+  }
+
+  private completeOnChange() {
     this.onChange(this.selected);
     this.ref.detectChanges();
+    this.onChangeEvent.emit(this.selected);
   }
 
   /*

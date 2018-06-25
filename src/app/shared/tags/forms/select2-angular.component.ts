@@ -13,6 +13,10 @@ export abstract class Select2AngularComponent {
 
   public static ADD_ANOTHER = 'Aggiungi altri elementi';
 
+  public static SEARCHING_MARKUP = 'Sto cercando';
+
+  public static ERROR_MARKUP = 'I risultati non';
+
   @Input() allowClear = false;
 
   @Input() placeholder;
@@ -57,17 +61,33 @@ export abstract class Select2AngularComponent {
       language: this.language()
     };
 
-    if (this.template) {
-      obj['escapeMarkup'] = function(markup) {
+    obj['escapeMarkup'] = function(markup) {
+      if (!markup) {
         return markup;
-      };
+      }
+      if (markup.startsWith(Select2AngularComponent.ERROR_MARKUP)) {
+        return '<div><i class=\"fa fa-times text-danger\"></i>' +
+          ' Impossibile recuperare i risultati della ricerca.<br>' +
+          '<em>Riprovare o effettuare una segnalazione.</em></div>';
+      }
+      if (markup.startsWith(Select2AngularComponent.SEARCHING_MARKUP)) {
+        return '<i class="fa fa-circle-o-notch fa-spin fa-fw"></i> Sto cercando ...';
+      }
+      return markup;
+    };
+
+    if (this.template) {
       obj['templateResult'] = function(data) {
+        if (data.loading) {
+          return data.text;
+        }
         if (data.entity) {
           return this.template(this.baseBuilder(data.entity));
         }
         if (data instanceof Base) {
           return this.template(data); // TODO: verificarlo nel caso di not async.
         }
+        return data;
       }.bind(this);
       obj['templateSelection'] = function(data) {
         if (!this.selected) {

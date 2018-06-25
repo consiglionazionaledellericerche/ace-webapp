@@ -79,6 +79,7 @@ declare var $: any;   // not required
             [placeholder]="'Seleziona il comune'"
             [appendText]="'*'" [ttipAppend]="'required' | translate"
             [baseBuilder]="comuneBuilder"
+            (onChangeEvent)="onChangeComune()"
           >
           </app-control-select-model>
 
@@ -89,6 +90,7 @@ declare var $: any;   // not required
               formControlName="cap"
               [placeholder]="'Seleziona il cap'"
               [appendText]="'*'" [ttipAppend]="'required' | translate"
+              (onChangeEvent)="onChangeCap()"
             >
             </app-control-select-model>
           </div>
@@ -100,6 +102,7 @@ declare var $: any;   // not required
               [placeholder]="'Seleziona il cap'"
               [appendText]="'*'" [ttipAppend]="'required' | translate"
               [baseBuilder]="capBuilder"
+              (onChangeEvent)="onChangeCap()"
             >
             </app-control-select-model>
           </div>
@@ -156,6 +159,7 @@ declare var $: any;   // not required
             [pathParams]="esteroSelect2PathParams"
             [appendText]="'*'" [ttipAppend]="'required' | translate"
             [baseBuilder]="comuneBuilder"
+            (onChangeEvent)="onChangeComuneEstero()"
           >
           </app-control-select-model>
 
@@ -363,34 +367,31 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
 
     });
 
-    this.form.valueChanges.subscribe(val => {
+  }
 
-      if (this.isEstero()) {
-        if (val.comune && val.comune instanceof GeoComune) {
-           if (val.comune.nazione && val.comune.nazione !== this.form.value.nazione) {
-             this.form.patchValue( {nazione: val.comune.nazione});
-           }
-        }
-        return;
+  public onChangeComuneEstero() {
+    if (this.form.value.comune && this.form.value.comune instanceof GeoComune) {
+      if (this.form.value.comune.nazione && this.form.value.comune.nazione !== this.form.value.nazione) {
+        this.form.patchValue( {nazione: this.form.value.comune.nazione});
       }
-      if (this.isItaliano()) {
-        if (val.comune) {
-          if (!this.comune || this.comune.getId() !== val.comune.getId()) {
-            this.comune = val.comune;
-            this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe(items => {
-              this.caps = items;
-              this.form.patchValue({cap: this.caps[0]});
-            });
-          }
-        }
-        if (val.cap) {
-          if (!this.cap || this.cap.getId() !== val.cap.getId()) {
-            this.cap = val.cap;
-            this.form.patchValue({comune: this.cap.comune});
-          }
-        }
-      }
-    });
+    }
+  }
+
+  public onChangeComune() {
+    if (!this.comune || this.comune.getId() !== this.form.value.comune.getId()) {
+      this.comune = this.form.value.comune;
+      this.capService.getAll({codiceIstat: this.comune.codiceIstat}).subscribe(items => {
+        this.caps = items;
+        this.form.patchValue({cap: this.caps[0]});
+      });
+    }
+  }
+
+  public onChangeCap() {
+    if (!this.cap || this.cap.getId() !== this.form.value.cap.getId()) {
+      this.cap = this.form.value.cap;
+      this.form.patchValue({comune: this.cap.comune});
+    }
   }
 
 }
