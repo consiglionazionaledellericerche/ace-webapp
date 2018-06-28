@@ -8,6 +8,14 @@ import {
 import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {Helpers} from '../../../common/helpers/helpers';
 
+/**
+ * IMPORTANTE
+ *
+ * Dal tab tag input è statp rimossa la callback (blur)="onTouched()" perchè conflittava con la direttiva *ngFor,
+ * causando la necessità di cliccare due volte per abilitare il component, in particolare nella CommonList.
+ * Il motivo del malfunzionamento non è noto.
+ * https://stackoverflow.com/questions/48176172/angular-click-not-working-after-ngfor-backing-array-updated
+ */
 @Component({
   selector: 'app-control-text',
   template:
@@ -30,7 +38,6 @@ import {Helpers} from '../../../common/helpers/helpers';
              type="{{ type }}"
              #input
              (input)="change($event.target.value)"
-             (blur)="onTouched()"
              [disabled]="disabled"
              placeholder="{{ placeholder | translate }}"
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"

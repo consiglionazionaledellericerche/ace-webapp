@@ -1,9 +1,10 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
 import {CommonService} from '../../../common/controller/common.service';
 import {Table} from '../../../common/model/table.model';
 
 @Component({
   selector: 'app-list-layout',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
     <div class="row">

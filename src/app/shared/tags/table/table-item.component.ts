@@ -1,9 +1,10 @@
-import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
 
 @Component({
   selector: '[app-table-item]',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template:
      `
      <td class="pl-2" *ngFor="let key of keys">
