@@ -122,7 +122,7 @@ export class GerarchiaTreeComponent implements OnInit {
    */
   public ngOnInit() {
 
-    this.tipoGerarchiaService.getAll().subscribe( (tipigerarchia) => {
+    this.tipoGerarchiaService.forSelect().subscribe( (tipigerarchia) => {
 
       this.tipiGerarchia = tipigerarchia;
       this.tipoGerarchia = tipigerarchia[0];

@@ -20,11 +20,11 @@ import {TableRow} from '../../../common/model/table-row.model';
        <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
 
-           <button class="btn btn-secondary btn-sm" [disabled]="!getItem().hasId()"
+           <button class="btn btn-secondary btn-sm" [disabled]="!getShow()"
                    (click)="navigateShow()"><i class="fa fa-eye"></i></button>
 
            <button class="btn btn-primary btn-sm"
-                   [disabled]="!getItem().hasId() || noEdit"
+                   [disabled]="!getEdit() || noEdit"
                    [routerLink]="[editRoute + getItem().getId()]">
              <i class="fa fa-edit"></i></button>
 
@@ -131,6 +131,16 @@ export class TableItemComponent {
 
   public booleanValue(row, key) {
     return row.getRowValue(key).value;
+  }
+
+  public getEdit() {
+    const item = this.getItem();
+    return item.edit;
+  }
+
+  public getShow() {
+    const item = this.getItem();
+    return item.show;
   }
 
 }

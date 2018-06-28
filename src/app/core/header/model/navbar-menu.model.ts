@@ -19,7 +19,7 @@ export class NavbarMenu {
     let evaluated = true;
     this.menus.forEach(menu => {
       menu.items.forEach(item => {
-        if (item.evaluating) {
+        if (item.evaluating && !item.dependent) {
           console.log(item.name);
           evaluated = false;
         }

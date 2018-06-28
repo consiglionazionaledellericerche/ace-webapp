@@ -50,19 +50,14 @@ import {GerarchiaService} from './gerarchia.service';
         </div>
       </form>
 
-      <div class="card">
+      <div *ngIf="tree" class="card">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
-          <div *ngIf="tree" class="card">
-            <div class="card-body">
-              <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
               <p>
                 Attualmente questo ramo compone la seguente gerarchia.
               </p>
               <app-ng-tree-view [tree]="tree"
                                 [showHeader]="false" [showAction]="false"></app-ng-tree-view>
-            </div>
-          </div>
         </div>
       </div>
 

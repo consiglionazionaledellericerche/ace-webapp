@@ -1,5 +1,9 @@
 export abstract class Base {
 
+  public show = false;
+  public edit = false;
+  public delete = false;
+
   constructor(protected id: number) {}
 
   public getId() {

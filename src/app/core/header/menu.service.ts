@@ -115,6 +115,7 @@ export class MenuService {
     }
     if (this.navbarMenu.evaluated()) {
       this.navbarMenu.evaluating = false;
+
       this.navbarEvaluated.next(this.navbarMenu);
     }
   }

@@ -21,6 +21,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public initialized;
 
+  public canCreate = false;
+
   // -------------------------------
   // Costruttore
   // -------------------------------
@@ -44,6 +46,9 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
 
   public ngOnInit() {
+
+    // può creare una nuova entity
+    this.setCanCreate();
 
     // Le breadcrumps devono essere generate subito al primo disegno della pagina.
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
@@ -156,6 +161,16 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
     this.filterFormOnChangeHook();
     this.navigationService.setStatus(this.service.getRoute(), this.filterForm.value);
     this.loadList();
+  }
+
+  // -------------------------------
+  // Can Create
+  // -------------------------------
+
+  public setCanCreate() {
+    this.service.pCheckCreate().subscribe((result => {
+      this.canCreate = result;
+    }));
   }
 
   // -------------------------------

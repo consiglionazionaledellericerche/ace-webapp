@@ -1,9 +1,9 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-button-new',
   template: `
-    <button type="button" [queryParams]="queryParams" [routerLink]="[route]" class="btn btn-info btn-{{ size }}">
+    <button *ngIf="active" type="button" [queryParams]="queryParams" [routerLink]="[route]" class="btn btn-info btn-{{ size }}">
       <i class="fa fa-plus"></i> {{ title | translate }}
     </button>
   `
@@ -17,6 +17,8 @@ export class ButtonNewComponent {
   @Input() title = 'new';
 
   @Input() queryParams = {};
+
+  @Input() active = false;
 
 }
 

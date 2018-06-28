@@ -19,6 +19,14 @@ export abstract class CommonService<T extends Base> {
 
   static PAGE_OFFSET = 10;
 
+  public static pCheckRequest() {
+    return {
+      headers: new HttpHeaders({
+        'permission-check': 'true'
+      }),
+    };
+  }
+
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
                      protected router: Router,
@@ -30,13 +38,23 @@ export abstract class CommonService<T extends Base> {
       if (!instance.hasId()) {
         throw new TypeError('Errore interno all\'applicazione codice 1');
       }
+
+      // se serve popolarli anche nel builder (ex. select2) vanno spostati li.
+      instance.show = json.show;
+      instance.edit = json.edit;
+      instance.delete = json.delete;
+
       return instance;
     }
     return null;
   }
 
   public getRequestMapping(): string {
-    return this.getApiService() + '/v' + this.getApiVersion() + '/' + this.getRoute();
+    return this.getApiService() + this.getApiPath();
+  }
+
+  public getApiPath(): string {
+    return '/v' + this.getApiVersion() + '/' + this.getRoute();
   }
 
   public getSelect2Mapping(): string {
@@ -67,7 +85,9 @@ export abstract class CommonService<T extends Base> {
    * Get All.
    * @returns {Observable<T[]>}
    */
-  public getAll(filter?: {}): Observable<T[]> {
+  public getAll(filter?: {}, path?: string): Observable<T[]> {
+
+    path = path ? path : '';
 
     let params = new HttpParams();
 
@@ -75,7 +95,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.get<Page<T>>( apiBase + this.getRequestMapping(), {params: params}).map(
+      return this.httpClient.get<Page<T>>( apiBase + this.getRequestMapping() + path, {params: params}).map(
         (result) => {
 
           try {
@@ -155,6 +175,14 @@ export abstract class CommonService<T extends Base> {
   }
 
   /**
+   * For Select end point.
+   * @returns {Observable<T[]>}
+   */
+  public forSelect(filter?: {}): Observable<T[]> {
+    return this.getAll(filter, '/select');
+  }
+
+  /**
    * Get entity by id.
    * @param {number} id
    * @returns {Observable<T>}
@@ -208,7 +236,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
+      return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/create', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -240,7 +268,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/save', Helpers.objToJsonObj(entity))
+      return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/update', Helpers.objToJsonObj(entity))
         .map((result) => {
 
           this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -445,41 +473,44 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<boolean>}
    */
   public pCheck(): Observable<boolean> {
-    const requestOptions = {
-      headers: new HttpHeaders({
-        'permission-check': 'true'
-      }),
-    };
-
-    return this.configService.getApiBase().switchMap((apiBase) => {
-
-      return this.httpClient.get<void>(apiBase + this.getRequestMapping(), requestOptions).map(
-        () => {
-          return true;
-        }).catch( (result) => {
-        return Observable.of(result.status === 200);
-      });
-
-    });
-
+    return this.performPCheck(null);
   }
 
-/*  /!**
-   * Check Get By Id.
+  /**
+   * Check create.
+   * @param {T} entity
    * @returns {Observable<boolean>}
-   *!/
-  public checkGetById(id: number): Observable<boolean> {
+   */
+  public pCheckCreate(): Observable<boolean> {
+    return this.performPCheck('/create');
+  }
+
+  /**
+   * Check delete.
+   * @param {T} entity
+   * @returns {Observable<boolean>}
+   */
+  public pCheckDelete(): Observable<boolean> {
+    return this.performPCheck('/delete');
+  }
+
+  private performPCheck(path: string): Observable<boolean> {
+
+    path = path ? path : '';
+
+    const params = new HttpParams().set('path', this.getApiPath() + path);
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.get<Page<T>>(apiBase + this.getRequestMapping() + '/' + id).map(
-        () => {
-          return true;
-        }).catch( () => {
+      return this.httpClient.get<boolean>(apiBase + '/ace/v1/pcheck', {params: params}).map((result) => {
+        return result;
+      }).catch((error) => {
+        console.error(error);
         return Observable.of(false);
       });
-
     });
-  }*/
+  }
+
+
 
 }

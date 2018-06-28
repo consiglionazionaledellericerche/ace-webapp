@@ -7,7 +7,7 @@ import {Base} from '../../../common/model/base.model';
   template: `
     <button type="button"
             class="btn btn-danger btn-sm" [ngClass]="classes"
-            [disabled]="disable"
+            [disabled]="!entity.delete"
             (click)="openModal(template)"
             [ngStyle]="style"
     >

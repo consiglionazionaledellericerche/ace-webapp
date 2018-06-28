@@ -153,7 +153,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
-    this.tipoService.getAll({'data': this.dataRif}).subscribe((result) => {
+    this.tipoService.forSelect({'data': this.dataRif}).subscribe((result) => {
       this.tipi = result;
       this.form = new FormGroup({
         id: new FormControl(id),

@@ -72,7 +72,7 @@ export class EntitaLocaleCreateModalComponent {
 
   private openModal() {
 
-    this.tipoEntitaLocaleService.getAll().subscribe( (result) => {
+    this.tipoEntitaLocaleService.forSelect().subscribe( (result) => {
       this.tipiEntitaLocale = result;
 
       const config = {
