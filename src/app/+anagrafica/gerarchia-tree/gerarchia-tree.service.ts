@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs/Observable';
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
@@ -13,19 +13,41 @@ import {TreeView} from './tree-view/model/tree-view-default.model';
 import {Gerarchia} from '../gerarchia/gerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {CommonService} from '../../common/controller/common.service';
+import {ApiMessageService} from '../../core/api-message.service';
+import {Router} from '@angular/router';
+import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 
 @Injectable()
-export class GerarchiaTreeService {
+export class GerarchiaTreeService extends CommonService<TreeView> {
 
   public static INTERNAL_ROUTE = 'gerarchia-tree';
+
   public static ROUTE = 'gerarchia/tree';
 
-  // Urls
-  static URL_GERARCHIA = '/api/ace/v1/gerarchia/tree';
-  static URL_GERARCHIA_ENTITA_ORGANIZZATIVA = '/api/ace/v1/gerarchia/tree/entitaorganizzativa';
 
-  public constructor(private httpClient: HttpClient,
-                     private configService: ConfigService) {}
+  public constructor(protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService,
+                     protected router: Router,
+                     protected configService: ConfigService) {
+    super(httpClient, apiMessageService, router, configService);
+  }
+
+  public buildInstance(json: any): TreeView {
+    throw new Error('Not implemented');
+  }
+
+  public getModule(): string {
+    return MODULE_ANAGRAFICA;
+  }
+
+  public getApiService(): string {
+    return ConfigService.ACE;
+  }
+
+  public getRoute(): string {
+    return GerarchiaTreeService.ROUTE;
+  }
 
   /**
    * Trasformazione da dto a gerarchia-tree utilizzata nel tree-view.
@@ -34,7 +56,7 @@ export class GerarchiaTreeService {
    * @param focusedId
    * @returns {TreeViewNode}
    */
-  public static buildForEntitaorganizzativa(item, level, focusedId, tipoGerarchiaId, dataRif): TreeViewNodeAce {
+  public buildForEntitaorganizzativa(item, level, focusedId, tipoGerarchiaId, dataRif): TreeViewNodeAce {
 
     const node = new TreeViewNodeAce();
 
@@ -56,7 +78,7 @@ export class GerarchiaTreeService {
     node.setId(item.entitaOrganizzativa.id);
 
     node.setChildren(item.children.map( child =>
-      GerarchiaTreeService.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId, dataRif)));
+      this.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId, dataRif)));
 
     // node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
     // node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
@@ -86,7 +108,7 @@ export class GerarchiaTreeService {
   public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
                  dataRif: Date, force: Boolean = false, selectedId, filter): Observable<TreeView> {
 
-    let path = GerarchiaTreeService.URL_GERARCHIA;
+    let path = this.getRequestMapping();
     if (rootNode) {
       path = path + '/' + tipoGerarchiaId + '/' + rootNode.getId();
     }
@@ -96,12 +118,13 @@ export class GerarchiaTreeService {
       params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', Helpers.formatDate(dataRif));
     }
 
-    return this.configService.getGateway().switchMap( gateway => {
+    return this.configService.getApiBase().switchMap( apiBase => {
 
-      return this.httpClient.get<Node[]>(gateway + path, { params: params }).map( (rootsDto) => {
+      return this.httpClient.get<Node[]>(apiBase + path, { params: params }).map( (rootsDto) => {
+
         const tree = new TreeView();
-        tree.withNodes(rootsDto.map(root => GerarchiaTreeService
-          .buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
+        tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
+
         if (filter) {
           tree.onFilterInput(filter);
         }
@@ -126,37 +149,14 @@ export class GerarchiaTreeService {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
     }
 
-    return this.configService.getGateway().switchMap( gateway => {
-      const path = GerarchiaTreeService.URL_GERARCHIA_ENTITA_ORGANIZZATIVA + '/' + entitaOrganizzativa.getId();
-      return this.httpClient.get<Node[]>(gateway + path, { params: params }).map( (rootsDto) => {
+    return this.configService.getApiBase().switchMap( apiBase => {
+      const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
+      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).map( (rootsDto) => {
         const tree = new TreeView();
-        tree.withNodes(rootsDto.map(root => GerarchiaTreeService.buildForEntitaorganizzativa(
-          root, 0, null, null, dataRif)));
+        tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)));
         return tree;
       });
     });
-  }
-
-  /**
-   * Tree pCheck.
-   * @returns {Observable<boolean>}
-   */
-  public pCheck(): Observable<boolean> {
-
-    const requestOptions = {
-      headers: new HttpHeaders({
-        'permission-check': 'true'
-      }),
-    };
-
-    return this.configService.getGateway().switchMap((gateway) => {
-      return this.httpClient.get<void>(gateway + GerarchiaTreeService.URL_GERARCHIA, requestOptions).map( () => {
-          return true;
-        }).catch( (result) => {
-        return Observable.of(result.status === 200);
-      });
-    });
-
   }
 
 }

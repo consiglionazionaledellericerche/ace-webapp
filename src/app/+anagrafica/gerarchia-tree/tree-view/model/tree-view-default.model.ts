@@ -2,8 +2,9 @@ import {TreeViewModel} from './tree-view.model';
 import {TreeViewNodeModel} from './tree-view-node.model';
 import {Subject} from 'rxjs/Subject';
 import 'rxjs/add/operator/debounceTime';
+import {Base} from '../../../../common/model/base.model';
 
-export class TreeView implements TreeViewModel {
+export class TreeView extends Base implements TreeViewModel {
 
   private nodes: TreeViewNodeModel[];
 
@@ -14,6 +15,7 @@ export class TreeView implements TreeViewModel {
   private onFiltering: Subject<string> = new Subject();
 
   public constructor() {
+    super(null);
     this.onFiltering.debounceTime(400).subscribe(
       x => {
         console.log('debounced');
@@ -107,6 +109,9 @@ export class TreeView implements TreeViewModel {
     node.setLevel(level);
     node.getChildren().forEach(child => this.resetNode(child, level + 1));
   }
+
+  public getLabel() {}
+
 
 
 }

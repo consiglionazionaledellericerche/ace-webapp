@@ -19,14 +19,6 @@ export abstract class CommonService<T extends Base> {
 
   static PAGE_OFFSET = 10;
 
-  public static pCheckRequest() {
-    return {
-      headers: new HttpHeaders({
-        'permission-check': 'true'
-      }),
-    };
-  }
-
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
                      protected router: Router,
@@ -505,8 +497,7 @@ export abstract class CommonService<T extends Base> {
       return this.httpClient.get<boolean>(apiBase + '/ace/v1/pcheck', {params: params}).map((result) => {
         return result;
       }).catch((error) => {
-        console.error(error);
-        return Observable.of(false);
+        return Observable.of(null);
       });
     });
   }

@@ -5,6 +5,10 @@ import {MenuItem} from './model/menuitem.model';
 import {ServiceReg} from '../../auth/auth.module';
 import {NavbarMenu} from './model/navbar-menu.model';
 import {Subject} from 'rxjs/Subject';
+import {Observable} from 'rxjs/Observable';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {ConfigService} from '../config.service';
+import {ApiMessageService, MessageType} from '../api-message.service';
 
 @Injectable()
 export class MenuService {
@@ -13,7 +17,10 @@ export class MenuService {
 
   public navbarMenu: NavbarMenu = null;
 
-  public constructor(private injector: Injector) {}
+  public constructor(private injector: Injector,
+                     private configService: ConfigService,
+                     private apiMessageService: ApiMessageService,
+                     protected httpClient: HttpClient) {}
 
   public destroyNavbar() {
     this.navbarMenu = null;
@@ -45,7 +52,7 @@ export class MenuService {
     const confItems = [];
 
     const allConfItem = new MenuItem(null, 'th-list', '/configurazione', 'Tutte le configurazioni');
-    allConfItem.setDepentent();
+    allConfItem.dependent = true;
 
     confItems.push(allConfItem);
 
@@ -89,35 +96,26 @@ export class MenuService {
       this.buildNavbar();
     }
 
-    // reset
-    this.navbarMenu.setEvaluating();
-
-    this.navbarMenu.menus.forEach( menu => {
-      menu.items.forEach( item => {
-        // per ogni item indipendente eseguo la valutazione.
-        if (!item.dependent) {
-          item.evaluate(this.injector).subscribe((result) => {
-            this.completeEvaluation(result, item);
-          });
-        }
-      });
+    this.getPermittedPaths(this.navbarMenu.getPaths(this.injector)).subscribe(permittedPaths => {
+      this.navbarMenu.evaluate(permittedPaths);
+      this.navbarEvaluated.next(this.navbarMenu);
     });
   }
 
-  private completeEvaluation(result: boolean, item: MenuItem) {
-    item.active = result;
-    item.evaluating = false;
-    if (result && item.depending) {
-      item.depending.forEach( dep => {
-        dep.active = result;
-        dep.evaluating = false;
-      });
-    }
-    if (this.navbarMenu.evaluated()) {
-      this.navbarMenu.evaluating = false;
+   private getPermittedPaths(paths: string[]): Observable<boolean> {
 
-      this.navbarEvaluated.next(this.navbarMenu);
-    }
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.post<string[]>(apiBase + '/ace/v1/pcheck', { 'paths': paths})
+        .map((result) => {
+          return result;
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
+          this.apiMessageService.sendMessage(MessageType.ERROR, 'Il servizio è momentaneamente non disponibile.' +
+            ' Riprovare fra alcuni secondi.');
+          return Observable.throw(null);
+        });
+
+    });
   }
 
 }

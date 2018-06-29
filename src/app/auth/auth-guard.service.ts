@@ -27,7 +27,12 @@ export class AuthGuard implements CanActivate {
         return true;
       }
       this.router.navigate(['/']);
-      this.apiMessageService.sendMessage(MessageType.ERROR, 'Permessi non sufficienti');
+      if (result != null) {
+        this.apiMessageService.sendMessage(MessageType.ERROR, 'Permessi non sufficienti');
+      } else {
+        this.apiMessageService.sendMessage(MessageType.ERROR, 'Il servizio è momentaneamente non disponibile.' +
+          ' Riprovare fra alcuni secondi.');
+      }
     });
   }
 
