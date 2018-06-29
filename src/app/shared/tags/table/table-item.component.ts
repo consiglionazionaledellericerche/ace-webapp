@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
+import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
   selector: '[app-table-item]',
@@ -21,27 +22,23 @@ import {TableRow} from '../../../common/model/table-row.model';
        <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
          <div class="btn-group" >
 
-           <button class="btn btn-secondary btn-sm" [disabled]="!getShow()"
-                   (click)="navigateShow()"><i class="fa fa-eye"></i></button>
+           <button *ngIf="hasShow()" class="btn btn-secondary btn-sm"
+                   [disabled]="!hasShow()"
+                   (click)="navigateShow()">
+             <i class="fa fa-eye"></i></button>
 
-           <button class="btn btn-primary btn-sm"
-                   [disabled]="!getEdit() || noEdit"
+           <button *ngIf="hasUpdate()" class="btn btn-primary btn-sm"
+                   [disabled]="!hasUpdate()"
                    [routerLink]="[editRoute + getItem().getId()]">
              <i class="fa fa-edit"></i></button>
 
-           <button *ngIf="hasEditValidita"
+           <button *ngIf="hasUpdateValidity()"
                    class="btn btn-info btn-sm"
-                   [disabled]="!getItem().hasId() || noEdit"
+                   [disabled]="!hasUpdateValidity()"
                    [routerLink]="[editValiditaRoute + getItem().getId()]">
              <i class="fa fa-calendar"></i>
            </button>
 
-<!--           <app-button-delete [disable]="!getItem().hasId() || noEdit"
-                              [entity]="getItem()"
-                              [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
-                              (confirm)="delete.emit(getItem().getId())"
-           >
-           </app-button-delete>-->
          </div>
        </div>
      </td>
@@ -68,7 +65,7 @@ export class TableItemComponent {
 
   @Input() deleteRoute = 'delete/';
 
-  @Input()  editValiditaRoute = 'editvalidita/';
+  @Input() editValiditaRoute = 'editvalidita/';
 
   @Input() hasEditValidita = false;
 
@@ -134,15 +131,20 @@ export class TableItemComponent {
     return row.getRowValue(key).value;
   }
 
-  public getEdit() {
-    const item = this.getItem();
-    return item.edit;
+  public hasShow() {
+    return this.getItem().hasPermission(Permission.SHOW);
   }
 
-  public getShow() {
-    const item = this.getItem();
-    return item.show;
+  public hasUpdate() {
+    return !this.noEdit && this.getItem().hasPermission(Permission.UPDATE);
   }
+
+  public hasUpdateValidity() {
+    return this.hasEditValidita && !this.noEdit && this.getItem().hasPermission(Permission.UPDATE_VALIDITY);
+  }
+
+
+
 
 }
 

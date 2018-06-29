@@ -4,7 +4,12 @@ import {Component, Input} from '@angular/core';
   selector: 'app-show-text',
   template: `
       <app-show-layout [strong]='strong' [label]="label">
-        {{ value }}
+        <span *ngIf="value">
+          {{ value }}
+        </span>
+        <span *ngIf="!value">
+          <em class="text-secondary">Non presente</em>
+        </span>
       </app-show-layout>
   `
 })

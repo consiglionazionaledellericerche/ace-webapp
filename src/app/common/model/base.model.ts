@@ -1,8 +1,8 @@
+import {Permission} from './permission.enum';
+
 export abstract class Base {
 
-  public show = false;
-  public edit = false;
-  public delete = false;
+  public permissions: Permission[];
 
   constructor(protected id: number) {}
 
@@ -24,6 +24,15 @@ export abstract class Base {
 
   public abstract getLabel();
 
+  public setPermissions(permissions: string[]) {
+    this.permissions = [];
+    permissions.forEach(permission => {
+      this.permissions.push(Permission[permission]);
+    });
+  }
 
+  public hasPermission(permission: Permission) {
+    return this.permissions.includes(permission);
+  }
 
 }

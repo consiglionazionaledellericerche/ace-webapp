@@ -22,7 +22,6 @@ export class NavbarMenu {
   }
 
   public evaluate(permittedPaths) {
-    debugger;
     this.menus.forEach(menu => {
       menu.items.forEach(item => {
         if (!item.dependent) {

@@ -69,7 +69,7 @@ import {NavigationService} from '../../core/navigation.service';
                                     [inline]="true" [noLabel]="true"
                                     [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
 
-        <app-button-new class="ml-auto" [route]="'create'"></app-button-new>
+        <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
 
       </form>
     </app-list-header-layout>

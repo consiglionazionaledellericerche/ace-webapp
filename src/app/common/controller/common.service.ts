@@ -11,6 +11,7 @@ import {Helpers} from '../helpers/helpers';
 import {Router} from '@angular/router';
 import {Enum} from '../model/enum.model';
 import {ConfigService} from '../../core/config.service';
+import {Permission} from '../model/permission.enum';
 
 export abstract class CommonService<T extends Base> {
 
@@ -32,9 +33,7 @@ export abstract class CommonService<T extends Base> {
       }
 
       // se serve popolarli anche nel builder (ex. select2) vanno spostati li.
-      instance.show = json.show;
-      instance.edit = json.edit;
-      instance.delete = json.delete;
+      instance.setPermissions(json.permissions);
 
       return instance;
     }

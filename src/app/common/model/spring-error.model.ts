@@ -48,6 +48,9 @@ export class SpringError {
    */
   public getFieldValidationCodes(field: string): string[] {
     const codes = [];
+    if (!this.getRestError() || !this.getRestError().getValidationErrors()) {
+      return codes;
+    }
     for (const v of this.getRestError().getValidationErrors()) {
       if ( v.field === field) {
         let code = v.code;
@@ -66,7 +69,7 @@ export class SpringError {
    */
   public getFormValidationMessages(): string[] {
     const messages = [];
-    if (!this.getRestError()) {
+    if (!this.getRestError() || !this.getRestError().getValidationErrors()) {
       return messages;
     }
     for (const v of this.getRestError().getValidationErrors()) {
