@@ -420,6 +420,30 @@ export abstract class CommonService<T extends Base> {
     });
   }
 
+  public postFile(entity: T, fileToUpload: File, descr: string): Observable<any> {
+
+    const endpoint = '/' + entity.getId() + '/docs/upload';
+
+    const formData: FormData = new FormData();
+
+    formData.append('file', fileToUpload, fileToUpload.name);
+    formData.append('descr', descr);
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      return this.httpClient.post(apiBase + this.getRequestMapping() + endpoint, formData, { headers: {} })
+        .map((response) => {
+          return true;
+        })
+        .catch((e) => {
+          console.error(e);
+          return e;
+        });
+    });
+
+
+  }
+
   /**
    * Aggiunge i campi presenti in obj in httpParams.
    *

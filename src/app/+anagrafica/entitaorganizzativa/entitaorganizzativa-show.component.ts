@@ -5,6 +5,7 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
+import {FormControl, FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'app-entitaorganizzativa-show',
@@ -17,6 +18,12 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
     <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
+
+      <form *ngIf="attachmentForm" [formGroup]="attachmentForm" class="mt-4" (ngSubmit)="onAttachmentSubmit()">
+        <app-control-attachment formControlName="file"></app-control-attachment>
+        <app-control-text formControlName="descr"></app-control-text>
+        <app-button-save></app-button-save>
+      </form>
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
@@ -59,6 +66,8 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   entity: EntitaOrganizzativa;
 
+  attachmentForm: FormGroup;
+
   public tree: TreeView;
 
   public constructor(protected service: EntitaOrganizzativaService,
@@ -81,7 +90,20 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
         this.tree = tree;
         this.tree.onExpandTree();
       });
+
+      this.attachmentForm = new FormGroup({
+          file: new FormControl(null),
+          descr: new FormControl(null)
+        }
+      );
     }
+  }
+
+  public onAttachmentSubmit() {
+    debugger;
+    this.service.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
+      console.log(result);
+    });
   }
 
 }

@@ -39,6 +39,7 @@ import {ShowMultiComponent} from './show/show-multi.component';
 import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component';
 import {LayoutLegendComponent} from './layout/layout-legend.component';
 import {LayoutWaitComponent} from './layout/layout-wait.component';
+import {AttachmentComponent} from './attachments/attachment.component';
 
 @NgModule({
   declarations: [
@@ -88,7 +89,10 @@ import {LayoutWaitComponent} from './layout/layout-wait.component';
     // Wizard
     WizardComponent,
     WizardItemComponent,
-    WizardItemContentComponent
+    WizardItemContentComponent,
+
+    // Attachement
+    AttachmentComponent
 
   ],
   imports: [
@@ -159,7 +163,10 @@ import {LayoutWaitComponent} from './layout/layout-wait.component';
     // Wizard
     WizardComponent,
     WizardItemComponent,
-    WizardItemContentComponent
+    WizardItemContentComponent,
+
+    // Attachement
+    AttachmentComponent
   ],
   providers: [
     BsModalService,
