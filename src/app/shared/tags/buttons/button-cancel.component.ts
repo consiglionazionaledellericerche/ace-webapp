@@ -3,7 +3,7 @@ import {Component, Input} from '@angular/core';
 @Component({
   selector: 'app-button-cancel',
   template: `
-      <button type="button" class="btn btn-sm btn-secondary"
+      <button type="button" class="btn btn-sm btn-secondary mr-1"
               [routerLink]="route" [fragment]="fragment"> {{ "cancel" | translate}} </button>
   `
 })

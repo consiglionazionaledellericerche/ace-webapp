@@ -11,7 +11,7 @@ import {RouterLinkActive} from '@angular/router';
         (click)="onDropdownClick()"
       >
 
-        <i *ngIf="fa" class="fa fa-{{ fa }}" aria-hidden="true"></i>
+        <i *ngIf="fa" class="fa fa-{{ fa }} pr-1 d-inline-block" aria-hidden="true"></i>
 
         <span class="d-none d-sm-inline" *ngIf="user">{{ user.username }}</span>
 
