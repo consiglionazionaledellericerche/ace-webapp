@@ -133,7 +133,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {
-      this.tipoService.getAll().subscribe( (result2) => {
+      this.tipoService.forSelect().subscribe( (result2) => {
         this.tipi = result2;
         this.form = new FormGroup({
           id: new FormControl(id),
@@ -148,7 +148,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public buildCreateForm() {
-      this.tipoService.getAll().subscribe( (result2) => {
+      this.tipoService.forSelect().subscribe( (result2) => {
         this.tipi = result2;
         this.form = new FormGroup({
           id: new FormControl(''),

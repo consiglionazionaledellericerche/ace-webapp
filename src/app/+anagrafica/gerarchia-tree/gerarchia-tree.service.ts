@@ -80,9 +80,6 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     node.setChildren(item.children.map( child =>
       this.buildForEntitaorganizzativa(child, level + 1, focusedId, tipoGerarchiaId, dataRif)));
 
-    // node.setShowRoute('/anagrafica/entitaorganizzative/show/' + item.entitaOrganizzativa.id);
-    // node.setEditRoute('/anagrafica/entitaorganizzative/edit/' + item.entitaOrganizzativa.id);
-
     node.setFiltered(true);
 
     node.getChildren().forEach( child => {

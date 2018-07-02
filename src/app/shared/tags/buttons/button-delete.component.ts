@@ -1,13 +1,14 @@
 import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {Base} from '../../../common/model/base.model';
+import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
   selector: 'app-button-delete',
   template: `
     <button type="button"
             class="btn btn-danger btn-sm" [ngClass]="classes"
-            [disabled]="!entity.delete"
+            [disabled]="!canDelete()"
             (click)="openModal(template)"
             [ngStyle]="style"
     >
@@ -60,6 +61,10 @@ export class ButtonDeleteComponent {
   onConfirm() {
     this.confirm.emit();
     this.modalRef.hide();
+  }
+
+  canDelete() {
+    return this.entity.hasPermission(Permission.DELETE);
   }
 
 }

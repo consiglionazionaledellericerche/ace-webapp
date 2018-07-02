@@ -94,7 +94,7 @@ const adminRoutes: Routes = [
     { path: GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, component: GerarchiaTreeEntitaOrganizzativaComponent},
     { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
     { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
-  ]},
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.GERARCHIA_TREE} },
 ];
 
 @NgModule({

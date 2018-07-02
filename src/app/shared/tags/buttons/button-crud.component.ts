@@ -1,4 +1,5 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
   selector: 'app-button-crud',
