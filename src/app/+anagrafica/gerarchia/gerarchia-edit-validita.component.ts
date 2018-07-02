@@ -53,10 +53,17 @@ import {GerarchiaService} from './gerarchia.service';
       <div *ngIf="tree" class="card">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
-              <p>
-                Attualmente questo ramo compone la seguente gerarchia.
-              </p>
-              <app-ng-tree-view [tree]="tree"
+
+          <p>
+            <strong>Disattivazione ramo / Riduzione validità</strong><br>
+            E' possibile <em>disattivare</em> un ramo in gerarchia impostandone la data di fine validità oppure <em>ridurne</em>
+            la validità sia inziale che finale.<br>
+
+            <i class="fa fa-arrow-down"></i> <em>Rami discendenti</em><br>
+            Le validità dei rami discendenti saranno disattivati o ridotti conseguentemente.<br>
+          </p>
+
+          <app-ng-tree-view [tree]="tree"
                                 [showHeader]="false" [showAction]="false"></app-ng-tree-view>
         </div>
       </div>
