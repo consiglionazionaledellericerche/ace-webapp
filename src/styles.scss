@@ -112,15 +112,8 @@ body {
  */
 
 // 1) Form Inline:
-// I tag introdotti da angular tra l'elemento form-inline e l'input-group romponono la propagazione della size
-// del field per il viewport ridotto. Ridefinito per ogni tag.
-// Valori ricopiati dal div input-group a schermo ridotto.
-// Vengono selezionati tutti i tag elencati contenuti in un element con classe .form-inline.
-.my-form-layout-row,
-.form-inline app-control-text,
-.form-inline app-form-layout,
-.form-inline app-control-datepicker,
-.form-inline app-control-select-model {
+// 100% width quando la form è inline
+.form-inline app-control-datepicker, .form-inline app-control-select-model, .form-inline app-control-text, .form-inline app-form-layout, .my-form-layout-row {
   position: relative;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -133,9 +126,12 @@ body {
   width: 100%;
 }
 
-// Override per la regola precedente che ripristina il funzionamento per gli altri view port (cioè width: auto).
-// Anche in questo caso il css è copiato dal valore di default del div input-group. Si applica una ulteriore modifica
-// per alcuni tipi di input, ad esempio per la data soli 150px.
+// patch selec2 per estendere la selezione al 100%
+.select2-selection--single {
+  width: 100% !important;
+}
+
+// Costumizzazione della dimensione delle form inline
 @media (min-width: 576px) {
 
   .form-inline app-control-text, .form-inline app-form-layout, .form-inline app-control-datepicker, .form-inline app-control-select-model {

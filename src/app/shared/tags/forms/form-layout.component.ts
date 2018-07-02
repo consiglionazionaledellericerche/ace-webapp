@@ -46,8 +46,11 @@ import {Helpers} from '../../../common/helpers/helpers';
       <div *ngIf=!isInvalid()>
         &nbsp; </div>
     </div>
-
     `,
+  styles: [
+     '.input-group-append { height: 100%; }',
+     '.input-group-prepend { height: 100%;  }'
+    ]
 })
 export class FormLayoutComponent {
 

@@ -1,10 +1,13 @@
 import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
-import {ControlValueAccessor, NgControl, Validators} from '@angular/forms';
-import {BsDatepickerConfig, BsLocaleService, defineLocale, it} from 'ngx-bootstrap';
+import {ControlValueAccessor, NgControl} from '@angular/forms';
+import {BsDatepickerConfig, BsLocaleService} from 'ngx-bootstrap';
+import { defineLocale } from 'ngx-bootstrap/chronos';
+import { itLocale } from 'ngx-bootstrap/locale';
+defineLocale('it', itLocale);
 import {ValidationHelper} from '../../../common/validation/validation-helper';
-defineLocale('it', it);
+
 
 @Component({
   selector: 'app-control-datepicker',

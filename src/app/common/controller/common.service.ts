@@ -387,7 +387,7 @@ export abstract class CommonService<T extends Base> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
-      return this.httpClient.get<T>(apiBase + this.getRequestMapping() + relativePath,
+      return this.httpClient.get<boolean>(apiBase + this.getRequestMapping() + relativePath,
         {params: params}).map( (result) => {
         return result;
       }).catch((responseError: HttpErrorResponse) => {

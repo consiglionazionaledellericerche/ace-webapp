@@ -102,7 +102,7 @@ export class MenuService {
     });
   }
 
-   private getPermittedPaths(paths: string[]): Observable<boolean> {
+   private getPermittedPaths(paths: string[]): Observable<string[]> {
 
     return this.configService.getApiBase().switchMap((apiBase) => {
 
