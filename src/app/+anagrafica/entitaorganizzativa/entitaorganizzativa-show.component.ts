@@ -19,11 +19,11 @@ import {FormControl, FormGroup} from '@angular/forms';
 
       <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
 
-      <form *ngIf="attachmentForm" [formGroup]="attachmentForm" class="mt-4" (ngSubmit)="onAttachmentSubmit()">
-        <app-control-attachment formControlName="file"></app-control-attachment>
-        <app-control-text formControlName="descr"></app-control-text>
-        <app-button-save></app-button-save>
-      </form>
+      <!--<form *ngIf="attachmentForm" [formGroup]="attachmentForm" class="mt-4" (ngSubmit)="onAttachmentSubmit()">-->
+        <!--<app-control-attachment formControlName="file"></app-control-attachment>-->
+        <!--<app-control-text formControlName="descr"></app-control-text>-->
+        <!--<app-button-save></app-button-save>-->
+      <!--</form>-->
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
