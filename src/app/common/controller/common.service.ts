@@ -12,6 +12,8 @@ import {Router} from '@angular/router';
 import {Enum} from '../model/enum.model';
 import {ConfigService} from '../../core/config.service';
 import {Permission} from '../model/permission.enum';
+import {Attachment} from '../model/attachment.model';
+import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 
 export abstract class CommonService<T extends Base> {
 
@@ -420,6 +422,38 @@ export abstract class CommonService<T extends Base> {
     });
   }
 
+
+  /**
+   * Delete entity.
+   * @param {number} id
+   * @returns {any}
+   */
+  public deleteFile(key: string) {
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+
+      const deletePath = '/ace/v1/docs/delete';
+
+      const queryParams = {'key': key};
+
+      return this.httpClient.delete<any>(apiBase + deletePath, {params: queryParams}).map(
+        (result) => {
+
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Allegato eliminato correttamente');
+
+        }).catch((httpErrorResponse: HttpErrorResponse) => {
+
+        const springError = new SpringError(httpErrorResponse);
+
+        this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+        return ErrorObservable.create(springError);
+
+      });
+
+    });
+  }
+
   public postFile(entity: T, fileToUpload: File, descr: string): Observable<any> {
 
     const endpoint = '/' + entity.getId() + '/docs/upload';
@@ -433,15 +467,30 @@ export abstract class CommonService<T extends Base> {
 
       return this.httpClient.post(apiBase + this.getRequestMapping() + endpoint, formData, { headers: {} })
         .map((response) => {
+          this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Allegato inserito con successo.');
           return true;
         })
-        .catch((e) => {
-          console.error(e);
-          return e;
+        .catch((httpErrorResponse: HttpErrorResponse) => {
+          const springError = new SpringError(httpErrorResponse);
+
+          this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+
+          return ErrorObservable.create(springError);
         });
     });
+  }
 
+  public getFiles(entity: T): Observable<Attachment[]> {
 
+    const endpoint = '/' + entity.getId() + '/docs';
+
+    return this.configService.getApiBase().switchMap((apiBase) => {
+      return this.httpClient.get<Attachment[]>(apiBase + this.getRequestMapping() + endpoint).map( (result) => {
+        return result;
+      }).catch((responseError: HttpErrorResponse) => {
+        return ErrorObservable.create(responseError);
+      });
+    });
   }
 
   /**

@@ -85,6 +85,11 @@ export class FormLayoutComponent {
     return this.controlDir && this.controlDir.control && ValidationHelper.showInvalid(this.controlDir, this.showValidation);
   }
 
+  isValid(): boolean  {
+    // return false;
+    return this.controlDir && this.controlDir.control && ValidationHelper.showValid(this.controlDir, this.showValidation);
+  }
+
   hasErrors() {
     if (!this.controlDir || !this.controlDir.control) {
       return;

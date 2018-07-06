@@ -6,6 +6,7 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {FormControl, FormGroup} from '@angular/forms';
+import {Attachment} from '../../common/model/attachment.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-show',
@@ -18,12 +19,6 @@ import {FormControl, FormGroup} from '@angular/forms';
     <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
-
-      <!--<form *ngIf="attachmentForm" [formGroup]="attachmentForm" class="mt-4" (ngSubmit)="onAttachmentSubmit()">-->
-        <!--<app-control-attachment formControlName="file"></app-control-attachment>-->
-        <!--<app-control-text formControlName="descr"></app-control-text>-->
-        <!--<app-button-save></app-button-save>-->
-      <!--</form>-->
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
@@ -44,6 +39,12 @@ import {FormControl, FormGroup} from '@angular/forms';
       <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <app-attachment-list [entity]="entity" [attachments]="attachments" [attachmentForm]="attachmentForm"
+                           (attachmentFormSubmit)="onAttachmentSubmit()"
+                           (attachmentDelete)="onAttachmentDelete($event)"
+      ></app-attachment-list>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
@@ -68,6 +69,8 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   attachmentForm: FormGroup;
 
+  attachments: Attachment[];
+
   public tree: TreeView;
 
   public constructor(protected service: EntitaOrganizzativaService,
@@ -91,6 +94,10 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
         this.tree.onExpandTree();
       });
 
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+
       this.attachmentForm = new FormGroup({
           file: new FormControl(null),
           descr: new FormControl(null)
@@ -100,9 +107,19 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   }
 
   public onAttachmentSubmit() {
-    debugger;
+
     this.service.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
-      console.log(result);
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+    });
+  }
+
+  public onAttachmentDelete(key: string) {
+    this.service.deleteFile(key).subscribe((result) => {
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
     });
   }
 

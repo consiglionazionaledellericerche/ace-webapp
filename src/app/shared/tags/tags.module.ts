@@ -40,6 +40,7 @@ import {LayoutBreadcrumbsComponent} from './layout/layout-breadcrumbs.component'
 import {LayoutLegendComponent} from './layout/layout-legend.component';
 import {LayoutWaitComponent} from './layout/layout-wait.component';
 import {AttachmentComponent} from './attachments/attachment.component';
+import {AttachmentListComponent} from './attachments/attachment-list.component';
 
 @NgModule({
   declarations: [
@@ -92,7 +93,8 @@ import {AttachmentComponent} from './attachments/attachment.component';
     WizardItemContentComponent,
 
     // Attachement
-    AttachmentComponent
+    AttachmentComponent,
+    AttachmentListComponent
 
   ],
   imports: [
@@ -166,7 +168,8 @@ import {AttachmentComponent} from './attachments/attachment.component';
     WizardItemContentComponent,
 
     // Attachement
-    AttachmentComponent
+    AttachmentComponent,
+    AttachmentListComponent
   ],
   providers: [
     BsModalService,

@@ -48,7 +48,7 @@ export abstract class Select2AngularComponent {
   /**
    * Inizializza la select2.
    *
-   * TODO: se this.params cambia la select2 deve essere reinizializzata (in genere è fissato).
+   * TODO: se this.params cambia la select2 dovrà essere reinizializzata (in genere è fissato).
    */
   protected initializeSelect2() {
 
@@ -104,33 +104,23 @@ export abstract class Select2AngularComponent {
 
     if (this.path) {
 
-      // console.log('Programmo la parte ajax');
-
       this.configService.getApiBase().subscribe( apiBase => {
-        this.authService.getRefreshedToken().subscribe(
-          (token) => {
-            obj['ajax'] = {
-              'url': apiBase + this.path + '?' + Helpers.objToQueryParam(this.pathParams),
-              'delay': '600',
-              'headers': {
-                'Authorization': 'Bearer' + token.access_token
-              },
-              'dataType': 'json',
-            };
-            obj['minimumInputLength'] = 2;
+          obj['ajax'] = {
+            'url': apiBase + this.path + '?' + Helpers.objToQueryParam(this.pathParams),
+            'delay': '600',
+            'dataType': 'json',
+            'transport': this.transport.bind(this)
+          };
+          obj['minimumInputLength'] = 2;
 
-            // console.log(obj);
+          // l'inizializzazione async deve avvenire prima di costruire la select2, altrimenti si crea la option
+          // visualizzata duplicata. Indagare se serve.
+          this.asyncInitialValue();
+          this.asyncInitialized = true;
 
-            // l'inizializzazione async deve avvenire prima di costruire la select2, altrimenti si crea la option
-            // visualizzata duplicata. Indagare se serve.
-            this.asyncInitialValue();
-            this.asyncInitialized = true;
-
-            $(selector).select2(obj);
-            $(selector).on('select2:select', this.select.bind(this));
-            $(selector).on('select2:unselecting', this.unselect.bind(this));
-          }
-        );
+          $(selector).select2(obj);
+          $(selector).on('select2:select', this.select.bind(this));
+          $(selector).on('select2:unselecting', this.unselect.bind(this));
       });
 
     } else {
@@ -140,7 +130,23 @@ export abstract class Select2AngularComponent {
     }
 
     this.fixDropDown();
+  }
 
+  /**
+   * La chiamata ajax deve essere fatta con il token rinnovato ...
+   * @param params
+   * @param success
+   * @param failure
+   * @returns {Subscription}
+   */
+  public transport(params, success, failure) {
+    return this.authService.getRefreshedToken().subscribe( (tok) => {
+      params['headers'] = {'Authorization': 'Bearer' + tok.access_token};
+      const $request = $.ajax(params);
+      $request.then(success);
+      $request.fail(failure);
+      return $request;
+    });
   }
 
   /**

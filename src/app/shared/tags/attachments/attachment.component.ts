@@ -2,20 +2,10 @@ import {
   ChangeDetectorRef,
   Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
 } from '@angular/core';
-import {
-  AbstractControlDirective, ControlValueAccessor, NgControl
+import { ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation/validation-helper';
-import {Helpers} from '../../../common/helpers/helpers';
 
-/**
- * IMPORTANTE
- *
- * Dal tab tag input è statp rimossa la callback (blur)="onTouched()" perchè conflittava con la direttiva *ngFor,
- * ausando la necessità di cliccare due volte per abilitare il component, in particolare nella CommonList.
- * Il motivo del malfunzionamento non è noto.
- * https://stackoverflow.com/questions/48176172/angular-click-not-working-after-ngfor-backing-array-updated
- */
 @Component({
   selector: 'app-control-attachment',
   template:

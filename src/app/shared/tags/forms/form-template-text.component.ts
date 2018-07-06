@@ -43,7 +43,7 @@ import {Helpers} from '../../../common/helpers/helpers';
              [ngClass]="{'is-valid': isValid(), 'is-invalid': isInvalid()}"
         >
         <div *ngIf="controlDir.dirty && controlDir.pending"
-             [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '17px', 'z-index': '100'}">
+             [ngStyle]="{'position': 'absolute', 'top': '5px', 'right': '-8px', 'z-index': '100'}">
           <i class="fa fa-circle-o-notch fa-spin fa-fw text-secondary"></i>
         </div>
 
