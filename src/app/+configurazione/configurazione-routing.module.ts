@@ -36,6 +36,10 @@ import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
 import {AuthGuard} from '../auth/auth-guard.service';
 import {ServiceReg} from '../auth/auth.module';
+import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {TipoEntitaOrganizzativaAttributoListComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
+import {TipoEntitaOrganizzativaAttributoEditComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
+import {TipoEntitaOrganizzativaAttributoShowComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -96,6 +100,14 @@ const configurazioneRoutes: Routes = [
     { path: 'edit/:id', component: TipoEntitaLocaleEditComponent },
     { path: 'show/:id', component: TipoEntitaLocaleShowComponent }
   ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_ENTITA_LOCALE} },
+
+  { path: TipoEntitaOrganizzativaAttributoService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: TipoEntitaOrganizzativaAttributoListComponent },
+    { path: 'create', component: TipoEntitaOrganizzativaAttributoEditComponent },
+    { path: 'edit/:id', component: TipoEntitaOrganizzativaAttributoEditComponent },
+    { path: 'show/:id', component: TipoEntitaOrganizzativaAttributoShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA_ATTRIBUTO} },
+
 ];
 
 @NgModule({
