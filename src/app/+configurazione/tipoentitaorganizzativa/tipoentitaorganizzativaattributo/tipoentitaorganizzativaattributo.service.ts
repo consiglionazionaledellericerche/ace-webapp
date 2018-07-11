@@ -1,20 +1,20 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
-import {CommonService} from '../../common/controller/common.service';
+import {CommonService} from '../../../common/controller/common.service';
 
 import 'rxjs/add/observable/of';
 import 'rxjs/add/operator/map';
 import 'rxjs/add/operator/catch';
-import {ApiMessageService} from '../../core/api-message.service';
+import {ApiMessageService} from '../../../core/api-message.service';
 import {TipoEntitaOrganizzativaAttributo} from './tipoentitaorganizzativaattributo.model';
 import {Observable} from 'rxjs/Observable';
 import {Router} from '@angular/router';
-import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
-import {ConfigService} from '../../core/config.service';
-import {Table} from '../../common/model/table.model';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
-import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
-import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
+import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
+import {ConfigService} from '../../../core/config.service';
+import {Table} from '../../../common/model/table.model';
+import {MODULE_CONFIGURAZIONE} from '../../../app-routing.module';
+import {Gerarchia} from '../../../+anagrafica/gerarchia/gerarchia.model';
+import {TipoGerarchia} from '../../tipogerarchia/tipogerarchia.model';
 
 @Injectable()
 export class TipoEntitaOrganizzativaAttributoService extends CommonService<TipoEntitaOrganizzativaAttributo> {

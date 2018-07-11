@@ -24,8 +24,9 @@ import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttu
 import {Utente} from '../../+configurazione/utente/utente.model';
 import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
 import {GeoNazione} from '../../+geo/geonazione/geo-nazione.model';
-import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
-import {TipoAttributo} from '../../+configurazione/tipoentitaorganizzativaattributo/tipoattributo.enum';
+import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
+import {TipoAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoattributo.enum';
+import {TipoEntitaOrganizzativaAttributoValore} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
 
 export class JsonBaseBuilder {
 
@@ -347,6 +348,15 @@ export class JsonBaseBuilder {
     return new TipoEntitaOrganizzativaAttributo(json.id,
       json.nome,
       json.tipo ? new TipoAttributo(json.tipo) : null);
+  }
+
+  public static jsonToTipoEntitaOrganizzativaAttributoValore(json): TipoEntitaOrganizzativaAttributoValore {
+
+    JsonBaseBuilder.jsonRequirements(json);
+    return new TipoEntitaOrganizzativaAttributoValore(json.id,
+      json.target,
+      JsonBaseBuilder.jsonToTipoEntitaOrganizzativaAttributo(json.attributo),
+      json.valore);
   }
 
 }

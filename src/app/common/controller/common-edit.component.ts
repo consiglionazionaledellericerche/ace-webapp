@@ -1,5 +1,5 @@
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormGroup} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {SpringError} from '../model/spring-error.model';
@@ -7,10 +7,17 @@ import {ValidationHelper} from '../validation/validation-helper';
 import {OnInit} from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 import {Observable} from 'rxjs/Observable';
+import {CommonAttributoValoreService} from './common-attributo-valore.service';
+import {Attributo} from '../model/attributo.model';
+import {AttributoValore} from '../model/attributovalore.model';
 
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public entity: T;
+
+  public attributi: Attributo[];
+  public attributiMap: Map<string, Attributo>;
+  public valoriAttributiMap: Map<string, AttributoValore>;
 
   public form: FormGroup;
 
@@ -29,12 +36,16 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
             (entity: T) => {
               this.setEntity(entity);
               this.completeEntityFetch().subscribe( () => {
-                this.buildUpdateForm(id, entity);
+                this.initAttributi().subscribe( () => {
+                  this.buildUpdateForm(id, entity);
+                });
               });
             }
           );
         } else {
-          this.buildCreateForm();
+          this.initAttributi().subscribe( () => {
+            this.buildCreateForm();
+          });
         }
       });
     });
@@ -43,10 +54,6 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public abstract setEntity(entity: T);
-
-  public getEntity(): T {
-    return this.entity;
-  }
 
   public abstract buildUpdateForm(id: number, entity: T);
 
@@ -94,17 +101,21 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
       const entity = this.buildInstance();
 
-      this.saveCall(entity).subscribe(
+      this.saveCall(entity).subscribe( (saveValue) =>  {
+
+        this.submitAttributiForm(entity.getId()).subscribe(
 
         // success
-        (value) => {
-          this.onSuccess(value);
+        (attributeValue) => {
+          console.log('Gli attributi value sono ' + attributeValue)
+          this.onSuccess(saveValue);
         },
 
         // error
        (springError: SpringError) =>  {
-          ValidationHelper.formAddErrors(this.form, springError);}
-        );
+          ValidationHelper.formAddErrors(this.form, springError);
+        });
+      });
     }
   }
 
@@ -159,5 +170,90 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   public isLoaded(): boolean {
     return this.form && (this.isCreate() || this.isEntityFetched());
   }
+
+  // -------------------------------
+  // Parte degli attributi dinamici
+  // -------------------------------
+
+  public hasAttributes(): boolean {
+    return false;
+  }
+
+  public getAttributoService(): CommonService<any> {
+    return null;
+  }
+
+  public getAttributoValoreService(): CommonAttributoValoreService<any> {
+    return null;
+  }
+
+  public initAttributi(): Observable<any> {
+    if (!this.hasAttributes()) {
+      return Observable.of(null);
+    }
+
+    return this.getAttributoService().getAll().switchMap((attributi) => {
+      this.attributi = attributi;
+      this.attributiMap = new Map<string, Attributo>();
+      attributi.forEach(attributo => {
+        this.attributiMap.set(attributo.name, attributo);
+      });
+      if (this.entity) {
+        return this.getAttributoValoreService().byTarget(this.entity.getId()).map((valori) => {
+          this.valoriAttributiMap = new Map<string, AttributoValore>();
+          valori.forEach(valore => {
+            this.valoriAttributiMap.set(valore.attributo.nome, valore);
+          });
+        });
+      } else {
+        return Observable.of(null);
+      }
+    });
+  }
+
+  public configureAttributiForm(form: FormGroup) {
+
+    this.attributi.forEach(attributo => {
+
+      // se esite già un valore in valoriAttributi popolarlo
+      let value = null;
+      if (this.entity) {
+        const attributoValore = this.valoriAttributiMap.get(attributo.nome);
+        if (attributoValore && attributoValore.valore) {
+          value = attributoValore.valore;
+        }
+      }
+
+      form.addControl(attributo.nome, new FormControl(value));
+      this.form = form;
+    });
+  }
+
+  public submitAttributiForm(id: number): Observable<any> {
+    if (this.hasAttributes()) {
+
+      const toSave = [];
+
+      // calcolare tutte le post da eseguire (create o update)
+      this.attributi.forEach(attributo => {
+
+        const value = this.form.value[attributo.nome];
+
+        // la logica è inviare al server i valori senza l'id. Se il valore esisteva sarà il server ad occuparsi
+        // di aggiornare il precedente. Tutti i campi devono essere mandati ogni volta.
+        // se è popolato ed esisteva faccio la update (anche se non è cambiato, concurrence safe).
+        toSave.push({
+          'target': id,
+          'attributo': attributo.getId(),
+          'valore': value
+        });
+      });
+
+      return this.getAttributoValoreService().set(toSave);
+
+    }
+    return Observable.of(null);
+  }
+
 
 }

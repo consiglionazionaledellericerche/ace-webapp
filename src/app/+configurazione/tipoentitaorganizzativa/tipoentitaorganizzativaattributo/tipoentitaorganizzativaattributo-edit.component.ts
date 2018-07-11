@@ -2,10 +2,10 @@ import {Component, Injector, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import 'rxjs/add/observable/timer';
-import {CommonEditComponent} from '../../common/controller/common-edit.component';
+import {CommonEditComponent} from '../../../common/controller/common-edit.component';
 import {TipoEntitaOrganizzativaAttributo} from './tipoentitaorganizzativaattributo.model';
 import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo.service';
-import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
+import {UniqueFieldValidator} from '../../../common/validation/uniquefield-validator.model';
 import {TipoAttributo} from './tipoattributo.enum';
 
 @Component({

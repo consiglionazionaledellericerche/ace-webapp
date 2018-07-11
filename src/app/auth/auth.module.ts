@@ -20,7 +20,7 @@ import {ContestoService} from '../+configurazione/contesto/contesto.service';
 import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
 import {UtenteService} from '../+configurazione/utente/utente.service';
 import {GerarchiaTreeService} from '../+anagrafica/gerarchia-tree/gerarchia-tree.service';
-import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
 
 export enum ServiceReg {
   PERSONA = 'persona',

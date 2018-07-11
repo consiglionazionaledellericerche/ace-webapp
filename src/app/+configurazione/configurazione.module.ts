@@ -40,12 +40,13 @@ import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
 import {TipoEntitaOrganizzativaAttributoListComponent
-} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
-import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
+import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
 import {TipoEntitaOrganizzativaAttributoEditComponent
-} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
 import {TipoEntitaOrganizzativaAttributoShowComponent
-} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
+import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
 
 @NgModule({
   declarations: [
@@ -108,6 +109,7 @@ import {TipoEntitaOrganizzativaAttributoShowComponent
     ContestoService,
     TipoEntitaOrganizzativaService,
     TipoEntitaOrganizzativaAttributoService,
+    TipoEntitaOrganizzativaAttributoValoreService,
     TipoEntitaLocaleService,
     TipoGerarchiaStrutturaService,
     RuoloUtenteService,

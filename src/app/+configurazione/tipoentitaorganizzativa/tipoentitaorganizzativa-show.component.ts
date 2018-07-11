@@ -7,6 +7,8 @@ import {Ruolo} from '../ruolo/ruolo.model';
 import {RuoloService} from '../ruolo/ruolo.service';
 import {TipoGerarchiaStruttura} from '../tipogerarchiastruttura/tipogerarchiastruttura.model';
 import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoEntitaOrganizzativaAttributoValore} from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
+import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-show',
@@ -33,6 +35,9 @@ import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerar
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
+      <div *ngFor="let valoreAttributo of valoriAttributi">
+        <app-show-text [label]="valoreAttributo.attributo.nome" [value]="valoreAttributo.valore"></app-show-text>
+      </div>
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
@@ -48,9 +53,12 @@ export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<Ti
 
   tipiGerarchiaStruttura: TipoGerarchiaStruttura[] = [];
 
+  valoriAttributi: TipoEntitaOrganizzativaAttributoValore[];
+
   public constructor(protected service: TipoEntitaOrganizzativaService,
                      protected ruoloService: RuoloService,
                      protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
+                     protected attributoValoreService: TipoEntitaOrganizzativaAttributoValoreService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
@@ -66,6 +74,10 @@ export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<Ti
     this.tipoGerarchiaStrutturaService.byTipoEntitaOrganizzativa(this.entity.getId()).subscribe( (list) => {
       this.tipiGerarchiaStruttura = list;
     });
+    this.attributoValoreService.byTarget(this.entity.getId()).subscribe((list) => {
+      this.valoriAttributi = list;
+    });
+
   }
 
 }

@@ -150,5 +150,36 @@ export class Helpers {
     return value;
   }
 
+  /**
+   * Metodo per eseguire in modo sequenziale un numero arbitrario di chiamate async.
+   * @param {number[]} array contiene gli input da fornire a fn
+   * @param {number} index indice da eseguire
+   * @param {(i: number) => Observable<any>} fn
+   * @param {Observable<any>} previous
+   * @returns {Observable<any>}
+   */
+  // public static recoursiveSwitch(fn: (arg: any) => Observable<any>, array: any[],
+  //                         index?: number, previous?: Observable<any>): Observable<any> {
+  //
+  //   index = index === undefined ? 0 : index;
+  //
+  //   // ultima iterata
+  //   if (array.length === index) {
+  //     return previous;
+  //   }
+  //
+  //   const execution = fn(array[index]);
+  //
+  //   // prima iterata
+  //   if (previous === undefined) {
+  //     return this.recoursiveSwitch(fn, array, index + 1, execution);
+  //   }
+  //
+  //   // appendo le iterate intermedie alle precedenti
+  //   return previous.switchMap( (value) => {
+  //     return this.recoursiveSwitch(fn, array, index + 1, execution);
+  //   });
+  // }
+
 }
 

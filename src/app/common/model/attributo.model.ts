@@ -1,9 +1,9 @@
-import {TableRow} from '../../common/model/table-row.model';
-import {TableRowValue} from '../../common/model/table-row-value.model';
-import {Base} from '../../common/model/base.model';
-import {TipoAttributo} from './tipoattributo.enum';
+import {Base} from './base.model';
+import {TipoAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoattributo.enum';
+import {TableRow} from './table-row.model';
+import {TableRowValue} from './table-row-value.model';
 
-export class TipoEntitaOrganizzativaAttributo extends Base {
+export abstract class Attributo extends Base   {
 
   constructor(protected id: number,
               public nome: string,
@@ -26,4 +26,5 @@ export class TipoEntitaOrganizzativaAttributo extends Base {
     rowValues.set('tipo', new TableRowValue(this.tipo ? this.tipo.getEnumValue() : null, null, true));
     return new TableRow(this, rowValues);
   }
+
 }

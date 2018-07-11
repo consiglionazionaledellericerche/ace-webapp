@@ -1,10 +1,10 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {TipoEntitaOrganizzativaAttributo} from './tipoentitaorganizzativaattributo.model';
 import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo.service';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListComponent} from '../../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {NavigationService} from '../../core/navigation.service';
+import {NavigationService} from '../../../core/navigation.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativaattributo',

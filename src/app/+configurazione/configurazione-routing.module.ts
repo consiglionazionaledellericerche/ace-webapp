@@ -36,10 +36,10 @@ import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
 import {AuthGuard} from '../auth/auth-guard.service';
 import {ServiceReg} from '../auth/auth.module';
-import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
-import {TipoEntitaOrganizzativaAttributoListComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
-import {TipoEntitaOrganizzativaAttributoEditComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
-import {TipoEntitaOrganizzativaAttributoShowComponent} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
+import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {TipoEntitaOrganizzativaAttributoListComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
+import {TipoEntitaOrganizzativaAttributoEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
+import {TipoEntitaOrganizzativaAttributoShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
 
 const configurazioneRoutes: Routes = [
 
