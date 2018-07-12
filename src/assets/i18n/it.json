@@ -204,6 +204,8 @@
   "inattivo": "Inattivo",
   "attachments": "Allegati",
   "attachment": "Allegato",
+  "assegnabileGlobalmente": "Assegnabile a livello Globale",
+  "ruoloPadre" : "Ruolo Padre",
 
   "M": "Uomo",
   "F": "Donna",
@@ -215,6 +217,8 @@
   "CONTRATTO_LAVORO_DIR_PRIVATO": "Contratto lavoro dir privato",
   "PERSONALE_COMANDATO_ESTERNO": "Personale comandato esterno",
   "not_assigned": "Non assegnato",
+  "true": "Si",
+  "false": "No",
 
   "cancel": "Annulla",
   "save": "Salva",
