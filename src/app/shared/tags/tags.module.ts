@@ -41,6 +41,7 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
 import {LayoutWaitComponent} from './layout/layout-wait.component';
 import {AttachmentComponent} from './attachments/attachment.component';
 import {AttachmentListComponent} from './attachments/attachment-list.component';
+import {ShowBooleanComponent} from './show/show-boolean.component';
 
 @NgModule({
   declarations: [
@@ -76,6 +77,7 @@ import {AttachmentListComponent} from './attachments/attachment-list.component';
     ShowEnumComponent,
     ShowTextComponent,
     ShowMultiComponent,
+    ShowBooleanComponent,
 
     // List
     ListLayoutComponent,
@@ -151,6 +153,7 @@ import {AttachmentListComponent} from './attachments/attachment-list.component';
     ShowEnumComponent,
     ShowTextComponent,
     ShowMultiComponent,
+    ShowBooleanComponent,
 
     // List
     ListLayoutComponent,
