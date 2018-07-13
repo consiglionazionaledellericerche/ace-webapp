@@ -39,6 +39,14 @@ import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component
 import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
+import {TipoEntitaOrganizzativaAttributoListComponent
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
+import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {TipoEntitaOrganizzativaAttributoEditComponent
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
+import {TipoEntitaOrganizzativaAttributoShowComponent
+} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
+import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
 
 @NgModule({
   declarations: [
@@ -71,6 +79,9 @@ import {ConfigurazioneSectionComponent} from './configurazione-section.component
     TipoEntitaOrganizzativaListComponent,
     TipoEntitaOrganizzativaEditComponent,
     TipoEntitaOrganizzativaShowComponent,
+    TipoEntitaOrganizzativaAttributoListComponent,
+    TipoEntitaOrganizzativaAttributoEditComponent,
+    TipoEntitaOrganizzativaAttributoShowComponent,
 
     TipoGerarchiaStrutturaListComponent,
     TipoGerarchiaStrutturaEditComponent,
@@ -97,6 +108,8 @@ import {ConfigurazioneSectionComponent} from './configurazione-section.component
     RuoloService,
     ContestoService,
     TipoEntitaOrganizzativaService,
+    TipoEntitaOrganizzativaAttributoService,
+    TipoEntitaOrganizzativaAttributoValoreService,
     TipoEntitaLocaleService,
     TipoGerarchiaStrutturaService,
     RuoloUtenteService,

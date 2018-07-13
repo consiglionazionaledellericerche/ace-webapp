@@ -48,6 +48,15 @@
   "tipoentitaorganizzativa.create.info": "Creazione di un nuovo ",
   "tipoentitaorganizzativa.edit.info": "Modifica tipo entita organizzativa",
 
+  "tipientitaorganizzativaattributo": "Attributi Tipo Entita Organizzative",
+  "tipoentitaorganizzativaattributo": "Attributo Tipo Entita Organizzativa",
+  "tipoentitaorganizzativaattributo.create": "Nuovo Attributo Tipo Entita Organizzativa",
+  "tipoentitaorganizzativaattributo.edit": "Modifica Attributo Tipo Entita Organizzativa",
+  "tipoentitaorganizzativaattributo.show": "Attributo Tipo Entita Organizzativa",
+  "tipoentitaorganizzativaattributo.list": "Attributi Tipo Entita Organizzativa",
+  "tipoentitaorganizzativaattributo.create.info": "Creazione di un nuovo ",
+  "tipoentitaorganizzativaattributo.edit.info": "Modifica attributo tipo entita organizzativa",
+
   "tipigerarchiastruttura": "Struttura Tipi Gerarchia",
   "tipogerarchiastruttura": "Struttura Tipo Gerarchia",
   "tipogerarchiastruttura.create": "Nuova Struttura Tipo Gerarchia",

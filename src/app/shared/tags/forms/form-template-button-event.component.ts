@@ -2,11 +2,9 @@ import {
   ChangeDetectorRef,
   Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self, ViewChild
 } from '@angular/core';
-import {
-  AbstractControlDirective, ControlValueAccessor, NgControl
-} from '@angular/forms';
+import {ControlValueAccessor, NgControl} from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation/validation-helper';
-import {Helpers} from '../../../common/helpers/helpers';
+import {FormCommonTag} from './form-common-tag';
 
 @Component({
   selector: 'app-control-button-event',
@@ -85,31 +83,7 @@ import {Helpers} from '../../../common/helpers/helpers';
       </app-form-layout>
     `,
 })
-export class FormTemplateButtonEventComponent implements ControlValueAccessor, OnInit {
-
-  @Input() disabled = false;
-
-  @Input() inline = false;
-
-  @Input() label = null;
-
-  @Input() noLabel = false;
-
-  @Input() prepend;
-
-  @Input() ttip;
-
-  @Input() append;
-
-  @Input() appendText;
-
-  @Input() ttipAppend;
-
-  @Input() placeholder = '';
-
-  @Input() showValidation = true;
-
-  @Input() focus = false;
+export class FormTemplateButtonEventComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 
   @Input() multiple = false;
 
@@ -119,8 +93,6 @@ export class FormTemplateButtonEventComponent implements ControlValueAccessor, O
 
   selected;
 
-  // no-prepend o prepend (default italic)
-
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
    * che sia esattamente quello fornito dal parent.
@@ -128,6 +100,7 @@ export class FormTemplateButtonEventComponent implements ControlValueAccessor, O
    */
   constructor(@Optional() @Self() public controlDir: NgControl,
               private ref: ChangeDetectorRef) {
+    super();
     controlDir.valueAccessor = this;
   }
 

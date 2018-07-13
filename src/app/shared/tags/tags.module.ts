@@ -41,6 +41,11 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
 import {LayoutWaitComponent} from './layout/layout-wait.component';
 import {AttachmentComponent} from './attachments/attachment.component';
 import {AttachmentListComponent} from './attachments/attachment-list.component';
+import {ColorPickerModule} from 'ngx-color-picker';
+import {FormTemplateColorPickerComponent} from './forms/form-template-colorpicker.component';
+import {FormTemplateAttributiComponent} from './forms/form-template-attributi.component';
+import {ShowAttributiComponent} from './show/show-attributi.component';
+import {ShowColorComponent} from './show/show-color.component';
 import {ShowBooleanComponent} from './show/show-boolean.component';
 
 @NgModule({
@@ -51,6 +56,7 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     LayoutBreadcrumbsComponent,
     LayoutLegendComponent,
     LayoutWaitComponent,
+    FormTemplateAttributiComponent,
 
     // Form
     FormLayoutComponent,
@@ -61,6 +67,7 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
     FormTemplateButtonEventComponent,
+    FormTemplateColorPickerComponent,
 
     // Buttons
     ButtonsLayoutComponent,
@@ -77,6 +84,8 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     ShowEnumComponent,
     ShowTextComponent,
     ShowMultiComponent,
+    ShowColorComponent,
+    ShowAttributiComponent,
     ShowBooleanComponent,
 
     // List
@@ -112,7 +121,8 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     AlertModule.forRoot(),
     PaginationModule.forRoot(),
     TooltipModule.forRoot(),
-    PopoverModule.forRoot()
+    PopoverModule.forRoot(),
+    ColorPickerModule
   ],
   exports: [
     TranslateModule,
@@ -124,12 +134,14 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     PaginationModule,
     TooltipModule,
     PopoverModule,
+    ColorPickerModule,
 
     // Layout
     LayoutTitleComponent,
     LayoutBreadcrumbsComponent,
     LayoutLegendComponent,
     LayoutWaitComponent,
+    FormTemplateAttributiComponent,
 
     // Form
     FormTemplateTextComponent,
@@ -138,6 +150,7 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     FormTemplateSelectModelComponent,
     FormTemplateButtonEventComponent,
     FormValidationErrorLayoutComponent,
+    FormTemplateColorPickerComponent,
 
     // Buttons
     ButtonsLayoutComponent,
@@ -153,6 +166,8 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     ShowEnumComponent,
     ShowTextComponent,
     ShowMultiComponent,
+    ShowColorComponent,
+    ShowAttributiComponent,
     ShowBooleanComponent,
 
     // List

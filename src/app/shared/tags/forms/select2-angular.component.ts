@@ -5,11 +5,12 @@ import {Base} from '../../../common/model/base.model';
 import {AuthService} from '../../../auth/auth.service';
 import {ConfigService} from '../../../core/config.service';
 import {Helpers} from '../../../common/helpers/helpers';
+import {FormCommonTag} from './form-common-tag';
 
 // declare var jquery: any;   // not required
 declare var $: any;   // not required
 
-export abstract class Select2AngularComponent {
+export abstract class Select2AngularComponent extends FormCommonTag {
 
   public static ADD_ANOTHER = 'Aggiungi altri elementi';
 
@@ -18,8 +19,6 @@ export abstract class Select2AngularComponent {
   public static ERROR_MARKUP = 'I risultati non';
 
   @Input() allowClear = false;
-
-  @Input() placeholder;
 
   @Input() path: string = null;     // relative path. Se popolato attiva la funzionalità ajax di select2.
 
@@ -37,6 +36,7 @@ export abstract class Select2AngularComponent {
 
   constructor(protected authService: AuthService,
               protected configService: ConfigService) {
+    super();
   }
 
   protected abstract select(e);

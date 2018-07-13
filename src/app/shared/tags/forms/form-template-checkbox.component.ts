@@ -1,10 +1,9 @@
-import {
-  Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
-} from '@angular/core';
+import {Component, Input, OnInit, Optional, Self} from '@angular/core';
 import {
   ControlValueAccessor, NgControl
 } from '@angular/forms';
 import {CheckboxModel} from '../../../common/model/checkbox.model';
+import {FormCommonTag} from './form-common-tag';
 
 @Component({
   selector: 'app-control-checkbox',
@@ -59,27 +58,7 @@ import {CheckboxModel} from '../../../common/model/checkbox.model';
       </app-form-layout>
     `,
 })
-export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnInit {
-
-  @Input() disabled = false;
-
-  @Input() inline = false;
-
-  @Input() label = null;
-
-  @Input() noLabel = false;
-
-  @Input() prepend;
-
-  @Input() ttip;
-
-  @Input() append;
-
-  @Input() ttipAppend;
-
-  @Input() placeholder = '';
-
-  @Input() showValidation = true;
+export class FormTemplateCheckboxComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 
   @Input() options: CheckboxModel[];
 
@@ -93,6 +72,7 @@ export class FormTemplateCheckboxComponent implements ControlValueAccessor, OnIn
    * @param {NgControl} controlDir
    */
   constructor(@Optional() @Self() public controlDir: NgControl) {
+    super();
     controlDir.valueAccessor = this;
   }
 

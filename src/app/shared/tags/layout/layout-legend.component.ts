@@ -18,16 +18,11 @@ import {Legend} from '../../../common/model/legend.model';
                 </p>
 
               <span *ngFor="let leg of legend" class="d-inline-block mb-2">
-                <span *ngIf="!leg.other" class="mr-2">
-                  <i class="fa fa-{{ leg.icon }} text-{{ leg.color }}" aria-hidden="true"></i>
-                  <em>{{ leg.text }}</em>
+                <span class="mr-2">
+                  <i class="fa fa-{{ leg.icon }}" aria-hidden="true" [ngStyle]="{'color': leg.entity.colore}"></i>
+                  <em>{{ leg.entity.getLabel() }}</em>
                 </span>
-              </span>
-              <!-- Other item -->
-              <br>
-              <span *ngIf="getOther()" class="mr-2">
-                <i class="fa fa-{{ other.icon }} text-{{ other.color }}" aria-hidden="true"></i>
-                <em> Altri </em>
+                <br>
               </span>
             </div>
 
@@ -45,21 +40,6 @@ import {Legend} from '../../../common/model/legend.model';
 export class LayoutLegendComponent {
 
   @Input() legend: Legend[];
-
-  other: Legend = null;
-
-  getOther(): Legend {
-    if (this.other) {
-      return this.other;
-    }
-    this.legend.forEach( (legend) => {
-        if (legend.other) {
-          this.other = legend;
-        }
-      }
-    );
-    return this.other;
-  }
 
 }
 

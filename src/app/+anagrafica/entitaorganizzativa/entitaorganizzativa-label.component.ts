@@ -30,7 +30,7 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
            tooltip="{{ entity.tipo.getLabel() }}"
            placement="right"
            triggers="mouseenter:mouseleave">
-        <i class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>
+        <i class="fa fa-{{ icon() }}" aria-hidden="true" [ngStyle]="{'color': entity.tipo.colore}"></i>
         <!--<i *ngIf="!topOrBottom()" class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>-->
         <!--<i *ngIf="topOrBottom()" class="fa fa-{{ icon() }}" [ngClass]="ngClass()" aria-hidden="true"></i>-->
       </div>

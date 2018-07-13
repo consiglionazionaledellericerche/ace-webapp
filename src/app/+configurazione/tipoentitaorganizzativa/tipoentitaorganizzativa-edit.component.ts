@@ -6,6 +6,12 @@ import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import 'rxjs/add/observable/timer';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
+import {TipoEntitaOrganizzativaAttributoService
+} from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {TipoEntitaOrganizzativaAttributoValoreService
+} from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
+import {CommonService} from '../../common/controller/common.service';
+import {CommonAttributoValoreService} from '../../common/controller/common-attributo-valore.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-edit',
@@ -30,6 +36,8 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
                         [ttipAppend]="'required' | translate"
       ></app-control-text>
 
+      <app-control-colorpicker formControlName="colore"></app-control-colorpicker>
+
       <app-control-datepicker formControlName="inizioValidita"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"
@@ -37,9 +45,13 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
+      <app-form-layout-attributi [attributiForm]="attributiForm" [attributi]="attributi"></app-form-layout-attributi>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
+
+
 
   `
 })
@@ -47,8 +59,9 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
 
   public entity: TipoEntitaOrganizzativa;
 
-
   public constructor(protected service: TipoEntitaOrganizzativaService,
+                     protected attributoService: TipoEntitaOrganizzativaAttributoService,
+                     protected attributoValoreService: TipoEntitaOrganizzativaAttributoValoreService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private injector: Injector) {
@@ -58,6 +71,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
   public setEntity(entity: TipoEntitaOrganizzativa) {
     this.entity = entity;
   }
+
 
   public buildUpdateForm(id: number, entity: TipoEntitaOrganizzativa) {
 
@@ -70,6 +84,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      colore: new FormControl(entity.colore),
       inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
       fineValidita: new FormControl(entity.getFine())
     });
@@ -85,6 +100,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     this.form = new FormGroup({
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      colore: new FormControl(null),
       inizioValidita: new FormControl(null, [Validators.required]),
       fineValidita: new FormControl(null)
     });
@@ -94,8 +110,21 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     return new TipoEntitaOrganizzativa(this.form.value.id,
       this.form.value.descr,
       this.form.value.sigla,
+      this.form.value.colore,
       this.form.value.inizioValidita,
       this.form.value.fineValidita);
+  }
+
+  public hasAttributes(): boolean {
+    return true;
+  }
+
+  public getAttributoService(): CommonService<any> {
+    return this.attributoService;
+  }
+
+  public getAttributoValoreService(): CommonAttributoValoreService<any> {
+    return this.attributoValoreService;
   }
 
 }

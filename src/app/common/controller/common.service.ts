@@ -11,7 +11,6 @@ import {Helpers} from '../helpers/helpers';
 import {Router} from '@angular/router';
 import {Enum} from '../model/enum.model';
 import {ConfigService} from '../../core/config.service';
-import {Permission} from '../model/permission.enum';
 import {Attachment} from '../model/attachment.model';
 import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 
@@ -27,7 +26,7 @@ export abstract class CommonService<T extends Base> {
                      protected router: Router,
                      protected configService: ConfigService) {}
 
-  private _buildInstance(json: any): T {
+  protected _buildInstance(json: any): T {
     if (json) {
       const instance: T = this.buildInstance(json);
       if (!instance.hasId()) {
@@ -90,8 +89,10 @@ export abstract class CommonService<T extends Base> {
 
       return this.httpClient.get<Page<T>>( apiBase + this.getRequestMapping() + path, {params: params}).map(
         (result) => {
-
           try {
+            if (!result.items) {
+              return [];
+            }
             const items: T[] = result.items.map((item) => {
               const instance: T = this._buildInstance(item);
               return instance;

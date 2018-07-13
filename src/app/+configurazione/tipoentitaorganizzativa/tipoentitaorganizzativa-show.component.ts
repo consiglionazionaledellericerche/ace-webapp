@@ -7,6 +7,8 @@ import {Ruolo} from '../ruolo/ruolo.model';
 import {RuoloService} from '../ruolo/ruolo.service';
 import {TipoGerarchiaStruttura} from '../tipogerarchiastruttura/tipogerarchiastruttura.model';
 import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerarchiastruttura.service';
+import {TipoEntitaOrganizzativaAttributoValore} from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
+import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-show',
@@ -23,6 +25,8 @@ import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerar
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
+      <app-show-color [label]="'colore'" [value]="entity.colore"></app-show-color>
+
       <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
 
       <!--
@@ -32,6 +36,8 @@ import {TipoGerarchiaStrutturaService} from '../tipogerarchiastruttura/tipogerar
       <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <app-show-attributi [valoriAttributi]="valoriAttributi"></app-show-attributi>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -48,9 +54,12 @@ export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<Ti
 
   tipiGerarchiaStruttura: TipoGerarchiaStruttura[] = [];
 
+  valoriAttributi: TipoEntitaOrganizzativaAttributoValore[];
+
   public constructor(protected service: TipoEntitaOrganizzativaService,
                      protected ruoloService: RuoloService,
                      protected tipoGerarchiaStrutturaService: TipoGerarchiaStrutturaService,
+                     protected attributoValoreService: TipoEntitaOrganizzativaAttributoValoreService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
@@ -66,6 +75,10 @@ export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<Ti
     this.tipoGerarchiaStrutturaService.byTipoEntitaOrganizzativa(this.entity.getId()).subscribe( (list) => {
       this.tipiGerarchiaStruttura = list;
     });
+    this.attributoValoreService.byTarget(this.entity.getId()).subscribe((list) => {
+      this.valoriAttributi = list;
+    });
+
   }
 
 }
