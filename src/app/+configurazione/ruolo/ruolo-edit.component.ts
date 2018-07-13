@@ -30,9 +30,6 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
 
       <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
 
-      <app-control-checkbox formControlName="assegnabileGlobalmente"
-                            [label]="'assegnabileGlobalmente'"></app-control-checkbox>
-
       <app-control-select-model
           [items]="ruoliPadre"
           formControlName="ruoloPadre"
@@ -59,6 +56,9 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
           formControlName="tipiEntitaOrganizzativa"
       >
       </app-control-select-model>
+
+      <app-control-checkbox formControlName="assegnabileGlobalmente"
+                            [label]="'assegnabileGlobalmente'"></app-control-checkbox>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 

@@ -19,13 +19,13 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
-      <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
-
       <app-show-text *ngIf="padre" [label]="'padre'" [value]="padre.getLabel()"></app-show-text>
 
       <app-show-multi [label]="'contesti'" [values]="entity.contesti"></app-show-multi>
 
       <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
+
+      <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
