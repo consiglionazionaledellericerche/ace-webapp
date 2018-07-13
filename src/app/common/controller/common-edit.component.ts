@@ -210,9 +210,11 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       if (this.entity) {
         return this.getAttributoValoreService().byTarget(this.entity.getId()).map((valori) => {
           this.valoriAttributiMap = new Map<string, AttributoValore>();
-          valori.forEach(valore => {
-            this.valoriAttributiMap.set(valore.attributo.nome, valore);
-          });
+          if (valori) {
+            valori.forEach(valore => {
+              this.valoriAttributiMap.set(valore.attributo.nome, valore);
+            });
+          }
           this.configureAttributiForm();
         });
       } else {

@@ -26,9 +26,11 @@ export abstract class Base {
 
   public setPermissions(permissions: string[]) {
     this.permissions = [];
-    permissions.forEach(permission => {
-      this.permissions.push(Permission[permission]);
-    });
+    if (permissions) {
+      permissions.forEach(permission => {
+        this.permissions.push(Permission[permission]);
+      });
+    }
   }
 
   public hasPermission(permission: Permission) {
