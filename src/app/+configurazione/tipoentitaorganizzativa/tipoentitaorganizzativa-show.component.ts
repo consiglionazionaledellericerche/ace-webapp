@@ -25,6 +25,8 @@ import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganiz
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
+      <app-show-color [label]="'colore'" [value]="entity.colore"></app-show-color>
+
       <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
 
       <!--
@@ -35,9 +37,8 @@ import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganiz
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <div *ngFor="let valoreAttributo of valoriAttributi">
-        <app-show-text [label]="valoreAttributo.attributo.nome" [value]="valoreAttributo.valore"></app-show-text>
-      </div>
+      <app-show-attributi [valoriAttributi]="valoriAttributi"></app-show-attributi>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

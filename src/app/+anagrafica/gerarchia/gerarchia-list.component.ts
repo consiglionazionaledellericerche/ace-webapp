@@ -121,7 +121,7 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
 
 
   public getLegend() {
-    const legends = Legend.tipoEoForGerarchia(this.items)
+    const legends = Legend.legendForGerarchia(this.items)
     return legends;
   }
 

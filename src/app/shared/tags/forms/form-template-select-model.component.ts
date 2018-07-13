@@ -72,26 +72,6 @@ declare var $: any;   // not required
 })
 export class FormTemplateSelectModelComponent extends Select2AngularComponent implements ControlValueAccessor, OnInit, OnChanges {
 
-  @Input() inline = false;
-
-  @Input() prepend;
-
-  @Input() ttip;
-
-  @Input() append;
-
-  @Input() appendText;
-
-  @Input() prependText;
-
-  @Input() ttipAppend;
-
-  @Input() showValidation = true;
-
-  @Input() label = null;
-
-  @Input() noLabel = false;
-
   @Input() items: Base[];
 
   @Input() enums: Enum[];

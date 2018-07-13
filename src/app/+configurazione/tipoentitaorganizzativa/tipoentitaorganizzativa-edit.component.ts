@@ -36,6 +36,8 @@ import {CommonAttributoValoreService} from '../../common/controller/common-attri
                         [ttipAppend]="'required' | translate"
       ></app-control-text>
 
+      <app-control-colorpicker formControlName="colore"></app-control-colorpicker>
+
       <app-control-datepicker formControlName="inizioValidita"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"
@@ -43,9 +45,7 @@ import {CommonAttributoValoreService} from '../../common/controller/common-attri
 
       <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <div *ngFor="let attributo of attributi">
-        <app-control-text formControlName="{{ attributo.nome }}"></app-control-text>
-      </div>
+      <app-form-layout-attributi [attributiForm]="attributiForm" [attributi]="attributi"></app-form-layout-attributi>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -80,14 +80,14 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     const siglaUnique = new UniqueFieldValidator(this.injector, this.entity,
       TipoEntitaOrganizzativaService, 'existingSigla');
 
-    const form = new FormGroup({
+    this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      colore: new FormControl(entity.colore),
       inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
       fineValidita: new FormControl(entity.getFine())
     });
-    this.configureAttributiForm(form);
   }
 
   public buildCreateForm() {
@@ -97,19 +97,20 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
     const siglaUnique = new UniqueFieldValidator(this.injector, this.entity,
       TipoEntitaOrganizzativaService, 'existingSigla');
 
-    const form = new FormGroup({
+    this.form = new FormGroup({
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      colore: new FormControl(null),
       inizioValidita: new FormControl(null, [Validators.required]),
       fineValidita: new FormControl(null)
     });
-    this.configureAttributiForm(form);
   }
 
   public buildInstance(): TipoEntitaOrganizzativa {
     return new TipoEntitaOrganizzativa(this.form.value.id,
       this.form.value.descr,
       this.form.value.sigla,
+      this.form.value.colore,
       this.form.value.inizioValidita,
       this.form.value.fineValidita);
   }

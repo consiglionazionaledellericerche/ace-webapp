@@ -172,7 +172,7 @@ export class GerarchiaTreeComponent implements OnInit {
 
   public getLegend() {
     if (this.tree) {
-      const legends = Legend.tipoEoForTree(this.tree);
+      const legends = Legend.legendForTree(this.tree);
       return legends;
     }
   }

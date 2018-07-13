@@ -6,7 +6,7 @@ import {CommonEditComponent} from '../../../common/controller/common-edit.compon
 import {TipoEntitaOrganizzativaAttributo} from './tipoentitaorganizzativaattributo.model';
 import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo.service';
 import {UniqueFieldValidator} from '../../../common/validation/uniquefield-validator.model';
-import {TipoAttributo} from './tipoattributo.enum';
+import {TipoAttributo} from '../../../common/model/tipoattributo.enum';
 
 @Component({
   selector: 'app-tipoentitaorganizzativaattributo-edit',

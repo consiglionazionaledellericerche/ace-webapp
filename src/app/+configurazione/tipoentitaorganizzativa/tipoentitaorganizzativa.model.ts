@@ -13,6 +13,7 @@ export class TipoEntitaOrganizzativa extends Period {
   constructor(protected id: number,
               public descr: string,
               public sigla: string,
+              public colore: string,
               public inizioValidita: Date,
               public fineValidita: Date) {
     super(id, inizioValidita, fineValidita);
@@ -27,7 +28,7 @@ export class TipoEntitaOrganizzativa extends Period {
   }
 
   public getLegend(): Legend {
-    return Legend.tipoEoLegend(this.getId(), this.getLabel());
+    return new Legend('cube', this);
   }
 
   public toTableRow(): TableRow {

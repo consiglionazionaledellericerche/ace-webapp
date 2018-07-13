@@ -7,6 +7,7 @@ import { defineLocale } from 'ngx-bootstrap/chronos';
 import { itLocale } from 'ngx-bootstrap/locale';
 defineLocale('it', itLocale);
 import {ValidationHelper} from '../../../common/validation/validation-helper';
+import {FormCommonTag} from './form-common-tag';
 
 
 @Component({
@@ -39,23 +40,7 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
       </app-form-layout>
   `
 })
-export class FormTemplateDatepickerComponent implements ControlValueAccessor, OnInit {
-
-  @Input() disabled = false;
-
-  @Input() inline = false;
-
-  @Input() showValidation = true;
-
-  @Input() label;
-
-  @Input() noLabel = false;
-
-  @Input() ttip;
-
-  @Input() appendText;
-
-  @Input() ttipAppend;
+export class FormTemplateDatepickerComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 
   colorTheme = 'theme-dark-blue';
 
@@ -72,6 +57,7 @@ export class FormTemplateDatepickerComponent implements ControlValueAccessor, On
    */
   constructor(@Optional() @Self() public controlDir: NgControl, private ref: ChangeDetectorRef,
               private _localeService: BsLocaleService) {
+    super();
     this._localeService.use('it');
     controlDir.valueAccessor = this;
   }

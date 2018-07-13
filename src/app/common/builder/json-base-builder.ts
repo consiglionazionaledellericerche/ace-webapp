@@ -25,7 +25,7 @@ import {Utente} from '../../+configurazione/utente/utente.model';
 import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
 import {GeoNazione} from '../../+geo/geonazione/geo-nazione.model';
 import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
-import {TipoAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoattributo.enum';
+import {TipoAttributo} from '../model/tipoattributo.enum';
 import {TipoEntitaOrganizzativaAttributoValore} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
 
 export class JsonBaseBuilder {
@@ -109,6 +109,7 @@ export class JsonBaseBuilder {
     return new TipoEntitaOrganizzativa(json.id,
       json.descr,
       json.sigla,
+      json.colore,
       json.inizioValidita,
       json.fineValidita);
   }

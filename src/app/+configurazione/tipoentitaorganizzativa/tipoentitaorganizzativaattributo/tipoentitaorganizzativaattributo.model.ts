@@ -1,4 +1,4 @@
-import {TipoAttributo} from './tipoattributo.enum';
+import {TipoAttributo} from '../../../common/model/tipoattributo.enum';
 import {Attributo} from '../../../common/model/attributo.model';
 
 export class TipoEntitaOrganizzativaAttributo extends Attributo {

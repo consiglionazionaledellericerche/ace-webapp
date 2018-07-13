@@ -2,13 +2,11 @@ import {Legend} from '../model/legend.model';
 import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
 import {GeoIndirizzo} from '../../+geo/geoindirizzo/geo-indirizzo.model';
 import {Stradario} from '../../+geo/stradario/stradario.model';
-import {Persona} from '../../+anagrafica/persona/persona.model';
-import {JsonBaseBuilder} from '../builder/json-base-builder';
 
 export class Select2Template {
 
   private static entitaOrganizzativaIcon(entity): string {
-    const color = Legend.tipoEoLegend(entity.tipo.id, entity.tipo.descr).color;
+    const color = entity.tipo.colore;
     const html =  Select2Template.icon('cube', color);
     return html;
   }
@@ -22,8 +20,6 @@ export class Select2Template {
     if (entity instanceof Array) {
       return placeholder;
     }
-
-    const color = Legend.tipoEoLegend(entity.tipo.id, entity.tipo.descr).color;
 
     if (selection) {
       let html = Select2Template.entitaOrganizzativaIcon(entity);
@@ -76,7 +72,7 @@ export class Select2Template {
 
 
   public static icon(faicon, color) {
-    return '<i class=\"fa fa-' + faicon + ' text-' + color + ' aria-hidden=\"true\"></i>';
+    return '<i class=\"rifa fa fa-' + faicon + '\" aria-hidden=\"true\" style=\"color:' + color + ';\"></i>';
   }
 
 

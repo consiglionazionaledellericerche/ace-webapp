@@ -15,6 +15,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public entity: T;
 
+  public attributiForm: FormGroup;
   public attributi: Attributo[];
   public attributiMap: Map<string, Attributo>;
   public valoriAttributiMap: Map<string, AttributoValore>;
@@ -204,14 +205,18 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
           valori.forEach(valore => {
             this.valoriAttributiMap.set(valore.attributo.nome, valore);
           });
+          this.configureAttributiForm();
         });
       } else {
+        this.configureAttributiForm();
         return Observable.of(null);
       }
     });
   }
 
-  public configureAttributiForm(form: FormGroup) {
+  private configureAttributiForm() {
+
+    const form = new FormGroup({});
 
     this.attributi.forEach(attributo => {
 
@@ -223,10 +228,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
           value = attributoValore.valore;
         }
       }
-
       form.addControl(attributo.nome, new FormControl(value));
-      this.form = form;
     });
+    this.attributiForm = form;
   }
 
   public submitAttributiForm(id: number): Observable<any> {
@@ -237,7 +241,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       // calcolare tutte le post da eseguire (create o update)
       this.attributi.forEach(attributo => {
 
-        const value = this.form.value[attributo.nome];
+        const value = this.attributiForm.value[attributo.nome];
 
         // la logica è inviare al server i valori senza l'id. Se il valore esisteva sarà il server ad occuparsi
         // di aggiornare il precedente. Tutti i campi devono essere mandati ogni volta.

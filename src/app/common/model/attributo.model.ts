@@ -1,11 +1,11 @@
 import {Base} from './base.model';
-import {TipoAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoattributo.enum';
+import {TipoAttributo} from './tipoattributo.enum';
 import {TableRow} from './table-row.model';
 import {TableRowValue} from './table-row-value.model';
 
 export abstract class Attributo extends Base   {
 
-  constructor(protected id: number,
+  constructor(public id: number,
               public nome: string,
               public tipo: TipoAttributo) {
     super(id);
