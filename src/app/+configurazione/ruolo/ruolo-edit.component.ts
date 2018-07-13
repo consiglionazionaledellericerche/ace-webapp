@@ -5,6 +5,7 @@ import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 import {Observable} from 'rxjs/Observable';
+import 'rxjs/add/operator/switchMap';
 import 'rxjs/add/observable/timer';
 import {ValidationHelper} from '../../common/validation/validation-helper';
 import {Contesto} from '../contesto/contesto.model';
@@ -29,23 +30,33 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
 
       <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
 
+      <app-control-checkbox formControlName="assegnabileGlobalmente"
+                            [label]="'assegnabileGlobalmente'"></app-control-checkbox>
+
       <app-control-select-model
-        [multiple]="true"
-        [label]="'Contesti'"
-        [placeholder]="'Associa contesti'"
-        [allowClear]="true"
-        [items]="contesti"
-        formControlName="contesti"
+          [items]="ruoliPadre"
+          formControlName="ruoloPadre"
+          [allowClear]="true"
+          [placeholder]="'Specifica ruolo padre'"
+      ></app-control-select-model>
+
+      <app-control-select-model
+          [multiple]="true"
+          [label]="'Contesti'"
+          [placeholder]="'Associa contesti'"
+          [allowClear]="true"
+          [items]="contesti"
+          formControlName="contesti"
       >
       </app-control-select-model>
 
       <app-control-select-model
-        [multiple]="true"
-        [label]="'Tipi entita organizzativa'"
-        [placeholder]="'Associa tipi entita organizzativa'"
-        [allowClear]="true"
-        [items]="tipiEntitaOrganizzativa"
-        formControlName="tipiEntitaOrganizzativa"
+          [multiple]="true"
+          [label]="'Tipi entita organizzativa'"
+          [placeholder]="'Associa tipi entita organizzativa'"
+          [allowClear]="true"
+          [items]="tipiEntitaOrganizzativa"
+          formControlName="tipiEntitaOrganizzativa"
       >
       </app-control-select-model>
 
@@ -63,6 +74,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
 
+  public ruoliPadre: Ruolo[];
+
+  public padre: Ruolo;
+
   public constructor(protected service: RuoloService,
                      protected contestoService: ContestoService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
@@ -76,51 +91,37 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public buildUpdateForm(id: number, entity: Ruolo) {
-    this.contestoService.getAll().subscribe(
-      (contesti) => {
-        this.contesti = contesti;
-        this.tipoEntitaOrganizzativaService.getAll().subscribe(
-          (tipiEntitaOrganizzatia) => {
-            this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
-            this.form = new FormGroup({
-              id: new FormControl(id),
-              descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-              sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)]),
-              contesti: new FormControl(entity.contesti),
-              tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
-            });
-          }
-        );
-      }
-    );
+    this.form = new FormGroup({
+      id: new FormControl(id),
+      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
+      sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)]),
+      assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
+      ruoloPadre: new FormControl(this.padre),
+      contesti: new FormControl(entity.contesti),
+      tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
+    });
   }
 
   public buildCreateForm() {
-    this.contestoService.getAll().subscribe(
-      (contesti) => {
-        this.contesti = contesti;
-        this.tipoEntitaOrganizzativaService.getAll().subscribe(
-          (tipiEntitaOrganizzatia) => {
-            this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
-            this.form = new FormGroup({
-              descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-              sigla: new FormControl('', [Validators.required], [this.siglaUnique.bind(this)]),
-              contesti: new FormControl([]),
-              tipiEntitaOrganizzativa: new FormControl([])
-            });
-          }
-        );
-      }
-    );
+    this.form = new FormGroup({
+      descr: new FormControl(null, [Validators.required], [this.descrUnique.bind(this)]),
+      sigla: new FormControl(null, [Validators.required], [this.siglaUnique.bind(this)]),
+      assegnabileGlobalmente: new FormControl(false),
+      ruoloPadre: new FormControl(null),
+      contesti: new FormControl([]),
+      tipiEntitaOrganizzativa: new FormControl([])
+    });
   }
 
   public buildInstance(): Ruolo {
     return new Ruolo(this.form.value.id,
-      this.form.value.descr,
-      this.form.value.sigla,
-      this.form.value.contesti,
-      this.form.value.tipiEntitaOrganizzativa
-      );
+        this.form.value.descr,
+        this.form.value.sigla,
+        this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
+        this.form.value.assegnabileGlobalmente,
+        this.form.value.contesti,
+        this.form.value.tipiEntitaOrganizzativa
+    );
   }
 
   public descrUnique(control: FormControl) {
@@ -139,5 +140,25 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       });
     });
+  }
+
+  public beforeFormCreation(): Observable<any> {
+    return this.contestoService.getAll().switchMap(
+        (contesti) => {
+          this.contesti = contesti;
+          return this.tipoEntitaOrganizzativaService.getAll().switchMap(
+              (tipiEntitaOrganizzatia) => {
+                this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
+                return this.service.getAll().switchMap((ruoli) => {
+                  this.ruoliPadre = ruoli;
+                  if (this.entity && this.entity.padre) {
+                    return this.service.getById(this.entity.padre).map((ruolo) => {
+                      this.padre = ruolo;
+                    });
+                  }
+                  return Observable.of(null);
+                });
+              });
+        });
   }
 }

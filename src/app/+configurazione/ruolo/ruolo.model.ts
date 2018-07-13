@@ -9,6 +9,8 @@ export class Ruolo extends Base {
   constructor(protected id: number,
               public descr: string,
               public sigla: string,
+              public padre: number,
+              public assegnabileGlobalmente: boolean,
               public contesti: Contesto[],
               public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[]) {
     super(id);

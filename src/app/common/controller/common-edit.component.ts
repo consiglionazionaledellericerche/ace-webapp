@@ -37,15 +37,19 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
             (entity: T) => {
               this.setEntity(entity);
               this.completeEntityFetch().subscribe( () => {
-                this.initAttributi().subscribe( () => {
-                  this.buildUpdateForm(id, entity);
+                this.beforeFormCreation().subscribe(() => {
+                  this.initAttributi().subscribe(() => {
+                    this.buildUpdateForm(id, entity);
+                  });
                 });
               });
             }
           );
         } else {
-          this.initAttributi().subscribe( () => {
-            this.buildCreateForm();
+          this.beforeFormCreation().subscribe(() => {
+            this.initAttributi().subscribe(() => {
+              this.buildCreateForm();
+            });
           });
         }
       });
@@ -72,6 +76,10 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
    * @returns {Observable<any>}
    */
   public completeEntityFetch(): Observable<any> {
+    return Observable.of(null);
+  }
+
+  public beforeFormCreation(): Observable<any> {
     return Observable.of(null);
   }
 

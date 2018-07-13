@@ -154,7 +154,8 @@ export class JsonBaseBuilder {
         return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
       });
     }
-    return new Ruolo(json.id, json.descr, json.sigla, contesti, tipiEntitaOrganizzativa);
+
+    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, tipiEntitaOrganizzativa);
   }
 
   public static jsonToContesto(json: any): Contesto {

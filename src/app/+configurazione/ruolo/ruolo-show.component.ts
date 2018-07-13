@@ -7,7 +7,7 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 @Component({
   selector: 'app-ruolo-show',
   template:
-    `
+        `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -18,6 +18,10 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
       <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+
+      <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
+
+      <app-show-text *ngIf="padre" [label]="'padre'" [value]="padre.getLabel()"></app-show-text>
 
       <app-show-multi [label]="'contesti'" [values]="entity.contesti"></app-show-multi>
 
@@ -34,6 +38,8 @@ export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements On
 
   entity: Ruolo;
 
+  padre: Ruolo;
+
   public constructor(protected service: RuoloService,
                      protected route: ActivatedRoute) {
     super(service, route);
@@ -41,6 +47,15 @@ export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements On
 
   public setEntity(entity: Ruolo) {
     this.entity = entity;
+  }
+
+  public onEntityFetch() {
+    if (this.entity.padre) {
+      this.service.getById(this.entity.padre).subscribe((ruolo) => {
+        this.padre = ruolo;
+      });
+    }
+
   }
 
 }

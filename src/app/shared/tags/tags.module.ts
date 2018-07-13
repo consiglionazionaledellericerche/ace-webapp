@@ -46,6 +46,7 @@ import {FormTemplateColorPickerComponent} from './forms/form-template-colorpicke
 import {FormTemplateAttributiComponent} from './forms/form-template-attributi.component';
 import {ShowAttributiComponent} from './show/show-attributi.component';
 import {ShowColorComponent} from './show/show-color.component';
+import {ShowBooleanComponent} from './show/show-boolean.component';
 
 @NgModule({
   declarations: [
@@ -85,6 +86,7 @@ import {ShowColorComponent} from './show/show-color.component';
     ShowMultiComponent,
     ShowColorComponent,
     ShowAttributiComponent,
+    ShowBooleanComponent,
 
     // List
     ListLayoutComponent,
@@ -166,6 +168,7 @@ import {ShowColorComponent} from './show/show-color.component';
     ShowMultiComponent,
     ShowColorComponent,
     ShowAttributiComponent,
+    ShowBooleanComponent,
 
     // List
     ListLayoutComponent,
