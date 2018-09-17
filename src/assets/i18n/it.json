@@ -215,6 +215,10 @@
   "attachment": "Allegato",
   "assegnabileGlobalmente": "Assegnabile a livello Globale",
   "ruoloPadre" : "Ruolo Padre",
+  "pec": "Pec",
+  "sitoweb": "Sito Web",
+  "telefono": "Telefono",
+  "fax": "Fax",
 
   "M": "Uomo",
   "F": "Donna",

@@ -100,7 +100,12 @@ export class JsonBaseBuilder {
       json.carattere,
       JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo),
       indirizzoPrincipale,
-      json.entitaLocale
+      json.entitaLocale,
+      json.email,
+      json.pec,
+      json.sitoweb,
+      json.telefono,
+      json.fax
       );
   }
 

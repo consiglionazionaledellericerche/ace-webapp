@@ -18,7 +18,12 @@ export class EntitaOrganizzativa extends Period {
                 public carattere: string,
                 public tipo: TipoEntitaOrganizzativa,
                 public indirizzoPrincipale: Indirizzo,
-                public entitaLocaleId: number
+                public entitaLocaleId: number,
+                public email: string,
+                public pec: string,
+                public sitoweb: string,
+                public telefono: string,
+                public fax: string
   ) {
     super(id, inizioValidita, fineValidita);
   }

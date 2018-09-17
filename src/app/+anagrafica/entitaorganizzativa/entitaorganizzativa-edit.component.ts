@@ -60,6 +60,12 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
         <app-control-text formControlName="carattere"></app-control-text>
 
+        <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
+        <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
+        <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
+        <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
+        <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+
         <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
         <app-control-select-model
           [path]="entitaLocaleService.getSelect2Mapping()"
@@ -164,7 +170,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         cdsuo: new FormControl(entity.cdsuo, [Validators.minLength(6), Validators.maxLength(6)]),
         carattere: new FormControl(entity.carattere),
         tipo: new FormControl(entity.tipo),
-        entitaLocale: new FormControl(this.entitaLocale)
+        entitaLocale: new FormControl(this.entitaLocale),
+        email: new FormControl(entity.email, [Validators.email]),
+        pec: new FormControl(entity.pec, [Validators.email]),
+        sitoweb: new FormControl(entity.sitoweb),
+        telefono: new FormControl(entity.telefono),
+        fax: new FormControl(entity.fax)
       });
     });
   }
@@ -182,7 +193,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         fineValidita: new FormControl(null),
         carattere: new FormControl(null),
         tipo: new FormControl(this.tipi[0]),
-        entitaLocale: new FormControl(null)
+        entitaLocale: new FormControl(null),
+        email: new FormControl(null, [Validators.email]),
+        pec: new FormControl(null, [Validators.email]),
+        sitoweb: new FormControl(null),
+        telefono: new FormControl(null),
+        fax: new FormControl(null)
       });
     });
   }
@@ -204,7 +220,13 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.carattere,
       this.form.value.tipo,
       null,
-      null
+      null,
+
+      this.form.value.email,
+      this.form.value.pec,
+      this.form.value.sitoweb,
+      this.form.value.telefono,
+      this.form.value.fax
     );
     instance['entitaLocale'] = this.form.value.entitaLocale;
     return instance;

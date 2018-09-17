@@ -11,7 +11,7 @@ import {Attachment} from '../../common/model/attachment.model';
 @Component({
   selector: 'app-entitaorganizzativa-show',
   template:
-    `
+      `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -19,6 +19,8 @@ import {Attachment} from '../../common/model/attachment.model';
     <div *ngIf="isLoaded()">
 
       <app-layout-title [title]="'entitaorganizzativa.show'"></app-layout-title>
+
+      <hr>
 
       <app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>
 
@@ -39,6 +41,16 @@ import {Attachment} from '../../common/model/attachment.model';
       <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <hr>
+
+      <app-show-text [label]="'email'" [value]="entity.email"></app-show-text>
+      <app-show-text [label]="'pec'" [value]="entity.pec"></app-show-text>
+      <app-show-text [label]="'sitoweb'" [value]="entity.sitoweb"></app-show-text>
+      <app-show-text [label]="'telefono'" [value]="entity.telefono"></app-show-text>
+      <app-show-text [label]="'fax'" [value]="entity.fax"></app-show-text>
+
+      <hr>
 
       <app-attachment-list [entity]="entity" [attachments]="attachments" [attachmentForm]="attachmentForm"
                            (attachmentFormSubmit)="onAttachmentSubmit()"
@@ -88,6 +100,7 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   }
 
   public onEntityFetch() {
+    debugger;
     if (this.entity) {
       this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(tree => {
         this.tree = tree;
