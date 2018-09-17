@@ -61,14 +61,18 @@ import {Attachment} from '../../common/model/attachment.model';
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
 
-      <div class="card" *ngIf="tree">
+      <div class="card" *ngIf="trees">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <p>
             L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
           </p>
-          <app-ng-tree-view *ngIf="tree" [tree]="tree"
-                            [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+            <div *ngFor="let tree of trees">
+              <strong><em>{{ tree.getFirst().gerarchiaLabel }}</em></strong>
+              <app-ng-tree-view [tree]="tree"
+                                [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+              <br>
+            </div>
         </div>
       </div>
 
@@ -83,7 +87,7 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
 
   attachments: Attachment[];
 
-  public tree: TreeView;
+  public trees: TreeView[];
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
@@ -96,15 +100,13 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   }
 
   public isLoaded() {
-    return this.tree && super.isLoaded();
+    return this.trees && super.isLoaded();
   }
 
   public onEntityFetch() {
-    debugger;
     if (this.entity) {
-      this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(tree => {
-        this.tree = tree;
-        this.tree.onExpandTree();
+      this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(trees => {
+        this.trees = trees;
       });
 
       this.service.getFiles(this.entity).subscribe(files => {

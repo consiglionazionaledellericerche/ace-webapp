@@ -7,6 +7,7 @@ export class TreeViewNodeAce extends TreeViewNode {
   // custom fields
   public entity: EntitaOrganizzativa;
 
+  public gerarchiaLabel: string;
   public gerarchiaFrom: Date;
   public gerarchiaTo: Date;
   public gerarchiaId: number;

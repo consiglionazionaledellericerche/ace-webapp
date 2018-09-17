@@ -60,6 +60,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
 
     const node = new TreeViewNodeAce();
 
+    node.gerarchiaLabel = item.gerarchiaLabel;
     node.tipoGerarchiaId = tipoGerarchiaId;
     node.dataRif = dataRif;
     node.gerarchiaFrom = item.from ? new Date(item.from) : null;
@@ -152,6 +153,42 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
         const tree = new TreeView();
         tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)));
         return tree;
+      });
+    });
+  }
+
+  /**
+   * Le roots vengono splittate in attrettanti trees.
+   * @param tipoGerarchiaId
+   * @param force
+   * @param id
+   * @returns {Observable<R|T>}
+   */
+  public treesByEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa,
+                                   dataRif: Date, tipoGerarchia: TipoGerarchia): Observable<TreeView[]> {
+    let params = new HttpParams();
+    if (tipoGerarchia) {
+      params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif)).set('tipo', tipoGerarchia.getId() + '');
+    } else {
+      params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
+    }
+
+    return this.configService.getApiBase().switchMap( apiBase => {
+      const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
+      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).map( (rootsDto) => {
+
+        debugger;
+        const trees = rootsDto.map( root => {
+          debugger;
+          const tree = new TreeView();
+          tree.withNodes([this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)]);
+          tree.onExpandTree();
+          return tree;
+        });
+
+        debugger;
+        return trees;
+
       });
     });
   }
