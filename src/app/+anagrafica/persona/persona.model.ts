@@ -13,7 +13,7 @@ export class Persona extends Base {
               public cognome: string,
               public matricola: number,
               public sesso: Genere,
-              public dataNascita: string,
+              public dataNascita: Date,
               public codiceFiscale: string,
               public username: string,
               public dataCessazione: Date,

@@ -194,7 +194,7 @@ export class JsonBaseBuilder {
       json.cognome,
       json.matricola,
       json.sesso ? new Genere(json.sesso) : null,
-      json.dataNascita,
+      json.dataNascita ? new Date(json.dataNascita) : null,
       json.codiceFiscale,
       json.username,
       json.dataCessazione ? new Date(json.dataCessazione) : null,
