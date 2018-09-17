@@ -25,7 +25,8 @@ import {Helpers} from '../../../common/helpers/helpers';
 
           <ng-content></ng-content>
 
-          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
+          <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left"
+               [ngStyle]="{ 'height': 'auto'}"> <!-- Fix per append height in caso di label che va a capo -->
 						<div class="input-group-text">
               <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
               {{ appendText }}
