@@ -8,8 +8,9 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura.service';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
-import {Observable} from 'rxjs';
 import {NavigationService} from '../../core/navigation.service';
+import {Observable} from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-tipogerarchiastruttura',
@@ -134,12 +135,12 @@ export class TipoGerarchiaStrutturaListComponent extends CommonListComponent<Tip
    * @returns {Observable<any>}
    */
   filterFormFetchOptions(): Observable<any> {
-    return this.tipoGerarchiaService.getAll().map( (items2) => {
+    return this.tipoGerarchiaService.getAll().pipe(map( (items2: TipoGerarchia[]) => {
       this.tipiGerarchia = items2;
-      this.tipoEntitaOrganizzativaService.getAll({'data': new Date()}).map((items) => {
+      this.tipoEntitaOrganizzativaService.getAll({'data': new Date()}).pipe(map((items: TipoEntitaOrganizzativa[]) => {
         this.tipientitaorganizzativa = items;
-      });
-    });
+      }));
+    }));
   }
 
 }

@@ -6,6 +6,9 @@ import {Injector, Type} from '@angular/core';
 import {Base} from '../model/base.model';
 import {ValidationHelper} from './validation-helper';
 
+import { switchMap, map } from 'rxjs/operators';
+
+
 /**
  * Utilizzo
  *
@@ -36,14 +39,14 @@ export class UniqueFieldValidator extends BaseValidator {
    * @returns {{}}
    */
   public validator(control: FormControl): Observable<any> {
-    return observableTimer(600).switchMap(() => {
+    return observableTimer(600).pipe(switchMap(() => {
       const entity: Base = this.getValue(UniqueFieldValidator.ENTITY_KEY);
       const service = this.getInjector().get(this.getValue(UniqueFieldValidator.SERVICE_CLASS_KEY));
       const id = entity ? entity.getId() : null;
-      return service[this.getValue(UniqueFieldValidator.SERVICE_METHOD_KEY)](control.value, id).map(result => {
+      return service[this.getValue(UniqueFieldValidator.SERVICE_METHOD_KEY)](control.value, id).pipe(map(result => {
         return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      });
-    });
+      }));
+    }));
   }
 
 }

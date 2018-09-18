@@ -1,13 +1,10 @@
 import {CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlSegment} from '@angular/router';
 import {Injectable, Injector} from '@angular/core';
-
-import { AuthService } from './auth.service';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
-import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
-import {Observable} from 'rxjs';
-import {Ruolo} from '../+configurazione/ruolo/ruolo.model';
 import {CommonService} from '../common/controller/common.service';
 
+import {Observable} from 'rxjs';
+import { switchMap, map } from 'rxjs/operators';
 
 
 @Injectable()
@@ -22,7 +19,7 @@ export class AuthGuard implements CanActivate {
     const service: CommonService<any> = this.injector.get(route.data['service']);
     const pCheck = route.data['function'] ? route.data['function'] : 'pCheck';
 
-    return service[pCheck]().map((result) => {
+    return service[pCheck]().pipe(map((result) => {
       if (result) {
         return true;
       }
@@ -33,7 +30,7 @@ export class AuthGuard implements CanActivate {
         this.apiMessageService.sendMessage(MessageType.ERROR, 'Il servizio è momentaneamente non disponibile.' +
           ' Riprovare fra alcuni secondi.');
       }
-    });
+    }));
   }
 
 }

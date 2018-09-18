@@ -11,6 +11,7 @@ import {EntitaOrganizzativaService} from '../../+anagrafica/entitaorganizzativa/
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-ruoloutente',
@@ -130,9 +131,9 @@ export class RuoloUtenteListComponent extends CommonListComponent<RuoloUtente> i
   }
 
   filterFormFetchOptions(): Observable<any> {
-    return this.ruoloService.getAll().map((items) => {
+    return this.ruoloService.getAll().pipe(map((items) => {
       this.ruoli = items;
-    });
+    }));
   }
 
 }

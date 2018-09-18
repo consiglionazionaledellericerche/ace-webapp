@@ -1,11 +1,12 @@
-
-import {timer as observableTimer, Observable} from 'rxjs';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ContestoService} from './contesto.service';
 import {Contesto} from './contesto.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
+import { switchMap, map } from 'rxjs/operators';
+import { of } from 'rxjs';
+import {timer as observableTimer, Observable} from 'rxjs';
 
 import {ValidationHelper} from '../../common/validation/validation-helper';
 
@@ -66,20 +67,20 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public descrUnique(control: FormControl) {
-    return observableTimer(600).switchMap(() => {
+    return observableTimer(600).pipe(switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingDescr(control.value, id).map(result => {
-        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      });
-    });
+      return this.service.existingDescr(control.value, id).pipe(map(result => {
+        return result ? of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      }));
+    }));
   }
 
   public siglaUnique(control: FormControl) {
-    return observableTimer(600).switchMap(() => {
+    return observableTimer(600).pipe(switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingSigla(control.value, id).map(result => {
-        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      });
-    });
+      return this.service.existingSigla(control.value, id).pipe(map(result => {
+        return result ? of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      }));
+    }));
   }
 }
