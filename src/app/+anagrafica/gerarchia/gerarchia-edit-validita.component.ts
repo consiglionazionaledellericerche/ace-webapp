@@ -1,10 +1,13 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
-import {Observable} from 'rxjs/Observable';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {Gerarchia} from './gerarchia.model';
@@ -100,13 +103,13 @@ export class GerarchiaEditValiditaComponent extends CommonEditComponent<Gerarchi
   public completeEntityFetch(): Observable<any> {
     this.dataRif = new Date();
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, this.dataRif, this.entity.tipo).map(tree => {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, this.dataRif, this.entity.tipo).pipe(map(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
           return;
-      });
+      }));
     }
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   public isLoaded() {

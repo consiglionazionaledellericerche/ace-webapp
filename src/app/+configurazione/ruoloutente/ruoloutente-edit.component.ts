@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloUtenteService} from './ruoloutente.service';
 import {RuoloUtente} from './ruoloutente.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {EntitaOrganizzativaService} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {RuoloService} from '../ruolo/ruolo.service';
 import {Ruolo} from '../ruolo/ruolo.model';

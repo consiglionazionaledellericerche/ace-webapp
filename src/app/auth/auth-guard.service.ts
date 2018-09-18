@@ -4,7 +4,7 @@ import {Injectable, Injector} from '@angular/core';
 import { AuthService } from './auth.service';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 import {Ruolo} from '../+configurazione/ruolo/ruolo.model';
 import {CommonService} from '../common/controller/common.service';
 

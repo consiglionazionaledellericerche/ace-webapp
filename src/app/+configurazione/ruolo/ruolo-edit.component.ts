@@ -1,12 +1,15 @@
+
+import {of as observableOf, timer as observableTimer, Observable} from 'rxjs';
+
+import {map, switchMap} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/operator/switchMap';
-import 'rxjs/add/observable/timer';
+
+
 import {ValidationHelper} from '../../common/validation/validation-helper';
 import {Contesto} from '../contesto/contesto.model';
 import {ContestoService} from '../contesto/contesto.service';
@@ -125,40 +128,40 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public descrUnique(control: FormControl) {
-    return Observable.timer(600).switchMap(() => {
+    return observableTimer(600).pipe(switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingDescr(control.value, id).map(result => {
-        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      });
-    });
+      return this.service.existingDescr(control.value, id).pipe(map(result => {
+        return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      }));
+    }));
   }
 
   public siglaUnique(control: FormControl) {
-    return Observable.timer(600).switchMap(() => {
+    return observableTimer(600).pipe(switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingSigla(control.value, id).map(result => {
-        return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      });
-    });
+      return this.service.existingSigla(control.value, id).pipe(map(result => {
+        return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
+      }));
+    }));
   }
 
   public beforeFormCreation(): Observable<any> {
-    return this.contestoService.getAll().switchMap(
+    return this.contestoService.getAll().pipe(switchMap(
         (contesti) => {
           this.contesti = contesti;
-          return this.tipoEntitaOrganizzativaService.getAll().switchMap(
+          return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
               (tipiEntitaOrganizzatia) => {
                 this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
-                return this.service.getAll().switchMap((ruoli) => {
+                return this.service.getAll().pipe(switchMap((ruoli) => {
                   this.ruoliPadre = ruoli;
                   if (this.entity && this.entity.padre) {
-                    return this.service.getById(this.entity.padre).map((ruolo) => {
+                    return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
                       this.padre = ruolo;
-                    });
+                    }));
                   }
-                  return Observable.of(null);
-                });
-              });
-        });
+                  return observableOf(null);
+                }));
+              }));
+        }));
   }
 }

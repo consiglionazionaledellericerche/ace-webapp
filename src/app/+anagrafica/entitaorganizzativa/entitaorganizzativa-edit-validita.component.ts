@@ -1,12 +1,15 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
-import {Observable} from 'rxjs/Observable';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
@@ -121,13 +124,13 @@ export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponen
   public completeEntityFetch(): Observable<any> {
     this.dataRif = new Date();
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, this.dataRif, null).map(tree => {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, this.dataRif, null).pipe(map(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
           return;
-      });
+      }));
     }
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {

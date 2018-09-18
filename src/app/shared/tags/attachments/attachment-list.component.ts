@@ -1,3 +1,5 @@
+
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {
   ChangeDetectorRef,
   Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self, TemplateRef, ViewChild
@@ -152,9 +154,9 @@ export class AttachmentListComponent implements OnInit {
 
     const endpoint = '/ace/v1/docs?key=' + key;
 
-    return this.configService.getApiBase().switchMap((apiBase) => {
+    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
-      return this.httpClient.get(apiBase + endpoint, {responseType: 'blob'}).map( (res) => {
+      return this.httpClient.get(apiBase + endpoint, {responseType: 'blob'}).pipe(map( (res) => {
 
         const url = window.URL.createObjectURL(res);
         const a = document.createElement('a');
@@ -167,13 +169,13 @@ export class AttachmentListComponent implements OnInit {
         a.remove(); // remove the element
 
         return res;
-      }).catch((responseError: HttpErrorResponse) => {
+      }),catchError((responseError: HttpErrorResponse) => {
 
         this.apiMessageService.onApiMessage.error('Immpossibile scaricare il file allegato');
 
         return ErrorObservable.create(responseError);
-      });
-    }).subscribe( () => {});
+      }),);
+    })).subscribe( () => {});
   }
 
 

@@ -1,3 +1,5 @@
+
+import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
@@ -10,7 +12,7 @@ import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -133,9 +135,9 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   filterFormFetchOptions(): Observable<any> {
-    return this.ruoloService.getAll().map((items) => {
+    return this.ruoloService.getAll().pipe(map((items) => {
       this.ruoli = items;
-    });
+    }));
   }
 
 }

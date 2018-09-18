@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {TipoGerarchiaService} from '../tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaStruttura} from './tipogerarchiastruttura.model';

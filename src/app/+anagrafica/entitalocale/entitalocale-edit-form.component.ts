@@ -1,11 +1,11 @@
 import {Component, EventEmitter, Input, OnDestroy, Optional, Output} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaLocaleService} from './entitalocale.service';
-import 'rxjs/add/observable/timer';
+
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {GeoIndirizzoCreateComponent} from '../../+geo/geoindirizzo/geo-indirizzo-create.component';
-import {Subject} from 'rxjs/Subject';
+import {Subject} from 'rxjs';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';

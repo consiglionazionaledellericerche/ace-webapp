@@ -1,6 +1,10 @@
-import 'rxjs/add/observable/of';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+
+import {throwError as observableThrowError, Observable} from 'rxjs';
+
+import {catchError, map, switchMap} from 'rxjs/operators';
+
+
+
 
 import {AttributoValore} from '../model/attributovalore.model';
 import {CommonService} from './common.service';
@@ -8,7 +12,6 @@ import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {ConfigService} from '../../core/config.service';
-import {Observable} from 'rxjs/Observable';
 import {Helpers} from '../helpers/helpers';
 import {SpringError} from '../model/spring-error.model';
 import {Page} from '../model/page.model';
@@ -33,10 +36,10 @@ export abstract class CommonAttributoValoreService<T extends AttributoValore> ex
    */
   public set(entities: any[]): Observable<T[]> {
 
-    return this.configService.getApiBase().switchMap((apiBase) => {
+    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
-      return this.httpClient.post<Page<T>>(apiBase + this.getRequestMapping() + '/set', entities)
-        .map((result) => {
+      return this.httpClient.post<Page<T>>(apiBase + this.getRequestMapping() + '/set', entities).pipe(
+        map((result) => {
           if (!result.items) {
             return [];
           }
@@ -46,16 +49,16 @@ export abstract class CommonAttributoValoreService<T extends AttributoValore> ex
           });
           return items;
 
-        }).catch((httpErrorResponse: HttpErrorResponse) => {
+        }),catchError((httpErrorResponse: HttpErrorResponse) => {
 
           const springError = new SpringError(httpErrorResponse);
 
           this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
 
-          return Observable.throw(springError);
-        });
+          return observableThrowError(springError);
+        }),);
 
-    });
+    }));
   }
 
 }

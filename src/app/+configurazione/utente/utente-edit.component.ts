@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {UtenteService} from './utente.service';
 import {Utente} from './utente.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';

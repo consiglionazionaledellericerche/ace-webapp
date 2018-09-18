@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaLocaleService} from './entitalocale.service';
 import {EntitaLocale} from './entitalocale.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';

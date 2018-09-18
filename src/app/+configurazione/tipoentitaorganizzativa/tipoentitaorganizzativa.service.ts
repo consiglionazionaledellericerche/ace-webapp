@@ -1,13 +1,15 @@
+
+import {map} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 
-import 'rxjs/add/observable/of';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+
+
+
 import {ApiMessageService} from '../../core/api-message.service';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
@@ -70,9 +72,9 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
     } else {
       params = new HttpParams().set('tipoGerarchiaId', '' + tipoGerarchia.getId());
     }
-    return this.getArray('/forchild', params).map( (items) => {
+    return this.getArray('/forchild', params).pipe(map( (items) => {
       return items;
-    });
+    }));
   }
 
   /**
@@ -80,9 +82,9 @@ export class TipoEntitaOrganizzativaService extends CommonService<TipoEntitaOrga
    */
   public forParent(gerarchia: Gerarchia, inizio, fine): Observable<TipoEntitaOrganizzativa[]> {
     const params = new HttpParams().set('gerarchiaId', '' + gerarchia.getId());
-    return this.getArray('/forparent', params).map( (items) => {
+    return this.getArray('/forparent', params).pipe(map( (items) => {
       return items;
-    });
+    }));
   }
 
 

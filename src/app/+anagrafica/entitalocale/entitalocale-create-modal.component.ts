@@ -2,13 +2,13 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
-import 'rxjs/add/observable/timer';
+
 import {EntitaLocaleService} from './entitalocale.service';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleEditFormComponent} from './entitalocale-edit-form.component';
 import {SpringError} from '../../common/model/spring-error.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
-import {Subject} from 'rxjs/Subject';
+import {Subject} from 'rxjs';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 

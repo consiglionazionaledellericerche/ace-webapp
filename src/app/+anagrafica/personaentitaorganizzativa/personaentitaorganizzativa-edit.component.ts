@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.service';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {Select2Template} from '../../common/template/select2-template';
 import {TipoAppartenenza} from './tiporelazione.enum';
 import {PersonaService} from '../persona/persona.service';

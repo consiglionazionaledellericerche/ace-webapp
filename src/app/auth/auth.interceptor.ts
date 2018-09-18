@@ -1,13 +1,15 @@
+
+import {throwError as observableThrowError,  Observable } from 'rxjs';
+
+import {switchMap, take, catchError} from 'rxjs/operators';
 import { Injectable, Injector } from '@angular/core';
 import { AuthService } from './auth.service';
 import {HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest} from '@angular/common/http';
 
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/switchMap';
-import 'rxjs/add/operator/mergeMap';
-import 'rxjs/add/operator/take';
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/observable/throw';
+
+
+
+
 
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {ConfigService} from '../core/config.service';
@@ -34,25 +36,25 @@ export class AuthInterceptor implements HttpInterceptor {
     const authService = this.inj.get(AuthService);
 
     if (!authService.isAuthenticated()) {
-      return next.handle(req)
-        .catch( (error: HttpErrorResponse) => {
+      return next.handle(req).pipe(
+        catchError( (error: HttpErrorResponse) => {
           // this.apiMessageService.sendMessage(MessageType.ERROR, error.message);
-          return Observable.throw(error);
-        });
+          return observableThrowError(error);
+        }));
     }
 
-    return authService.getRefreshedToken()
-      .take(1)
-      .switchMap( (token) => {
+    return authService.getRefreshedToken().pipe(
+      take(1),
+      switchMap( (token) => {
         const copiedReq = req.clone({
           headers: req.headers
             .set('Authorization', 'Bearer ' + token.access_token)
         });
         return next.handle(copiedReq);
-      })
-      .catch( (error: HttpErrorResponse) => {
+      }),
+      catchError( (error: HttpErrorResponse) => {
         // this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
-        return Observable.throw(error);
-      });
+        return observableThrowError(error);
+      }),);
   }
 }

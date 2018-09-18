@@ -2,9 +2,9 @@ import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 
-import 'rxjs/add/observable/of';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+
+
+
 import {ApiMessageService} from '../../core/api-message.service';
 import {Gerarchia} from './gerarchia.model';
 import {Router} from '@angular/router';

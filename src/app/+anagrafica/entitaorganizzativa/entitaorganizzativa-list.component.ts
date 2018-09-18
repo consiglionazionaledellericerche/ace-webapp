@@ -1,3 +1,5 @@
+
+import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
@@ -8,7 +10,7 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {Helpers} from '../../common/helpers/helpers';
 import {NavigationService} from '../../core/navigation.service';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -124,9 +126,9 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
    * @returns {Observable<any>}
    */
   filterFormFetchOptions(): Observable<any> {
-    return this.tipoService.forSelect({'data': this.dataRif}).map((items) => {
+    return this.tipoService.forSelect({'data': this.dataRif}).pipe(map((items) => {
       this.tipientitaorganizzativa = items;
-    });
+    }));
   }
 
   getDataRif() {

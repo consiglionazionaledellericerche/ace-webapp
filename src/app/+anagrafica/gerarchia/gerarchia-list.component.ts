@@ -1,3 +1,5 @@
+
+import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
@@ -8,7 +10,7 @@ import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.m
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {Legend} from '../../common/model/legend.model';
 import {NavigationService} from '../../core/navigation.service';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-gerarchia',
@@ -114,9 +116,9 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
   }
 
   filterFormFetchOptions(): Observable<any> {
-    return this.tipoService.forSelect().map((items) => {
+    return this.tipoService.forSelect().pipe(map((items) => {
       this.tipigerarchia = items;
-    });
+    }));
   }
 
 

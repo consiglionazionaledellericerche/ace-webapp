@@ -1,6 +1,6 @@
 import {CommonService} from '../../../common/controller/common.service';
 import {Injector} from '@angular/core';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 
 export class MenuItem {
 

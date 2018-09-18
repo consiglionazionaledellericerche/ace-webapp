@@ -1,3 +1,7 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {debounceTime} from 'rxjs/operators';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {Page} from '../model/page.model';
@@ -5,8 +9,7 @@ import {ActivatedRoute} from '@angular/router';
 import {ChangeDetectorRef, OnDestroy, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+
 import {NavigationService} from '../../core/navigation.service';
 
 export abstract class CommonListComponent<T extends Base> implements OnInit, OnDestroy {
@@ -61,7 +64,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
     this.filterForm = this.buildFilterForm();
 
     // Sottoscrivo la modifica dei valori in filterForm
-    this.filterForm.valueChanges.debounceTime(300).subscribe((changes) => {
+    this.filterForm.valueChanges.pipe(debounceTime(300)).subscribe((changes) => {
       this.onChangePage(0);
     });
 
@@ -137,7 +140,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
    * @returns {Observable<any>}
    */
   public filterFormFetchOptions(): Observable<any> {
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   /**

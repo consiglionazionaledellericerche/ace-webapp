@@ -1,11 +1,12 @@
+
+import {timer as observableTimer, Observable} from 'rxjs';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ContestoService} from './contesto.service';
 import {Contesto} from './contesto.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/observable/timer';
+
 import {ValidationHelper} from '../../common/validation/validation-helper';
 
 @Component({
@@ -65,7 +66,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public descrUnique(control: FormControl) {
-    return Observable.timer(600).switchMap(() => {
+    return observableTimer(600).switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
       return this.service.existingDescr(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
@@ -74,7 +75,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public siglaUnique(control: FormControl) {
-    return Observable.timer(600).switchMap(() => {
+    return observableTimer(600).switchMap(() => {
       const id = this.entity ? this.entity.getId() : null;
       return this.service.existingSigla(control.value, id).map(result => {
         return result ? Observable.of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;

@@ -1,9 +1,11 @@
+
+import {map, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+import {Observable} from 'rxjs';
+
+
+
 
 import {Helpers} from '../../common/helpers/helpers';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
@@ -116,9 +118,9 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
       params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', Helpers.formatDate(dataRif));
     }
 
-    return this.configService.getApiBase().switchMap( apiBase => {
+    return this.configService.getApiBase().pipe(switchMap( apiBase => {
 
-      return this.httpClient.get<Node[]>(apiBase + path, { params: params }).map( (rootsDto) => {
+      return this.httpClient.get<Node[]>(apiBase + path, { params: params }).pipe(map( (rootsDto) => {
 
         const tree = new TreeView();
         tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
@@ -127,8 +129,8 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
           tree.onFilterInput(filter);
         }
         return tree;
-      });
-    });
+      }));
+    }));
   }
 
   /**
@@ -147,14 +149,14 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
     }
 
-    return this.configService.getApiBase().switchMap( apiBase => {
+    return this.configService.getApiBase().pipe(switchMap( apiBase => {
       const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
-      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).map( (rootsDto) => {
+      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).pipe(map( (rootsDto) => {
         const tree = new TreeView();
         tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)));
         return tree;
-      });
-    });
+      }));
+    }));
   }
 
   /**
@@ -173,9 +175,9 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
       params = new HttpParams().set('dateRif', Helpers.formatDate(dataRif));
     }
 
-    return this.configService.getApiBase().switchMap( apiBase => {
+    return this.configService.getApiBase().pipe(switchMap( apiBase => {
       const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
-      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).map( (rootsDto) => {
+      return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).pipe(map( (rootsDto) => {
 
         debugger;
         const trees = rootsDto.map( root => {
@@ -189,8 +191,8 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
         debugger;
         return trees;
 
-      });
-    });
+      }));
+    }));
   }
 
 }

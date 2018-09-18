@@ -1,8 +1,11 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map, catchError} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Config} from './config.model';
 import {environment} from '../../environments/environment';
-import {Observable} from 'rxjs/Observable';
 
 @Injectable()
 export class ConfigService {
@@ -23,8 +26,8 @@ export class ConfigService {
   constructor(private httpClient: HttpClient) {}
 
   public initializeConfiguration(): Observable<Config> {
-    return this.httpClient.get<Config>(ConfigService.CONFIG_URL, {responseType: 'json'})
-      .map(
+    return this.httpClient.get<Config>(ConfigService.CONFIG_URL, {responseType: 'json'}).pipe(
+      map(
         (config) => {
           this.config = config;
           if (this.config.gateway.indexOf('{') >= 0) {
@@ -35,28 +38,28 @@ export class ConfigService {
           console.log('Il gateway è ' + this.config.gateway);
           return config;
         }
-      );
+      ));
   }
 
   getGateway(): Observable<string> {
     if (this.config) {
-      return Observable.of(this.config.gateway);
+      return observableOf(this.config.gateway);
     }
-    return this.initializeConfiguration().map(
+    return this.initializeConfiguration().pipe(map(
       (config) => {
         return config.gateway;
       }
-    ).catch((error) => {
+    ),catchError((error) => {
       console.error('La configurazione non è stata inizializzata');
-      return Observable.of(null);
-    });
+      return observableOf(null);
+    }),);
 
   }
 
   getApiBase(): Observable<string> {
-    return this.getGateway().map( gateway => {
+    return this.getGateway().pipe(map( gateway => {
       return gateway + ConfigService.API_BASE;
-    });
+    }));
   }
 
 }

@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
-import 'rxjs/add/operator/debounceTime';
-import 'rxjs/add/operator/distinctUntilChanged';
+
+
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {ActivatedRoute} from '@angular/router';
 import {GerarchiaTreeService} from './gerarchia-tree.service';

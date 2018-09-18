@@ -1,3 +1,7 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map, switchMap} from 'rxjs/operators';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonService} from './common.service';
@@ -6,7 +10,6 @@ import {SpringError} from '../model/spring-error.model';
 import {ValidationHelper} from '../validation/validation-helper';
 import {OnInit} from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
-import {Observable} from 'rxjs/Observable';
 import {CommonAttributoValoreService} from './common-attributo-valore.service';
 import {Attributo} from '../model/attributo.model';
 import {AttributoValore} from '../model/attributovalore.model';
@@ -76,11 +79,11 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
    * @returns {Observable<any>}
    */
   public completeEntityFetch(): Observable<any> {
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   public beforeFormCreation(): Observable<any> {
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   public isEdit() {
@@ -198,17 +201,17 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public initAttributi(): Observable<any> {
     if (!this.hasAttributes()) {
-      return Observable.of(null);
+      return observableOf(null);
     }
 
-    return this.getAttributoService().getAll().switchMap((attributi) => {
+    return this.getAttributoService().getAll().pipe(switchMap((attributi) => {
       this.attributi = attributi;
       this.attributiMap = new Map<string, Attributo>();
       attributi.forEach(attributo => {
         this.attributiMap.set(attributo.name, attributo);
       });
       if (this.entity) {
-        return this.getAttributoValoreService().byTarget(this.entity.getId()).map((valori) => {
+        return this.getAttributoValoreService().byTarget(this.entity.getId()).pipe(map((valori) => {
           this.valoriAttributiMap = new Map<string, AttributoValore>();
           if (valori) {
             valori.forEach(valore => {
@@ -216,12 +219,12 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
             });
           }
           this.configureAttributiForm();
-        });
+        }));
       } else {
         this.configureAttributiForm();
-        return Observable.of(null);
+        return observableOf(null);
       }
-    });
+    }));
   }
 
   private configureAttributiForm() {
@@ -266,7 +269,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
       return this.getAttributoValoreService().set(toSave);
 
     }
-    return Observable.of(null);
+    return observableOf(null);
   }
 
 

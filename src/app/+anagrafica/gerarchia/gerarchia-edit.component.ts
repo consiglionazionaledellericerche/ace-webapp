@@ -1,16 +1,19 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {GerarchiaService} from './gerarchia.service';
 import {Gerarchia} from './gerarchia.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
-import {Observable} from 'rxjs/Observable';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
@@ -123,13 +126,13 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public completeEntityFetch(): Observable<any> {
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo).map(tree => {
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo).pipe(map(tree => {
         this.tree = tree;
         this.tree.onExpandTree();
         return;
-      });
+      }));
     }
-    return Observable.of(null);
+    return observableOf(null);
   }
 
   public buildUpdateForm(id: number, entity: Gerarchia) {

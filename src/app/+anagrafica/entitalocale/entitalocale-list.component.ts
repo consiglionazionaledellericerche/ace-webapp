@@ -1,3 +1,5 @@
+
+import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleService} from './entitalocale.service';
@@ -7,7 +9,7 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {NavigationService} from '../../core/navigation.service';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'app-entitalocale',
@@ -102,9 +104,9 @@ export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale>
 
   filterFormFetchOptions(): Observable<any> {
     // this.tipoService.getAll({'data': new Date()}).subscribe((items) => {
-    return this.tipoService.getAll().map((items) => {
+    return this.tipoService.getAll().pipe(map((items) => {
       this.tipientitalocale = items;
-    });
+    }));
   }
 
 }

@@ -4,8 +4,8 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {TipoGerarchiaService} from './tipogerarchia.service';
 import {TipoGerarchia} from './tipogerarchia.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import {Observable} from 'rxjs/Observable';
-import 'rxjs/add/observable/timer';
+import {Observable} from 'rxjs';
+
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';

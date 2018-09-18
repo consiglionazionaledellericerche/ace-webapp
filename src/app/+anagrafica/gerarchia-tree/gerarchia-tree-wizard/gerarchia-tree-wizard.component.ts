@@ -1,6 +1,6 @@
 import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import 'rxjs/add/operator/debounceTime';
-import 'rxjs/add/operator/distinctUntilChanged';
+
+
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
@@ -16,7 +16,7 @@ import {TipoEntitaLocaleService} from '../../../+configurazione/tipoentitalocale
 import {TipoEntitaLocale} from '../../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap';
 import {EntitaLocaleEditFormComponent} from '../../entitalocale/entitalocale-edit-form.component';
-import {Subject} from 'rxjs/Subject';
+import {Subject} from 'rxjs';
 import {SpringError} from '../../../common/model/spring-error.model';
 import {EntitaLocale} from '../../entitalocale/entitalocale.model';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';

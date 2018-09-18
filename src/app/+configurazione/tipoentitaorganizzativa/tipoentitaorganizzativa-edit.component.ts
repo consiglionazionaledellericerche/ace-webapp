@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {TipoEntitaOrganizzativaService} from './tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from './tipoentitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 import {TipoEntitaOrganizzativaAttributoService
 } from './tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';

@@ -1,16 +1,19 @@
+
+import {of as observableOf, Observable} from 'rxjs';
+
+import {map} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
-import {Observable} from 'rxjs/Observable';
 import {EntitaLocale} from '../entitalocale/entitalocale.model';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
@@ -149,12 +152,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       });
     }
     if (this.entity.entitaLocaleId) {
-      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).map((entitaLocale) => {
+      return this.entitaLocaleService.getById(this.entity.entitaLocaleId).pipe(map((entitaLocale) => {
         this.entitaLocale = entitaLocale;
         return entitaLocale;
-      });
+      }));
     } else {
-      return Observable.of(null);
+      return observableOf(null);
     }
   }
 

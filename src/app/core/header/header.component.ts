@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
 import { User } from '../../auth/model/user.model';
-import { Subscription } from 'rxjs/Subscription';
+import { Subscription } from 'rxjs';
 import {ApiMessage, ApiMessageService, MessageType} from '../api-message.service';
 import {NotificationsService} from 'angular2-notifications';
 import {ServiceReg} from '../../auth/auth.module';

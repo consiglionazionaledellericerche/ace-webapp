@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import 'rxjs/add/observable/timer';
+
 import {GeoIndirizzo} from './geo-indirizzo.model';
 import {GeoIndirizzoService} from './geo-indirizzo.service';
 import {BsModalRef} from 'ngx-bootstrap';
@@ -10,10 +10,9 @@ import {GeoComuneService} from '../geocomune/geo-comune.service';
 import {GeoCapService} from '../geocap/geo-cap.service';
 import {GeoCap} from '../geocap/geo-cap.model';
 import {GeoComune} from '../geocomune/geo-comune.model';
-import {Subject} from 'rxjs/Subject';
+import {Subject, Observable} from 'rxjs';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Select2Template} from '../../common/template/select2-template';
-import {Observable} from 'rxjs/Observable';
 import {GeoNazioneService} from '../geonazione/geo-nazione.service';
 
 declare var $: any;   // not required

@@ -8,7 +8,7 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura.service';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
-import {Observable} from 'rxjs/Observable';
+import {Observable} from 'rxjs';
 import {NavigationService} from '../../core/navigation.service';
 
 @Component({

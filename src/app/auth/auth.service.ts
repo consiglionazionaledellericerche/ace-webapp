@@ -1,12 +1,14 @@
+
+import {of as observableOf, throwError as observableThrowError,  Subject ,  Observable } from 'rxjs';
+
+import {catchError, map, switchMap} from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { Token } from './model/token.model';
-import { Subject } from 'rxjs/Subject';
 import { User } from './model/user.model';
 import { Authority } from './model/authority.model';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+
+
+
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Injectable} from '@angular/core';
@@ -74,23 +76,23 @@ export class AuthService {
   public signinUser(username: string, password: string): Observable<any> {
     const post = 'grant_type=password&scope=webclient&username=' + username + '&password=' + password;
 
-    return this.configService.getApiBase().switchMap((apiBase) => {
+    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
       return this.httpClient.post<Token>(apiBase + ConfigService.URL_OAUTH, post,
-        {headers: AuthService.tokenHeaders})
-        .map(
+        {headers: AuthService.tokenHeaders}).pipe(
+        map(
           (token) => {
             token.valid_until = new Date().getTime() + (token.expires_in * 1000);
             this.setToken(token);
             this.userActivated.next(this.token.user); // ex. per notifica all'headerComponent.
             return this.getToken();
-          })
-        .catch(
+          }),
+        catchError(
           (error: HttpErrorResponse) => {
             this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
-            return Observable.throw(error);
-          });
-    });
+            return observableThrowError(error);
+          }),);
+    }));
 
   }
 
@@ -100,22 +102,22 @@ export class AuthService {
 
     const post = 'grant_type=refresh_token&scope=webclient&refresh_token=' + this.getToken().refresh_token;
 
-    return this.configService.getApiBase().switchMap((apiBase) => {
+    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
       return this.httpClient.post<Token>(apiBase + ConfigService.URL_OAUTH, post,
-        {headers: AuthService.tokenHeaders})
-        .map(
+        {headers: AuthService.tokenHeaders}).pipe(
+        map(
           (token) => {
             // this.apiMessageService.sendMessage(MessageType.WARNING, 'Token ricaricato');
             token.valid_until = new Date().getTime() + (token.expires_in * 1000);
             this.setToken(token);
             return this.getToken();
-          })
-        .catch(
+          }),
+        catchError(
           (error: HttpErrorResponse) => {
-            return Observable.throw(error);
-          });
-    });
+            return observableThrowError(error);
+          }),);
+    }));
 
   }
 
@@ -134,10 +136,10 @@ export class AuthService {
    */
   public getRefreshedToken(): Observable<Token> {
     if (this.getToken() == null) {
-      return Observable.of(null);
+      return observableOf(null);
     }
     if (!this.isTokenExpired()) {
-      return Observable.of(this.getToken());
+      return observableOf(this.getToken());
     }
     return this.refreshToken();
   }
