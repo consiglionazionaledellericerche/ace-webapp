@@ -189,6 +189,12 @@ body {
   height: 2.2rem !important;
 }
 
+// risolve il problema del tooltip che rimuove il radius dal input-group-append in caso di hover
+.input-group-append > .input-group-text {
+  border-top-right-radius: 0.25rem !important;
+  border-bottom-right-radius: 0.25rem !important;
+}
+
 // ---------------------------------
 // 5) No caret nei dropdown toggle
 // ---------------------------------
