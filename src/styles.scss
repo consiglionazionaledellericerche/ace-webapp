@@ -158,7 +158,7 @@ body {
 
 .select2-selection {
   font-size: 0.9rem !important;
-  height: 35px !important;
+  height: 2.2rem !important;
 }
 
 .select2-container--bootstrap .select2-results__option, .select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
@@ -183,6 +183,11 @@ body {
   max-height: 350px !important;
 }
 
+// capire come gestire l'altezza dei prepend e gli append in accordo con le altre regole css
+// per adesso si utilizza un default 2.2 rem.
+.input-group-append, .input-group-prepend {
+  height: 2.2rem !important;
+}
 // ---------------------------------
 // 5) No caret nei dropdown toggle
 // ---------------------------------
