@@ -84,7 +84,8 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
             saranno disattivati o ridotti conseguentemente.<br>
           </p>
 
-          <app-ng-tree-view *ngIf="tree" [tree]="tree" [showHeader]="false" [showAction]="false"></app-ng-tree-view>
+          <app-entitaorganizzativa-show-trees [trees]="trees"></app-entitaorganizzativa-show-trees>
+
         </div>
       </div>
 
@@ -100,7 +101,7 @@ export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponen
 
   public entity: EntitaOrganizzativa;
 
-  public tree: TreeView;
+  public trees: TreeView[];
 
   public back;
 
@@ -118,17 +119,15 @@ export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponen
   }
 
   public isLoaded() {
-    return this.tree && super.isLoaded();
+    return this.trees && super.isLoaded();
   }
 
   public completeEntityFetch(): Observable<any> {
     this.dataRif = new Date();
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity, this.dataRif, null).pipe(map(tree => {
-        this.tree = tree;
-        this.tree.onExpandTree();
-          return;
-      }));
+      this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(trees => {
+        this.trees = trees;
+      });
     }
     return observableOf(null);
   }

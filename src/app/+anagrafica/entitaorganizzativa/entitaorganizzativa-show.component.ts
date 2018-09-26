@@ -64,15 +64,8 @@ import {Attachment} from '../../common/model/attachment.model';
       <div class="card" *ngIf="trees">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
-          <p>
-            L'entità organizzativa è attualmente presente nelle seguenti gerarchie.
-          </p>
-            <div *ngFor="let tree of trees">
-              <strong><em>{{ tree.getFirst().gerarchiaLabel }}</em></strong>
-              <app-ng-tree-view [tree]="tree"
-                                [showHeader]="false" [showAction]="false"></app-ng-tree-view>
-              <br>
-            </div>
+
+          <app-entitaorganizzativa-show-trees [trees]="trees"></app-entitaorganizzativa-show-trees>
         </div>
       </div>
 

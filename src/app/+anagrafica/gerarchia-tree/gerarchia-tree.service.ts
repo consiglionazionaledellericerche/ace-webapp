@@ -153,6 +153,9 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
       const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
       return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).pipe(map( (rootsDto) => {
         const tree = new TreeView();
+        if (rootsDto.length === 0) {
+          return tree;
+        }
         tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)));
         return tree;
       }));
@@ -178,17 +181,16 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     return this.configService.getApiBase().pipe(switchMap( apiBase => {
       const path = '/entitaorganizzativa/' + entitaOrganizzativa.getId();
       return this.httpClient.get<Node[]>(apiBase + this.getRequestMapping() + path, { params: params }).pipe(map( (rootsDto) => {
-
-        debugger;
-        const trees = rootsDto.map( root => {
-          debugger;
+        let trees = [];
+        if (rootsDto.length === 0) {
+          return trees;
+        }
+        trees = rootsDto.map( root => {
           const tree = new TreeView();
           tree.withNodes([this.buildForEntitaorganizzativa(root, 0, null, null, dataRif)]);
           tree.onExpandTree();
           return tree;
         });
-
-        debugger;
         return trees;
 
       }));

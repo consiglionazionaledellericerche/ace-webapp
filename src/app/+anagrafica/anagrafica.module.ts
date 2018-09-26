@@ -49,6 +49,7 @@ import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree
 import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-create-modal.component';
 import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
 import {GerarchiaEditValiditaComponent} from './gerarchia/gerarchia-edit-validita.component';
+import {EntitaOrganizzativaShowTreesComponent} from './entitaorganizzativa/entitaorganizzativa-show.trees.component';
 
 @NgModule({
   declarations: [
@@ -74,6 +75,7 @@ import {GerarchiaEditValiditaComponent} from './gerarchia/gerarchia-edit-validit
     EntitaOrganizzativaShowComponent,
     EntitaOrganizzativaLabelComponent,
     EntitaOrganizzativaEditValiditaComponent,
+    EntitaOrganizzativaShowTreesComponent,
 
     EntitaLocaleListComponent,
     EntitaLocaleEditComponent,
