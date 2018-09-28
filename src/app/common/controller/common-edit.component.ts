@@ -113,21 +113,18 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
       const entity = this.buildInstance();
 
-      this.saveCall(entity).subscribe( (saveValue) =>  {
-
-        this.submitAttributiForm(entity.getId()).subscribe(
-
-        // success
-        (attributeValue) => {
-          console.log('Gli attributi value sono ' + attributeValue)
-          this.onSuccess(saveValue);
+      this.saveCall(entity).subscribe((saveValue) => {
+          this.submitAttributiForm(entity.getId()).subscribe(
+            // success
+            (attributeValue) => {
+              console.log('Gli attributi value sono ' + attributeValue)
+              this.onSuccess(saveValue);
+            });
         },
-
         // error
-       (springError: SpringError) =>  {
+        (springError: SpringError) => {
           ValidationHelper.formAddErrors(this.form, springError);
         });
-      });
     }
   }
 

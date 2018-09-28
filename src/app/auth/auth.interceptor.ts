@@ -55,6 +55,6 @@ export class AuthInterceptor implements HttpInterceptor {
       catchError( (error: HttpErrorResponse) => {
         // this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
         return observableThrowError(error);
-      }),);
+      }));
   }
 }
