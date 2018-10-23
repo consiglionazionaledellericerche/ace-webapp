@@ -2,7 +2,7 @@
 import {of as observableOf, Observable} from 'rxjs';
 
 import {map} from 'rxjs/operators';
-import {Component, OnInit} from '@angular/core';
+import {Component, Injector, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
@@ -17,6 +17,8 @@ import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
 import {EntitaLocale} from '../entitalocale/entitalocale.model';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
+import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
+import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -128,7 +130,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
                      protected entitaLocaleService: EntitaLocaleService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
                      protected router: Router,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     private injector: Injector) {
     super(service, router, route);
   }
 
@@ -157,6 +160,9 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
+
+    const idnsipUnique = new UniqueFieldValidator(this.injector, this.entity, EntitaOrganizzativaService, 'existingIdnsip');
+
     this.tipoService.forSelect({'data': this.dataRif}).subscribe((result) => {
       this.tipi = result;
       this.form = new FormGroup({
@@ -164,7 +170,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         denominazione: new FormControl(entity.denominazione, [Validators.required]),
         denominazioneBreve: new FormControl(entity.denominazioneBreve),
         sigla: new FormControl(entity.sigla),
-        idnsip: new FormControl(entity.idnsip, [Validators.minLength(6), Validators.maxLength(6)]),
+        idnsip: new FormControl(entity.idnsip, [Validators.minLength(6), Validators.maxLength(6)],
+          [idnsipUnique.validator.bind(idnsipUnique)]),
         cdsuo: new FormControl(entity.cdsuo, [Validators.minLength(6), Validators.maxLength(6)]),
         carattere: new FormControl(entity.carattere),
         tipo: new FormControl(entity.tipo),
@@ -179,13 +186,17 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public buildCreateForm() {
+
+    const idnsipUnique = new UniqueFieldValidator(this.injector, this.entity, EntitaOrganizzativaService, 'existingIdnsip');
+
     this.tipoService.forSelect({'data': this.dataRif}).subscribe((result) => {
       this.tipi = result;
       this.form = new FormGroup({
         denominazione: new FormControl(null, [Validators.required]),
         denominazioneBreve: new FormControl(null),
         sigla: new FormControl(null),
-        idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+        idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)],
+          [idnsipUnique.validator.bind(idnsipUnique)]),
         cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
         inizioValidita: new FormControl(null, [Validators.required]),
         fineValidita: new FormControl(null),

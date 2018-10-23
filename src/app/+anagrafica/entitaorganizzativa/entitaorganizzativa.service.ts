@@ -12,6 +12,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {Observable} from 'rxjs';
+import {HttpParams} from '../../../../node_modules/@angular/common/http';
 
 @Injectable()
 export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativa> {
@@ -43,6 +45,12 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
 
   public getTable(items: EntitaOrganizzativa[]): Table {
     return Table.buildBaseTable(EntitaOrganizzativa.getTableKeys(), items);
+  }
+
+  public existingIdnsip(idnsip: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingidnsip', new HttpParams()
+      .set('idnsip', idnsip)
+      .set('id', id ? id + '' : ''));
   }
 
 }

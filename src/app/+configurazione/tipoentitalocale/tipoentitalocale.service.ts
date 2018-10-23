@@ -42,8 +42,8 @@ export class TipoEntitaLocaleService extends CommonService<TipoEntitaLocale> {
     return TipoEntitaLocaleService.ROUTE;
   }
 
-  public existing(descr: string, id: number): Observable<boolean> {
-    return this.getBoolean('/existing', new HttpParams()
+  public existingDescr(descr: string, id: number): Observable<boolean> {
+    return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
       .set('id', id ? id + '' : ''));
   }

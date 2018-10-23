@@ -49,7 +49,7 @@ export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntit
 
   public buildUpdateForm(id: number, entity: TipoEntitaLocale) {
 
-    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existing');
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existingDescr');
 
     this.form = new FormGroup({
       id: new FormControl(id),
@@ -59,7 +59,7 @@ export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntit
 
   public buildCreateForm() {
 
-    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existing');
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existingDescr');
 
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)])

@@ -36,7 +36,7 @@ export class ValidationHelper {
       Object.keys(controlErrors).forEach(keyError => {
 
         // FIXME: questo check dei valori andrebbe perfezionato
-        debugger;
+
         if (keyError === '_isScalar' || keyError === 'scheduler' || keyError === '_subscribe') {
 
         } else if (keyError === 'value') {
