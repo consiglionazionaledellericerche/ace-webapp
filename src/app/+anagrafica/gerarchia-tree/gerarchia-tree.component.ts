@@ -90,7 +90,10 @@ import {NavigationService} from '../../core/navigation.service';
 
     <app-list-header-layout></app-list-header-layout>
 
-    <app-ng-tree-view *ngIf="tree" [tree]="tree" [focusId]="fragment" (filterChanged)="filter = $event"></app-ng-tree-view>
+    <div *ngIf="tree">
+      <app-ng-tree-view [tree]="tree" [filter]="filter" [focusId]="fragment"
+                      (filterChanged)="onFilterChange($event)"></app-ng-tree-view>
+    </div>
     <br>
     <br>
   `
@@ -117,6 +120,23 @@ export class GerarchiaTreeComponent implements OnInit {
                      private route: ActivatedRoute,
                      private navigationService: NavigationService) {}
 
+
+  public static handleBackRoute(back: number) {
+    if (+back === 1) {
+      // in caso di back1 voglio andare in /anagrafica/gerarchia-tree
+      return '../../../gerarchia-tree';
+    }
+    return null;
+  }
+
+  public static handleBackFragment(back: number, id: number) {
+    if (back === 1) {
+      // in caso di back1 voglio ritornare anche il fragment
+      return '' + id;
+    }
+    return null;
+  }
+
   /**
    * OnInit.
    */
@@ -133,12 +153,13 @@ export class GerarchiaTreeComponent implements OnInit {
       });
 
       this.form.valueChanges.subscribe(val => {
-        this.navigationService.setStatus(GerarchiaTreeService.ROUTE, this.form.value);
+        this.updateStatus();
         this.update();
       });
 
       const previousStatus = this.navigationService.getStatus(GerarchiaTreeService.ROUTE);
       if (previousStatus) {
+        this.filter = previousStatus.filter;
         this.form.patchValue(previousStatus);
       } else {
         this.update();
@@ -198,4 +219,16 @@ export class GerarchiaTreeComponent implements OnInit {
       'dataRif': Helpers.formatDate(this.form.value.data)
     };
   }
+
+  public onFilterChange(event) {
+    this.filter = event;
+    this.updateStatus();
+  }
+
+  public updateStatus() {
+    const status = this.form.value;
+    status.filter = this.filter;
+    this.navigationService.setStatus(GerarchiaTreeService.ROUTE, this.form.value);
+  }
+
 }

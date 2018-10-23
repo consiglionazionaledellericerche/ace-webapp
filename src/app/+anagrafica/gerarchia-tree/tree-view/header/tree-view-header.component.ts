@@ -11,7 +11,7 @@ import {TreeViewModel} from '../model/tree-view.model';
       <div class="container col clearfix">
         <div class="btn-group btn-group-sm float-right pb-2" role="group">
           <input class="form-control form-control-sm"
-                 #input [ngModel]="filter"
+                 #input [ngModel]="getFilter()"
                  [placeholder]="'search' | translate"
                  (input)="onFilterInput($event)">
           <button (click)="tree.onExpandTree()"
@@ -36,7 +36,7 @@ import {TreeViewModel} from '../model/tree-view.model';
 })
 export class TreeViewHeaderComponent {
 
-  @Input() filter: string;
+  @Input() filter;
 
   @Output() filterChanged = new EventEmitter();
 
@@ -47,6 +47,12 @@ export class TreeViewHeaderComponent {
   public onFilterInput(event) {
     this.tree.onFilterInput(event);
     this.filterChanged.emit(event);
+  }
+
+  public getFilter() {
+    if (this.filter) {
+      return this.filter.target.value;
+    }
   }
 
 }

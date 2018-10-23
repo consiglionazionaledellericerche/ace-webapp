@@ -18,7 +18,7 @@ import {EntitaLocale} from '../entitalocale/entitalocale.model';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
-import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -121,7 +121,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public tipi: TipoEntitaOrganizzativa[];
 
-  public back;
+  public back: number;
 
   public trees: TreeView[];
 
@@ -243,24 +243,15 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public parseQueryParams(params) {
     this.dataRif = params['dataRif'];
-    this.back = params['back'];
+    this.back = +params['back'];
   }
 
   public editBackRoute() {
-    if (+this.back === 1) {
-      // in caso di back1 sono in /anagrafica/entitaorganizzativa/edit/1 e voglio andare in
-      // /anagrafica/gerarchia-tree
-      return '../../../gerarchia-tree';
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackRoute(this.back);
   }
 
   public editBackFragment() {
-    if (+this.back === 1) {
-      // in caso di back1 voglio ritornare anche il fragment
-      return '' + this.entity.getId();
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.getId());
   }
 
 }

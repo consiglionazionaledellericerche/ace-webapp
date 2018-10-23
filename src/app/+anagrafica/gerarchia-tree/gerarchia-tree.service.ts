@@ -126,7 +126,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
         tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, selectedId, tipoGerarchiaId, dataRif)));
 
         if (filter) {
-          tree.onFilterInput(filter);
+          tree.filterTree(filter.target.value);
         }
         return tree;
       }));

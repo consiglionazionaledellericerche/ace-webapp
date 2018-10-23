@@ -7,6 +7,7 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {FormControl, FormGroup} from '@angular/forms';
 import {Attachment} from '../../common/model/attachment.model';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-entitaorganizzativa-show',
@@ -58,7 +59,7 @@ import {Attachment} from '../../common/model/attachment.model';
       ></app-attachment-list>
 
       <app-buttons-layout>
-        <app-button-back [route]="'../..'"></app-button-back>
+        <app-button-back [route]="getBack()" [fragment]="showBackFragment()"></app-button-back>
       </app-buttons-layout>
 
       <div class="card" *ngIf="trees">
@@ -79,6 +80,10 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   attachmentForm: FormGroup;
 
   attachments: Attachment[];
+
+  public back;
+
+  public dataRif;
 
   public trees: TreeView[];
 
@@ -129,6 +134,21 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
         this.attachments = files;
       });
     });
+  }
+
+  public parseQueryParams(params) {
+    this.dataRif = params['dataRif'];
+    this.back = +params['back'];
+  }
+
+  public showBackRoute() {
+    return GerarchiaTreeComponent.handleBackRoute(this.back);
+  }
+
+  public showBackFragment() {
+    let fragment = GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.getId());
+    console.log(fragment);
+    return fragment;
   }
 
 }

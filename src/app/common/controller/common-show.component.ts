@@ -17,13 +17,16 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
   public ngOnInit() {
 
     this.route.params.subscribe((params) => {
-      console.log(params);
-      this.service.getById(params['id']).subscribe(
-        (entity) => {
-          this.setEntity(entity);
-          this.onEntityFetch();
-        }
-      );
+      this.route.queryParams.subscribe( (queryParams) => {
+        this.parseQueryParams(queryParams);
+        console.log(params);
+        this.service.getById(params['id']).subscribe(
+          (entity) => {
+            this.setEntity(entity);
+            this.onEntityFetch();
+          }
+        );
+      });
     });
 
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
@@ -43,5 +46,16 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
   public isLoaded(): boolean {
     return this.isEntityFetched();
   }
+
+  public parseQueryParams(params) {}
+
+  public getBack(): String {
+    const backRoute = this.showBackRoute() ? this.showBackRoute() : '../..';
+    return backRoute;
+  }
+
+  public showBackRoute(): string { return null; }
+
+  public showBackFragment(): string { return null; }
 
 }

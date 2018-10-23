@@ -92,41 +92,51 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                 <div *ngIf="hover && showAction" class="btn-group float-right" [ngClass]="hoverClass()">
                   <div dropdown placement="bottom right">
                     <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
-                      <i class="fa fa-cube"></i> 
+                      <i class="fa fa-cube"></i>
                     </button>
                     <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
 
-                    <!-- MODIFICA ENTITA ORGANIZZATIVA -->
+                      <!-- MODIFICA ENTITA ORGANIZZATIVA -->
 
-                    <li *ngIf="showModificaEntitaOrganizzativa()" role="menuitem">
-                      <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
-                         [queryParams]="{back: '1'}"
-                         class="dropdown-item">
-                        <i class="fa fa-edit"></i> Modifica entità organizzativa
-                      </a>
-                      <a [routerLink]="['/anagrafica/entitaorganizzativa/editvalidita/' + node.entity.getId()]"
-                         [queryParams]="{back: '1'}"
-                         class="dropdown-item" href="#">
-                        <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
-                      </a>
-                    </li>
-                    <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">
-                      <div class="dropdown-item disabled">
-                        <i class="fa fa-edit"></i> Modifica entità organizzativa
-                      </div>
-                    </li>
+                      <li *ngIf="showModificaEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item">
+                          <i class="fa fa-eye"></i> Visualizza entità organizzativa
+                        </a>
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item">
+                          <i class="fa fa-edit"></i> Modifica entità organizzativa
+                        </a>
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/editvalidita/' + node.entity.getId()]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
+                        </a>
+                      </li>
+                      <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
+                           [queryParams]="{back: '1'}"
+                           class="dropdown-item">
+                          <i class="fa fa-eye"></i> Visualizza entità organizzativa
+                        </a>
+                        <div class="dropdown-item disabled">
+                          <i class="fa fa-edit"></i> Modifica entità organizzativa
+                        </div>
+                      </li>
 
-                    <!-- DISASSOCIA ENTITA ORGANIZZATIVA -->
+                      <!-- DISASSOCIA ENTITA ORGANIZZATIVA -->
 
-                    <li *ngIf="!node.gerarchiaTo" role="menuitem">
-                      <a [routerLink]="['disassociazione']"
-                         [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                         class="dropdown-item" href="#">
-                        <i class="fa fa-ban"></i> Disassocia entità organizzativa dalla gerarchia
-                      </a>
-                    </li>
+                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                        <a [routerLink]="['disassociazione']"
+                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-ban"></i> Disassocia entità organizzativa dalla gerarchia
+                        </a>
+                      </li>
 
-                  </ul>
+                    </ul>
                   </div>
 
 
