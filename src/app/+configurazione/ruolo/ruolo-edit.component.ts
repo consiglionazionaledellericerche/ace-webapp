@@ -2,7 +2,7 @@
 import {of as observableOf, timer as observableTimer, Observable} from 'rxjs';
 
 import {map, switchMap} from 'rxjs/operators';
-import {Component, OnInit} from '@angular/core';
+import {Component, Injector, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from './ruolo.service';
@@ -10,11 +10,11 @@ import {Ruolo} from './ruolo.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
 
-import {ValidationHelper} from '../../common/validation/validation-helper';
 import {Contesto} from '../contesto/contesto.model';
 import {ContestoService} from '../contesto/contesto.service';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 
 @Component({
   selector: 'app-ruolo-edit',
@@ -31,7 +31,7 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
 
       <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
-      <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
+      <app-control-text formControlName="sigla"></app-control-text>
 
       <app-control-select-model
           [items]="ruoliPadre"
@@ -85,7 +85,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                      protected contestoService: ContestoService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected router: Router,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     private injector: Injector) {
     super(service, router, route);
   }
 
@@ -94,10 +95,14 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public buildUpdateForm(id: number, entity: Ruolo) {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, RuoloService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, RuoloService, 'existingSigla');
+
     this.form = new FormGroup({
       id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)]),
+      descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
       ruoloPadre: new FormControl(this.padre),
       contesti: new FormControl(entity.contesti),
@@ -106,9 +111,13 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public buildCreateForm() {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, RuoloService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, RuoloService, 'existingSigla');
+
     this.form = new FormGroup({
-      descr: new FormControl(null, [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl(null, [Validators.required], [this.siglaUnique.bind(this)]),
+      descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(false),
       ruoloPadre: new FormControl(null),
       contesti: new FormControl([]),
@@ -125,24 +134,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.contesti,
         this.form.value.tipiEntitaOrganizzativa
     );
-  }
-
-  public descrUnique(control: FormControl) {
-    return observableTimer(600).pipe(switchMap(() => {
-      const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingDescr(control.value, id).pipe(map(result => {
-        return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      }));
-    }));
-  }
-
-  public siglaUnique(control: FormControl) {
-    return observableTimer(600).pipe(switchMap(() => {
-      const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingSigla(control.value, id).pipe(map(result => {
-        return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      }));
-    }));
   }
 
   public beforeFormCreation(): Observable<any> {

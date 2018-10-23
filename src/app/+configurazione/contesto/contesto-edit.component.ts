@@ -1,14 +1,11 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Injector, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ContestoService} from './contesto.service';
 import {Contesto} from './contesto.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import { switchMap, map } from 'rxjs/operators';
-import { of } from 'rxjs';
-import {timer as observableTimer, Observable} from 'rxjs';
 
-import {ValidationHelper} from '../../common/validation/validation-helper';
+import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 
 @Component({
   selector: 'app-contesto-edit',
@@ -39,7 +36,8 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
 
   public constructor(protected service: ContestoService,
                      protected router: Router,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     private injector: Injector) {
     super(service, router, route);
   }
 
@@ -48,17 +46,25 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public buildUpdateForm(id: number, entity: Contesto) {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingSigla');
+
     this.form = new FormGroup({
       id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl(entity.sigla, [Validators.required], [this.siglaUnique.bind(this)])
+      descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
     });
   }
 
   public buildCreateForm() {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingDescr');
+    const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingSigla');
+
     this.form = new FormGroup({
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)]),
-      sigla: new FormControl('', [Validators.required], [this.siglaUnique.bind(this)])
+      descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
+      sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
     });
   }
 
@@ -66,21 +72,4 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
     return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla);
   }
 
-  public descrUnique(control: FormControl) {
-    return observableTimer(600).pipe(switchMap(() => {
-      const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingDescr(control.value, id).pipe(map(result => {
-        return result ? of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      }));
-    }));
-  }
-
-  public siglaUnique(control: FormControl) {
-    return observableTimer(600).pipe(switchMap(() => {
-      const id = this.entity ? this.entity.getId() : null;
-      return this.service.existingSigla(control.value, id).pipe(map(result => {
-        return result ? of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      }));
-    }));
-  }
 }

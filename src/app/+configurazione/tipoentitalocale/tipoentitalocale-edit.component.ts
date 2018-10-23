@@ -1,14 +1,11 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, Injector, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TipoEntitaLocaleService} from './tipoentitalocale.service';
 import {TipoEntitaLocale} from './tipoentitalocale.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
-import { switchMap, map } from 'rxjs/operators';
-import { of } from 'rxjs';
-import {timer as observableTimer, Observable} from 'rxjs';
 
-import {ValidationHelper} from '../../common/validation/validation-helper';
+import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 
 @Component({
   selector: 'app-tipoentitalocale-edit',
@@ -41,7 +38,8 @@ export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntit
 
   public constructor(protected service: TipoEntitaLocaleService,
                      protected router: Router,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     private injector: Injector) {
     super(service, router, route);
   }
 
@@ -50,15 +48,21 @@ export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntit
   }
 
   public buildUpdateForm(id: number, entity: TipoEntitaLocale) {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existing');
+
     this.form = new FormGroup({
       id: new FormControl(id),
-      descr: new FormControl(entity.descr, [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)])
     });
   }
 
   public buildCreateForm() {
+
+    const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existing');
+
     this.form = new FormGroup({
-      descr: new FormControl('', [Validators.required], [this.descrUnique.bind(this)])
+      descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)])
     });
   }
 
@@ -66,12 +70,4 @@ export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntit
     return new TipoEntitaLocale(this.form.value.id, this.form.value.descr);
   }
 
-  public descrUnique(control: FormControl) {
-    return observableTimer(600).pipe(switchMap(() => {
-      const id = this.entity ? this.entity.getId() : null;
-      return this.service.existing(control.value, id).pipe(map(result => {
-        return result ? of(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
-      }));
-    }));
-  }
 }

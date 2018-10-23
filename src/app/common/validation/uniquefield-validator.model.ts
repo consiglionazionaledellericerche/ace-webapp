@@ -13,10 +13,10 @@ import { switchMap, map } from 'rxjs/operators';
  * Utilizzo
  *
  * 1) Costruire il validatore
- * const periodValidator = new PeriodValidator(from, to);
+ * const descrUnique = new UniqueFieldValidator(this.injector, this.entity, TipoEntitaLocaleService, 'existing');
  *
- * 2) Passare il validatore
- * new FormControl(controlName, [periodValidator.validator.bind(periodValidator)])
+ * 2) Passare il validatore negli async validators
+ * new FormControl(controlName, ..., [descrUnique.validator.bind(descrUnique)])
  */
 export class UniqueFieldValidator extends BaseValidator {
 

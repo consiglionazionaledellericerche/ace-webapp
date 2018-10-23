@@ -37,7 +37,6 @@ export class Legend {
    */
   public static legendForTree(tree: TreeView): Legend[] {
 
-    debugger;
     const map: Map<number, Legend> = new Map();
 
     // costruire la lista
