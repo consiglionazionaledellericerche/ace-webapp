@@ -44,10 +44,18 @@ export class TreeViewComponent implements OnInit {
 
   @Output() filterChanged = new EventEmitter();
 
+  @Output() focusExpired = new EventEmitter();
+
   constructor() {}
 
   ngOnInit() {
     this.scrollToAnchor(this.focusId, 0);
+
+    // parte che dopo alcuni millisecondi comunica che l'animazione focus è esaurita
+    setTimeout(() => {
+      this.focusExpired.emit();
+    }, 5000);
+
   }
 
   private scrollToAnchor(location: string, wait: number): void {

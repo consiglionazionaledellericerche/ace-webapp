@@ -91,6 +91,15 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
                             [showHeader]="false" [showAction]="false"></app-ng-tree-view>
         </div>
       </div>
+
+      <div *ngIf="noCurrentTree" class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            Attualmente questo ramo non compone alcuna gerarchia.
+          </p>
+        </div>
+      </div>
     </div>
   `
 })
@@ -104,6 +113,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
 
   public tree: TreeView;
+  public noCurrentTree = false;
 
   public back;
 
@@ -121,14 +131,18 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public isLoaded() {
-    return (this.form && this.isCreate()) || (this.tree && super.isLoaded());
+    return (this.form && this.isCreate()) || (this.tree && super.isLoaded() || (this.noCurrentTree && super.isLoaded()));
   }
 
   public completeEntityFetch(): Observable<any> {
     if (this.entity) {
       return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo).pipe(map(tree => {
-        this.tree = tree;
-        this.tree.onExpandTree();
+        if (tree.getNodes()) {
+          this.tree = tree;
+          this.tree.onExpandTree();
+        } else {
+          this.noCurrentTree = true;
+        }
         return;
       }));
     }

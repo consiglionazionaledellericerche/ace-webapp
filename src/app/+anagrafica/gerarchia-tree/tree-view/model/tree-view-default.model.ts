@@ -28,7 +28,9 @@ export class TreeView extends Base implements TreeViewModel {
 
   public withNodes(nodes: TreeViewNodeModel[]): TreeViewModel {
     this.nodes = nodes;
-    this.resetTree();
+    if (nodes.length > 0) {
+      this.resetTree();
+    }
     return this;
   }
 
@@ -65,11 +67,13 @@ export class TreeView extends Base implements TreeViewModel {
 
   public filterTree(term: string) {
     console.log('Filtering ...');
-    this.nodes.forEach(node => {
-      node.filter(term);
-    });
-    this.setFirstAndLast();
-    this.computeSize();
+    if (this.nodes.length > 0) {
+      this.nodes.forEach(node => {
+        node.filter(term);
+      });
+      this.setFirstAndLast();
+      this.computeSize();
+    }
   }
 
   public getFirst(): TreeViewNodeModel {

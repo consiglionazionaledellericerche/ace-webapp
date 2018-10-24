@@ -251,7 +251,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   }
 
   public editBackFragment() {
-    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.getId());
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity);
   }
 
 }

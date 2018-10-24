@@ -13,6 +13,7 @@ import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 import {Helpers} from '../../common/helpers/helpers';
 import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
 import {NavigationService} from '../../core/navigation.service';
+import {Base} from '../../common/model/base.model';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -91,16 +92,14 @@ import {NavigationService} from '../../core/navigation.service';
     <app-list-header-layout></app-list-header-layout>
 
     <div *ngIf="tree">
-      <app-ng-tree-view [tree]="tree" [filter]="filter" [focusId]="fragment"
-                      (filterChanged)="onFilterChange($event)"></app-ng-tree-view>
+      <app-ng-tree-view [tree]="tree" [focusId]="fragment" [filter]="filter"
+                      (filterChanged)="onFilterChange($event)" (focusExpired)="fragment = null"></app-ng-tree-view>
     </div>
     <br>
     <br>
   `
 })
 export class GerarchiaTreeComponent implements OnInit {
-
-  wizardMode = WizardMode;
 
   breadcrumbs: Breadcrumbs;
 
@@ -129,10 +128,10 @@ export class GerarchiaTreeComponent implements OnInit {
     return null;
   }
 
-  public static handleBackFragment(back: number, id: number) {
-    if (back === 1) {
+  public static handleBackFragment(back: number, entity: Base) {
+    if (back === 1 && entity) {
       // in caso di back1 voglio ritornare anche il fragment
-      return '' + id;
+      return '' + entity.getId();
     }
     return null;
   }
@@ -142,37 +141,40 @@ export class GerarchiaTreeComponent implements OnInit {
    */
   public ngOnInit() {
 
-    this.tipoGerarchiaService.forSelect().subscribe( (tipigerarchia) => {
+    this.route.queryParams.subscribe( (queryParams) => {
 
-      this.tipiGerarchia = tipigerarchia;
-      this.tipoGerarchia = tipigerarchia[0];
+      this.fragment = +queryParams.ref;
 
-      this.form = new FormGroup({
-        data: new FormControl(new Date(), [Validators.required]),
-        tipoGerarchia: new FormControl(this.tipoGerarchia, [Validators.required])
+      this.tipoGerarchiaService.forSelect().subscribe( (tipigerarchia) => {
+
+        this.tipiGerarchia = tipigerarchia;
+        this.tipoGerarchia = tipigerarchia[0];
+
+        this.form = new FormGroup({
+          data: new FormControl(new Date(), [Validators.required]),
+          tipoGerarchia: new FormControl(this.tipoGerarchia, [Validators.required])
+        });
+
+        this.form.valueChanges.subscribe(val => {
+          this.updateStatus();
+          this.update();
+        });
+
+        const previousStatus = this.navigationService.getStatus(GerarchiaTreeService.ROUTE);
+        if (previousStatus) {
+          this.filter = previousStatus.filter;
+          this.form.patchValue(previousStatus);
+        } else {
+          this.update();
+        }
       });
 
-      this.form.valueChanges.subscribe(val => {
-        this.updateStatus();
-        this.update();
-      });
+      this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
+        .withRoute('gerarchia-tree') // TODO: spostare nel GerarchiaTreeService.ROUTE
+        .addFromRoute('', 'gerarchia-tree', true);
 
-      const previousStatus = this.navigationService.getStatus(GerarchiaTreeService.ROUTE);
-      if (previousStatus) {
-        this.filter = previousStatus.filter;
-        this.form.patchValue(previousStatus);
-      } else {
-        this.update();
-      }
-
-      this.route.fragment.subscribe(
-        fragment => this.fragment = +fragment
-      );
     });
 
-    this.breadcrumbs = new Breadcrumbs().withModule(MODULE_ANAGRAFICA)
-      .withRoute('gerarchia-tree') // TODO: spostare nel GerarchiaTreeService.ROUTE
-      .addFromRoute('', 'gerarchia-tree', true);
   }
 
   private update() {

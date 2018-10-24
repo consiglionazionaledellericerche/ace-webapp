@@ -59,7 +59,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
       ></app-attachment-list>
 
       <app-buttons-layout>
-        <app-button-back [route]="getBack()" [fragment]="showBackFragment()"></app-button-back>
+        <app-button-back [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
       </app-buttons-layout>
 
       <div class="card" *ngIf="trees">
@@ -146,9 +146,7 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   }
 
   public showBackFragment() {
-    let fragment = GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.getId());
-    console.log(fragment);
-    return fragment;
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity);
   }
 
 }

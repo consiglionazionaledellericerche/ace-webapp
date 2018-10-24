@@ -5,8 +5,11 @@ import {TreeViewModel} from '../model/tree-view.model';
   selector: 'app-ng-tree-view-header',
   template: `
     <div class="row">
-      <div class="container col">
+      <div class="container col" *ngIf="tree.getSize()">
         <em><small> Mostrate {{ tree.getSize()}} occorrenze. </small></em>
+      </div>
+      <div class="container col" *ngIf="!tree.getSize()">
+        <em><small> Nessuna occorrenza rilevata. </small></em>
       </div>
       <div class="container col clearfix">
         <div class="btn-group btn-group-sm float-right pb-2" role="group">
