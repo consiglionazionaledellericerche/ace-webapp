@@ -12,6 +12,7 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-gerarchia-editvalidita',
@@ -46,7 +47,7 @@ import {GerarchiaService} from './gerarchia.service';
 
         <div class="row class="mt-2>
           <div class="container">
-            <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()" [noDelete]="true"
+            <app-button-crud [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}" [noDelete]="true"
                              [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
             </app-button-crud>
           </div>
@@ -146,18 +147,11 @@ export class GerarchiaEditValiditaComponent extends CommonEditComponent<Gerarchi
   }
 
   public editBackRoute() {
-    if (+this.back === 1) {
-      return '../../../gerarchia-tree';
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackRoute(this.back);
   }
 
   public editBackFragment() {
-    if (+this.back === 1) {
-      // in caso di back1 voglio ritornare anche il fragment
-      return '' + this.entity.getId();
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.figlio);
   }
 
 }

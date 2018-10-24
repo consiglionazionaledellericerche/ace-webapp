@@ -143,7 +143,7 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
               const periodValidator = new PeriodValidator(this.gerarchia.getInizio(), this.gerarchia.getFine());
               this.form = new FormGroup({
                 id: new FormControl(this.gerarchia.getId()),
-                entitaorganizzativa: new FormControl(null),
+                entitaorganizzativa: new FormControl(null, [Validators.required]),
                 inizioValidita: new FormControl(this.gerarchia.getInizio()),
                 fineValidita: new FormControl(this.dataRif,
                   [Validators.required, periodValidator.validator.bind(periodValidator)]),
@@ -176,19 +176,23 @@ export class GerarchiaTreeSpostamentoComponent implements OnInit {
     this.gerarchiaService.postEntity('spostamento', spostamentoDto).subscribe(
       (instance) => {
         return this.router.navigate(['../'],
-          { relativeTo: this.route, fragment: '' + this.gerarchia.padre.getId() });
+          { relativeTo: this.route,  queryParams: this.getQueryParams() });
       }
     );
   }
 
   public onBack() {
     return this.router.navigate(['../'],
-      { relativeTo: this.route });
+      { relativeTo: this.route, queryParams: this.getQueryParams() });
   }
 
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public getQueryParams() {
+    return {'ref': '' + this.gerarchia.figlio.getId() };
   }
 
 }

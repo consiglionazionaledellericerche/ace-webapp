@@ -92,7 +92,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
         </div>
 
-        <app-button-crud [valid]="form.valid" [fragment]="editBackFragment()"
+        <app-button-crud [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}"
                          [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
         </app-button-crud>
 

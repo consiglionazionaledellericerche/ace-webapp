@@ -12,12 +12,6 @@ import {GerarchiaService} from '../../gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../../entitalocale/entitalocale.service';
 import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
 import {Select2Template} from '../../../common/template/select2-template';
-import {TipoEntitaLocaleService} from '../../../+configurazione/tipoentitalocale/tipoentitalocale.service';
-import {TipoEntitaLocale} from '../../../+configurazione/tipoentitalocale/tipoentitalocale.model';
-import {BsModalRef, BsModalService} from 'ngx-bootstrap';
-import {EntitaLocaleEditFormComponent} from '../../entitalocale/entitalocale-edit-form.component';
-import {Subject} from 'rxjs';
-import {SpringError} from '../../../common/model/spring-error.model';
 import {EntitaLocale} from '../../entitalocale/entitalocale.model';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {GerarchiaTreeWizard} from './gerarchia-tree-wizard.model';
@@ -409,14 +403,14 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.gerarchiaTreeWizardService.save(entity).subscribe(
       (instance) => {
         return this.router.navigate(['../'],
-          { relativeTo: this.route, fragment: '' + instance.figlioId });
+          { relativeTo: this.route, queryParams: this.getQueryParams(instance.figlioId) });
       }
     );
   }
 
   public onBack() {
     return this.router.navigate(['../'],
-      { relativeTo: this.route });
+      { relativeTo: this.route, queryParams: this.getQueryParams(this.gerarchia.figlio.getId()) });
   }
 
 
@@ -476,6 +470,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public getQueryParams(id) {
+    return {'ref': '' + id };
   }
 
 }

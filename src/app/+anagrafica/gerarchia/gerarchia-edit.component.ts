@@ -16,6 +16,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -77,7 +78,8 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
         <app-control-checkbox formControlName="figlioGuida"
                               [label]="'figlioGuida'"></app-control-checkbox>
 
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-button-crud [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}"
+          [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
       </form>
 
@@ -196,18 +198,11 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public editBackRoute() {
-    if (+this.back === 1) {
-      return '../../../gerarchia-tree';
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackRoute(this.back);
   }
 
   public editBackFragment() {
-    if (+this.back === 1) {
-      // in caso di back1 voglio ritornare anche il fragment
-      return '' + this.entity.getId();
-    }
-    return null;
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.figlio);
   }
 
 }

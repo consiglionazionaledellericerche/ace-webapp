@@ -129,7 +129,7 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   public static handleBackFragment(back: number, entity: Base) {
-    if (back === 1 && entity) {
+    if (+back === 1 && entity) {
       // in caso di back1 voglio ritornare anche il fragment
       return '' + entity.getId();
     }

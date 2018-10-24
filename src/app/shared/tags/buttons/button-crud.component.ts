@@ -6,7 +6,7 @@ import {Permission} from '../../../common/model/permission.enum';
   template: `
     <app-buttons-layout>
 
-        <app-button-cancel [route]="backRoute" [fragment]="fragment"></app-button-cancel>
+        <app-button-cancel [queryParams]="queryParams" [route]="backRoute" [fragment]="fragment"></app-button-cancel>
         <app-button-save [disable]="!valid"></app-button-save>
 
         <app-button-delete *ngIf="showDelete()"
@@ -31,7 +31,10 @@ export class ButtonCrudComponent {
 
   @Input() noDelete = false;
 
+  @Input() queryParams = {};
+
   @Output() delete = new EventEmitter();
+
 
   public onDelete() {
     this.delete.emit();

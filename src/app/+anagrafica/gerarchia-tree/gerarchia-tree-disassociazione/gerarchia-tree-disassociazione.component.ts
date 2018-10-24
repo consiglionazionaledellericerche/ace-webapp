@@ -145,19 +145,23 @@ export class GerarchiaTreeDisassociazioneComponent implements OnInit {
     this.gerarchiaService.postEntity('disassocia', this.gerarchia).subscribe(
       (instance) => {
         return this.router.navigate(['../'],
-          { relativeTo: this.route, fragment: '' + this.gerarchia.padre.getId() });
+          { relativeTo: this.route, queryParams: this.getQueryParams() });
       }
     );
   }
 
   public onBack() {
     return this.router.navigate(['../'],
-      { relativeTo: this.route });
+      { relativeTo: this.route, queryParams: this.getQueryParams() });
   }
 
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public getQueryParams() {
+    return {'ref': '' + this.gerarchia.figlio.getId() };
   }
 
 }

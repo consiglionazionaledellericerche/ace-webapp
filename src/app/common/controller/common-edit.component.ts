@@ -111,9 +111,10 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
     if (this.form.valid) {
 
-      const entity = this.buildInstance();
+      let entity = this.buildInstance();
 
       this.saveCall(entity).subscribe((saveValue) => {
+          entity = saveValue;
           this.submitAttributiForm(entity.getId()).subscribe(
             // success
             (attributeValue) => {
@@ -150,7 +151,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     const extras = { relativeTo: this.route};
 
     if (editFragment) {
-      extras['fragment'] = editFragment;
+      extras['queryParams'] = {'ref': editFragment};
     }
 
     if (this.isEdit()) {

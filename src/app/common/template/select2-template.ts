@@ -72,7 +72,7 @@ export class Select2Template {
 
 
   public static icon(faicon, color) {
-    return '<i class=\"rifa fa fa-' + faicon + '\" aria-hidden=\"true\" style=\"color:' + color + ';\"></i>';
+    return '<i class=\"fa fa-' + faicon + '\" aria-hidden=\"true\" style=\"{color:' + color + ';}\"></i>';
   }
 
 

@@ -211,14 +211,14 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
     this.gerarchiaTreeWizardService.save(entity).subscribe(
       (instance) => {
         return this.router.navigate(['../'],
-          { relativeTo: this.route, fragment: '' + instance.figlioId });
+          { relativeTo: this.route, queryParams: this.getQueryParams(entity.entitaOrganizzativa)});
       }
     );
   }
 
   public onBack() {
     return this.router.navigate(['../'],
-      { relativeTo: this.route });
+      { relativeTo: this.route, queryParams: this.getQueryParams(this.figlio) } );
   }
 
   // ------------------------------
@@ -235,6 +235,10 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
   public getBreadcrumbs(): Breadcrumbs {
     return this.breadcrumbs;
+  }
+
+  public getQueryParams(entity) {
+    return {'ref': '' + entity.getId() };
   }
 
 }
