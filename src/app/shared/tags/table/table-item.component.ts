@@ -1,7 +1,15 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewEncapsulation
+} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
 import {Permission} from '../../../common/model/permission.enum';
+import {DomSanitizer} from '@angular/platform-browser';
 
 @Component({
   selector: '[app-table-item]',
@@ -12,7 +20,7 @@ import {Permission} from '../../../common/model/permission.enum';
 
        <!-- print value -->
 
-       <span *ngIf="printTemplate(row, key)" [innerHtml]="templateValue(row, key)"></span>
+       <span *ngIf="printTemplate(row, key)" [innerHtml]="sanitizedTemplateValue(row, key)"></span>
        <span *ngIf="printTranslate(row, key)">{{ row.getRowValue(key).value | translate }}</span>
        <span *ngIf="printRaw(row, key)">{{ row.getRowValue(key).value }}</span>
        <span *ngIf="printBoolean(row, key)"><i *ngIf="booleanValue(row, key)" class="fa fa-check"></i></span>
@@ -53,7 +61,7 @@ import {Permission} from '../../../common/model/permission.enum';
 })
 export class TableItemComponent {
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(private router: Router, private route: ActivatedRoute, private sanitizer: DomSanitizer) {}
 
   @Input() keys: string;
 
@@ -123,8 +131,10 @@ export class TableItemComponent {
     return typeof(row.getRowValue(key).value) === 'boolean';
   }
 
-  public templateValue(row, key) {
-    return row.getRowValue(key).template(row.getRowValue(key).value);
+  public sanitizedTemplateValue(row, key) {
+    const html =  row.getRowValue(key).template(row.getRowValue(key).value);
+    const sanitized = this.sanitizer.bypassSecurityTrustHtml(html);
+    return sanitized;
   }
 
   public booleanValue(row, key) {
