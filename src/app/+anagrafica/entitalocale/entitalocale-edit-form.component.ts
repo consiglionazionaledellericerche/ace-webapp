@@ -104,6 +104,12 @@ export class EntitaLocaleEditFormComponent implements OnDestroy {
   public onCreateEntitaLocale;
   public onCancelEntitaLocale;
 
+  /**
+   * FIXME: questo campo viene utilizzato per forzare l'emit dell'evento di creazione tramite modal una sola volta.
+   * Indagare come mai alcune volte l'evento viene emesso più di una volta.
+   */
+  private alreadyModalCreated = false;
+
 
   public constructor(protected service: EntitaLocaleService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
@@ -161,6 +167,10 @@ export class EntitaLocaleEditFormComponent implements OnDestroy {
   }
 
   onModalCreate() {
+    if (this.alreadyModalCreated) {
+      return;
+    }
+    this.alreadyModalCreated = true;
     this.onCreateEntitaLocale.next();
     this.entitaLocaleModalRef.hide();
   }
