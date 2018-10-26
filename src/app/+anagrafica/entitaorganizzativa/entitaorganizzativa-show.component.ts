@@ -33,7 +33,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <app-show-text [label]="'cdsuo'" [value]="entity.cdsuo"></app-show-text>
 
-      <app-show-text [label]="'carattere'" [value]="entity.carattere"></app-show-text>
+      <app-show-enum [label]="'carattere'" [enumerate]="entity.carattere"></app-show-enum>
 
       <app-show-text [label]="'tipoentitaorganizzativa'" [value]="entity.tipo.getLabel()"></app-show-text>
 

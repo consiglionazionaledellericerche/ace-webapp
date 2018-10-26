@@ -27,6 +27,7 @@ import {GeoNazione} from '../../+geo/geonazione/geo-nazione.model';
 import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
 import {TipoAttributo} from '../model/tipoattributo.enum';
 import {TipoEntitaOrganizzativaAttributoValore} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
+import {Carattere} from '../../+anagrafica/entitaorganizzativa/carattere.enum';
 
 export class JsonBaseBuilder {
 
@@ -97,7 +98,8 @@ export class JsonBaseBuilder {
       json.cdsuo,
       json.inizioValidita,
       json.fineValidita,
-      json.carattere,
+      json.carattere ? new Carattere(json.carattere) : null,
+
       JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo),
       indirizzoPrincipale,
       json.entitaLocale,

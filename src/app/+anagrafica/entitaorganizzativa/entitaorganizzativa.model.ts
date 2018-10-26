@@ -4,6 +4,7 @@ import {Indirizzo} from '../entitalocale/indirizzo.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {Select2Template} from '../../common/template/select2-template';
+import {Carattere} from './carattere.enum';
 
 export class EntitaOrganizzativa extends Period {
 
@@ -15,7 +16,7 @@ export class EntitaOrganizzativa extends Period {
                 public cdsuo: string,
                 public inizioValidita: string,
                 public fineValidita: string,
-                public carattere: string,
+                public carattere: Carattere,
                 public tipo: TipoEntitaOrganizzativa,
                 public indirizzoPrincipale: Indirizzo,
                 public entitaLocaleId: number,

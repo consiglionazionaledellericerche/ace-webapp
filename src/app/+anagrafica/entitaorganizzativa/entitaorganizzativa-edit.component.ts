@@ -19,6 +19,7 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
+import {Carattere} from './carattere.enum';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -63,7 +64,11 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
                           [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
         ></app-control-text>
 
-        <app-control-text formControlName="carattere"></app-control-text>
+        <app-control-select-model formControlName="carattere"
+                                  [allowClear]="true"
+                                  [placeholder]="'Seleziona carattere'"
+                                  [enums]="caratteri"
+        ></app-control-select-model>
 
         <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
         <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
@@ -114,6 +119,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   public entitaLocaleBuilder = JsonBaseBuilder.jsonToEntitaLocale;
   public entitaLocaleTemplate = Select2Template.entitaLocale;
   public entitaLocale: EntitaLocale;
+
+  public caratteri = Carattere.values();
 
   public dataRif;
 
