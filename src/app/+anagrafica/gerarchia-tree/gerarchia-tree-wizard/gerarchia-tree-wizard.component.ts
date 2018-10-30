@@ -409,8 +409,9 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   }
 
   public onBack() {
+    const figlioId = this.gerarchia ? this.gerarchia.figlio.getId() : null;
     return this.router.navigate(['../'],
-      { relativeTo: this.route, queryParams: this.getQueryParams(this.gerarchia.figlio.getId()) });
+      { relativeTo: this.route, queryParams: this.getQueryParams(figlioId) });
   }
 
 

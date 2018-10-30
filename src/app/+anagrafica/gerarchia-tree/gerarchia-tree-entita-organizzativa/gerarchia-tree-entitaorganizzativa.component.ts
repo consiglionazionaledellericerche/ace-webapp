@@ -218,7 +218,7 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 
   public onBack() {
     return this.router.navigate(['../'],
-      { relativeTo: this.route, queryParams: this.getQueryParams(this.figlio) } );
+      { relativeTo: this.route, queryParams: this.getQueryParams(this.figlio ? this.figlio.getId() : null) } );
   }
 
   // ------------------------------
@@ -237,8 +237,8 @@ export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
     return this.breadcrumbs;
   }
 
-  public getQueryParams(entity) {
-    return {'ref': '' + entity.getId() };
+  public getQueryParams(id) {
+    return {'ref': '' + id };
   }
 
 }
