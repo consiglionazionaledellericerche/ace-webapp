@@ -202,7 +202,9 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public editBackFragment() {
-    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.figlio);
+    if (this.entity) {
+      return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity.figlio);
+    }
   }
 
 }
