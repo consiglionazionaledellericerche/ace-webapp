@@ -151,6 +151,7 @@
   "spostamento.ramo.in.gerarchia": "Spostamento ramo in gerarchia",
   "disassociazione.ramo.in.gerarchia": "Disassociazione ramo da gerarchia",
   "validita.entitaorganizzativa": "Modifica validità entita organizzativa",
+  "nuovaassociazione": "Associa entità organizzativa esistente",
 
   "id": "Id",
   "descr" : "Descrizione",
@@ -240,6 +241,7 @@
   "delete": "Elimina",
   "edit": "Modifica",
   "remove": "Rimuovi",
+  "add": "Aggiungi",
 
   "required": "Obbligatorio",
   "UniqueValidator": "Deve essere unico",
