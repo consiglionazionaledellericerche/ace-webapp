@@ -278,33 +278,12 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
-      if (this.mode === WizardMode.GENERALE) {
-        this.formEntitaOrganizzativa = new FormGroup({
-          denominazione: new FormControl(null, [Validators.required]),
-          denominazioneBreve: new FormControl(null),
-          sigla: new FormControl(null),
-          tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required]),
-        });
-      }
-      if (this.mode === WizardMode.ISTITUTO) {
-        this.formEntitaOrganizzativa = new FormGroup({
-          denominazione: new FormControl(null, [Validators.required]),
-          denominazioneBreve: new FormControl(null),
-          sigla: new FormControl(null),
-        });
-      }
-      if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
-        this.formEntitaOrganizzativa = new FormGroup({
-          denominazione: new FormControl(null, [Validators.required]),
-          denominazioneBreve: new FormControl(null),
-          sigla: new FormControl(null),
-          subIdnsip: new FormControl(null, [Validators.minLength(6),
-            Validators.maxLength(6)], [idnsipUnique.validator.bind(idnsipUnique)]),
-          subCdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)])
-        });
-      }
+      this.formEntitaOrganizzativa = new FormGroup({});
 
-      // campi comuni
+      this.formEntitaOrganizzativa.addControl('denominazione', new FormControl(null, [Validators.required]));
+      this.formEntitaOrganizzativa.addControl('denominazioneBreve', new FormControl(null));
+      this.formEntitaOrganizzativa.addControl('sigla', new FormControl(null));
+
       this.formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
         [Validators.minLength(6), Validators.maxLength(6)]));
       this.formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
@@ -315,6 +294,28 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       this.formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
       this.formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
       this.formEntitaOrganizzativa.addControl('fax', new FormControl(null));
+
+      if (this.mode === WizardMode.GENERALE) {
+        this.formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],
+          [Validators.required]));
+      }
+
+      if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
+        // i dati aggiuntivi della sede principale
+        this.formEntitaOrganizzativa.addControl('subIdnsip', new FormControl(null,
+          [Validators.minLength(6), Validators.maxLength(6)],
+          [idnsipUnique.validator.bind(idnsipUnique)]));
+        this.formEntitaOrganizzativa.addControl('subCdsuo', new FormControl(null,
+          [Validators.minLength(6), Validators.maxLength(6)]));
+      }
+
+      if (this.mode === WizardMode.SEDE_PRINCIPALE || this.mode === WizardMode.SEDE_SECONDARIA ) {
+        // in questo caso per questi campi viene usato il valore dell'istituto
+        this.formEntitaOrganizzativa.removeControl('denominazione');
+        this.formEntitaOrganizzativa.removeControl('denominazioneBreve');
+        this.formEntitaOrganizzativa.removeControl('sigla');
+      }
+
     });
   }
 
