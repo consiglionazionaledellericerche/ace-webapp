@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, Injector, OnInit} from '@angular/core';
 
 
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
@@ -23,6 +23,8 @@ import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
+import {Carattere} from '../../entitaorganizzativa/carattere.enum';
+import {UniqueFieldValidator} from '../../../common/validation/uniquefield-validator.model';
 
 @Component({
   selector: 'app-gerarchia-tree-wizard',
@@ -131,6 +133,19 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
                               formControlName="subCdsuo"
                               [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
 
+            <app-control-select-model formControlName="carattere"
+                                      [allowClear]="true"
+                                      [placeholder]="'Seleziona carattere'"
+                                      [enums]="caratteri"
+            ></app-control-select-model>
+
+
+            <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
+            <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
+            <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
+            <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
+            <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+
           </form>
         </app-wizard-item-content>
 
@@ -167,6 +182,8 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public breadcrumbs: Breadcrumbs;
 
+  public caratteri = Carattere.values();
+
   public modes = WizardMode;
   public mode: WizardMode;
 
@@ -194,6 +211,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected gerarchiaTreeWizardService: GerarchiaTreeWizardService,
                      protected router: Router, protected route: ActivatedRoute,
+                     private injector: Injector,
                      private changeDetector: ChangeDetectorRef) {}
 
   public ngOnInit() {
@@ -255,6 +273,8 @@ export class GerarchiaTreeWizardComponent implements OnInit {
 
   public buildFormEntitaOrganizzativa(inizio, fine) {
 
+    const idnsipUnique = new UniqueFieldValidator(this.injector, null, EntitaOrganizzativaService, 'existingIdnsip');
+
     this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
@@ -263,10 +283,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
           denominazione: new FormControl(null, [Validators.required]),
           denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
-          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          carattere: new FormControl(null),
-          tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required])
+          tipo: new FormControl(this.tipiEntitaOrganizzativa[0], [Validators.required]),
         });
       }
       if (this.mode === WizardMode.ISTITUTO) {
@@ -274,31 +291,30 @@ export class GerarchiaTreeWizardComponent implements OnInit {
           denominazione: new FormControl(null, [Validators.required]),
           denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
-          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          carattere: new FormControl(null)
         });
       }
-      if (this.mode === WizardMode.SEDE_SECONDARIA || this.mode === WizardMode.SEDE_PRINCIPALE) {
-        this.formEntitaOrganizzativa = new FormGroup({
-          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          carattere: new FormControl(null)
-        });
-      }
-
       if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
         this.formEntitaOrganizzativa = new FormGroup({
           denominazione: new FormControl(null, [Validators.required]),
           denominazioneBreve: new FormControl(null),
           sigla: new FormControl(null),
-          idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          cdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          carattere: new FormControl(null),
-          subIdnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
-          subCdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)]),
+          subIdnsip: new FormControl(null, [Validators.minLength(6),
+            Validators.maxLength(6)], [idnsipUnique.validator.bind(idnsipUnique)]),
+          subCdsuo: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)])
         });
       }
+
+      // campi comuni
+      this.formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
+        [Validators.minLength(6), Validators.maxLength(6)]));
+      this.formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
+        [Validators.minLength(6), Validators.maxLength(6)], [idnsipUnique.validator.bind(idnsipUnique)]));
+      this.formEntitaOrganizzativa.addControl('carattere', new FormControl(null));
+      this.formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
+      this.formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
+      this.formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
+      this.formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
+      this.formEntitaOrganizzativa.addControl('fax', new FormControl(null));
     });
   }
 
@@ -396,6 +412,12 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     entity.cdsuo = this.formEntitaOrganizzativa.value.cdsuo;
     entity.carattere = this.formEntitaOrganizzativa.value.carattere;
     entity.tipo = this.formEntitaOrganizzativa.value.tipo;
+
+    entity.email = this.formEntitaOrganizzativa.value.email;
+    entity.pec = this.formEntitaOrganizzativa.value.pec;
+    entity.telefono = this.formEntitaOrganizzativa.value.telefono;
+    entity.sitoweb = this.formEntitaOrganizzativa.value.sitoweb;
+    entity.fax = this.formEntitaOrganizzativa.value.fax;
 
     entity.subIdnsip = this.formEntitaOrganizzativa.value.subIdnsip;
     entity.subCdsuo = this.formEntitaOrganizzativa.value.subCdsuo;

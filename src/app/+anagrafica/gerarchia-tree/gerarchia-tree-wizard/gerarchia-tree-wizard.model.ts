@@ -24,6 +24,11 @@ export class GerarchiaTreeWizard extends Base {
   public idnsip: string;
   public cdsuo: string;
   public carattere: string;
+  public email: string;
+  public fax: string;
+  public pec: string;
+  public sitoweb: string;
+  public telefono: string;
 
   public subIdnsip: string;
   public subCdsuo: string;
