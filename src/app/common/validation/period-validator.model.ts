@@ -40,12 +40,12 @@ export class PeriodValidator extends BaseValidator {
 
   private fromIsValid(date) {
     const value = Helpers.buildDate(date);
-    return !this.getFrom() || (!value || this.getFrom() <= value);
+    return !this.getFrom() || (!value || this.dateEquals(this.getFrom(), value) || this.getFrom() <= value);
   }
 
   private toIsValid(date) {
     const value = Helpers.buildDate(date);
-    return !this.getTo() || (!value || this.getFrom() >= value);
+    return !this.getTo() || (!value || this.dateEquals(this.getFrom(), value) || this.getFrom() >= value);
   }
 
   private getFrom() {
@@ -75,6 +75,13 @@ export class PeriodValidator extends BaseValidator {
       return 'Deve essere precedente o uguale ' + Helpers.showDate(this.getTo());
     }
     return null;
+  }
+
+  private dateEquals(date1: Date, date2: Date) {
+    // const day = date2.getDate();
+    return date1.getFullYear() === date2.getFullYear()
+      && date1.getMonth() === date2.getMonth()
+      && date1.getDate() === date2.getDate();
   }
 
 }
