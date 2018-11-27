@@ -36,11 +36,7 @@ export class AuthInterceptor implements HttpInterceptor {
     const authService = this.inj.get(AuthService);
 
     if (!authService.isAuthenticated()) {
-      return next.handle(req).pipe(
-        catchError( (error: HttpErrorResponse) => {
-          // this.apiMessageService.sendMessage(MessageType.ERROR, error.message);
-          return observableThrowError(error);
-        }));
+      return next.handle(req);
     }
 
     return authService.getRefreshedToken().pipe(
@@ -51,10 +47,6 @@ export class AuthInterceptor implements HttpInterceptor {
             .set('Authorization', 'Bearer ' + token.access_token)
         });
         return next.handle(copiedReq);
-      }),
-      catchError( (error: HttpErrorResponse) => {
-        // this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
-        return observableThrowError(error);
       }));
   }
 }
