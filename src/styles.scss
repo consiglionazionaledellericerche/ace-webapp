@@ -96,6 +96,47 @@ body {
   color: #016a29 !important;
 }
 
+
+div.feedback {
+  display: blocK;
+  position: fixed;
+  bottom: 0px;
+  right: 5px;
+  background: white;
+  height: 50px;
+  width: 200px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid lightgrey;
+  border-left: 1px solid lightgrey;
+  border-right: 1px solid lightgrey;
+}
+
+div.feedback i {
+  color: grey;
+}
+
+div.feedback.hidden {
+  display: none;
+}
+
+div.feedback i:hover {
+  color: darkgrey;
+  cursor: pointer;
+}
+
+#shot canvas {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  z-index: 100000000;
+}
+
+
+
+
+
+
 // TODO: capire come integrare questi due files in angular cli.
 
 /* select 2 https://github.com/select2/select2/blob/master/dist/css/select2.min.css */
