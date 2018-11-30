@@ -12,6 +12,10 @@ import {TipoEntitaOrganizzativaAttributoValoreService
 } from './tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
 import {CommonService} from '../../common/controller/common.service';
 import {CommonAttributoValoreService} from '../../common/controller/common-attributo-valore.service';
+import {CategoriaTipiEo} from '../categoriatipieo/categoriatipieo.model';
+import {CategoriaTipiEoService} from '../categoriatipieo/categoriatipieo.service';
+import {Observable, of as observableOf} from 'rxjs';
+import {switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'app-tipoentitaorganizzativa-edit',
@@ -38,6 +42,17 @@ import {CommonAttributoValoreService} from '../../common/controller/common-attri
 
       <app-control-colorpicker formControlName="colore"></app-control-colorpicker>
 
+      <app-control-select-model
+                [prependText]="'*'"
+                [multiple]="true"
+                [label]="'Categorie'"
+                [placeholder]="'Associa categoria'"
+                [allowClear]="true"
+                [items]="categorieTipiEo"
+                formControlName="categorie"
+      >
+      </app-control-select-model>
+
       <app-control-datepicker formControlName="inizioValidita"
                               [appendText]="'*'"
                               [ttipAppend]="'required' | translate"
@@ -59,9 +74,12 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
 
   public entity: TipoEntitaOrganizzativa;
 
+  public categorieTipiEo: CategoriaTipiEo[];
+
   public constructor(protected service: TipoEntitaOrganizzativaService,
                      protected attributoService: TipoEntitaOrganizzativaAttributoService,
                      protected attributoValoreService: TipoEntitaOrganizzativaAttributoValoreService,
+                     protected categorieTipiEoService: CategoriaTipiEoService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private injector: Injector) {
@@ -85,6 +103,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       colore: new FormControl(entity.colore),
+      categorie: new FormControl(this.categorieTipiEoService.turnIdsIntoEntities(entity.categorie, this.categorieTipiEo)),
       inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
       fineValidita: new FormControl(entity.getFine())
     });
@@ -101,6 +120,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       colore: new FormControl(null),
+      categorie: new FormControl([]),
       inizioValidita: new FormControl(null, [Validators.required]),
       fineValidita: new FormControl(null)
     });
@@ -111,6 +131,7 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       this.form.value.descr,
       this.form.value.sigla,
       this.form.value.colore,
+      this.form.value.categorie,
       this.form.value.inizioValidita,
       this.form.value.fineValidita);
   }
@@ -125,6 +146,15 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
 
   public getAttributoValoreService(): CommonAttributoValoreService<any> {
     return this.attributoValoreService;
+  }
+
+  public beforeFormCreation(): Observable<any> {
+    return this.categorieTipiEoService.getAll().pipe(switchMap(
+      (categorieTipiEo) => {
+        debugger;
+        this.categorieTipiEo = categorieTipiEo;
+        return observableOf(null);
+      }));
   }
 
 }

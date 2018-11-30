@@ -47,6 +47,10 @@ import {TipoEntitaOrganizzativaAttributoEditComponent
 import {TipoEntitaOrganizzativaAttributoShowComponent
 } from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
 import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.service';
+import {CategoriaTipiEoListComponent} from './categoriatipieo/categoriatipieo-list.component';
+import {CategoriaTipiEoEditComponent} from './categoriatipieo/categoriatipieo-edit.component';
+import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-show.component';
+import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service';
 
 @NgModule({
   declarations: [
@@ -83,6 +87,10 @@ import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganiz
     TipoEntitaOrganizzativaAttributoEditComponent,
     TipoEntitaOrganizzativaAttributoShowComponent,
 
+    CategoriaTipiEoListComponent,
+    CategoriaTipiEoEditComponent,
+    CategoriaTipiEoShowComponent,
+
     TipoGerarchiaStrutturaListComponent,
     TipoGerarchiaStrutturaEditComponent,
     TipoGerarchiaStrutturaShowComponent,
@@ -90,6 +98,7 @@ import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganiz
     TipoEntitaLocaleListComponent,
     TipoEntitaLocaleEditComponent,
     TipoEntitaLocaleShowComponent
+
 
   ],
   imports: [
@@ -110,6 +119,7 @@ import {TipoEntitaOrganizzativaAttributoValoreService} from './tipoentitaorganiz
     TipoEntitaOrganizzativaService,
     TipoEntitaOrganizzativaAttributoService,
     TipoEntitaOrganizzativaAttributoValoreService,
+    CategoriaTipiEoService,
     TipoEntitaLocaleService,
     TipoGerarchiaStrutturaService,
     RuoloUtenteService,

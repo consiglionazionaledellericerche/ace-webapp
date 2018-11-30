@@ -28,6 +28,7 @@ import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentita
 import {TipoAttributo} from '../model/tipoattributo.enum';
 import {TipoEntitaOrganizzativaAttributoValore} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
 import {Carattere} from '../../+anagrafica/entitaorganizzativa/carattere.enum';
+import {CategoriaTipiEo} from '../../+configurazione/categoriatipieo/categoriatipieo.model';
 
 export class JsonBaseBuilder {
 
@@ -57,7 +58,7 @@ export class JsonBaseBuilder {
       json.fineValidita,
       indirizziEntitaLocale,
       entitaOrganizzative
-      );
+    );
   }
 
   public static jsonToIndirizzoEntitaLocale(json): IndirizzoEntitaLocale {
@@ -108,7 +109,7 @@ export class JsonBaseBuilder {
       json.sitoweb,
       json.telefono,
       json.fax
-      );
+    );
   }
 
   public static jsonToTipoEntitaOrganizzativa(json): TipoEntitaOrganizzativa {
@@ -117,8 +118,27 @@ export class JsonBaseBuilder {
       json.descr,
       json.sigla,
       json.colore,
+      json.categorie,
       json.inizioValidita,
       json.fineValidita);
+  }
+
+  public static jsonToRuolo(json: any): Ruolo {
+    JsonBaseBuilder.jsonRequirements(json);
+    let contesti = null;
+    if (json.contesti) {
+      contesti = json.contesti.map(item => {
+        return JsonBaseBuilder.jsonToContesto(item);
+      });
+    }
+    let tipiEntitaOrganizzativa = null;
+    if (json.tipiEntitaOrganizzativa) {
+      tipiEntitaOrganizzativa = json.tipiEntitaOrganizzativa.map(item => {
+        return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
+      });
+    }
+
+    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, tipiEntitaOrganizzativa);
   }
 
   public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {
@@ -147,22 +167,15 @@ export class JsonBaseBuilder {
       json.fineValidita);
   }
 
-  public static jsonToRuolo(json: any): Ruolo {
+  public static jsonToCategoriaTipiEo(json: any): CategoriaTipiEo {
     JsonBaseBuilder.jsonRequirements(json);
-    let contesti = null;
-    if (json.contesti) {
-      contesti = json.contesti.map(item => {
-        return JsonBaseBuilder.jsonToContesto(item);
-      });
-    }
     let tipiEntitaOrganizzativa = null;
-    if (json.tipiEntitaOrganizzativa) {
-      tipiEntitaOrganizzativa = json.tipiEntitaOrganizzativa.map(item => {
+    if (json.tipi) {
+      tipiEntitaOrganizzativa = json.tipi.map(item => {
         return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
       });
     }
-
-    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, tipiEntitaOrganizzativa);
+    return new CategoriaTipiEo(json.id, json.descr, json.sigla, tipiEntitaOrganizzativa);
   }
 
   public static jsonToContesto(json: any): Contesto {

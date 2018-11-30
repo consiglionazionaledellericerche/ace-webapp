@@ -57,6 +57,15 @@
   "tipoentitaorganizzativaattributo.create.info": "Creazione di un nuovo ",
   "tipoentitaorganizzativaattributo.edit.info": "Modifica attributo tipo entita organizzativa",
 
+  "categorietipieo": "Categorie Tipi Entita Organizzative",
+  "categoriatipieo": "Categoria",
+  "categoriatipieo.create": "Nuova Categoria",
+  "categoriatipieo.edit": "Modifica Categoria",
+  "categoriatipieo.show": "Categoria",
+  "categoriatipieo.list": "Categorie Tipi Entita Organizzative",
+  "categoriatipieo.create.info": "Creazione di una nuova ",
+  "categoriatipieo.edit.info": "Modifica categoria ",
+
   "tipigerarchiastruttura": "Struttura Tipi Gerarchia",
   "tipogerarchiastruttura": "Struttura Tipo Gerarchia",
   "tipogerarchiastruttura.create": "Nuova Struttura Tipo Gerarchia",

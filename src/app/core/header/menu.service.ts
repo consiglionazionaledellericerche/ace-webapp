@@ -65,6 +65,9 @@ export class MenuService {
     confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_ORGANIZZATIVA, 'cubes',
       '/configurazione/tipoentitaorganizzativa', 'Tipi Entita Organizzative', [allConfItem]));
 
+    confItems.push(new MenuItem(ServiceReg.CATEGORIA_TIPI_EO, 'tag',
+      '/configurazione/categoriatipieo', 'Categoria Tipi Entita Organizzative', [allConfItem]));
+
     confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_LOCALE, 'map-marker',
       '/configurazione/tipoentitalocale', 'Tipi Entita Locale', [allConfItem]));
     confItems.push(new MenuItem(ServiceReg.TIPO_GERARCHIA, 'sitemap', '/configurazione/tipogerarchia', 'Tipi Gerarchia', [allConfItem]));

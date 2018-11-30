@@ -572,5 +572,9 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
+  public turnIdsIntoEntities(ids: number[], list: T[]): T[] {
+    return list.filter(entity => ids.includes(entity.getId()));
+  }
+
 
 }

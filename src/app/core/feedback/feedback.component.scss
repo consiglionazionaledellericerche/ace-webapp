@@ -1,0 +1,65 @@
+
+#feedback-button {
+    display: blocK;
+    position: fixed;
+    bottom: 0px;
+    right: 5px;
+    background: white;
+    height: 50px;
+    width: 200px;
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid lightgrey;
+    border-left: 1px solid lightgrey;
+    border-right: 1px solid lightgrey;
+  }
+  
+  #feedback-button i {
+    color: grey;
+  }
+  
+  #feedback-button i:hover {
+    color: darkgrey;
+    cursor: pointer;
+  }
+  
+  #feedback-button.hidden {
+    display: none;
+  }
+  
+  #feedback-menu {
+    display: block;
+    position: fixed;
+    bottom: 0px;
+    right: 0px;
+    height: 300px;
+    width: 300px;
+    border-top: 1px solid lightgrey;
+    border-left: 1px solid lightgrey;
+    border-right: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+    background: white;
+    z-index: 1000000000;
+  }
+  
+  .feedback-menu-minus:hover {
+    color: darkgrey;
+    cursor: pointer;
+  }
+  
+  .feedback-menu-times:hover {
+    color: darkgrey;
+    cursor: pointer;
+  }
+  
+  
+  
+  // elemento canvas <canvas id="shot">
+  #shot canvas {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 100000000;
+    // border: 3px solid blue;
+  }
+  

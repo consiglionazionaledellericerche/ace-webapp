@@ -55,7 +55,7 @@ import {DomSanitizer} from '@angular/platform-browser';
       [
         'td { position: relative; z-index: initial; }',
         'div.magic-menu { display: none; position: absolute; z-index: 10 }',
-        'tr:hover div.magic-menu { display: block; right: -3px; top: -7px; }'
+        'tr:hover div.magic-menu, tr.hovered div.magic-menu{ display: block; right: -3px; top: -7px; }'
       ],
   encapsulation: ViewEncapsulation.None
 })
