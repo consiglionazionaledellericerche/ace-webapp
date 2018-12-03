@@ -69,7 +69,7 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
           *ngIf="isFormCalendarActive()"
           [wizard]="wizard"
           (onWizardExit)="onBack()"
-          [valid]="formCalendar && formCalendar.valid">
+          [itemForm]="formCalendar">
           <form [formGroup]="formCalendar">
             <app-control-datepicker formControlName="inizioValidita"
                                     [appendText]="'*'"
@@ -84,7 +84,7 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
           *ngIf="isFormEntitaOrganizzativaActive()"
           [wizard]="wizard"
           (onWizardExit)="onBack()"
-          [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
+          [itemForm]="formEntitaOrganizzativa">
           <form [formGroup]="formEntitaOrganizzativa">
 
             <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
@@ -155,7 +155,7 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
           *ngIf="isFormEntitaLocaleActive()"
           [wizard]="wizard"
           [wizardValid]="isWizardValid()"
-          [valid]="formEntitaLocale && formEntitaLocale.valid"
+          [itemForm]="formEntitaLocale"
           (onWizardExit)="onBack()"
           (onWizardSubmit)="onWizardSubmit()">
           <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
@@ -278,43 +278,45 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
-      this.formEntitaOrganizzativa = new FormGroup({});
+      const formEntitaOrganizzativa = new FormGroup({});
 
-      this.formEntitaOrganizzativa.addControl('denominazione', new FormControl(null, [Validators.required]));
-      this.formEntitaOrganizzativa.addControl('denominazioneBreve', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('sigla', new FormControl(null));
+      formEntitaOrganizzativa.addControl('denominazione', new FormControl(null, [Validators.required]));
+      formEntitaOrganizzativa.addControl('denominazioneBreve', new FormControl(null));
+      formEntitaOrganizzativa.addControl('sigla', new FormControl(null));
 
-      this.formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
+      formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
         [Validators.minLength(6), Validators.maxLength(6)]));
-      this.formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
+      formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
         [Validators.minLength(6), Validators.maxLength(6)], [idnsipUnique.validator.bind(idnsipUnique)]));
-      this.formEntitaOrganizzativa.addControl('carattere', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
-      this.formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
-      this.formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('fax', new FormControl(null));
+      formEntitaOrganizzativa.addControl('carattere', new FormControl(null));
+      formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
+      formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
+      formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
+      formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
+      formEntitaOrganizzativa.addControl('fax', new FormControl(null));
 
       if (this.mode === WizardMode.GENERALE) {
-        this.formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],
+        formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],
           [Validators.required]));
       }
 
       if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
         // i dati aggiuntivi della sede principale
-        this.formEntitaOrganizzativa.addControl('subIdnsip', new FormControl(null,
+        formEntitaOrganizzativa.addControl('subIdnsip', new FormControl(null,
           [Validators.minLength(6), Validators.maxLength(6)],
           [idnsipUnique.validator.bind(idnsipUnique)]));
-        this.formEntitaOrganizzativa.addControl('subCdsuo', new FormControl(null,
+        formEntitaOrganizzativa.addControl('subCdsuo', new FormControl(null,
           [Validators.minLength(6), Validators.maxLength(6)]));
       }
 
       if (this.mode === WizardMode.SEDE_PRINCIPALE || this.mode === WizardMode.SEDE_SECONDARIA ) {
         // in questo caso per questi campi viene usato il valore dell'istituto
-        this.formEntitaOrganizzativa.removeControl('denominazione');
-        this.formEntitaOrganizzativa.removeControl('denominazioneBreve');
-        this.formEntitaOrganizzativa.removeControl('sigla');
+        formEntitaOrganizzativa.removeControl('denominazione');
+        formEntitaOrganizzativa.removeControl('denominazioneBreve');
+        formEntitaOrganizzativa.removeControl('sigla');
       }
+
+      this.formEntitaOrganizzativa = formEntitaOrganizzativa;
 
     });
   }

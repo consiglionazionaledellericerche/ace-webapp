@@ -18,13 +18,14 @@ import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angula
 
           <button *ngIf="wizard.hasNext()"
                   (click)="next()"
-                  [disabled]="!valid"
+                  [disabled]="!isValid()"
                   class="btn btn-info float-right mt-2 mb-2"> <i class="fa fa-arrow-circle-right"></i> Successivo</button>
 
           <button *ngIf="!wizard.hasNext()" class="btn btn-primary float-right mt-2 mb-2" [disabled]="!wizardValid"
                   (click)="onWizardSubmit.emit()">
             Salva In Gerarchia</button>
         </div>
+
       </div>
     `,
   styles:
@@ -37,7 +38,7 @@ export class WizardItemContentComponent {
 
   @Input() wizard;
 
-  @Input() valid;
+  @Input() itemForm;
 
   @Input() wizardValid = false;
 
@@ -51,6 +52,10 @@ export class WizardItemContentComponent {
 
   public back() {
     this.wizard.back();
+  }
+
+  public isValid() {
+    return this.itemForm && this.itemForm.valid;
   }
 
 }
