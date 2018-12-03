@@ -151,7 +151,6 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
   public beforeFormCreation(): Observable<any> {
     return this.categorieTipiEoService.getAll().pipe(switchMap(
       (categorieTipiEo) => {
-        debugger;
         this.categorieTipiEo = categorieTipiEo;
         return observableOf(null);
       }));

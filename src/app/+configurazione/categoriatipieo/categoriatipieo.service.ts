@@ -52,7 +52,6 @@ export class CategoriaTipiEoService extends CommonService<CategoriaTipiEo> {
   }
 
   public getTable(items: CategoriaTipiEo[]): Table {
-    debugger;
     return Table.buildBaseTable(CategoriaTipiEo.getTableKeys(), items);
   }
 
