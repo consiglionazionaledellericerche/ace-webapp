@@ -213,3 +213,18 @@ body {
 .no-caret::after {
   display: none !important
 }
+
+.wr-label {
+
+  display: inline-block;
+  background-color: #d1ecf1;
+  border: solid 1px #bee5eb;
+  color: #0c5460;
+
+  margin-bottom: 1rem;
+  /*text-align: center;*/
+
+  border-radius: 0.2rem;
+  padding: 0.1rem 1rem;
+
+}
