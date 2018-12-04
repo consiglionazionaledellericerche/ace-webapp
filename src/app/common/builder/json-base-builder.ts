@@ -108,6 +108,8 @@ export class JsonBaseBuilder {
       json.pec,
       json.sitoweb,
       json.telefono,
+      json.telefono2,
+      json.telefono3,
       json.fax
     );
   }

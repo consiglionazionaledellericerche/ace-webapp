@@ -91,7 +91,7 @@
   "entitalocale.list": "Entita Locali",
   "entitalocale.create.info": "Creazione di una nuova ",
   "entitalocale.edit.info": "Modifica entita locale",
-  "entitaorganizzativa": "Entita Organizzative",
+  "entitaorganizzative": "Entita Organizzative",
   "entitaorganizzativa": "Entita Organizzativa",
   "entitaorganizzativa.create": "Nuova Entita Organizzativa",
   "entitaorganizzativa.edit": "Modifica Entita Organizzativa",
@@ -228,6 +228,8 @@
   "pec": "Pec",
   "sitoweb": "Sito Web",
   "telefono": "Telefono",
+  "telefono2": "Telefono 2",
+  "telefono3": "Telefono 3",
   "fax": "Fax",
 
   "M": "Uomo",

@@ -49,6 +49,8 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
       <app-show-text [label]="'pec'" [value]="entity.pec"></app-show-text>
       <app-show-text [label]="'sitoweb'" [value]="entity.sitoweb"></app-show-text>
       <app-show-text [label]="'telefono'" [value]="entity.telefono"></app-show-text>
+      <app-show-text [label]="'telefono2'" [value]="entity.telefono2"></app-show-text>
+      <app-show-text [label]="'telefono3'" [value]="entity.telefono3"></app-show-text>
       <app-show-text [label]="'fax'" [value]="entity.fax"></app-show-text>
 
       <hr>
