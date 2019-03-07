@@ -40,6 +40,10 @@ import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativa
 import {TipoEntitaOrganizzativaAttributoListComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-list.component';
 import {TipoEntitaOrganizzativaAttributoEditComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-edit.component';
 import {TipoEntitaOrganizzativaAttributoShowComponent} from './tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo-show.component';
+import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service';
+import {CategoriaTipiEoListComponent} from './categoriatipieo/categoriatipieo-list.component';
+import {CategoriaTipiEoEditComponent} from './categoriatipieo/categoriatipieo-edit.component';
+import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-show.component';
 
 const configurazioneRoutes: Routes = [
 
@@ -86,6 +90,13 @@ const configurazioneRoutes: Routes = [
     { path: 'edit/:id', component: TipoEntitaOrganizzativaEditComponent },
     { path: 'show/:id', component: TipoEntitaOrganizzativaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA} },
+
+  { path: CategoriaTipiEoService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+      { path: '', component: CategoriaTipiEoListComponent },
+      { path: 'create', component: CategoriaTipiEoEditComponent },
+      { path: 'edit/:id', component: CategoriaTipiEoEditComponent },
+      { path: 'show/:id', component: CategoriaTipiEoShowComponent },
+    ], canActivate: [AuthGuard], data: {service: ServiceReg.CATEGORIA_TIPI_EO} },
 
   { path: TipoGerarchiaStrutturaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
     { path: '', component: TipoGerarchiaStrutturaListComponent },

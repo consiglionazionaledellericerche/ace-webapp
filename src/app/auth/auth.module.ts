@@ -21,6 +21,7 @@ import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.ser
 import {UtenteService} from '../+configurazione/utente/utente.service';
 import {GerarchiaTreeService} from '../+anagrafica/gerarchia-tree/gerarchia-tree.service';
 import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
+import {CategoriaTipiEoService} from '../+configurazione/categoriatipieo/categoriatipieo.service';
 
 export enum ServiceReg {
   PERSONA = 'persona',
@@ -36,6 +37,7 @@ export enum ServiceReg {
   TIPO_GERARCHIA = 'tipoGerarchia',
   TIPO_ENTITA_ORGANIZZATIVA = 'tipoEntitaOrganizzativa',
   TIPO_ENTITA_ORGANIZZATIVA_ATTRIBUTO = 'tipoEntitaOrganizzativaAttributo',
+  CATEGORIA_TIPI_EO = 'categoriaTipiEo',
   TIPO_GERARCHIA_STRUTTURA = 'tipoGerarchiaStruttura',
   TIPO_ENTITA_LOCALE = 'tipoEntitaLocale',
   GERARCHIA_TREE = 'gerarchia-tree'
@@ -70,6 +72,7 @@ export enum ServiceReg {
       useExisting: TipoEntitaOrganizzativaService},
     TipoEntitaOrganizzativaAttributoService, {provide: ServiceReg.TIPO_ENTITA_ORGANIZZATIVA_ATTRIBUTO,
       useExisting: TipoEntitaOrganizzativaAttributoService},
+    CategoriaTipiEoService, {provide: ServiceReg.CATEGORIA_TIPI_EO, useExisting: CategoriaTipiEoService},
     TipoGerarchiaStrutturaService, {provide: ServiceReg.TIPO_GERARCHIA_STRUTTURA, useExisting: TipoGerarchiaStrutturaService},
     TipoEntitaLocaleService, {provide: ServiceReg.TIPO_ENTITA_LOCALE, useExisting: TipoEntitaLocaleService},
     GerarchiaTreeService, {provide: ServiceReg.GERARCHIA_TREE, useExisting: GerarchiaTreeService}

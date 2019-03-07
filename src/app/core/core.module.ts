@@ -11,6 +11,7 @@ import {ConfigService} from './config.service';
 import {NavigationService} from './navigation.service';
 import {AuthModule} from '../auth/auth.module';
 import {MenuService} from './header/menu.service';
+import {FeedbackComponent} from './feedback/feedback.component';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -26,7 +27,8 @@ import {MenuService} from './header/menu.service';
     HeaderComponent,
     DropdownNavbarComponent,
     HomeComponent,
-    BadRequestComponent
+    BadRequestComponent,
+    FeedbackComponent
   ],
 
   imports: [
@@ -43,7 +45,8 @@ import {MenuService} from './header/menu.service';
 
     HomeComponent,
     HeaderComponent,
-    BadRequestComponent
+    BadRequestComponent,
+    FeedbackComponent
   ],
 
   providers: [

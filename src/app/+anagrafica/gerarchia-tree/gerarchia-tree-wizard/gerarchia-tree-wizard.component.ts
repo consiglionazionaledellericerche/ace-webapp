@@ -32,8 +32,8 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <app-layout-wait [loaded]="formInitialized"></app-layout-wait>
-    <div *ngIf="formInitialized">
+    <app-layout-wait [loaded]="isFormInitialized()"></app-layout-wait>
+    <div *ngIf="isFormInitialized()">
       <app-layout-title [title]="getTitle()"></app-layout-title>
 
       <alert type="info">
@@ -61,34 +61,28 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
 
       </alert>
 
-      <app-wizard [wizard]="wizard">
 
-        <!-- CALENDAR -->
 
-        <app-wizard-item-content
-          *ngIf="isFormCalendarActive()"
-          [wizard]="wizard"
-          (onWizardExit)="onBack()"
-          [valid]="formCalendar && formCalendar.valid">
+      <div *ngIf="isFormInitialized()">
+
+          <div class="wr-label"><strong>Validità</strong></div>
+
           <form [formGroup]="formCalendar">
-            <app-control-datepicker formControlName="inizioValidita"
-                                    [appendText]="'*'"
-                                    [ttipAppend]="'required' | translate"></app-control-datepicker>
-            <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+                <app-control-datepicker formControlName="inizioValidita"
+                                        [appendText]="'*'"
+                                        [ttipAppend]="'required' | translate"></app-control-datepicker>
+                <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
           </form>
-        </app-wizard-item-content>
 
-        <!-- ENTITA ORGANIZZATIVA -->
-
-        <app-wizard-item-content
-          *ngIf="isFormEntitaOrganizzativaActive()"
-          [wizard]="wizard"
-          (onWizardExit)="onBack()"
-          [valid]="formEntitaOrganizzativa && formEntitaOrganizzativa.valid">
           <form [formGroup]="formEntitaOrganizzativa">
 
-            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
-              <strong>Dati dell'Istituto</strong>
+            <div *ngIf="mode !== modes.ISTITUTO_SEDE_PRINCIPALE">
+                <div class="wr-label"><strong>Dati Entità Organizzativa</strong></div>
+            </div>
+
+
+            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+                <div class="wr-label"><strong>Istituto</strong></div>
             </div>
 
             <app-control-text *ngIf="formEntitaOrganizzativa.contains('denominazione')"
@@ -121,8 +115,8 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
                               formControlName="cdsuo"
                               [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"></app-control-text>
 
-            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE" class="mb-4">
-              <strong>Dati della Sede principale</strong>
+            <div *ngIf="mode === modes.ISTITUTO_SEDE_PRINCIPALE">
+                <div class="wr-label"><strong>Sede Principale</strong></div>
             </div>
 
             <app-control-text *ngIf="formEntitaOrganizzativa.contains('subIdnsip')"
@@ -139,41 +133,48 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
                                       [enums]="caratteri"
             ></app-control-select-model>
 
+              <div class="wr-label"><strong>Dati geografici</strong></div>
 
-            <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
-            <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
-            <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
-            <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
-            <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+              <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
+              <form [formGroup]="formEntitaLocale">
+                  <app-control-select-model
+                          [path]="entitaLocaleService.getSelect2Mapping()"
+                          [placeholder]="'Nessuna entita locale selezionata'"
+                          [baseBuilder]="entitaLocaleBuilder"
+                          [template]="entitaLocaleTemplate"
+                          formControlName="entitaLocale"
+                          [showAsList]="true"
+                  >
+                  </app-control-select-model>
 
-          </form>
-        </app-wizard-item-content>
+              </form>
 
-        <!-- ENTITA LOCALE -->
+              <div class="wr-label"><strong>Contatti</strong></div>
 
-        <app-wizard-item-content
-          *ngIf="isFormEntitaLocaleActive()"
-          [wizard]="wizard"
-          [wizardValid]="isWizardValid()"
-          [valid]="formEntitaLocale && formEntitaLocale.valid"
-          (onWizardExit)="onBack()"
-          (onWizardSubmit)="onWizardSubmit()">
-          <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
-          <form [formGroup]="formEntitaLocale">
-            <app-control-select-model
-              [path]="entitaLocaleService.getSelect2Mapping()"
-              [placeholder]="'Nessuna entita locale selezionata'"
-              [baseBuilder]="entitaLocaleBuilder"
-              [template]="entitaLocaleTemplate"
-              formControlName="entitaLocale"
-              [showAsList]="true"
-            >
-            </app-control-select-model>
+              <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
+              <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
+              <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
+              <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+              <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
+              <app-control-text formControlName="telefono2"></app-control-text>
+              <app-control-text formControlName="telefono3"></app-control-text>
 
           </form>
-        </app-wizard-item-content>
 
-      </app-wizard>
+
+          <div class="row">
+              <div class="container">
+
+                  <button class="btn btn-secondary float-left mr-1" (click)="onBack()">
+                      Annulla </button>
+
+                  <button class="btn btn-primary float-right mt-2 mb-2" [disabled]="!isWizardValid()"
+                          (click)="onWizardSubmit()">
+                      Salva In Gerarchia</button>
+              </div>
+
+      </div>
+
     </div>
 
   `
@@ -195,8 +196,7 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   public formCalendar: FormGroup;                  // form sulle date
   public formEntitaOrganizzativa: FormGroup;       // form se si deve creare una nuova entita organizzativa
   public formEntitaLocale: FormGroup;              // form selezione entità locale
-
-  public formInitialized: boolean;
+  public formInitialized = false;
 
   public tipoGerarchia: TipoGerarchia;
   public gerarchia: Gerarchia;
@@ -271,6 +271,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.formInitialized = true;
   }
 
+  public isFormInitialized() {
+    return this.formEntitaOrganizzativa && this.formCalendar && this.formEntitaLocale && this.formInitialized;
+  }
+
   public buildFormEntitaOrganizzativa(inizio, fine) {
 
     const idnsipUnique = new UniqueFieldValidator(this.injector, null, EntitaOrganizzativaService, 'existingIdnsip');
@@ -278,43 +282,47 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     this.tipoEntitaOrganizzativaService.forChild(this.gerarchia, this.tipoGerarchia, inizio, fine).subscribe( (result) => {
       this.tipiEntitaOrganizzativa = result;
 
-      this.formEntitaOrganizzativa = new FormGroup({});
+      const formEntitaOrganizzativa = new FormGroup({});
 
-      this.formEntitaOrganizzativa.addControl('denominazione', new FormControl(null, [Validators.required]));
-      this.formEntitaOrganizzativa.addControl('denominazioneBreve', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('sigla', new FormControl(null));
+      formEntitaOrganizzativa.addControl('denominazione', new FormControl(null, [Validators.required]));
+      formEntitaOrganizzativa.addControl('denominazioneBreve', new FormControl(null));
+      formEntitaOrganizzativa.addControl('sigla', new FormControl(null));
 
-      this.formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
+      formEntitaOrganizzativa.addControl('cdsuo', new FormControl(null,
         [Validators.minLength(6), Validators.maxLength(6)]));
-      this.formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
+      formEntitaOrganizzativa.addControl('idnsip', new FormControl(null,
         [Validators.minLength(6), Validators.maxLength(6)], [idnsipUnique.validator.bind(idnsipUnique)]));
-      this.formEntitaOrganizzativa.addControl('carattere', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
-      this.formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
-      this.formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
-      this.formEntitaOrganizzativa.addControl('fax', new FormControl(null));
+      formEntitaOrganizzativa.addControl('carattere', new FormControl(null));
+      formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
+      formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
+      formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
+      formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
+      formEntitaOrganizzativa.addControl(  'telefono2', new FormControl(null));
+      formEntitaOrganizzativa.addControl(  'telefono3', new FormControl(null));
+      formEntitaOrganizzativa.addControl('fax', new FormControl(null));
 
       if (this.mode === WizardMode.GENERALE) {
-        this.formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],
+        formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],
           [Validators.required]));
       }
 
       if (this.mode === WizardMode.ISTITUTO_SEDE_PRINCIPALE) {
         // i dati aggiuntivi della sede principale
-        this.formEntitaOrganizzativa.addControl('subIdnsip', new FormControl(null,
+        formEntitaOrganizzativa.addControl('subIdnsip', new FormControl(null,
           [Validators.minLength(6), Validators.maxLength(6)],
           [idnsipUnique.validator.bind(idnsipUnique)]));
-        this.formEntitaOrganizzativa.addControl('subCdsuo', new FormControl(null,
+        formEntitaOrganizzativa.addControl('subCdsuo', new FormControl(null,
           [Validators.minLength(6), Validators.maxLength(6)]));
       }
 
       if (this.mode === WizardMode.SEDE_PRINCIPALE || this.mode === WizardMode.SEDE_SECONDARIA ) {
         // in questo caso per questi campi viene usato il valore dell'istituto
-        this.formEntitaOrganizzativa.removeControl('denominazione');
-        this.formEntitaOrganizzativa.removeControl('denominazioneBreve');
-        this.formEntitaOrganizzativa.removeControl('sigla');
+        formEntitaOrganizzativa.removeControl('denominazione');
+        formEntitaOrganizzativa.removeControl('denominazioneBreve');
+        formEntitaOrganizzativa.removeControl('sigla');
       }
+
+      this.formEntitaOrganizzativa = formEntitaOrganizzativa;
 
     });
   }
@@ -365,18 +373,6 @@ export class GerarchiaTreeWizardComponent implements OnInit {
   // Metodi check status forms
   // ------------------------------
 
-  public isFormCalendarActive() {
-    return this.wizard.active.id === 1 && this.formCalendar;
-  }
-
-  public isFormEntitaOrganizzativaActive() {
-    return this.wizard.active.id === 2 && this.formEntitaOrganizzativa;
-  }
-
-  public isFormEntitaLocaleActive() {
-    return this.wizard.active.id === 3 && this.formEntitaLocale;
-  }
-
   public isWizardValid() {
     return this.formCalendar && this.formCalendar.valid
       && this.formEntitaOrganizzativa && this.formEntitaOrganizzativa.valid
@@ -417,6 +413,8 @@ export class GerarchiaTreeWizardComponent implements OnInit {
     entity.email = this.formEntitaOrganizzativa.value.email;
     entity.pec = this.formEntitaOrganizzativa.value.pec;
     entity.telefono = this.formEntitaOrganizzativa.value.telefono;
+    entity.telefono2 = this.formEntitaOrganizzativa.value.telefono2;
+    entity.telefono3 = this.formEntitaOrganizzativa.value.telefono3;
     entity.sitoweb = this.formEntitaOrganizzativa.value.sitoweb;
     entity.fax = this.formEntitaOrganizzativa.value.fax;
 

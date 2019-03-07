@@ -58,6 +58,15 @@
   "tipoentitaorganizzativaattributo.create.info": "Creazione di un nuovo ",
   "tipoentitaorganizzativaattributo.edit.info": "Modifica attributo tipo entita organizzativa",
 
+  "categorietipieo": "Categorie Tipi Entita Organizzative",
+  "categoriatipieo": "Categoria",
+  "categoriatipieo.create": "Nuova Categoria",
+  "categoriatipieo.edit": "Modifica Categoria",
+  "categoriatipieo.show": "Categoria",
+  "categoriatipieo.list": "Categorie Tipi Entita Organizzative",
+  "categoriatipieo.create.info": "Creazione di una nuova ",
+  "categoriatipieo.edit.info": "Modifica categoria ",
+
   "tipigerarchiastruttura": "Struttura Tipi Gerarchia",
   "tipogerarchiastruttura": "Struttura Tipo Gerarchia",
   "tipogerarchiastruttura.create": "Nuova Struttura Tipo Gerarchia",
@@ -83,7 +92,7 @@
   "entitalocale.list": "Entita Locali",
   "entitalocale.create.info": "Creazione di una nuova ",
   "entitalocale.edit.info": "Modifica entita locale",
-  "entitaorganizzativa": "Entita Organizzative",
+  "entitaorganizzative": "Entita Organizzative",
   "entitaorganizzativa": "Entita Organizzativa",
   "entitaorganizzativa.create": "Nuova Entita Organizzativa",
   "entitaorganizzativa.edit": "Modifica Entita Organizzativa",
@@ -220,6 +229,8 @@
   "pec": "Pec",
   "sitoweb": "Sito Web",
   "telefono": "Telefono",
+  "telefono2": "Telefono 2",
+  "telefono3": "Telefono 3",
   "fax": "Fax",
 
   "M": "Uomo",

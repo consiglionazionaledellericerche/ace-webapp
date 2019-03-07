@@ -1,5 +1,5 @@
 
-import {of as observableOf, throwError as observableThrowError,  Subject ,  Observable } from 'rxjs';
+import {of as observableOf, throwError as observableThrowError, Subject, Observable, pipe} from 'rxjs';
 
 import {catchError, map, switchMap} from 'rxjs/operators';
 import { Router } from '@angular/router';
@@ -91,7 +91,7 @@ export class AuthService {
           (error: HttpErrorResponse) => {
             this.apiMessageService.sendMessage(MessageType.ERROR, error.error.error_description);
             return observableThrowError(error);
-          }),);
+          }));
     }));
 
   }
@@ -112,12 +112,9 @@ export class AuthService {
             token.valid_until = new Date().getTime() + (token.expires_in * 1000);
             this.setToken(token);
             return this.getToken();
-          }),
-        catchError(
-          (error: HttpErrorResponse) => {
-            return observableThrowError(error);
-          }),);
+          }));
     }));
+    pipe();
 
   }
 

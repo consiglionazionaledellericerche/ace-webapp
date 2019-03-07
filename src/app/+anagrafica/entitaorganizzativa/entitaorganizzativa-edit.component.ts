@@ -38,6 +38,21 @@ import {Carattere} from './carattere.enum';
       <!-- Form -->
       <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
+          <div *ngIf="isCreate()">
+
+              <div class="wr-label"><strong>Validità</strong></div>
+
+              <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"
+                                      [appendText]="'*'"
+                                      [ttipAppend]="'required' | translate"></app-control-datepicker>
+
+              <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
+
+          </div>
+
+
+        <div class="wr-label"><strong>Dati Entità Organizzativa</strong></div>
+
         <app-control-text formControlName="denominazione" [focus]="true"
                           [appendText]="'*'"
                           [ttipAppend]="'required' | translate"
@@ -70,32 +85,31 @@ import {Carattere} from './carattere.enum';
                                   [enums]="caratteri"
         ></app-control-select-model>
 
-        <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
-        <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
-        <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
-        <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
-        <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+        <div class="wr-label"><strong>Dati Geografici</strong></div>
 
-        <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
-        <app-control-select-model
-          [path]="entitaLocaleService.getSelect2Mapping()"
-          [placeholder]="'Nessuna entita locale selezionata'"
-          [baseBuilder]="entitaLocaleBuilder"
-          [template]="entitaLocaleTemplate"
-          formControlName="entitaLocale"
-          [showAsList]="true"
-        >
-        </app-control-select-model>
+          <app-entitalocale-create-modal (onCreate)="onEntitaLocaleCreate($event)"></app-entitalocale-create-modal>
 
-        <div *ngIf="isCreate()">
+          <app-control-select-model
+                  [path]="entitaLocaleService.getSelect2Mapping()"
+                  [placeholder]="'Nessuna entita locale selezionata'"
+                  [baseBuilder]="entitaLocaleBuilder"
+                  [template]="entitaLocaleTemplate"
+                  formControlName="entitaLocale"
+                  [showAsList]="true"
+          >
+          </app-control-select-model>
 
-          <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"
-                                  [appendText]="'*'"
-                                  [ttipAppend]="'required' | translate"></app-control-datepicker>
 
-          <app-control-datepicker [label]="'fineValidita'" formControlName="fineValidita"></app-control-datepicker>
+        <div class="wr-label"><strong>Contatti</strong></div>
 
-        </div>
+          <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
+          <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
+          <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
+          <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
+          <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
+          <app-control-text formControlName="telefono2"></app-control-text>
+          <app-control-text formControlName="telefono3"></app-control-text>
+
 
         <app-button-crud [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}"
                          [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
@@ -187,6 +201,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         pec: new FormControl(entity.pec, [Validators.email]),
         sitoweb: new FormControl(entity.sitoweb),
         telefono: new FormControl(entity.telefono),
+        telefono2: new FormControl(entity.telefono2),
+        telefono3: new FormControl(entity.telefono3),
         fax: new FormControl(entity.fax)
       });
     });
@@ -214,6 +230,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         pec: new FormControl(null, [Validators.email]),
         sitoweb: new FormControl(null),
         telefono: new FormControl(null),
+        telefono2: new FormControl(null),
+        telefono3: new FormControl(null),
         fax: new FormControl(null)
       });
     });
@@ -242,6 +260,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.pec,
       this.form.value.sitoweb,
       this.form.value.telefono,
+      this.form.value.telefono2,
+      this.form.value.telefono3,
       this.form.value.fax
     );
     instance['entitaLocale'] = this.form.value.entitaLocale;
