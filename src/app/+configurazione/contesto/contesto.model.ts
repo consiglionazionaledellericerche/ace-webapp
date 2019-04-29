@@ -1,10 +1,15 @@
 import {Base} from '../../common/model/base.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
+import {Ruolo} from '../ruolo/ruolo.model';
 
 export class Contesto extends Base {
 
-  constructor(protected id: number, public descr: string, public sigla: string) {
+  constructor(protected id: number,
+              public descr: string,
+              public sigla: string,
+              public ruoli: number[],
+              public ruoliManager: number[]) {
     super(id);
   }
 

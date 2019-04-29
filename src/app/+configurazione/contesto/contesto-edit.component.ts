@@ -6,6 +6,10 @@ import {Contesto} from './contesto.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
+import {Ruolo} from '../ruolo/ruolo.model';
+import {Observable} from 'rxjs';
+import {map} from 'rxjs/operators';
+import {RuoloService} from '../ruolo/ruolo.service';
 
 @Component({
   selector: 'app-contesto-edit',
@@ -24,6 +28,17 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
 
+      <app-control-select-model
+          [multiple]="true"
+          [label]="'Ruoli Manager'"
+          [placeholder]="'Selezione uno o più ruoli gestori di questo contesto'"
+          [allowClear]="true"
+          [items]="ruoliManager"
+          formControlName="ruoliManager"
+      >
+      </app-control-select-model>
+
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
     </form>
@@ -34,7 +49,10 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
 
   public entity: Contesto;
 
+  public ruoliManager: Ruolo[] = [];
+
   public constructor(protected service: ContestoService,
+                     protected ruoloService: RuoloService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private injector: Injector) {
@@ -46,15 +64,16 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public buildUpdateForm(id: number, entity: Contesto) {
-
     const descrUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingDescr');
     const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingSigla');
-
+    debugger;
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
+      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      ruoliManager: new FormControl(this.ruoliManager.filter(rm => entity.ruoliManager.includes(rm.getId())))
     });
+    // debugger;
   }
 
   public buildCreateForm() {
@@ -64,12 +83,41 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
 
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-      sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
+      sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      ruoliManager: new FormControl([])
     });
   }
 
   public buildInstance(): Contesto {
-    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla);
+    debugger;
+    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.ruoli, this.form.value.ruoliManager);
+  }
+
+  public beforeFormCreation(): Observable<any> {
+    return this.ruoloService.getAll().pipe(
+        map(ruoli => {
+          this.ruoliManager = ruoli;
+        })
+    );
+
+
+    // .pipe(switchMap(
+    //     (ruoli) => {
+    //       this.ruoliManager = ruoli;
+    //       return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
+    //           (tipiEntitaOrganizzatia) => {
+    //             this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
+    //             return this.service.getAll().pipe(switchMap((ruoli) => {
+    //               this.ruoliPadre = ruoli;
+    //               if (this.entity && this.entity.padre) {
+    //                 return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
+    //                   this.padre = ruolo;
+    //                 }));
+    //               }
+    //               return observableOf(null);
+    //             }));
+    //           }));
+    //     }));
   }
 
 }
