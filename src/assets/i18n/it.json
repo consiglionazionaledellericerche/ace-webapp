@@ -1,4 +1,4 @@
-{
+export const transate = {
   "home": "Home",
 
   "configurazione": "Configurazione",
@@ -83,7 +83,6 @@
   "tipoentitalocale.list": "Tipi Entita Locale",
   "tipoentitalocale.create.info": "Creazione di un nuovo ",
   "tipoentitalocale.edit.info": "Modifica tipo entita locale",
-  "entitalocale": "Entita Locale",
   "entitalocale": "Entita Locale",
   "entitalocale.create": "Nuova Entita Locale",
   "entitalocale.edit": "Modifica Entita Locale",

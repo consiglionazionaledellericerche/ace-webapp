@@ -1,7 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AceTagsModule} from './tags/tags.module';
-import {TranslateModule} from '@ngx-translate/core';
 import {CapitalizeFirstPipe} from './pipes/capitalizefirst.pipe';
 
 @NgModule({
@@ -10,8 +9,7 @@ import {CapitalizeFirstPipe} from './pipes/capitalizefirst.pipe';
     CapitalizeFirstPipe
   ],
   imports: [
-    AceTagsModule,
-    TranslateModule.forChild()
+    AceTagsModule
   ],
   exports: [
     CommonModule,

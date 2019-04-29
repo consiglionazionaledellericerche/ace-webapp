@@ -1,5 +1,4 @@
 import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
 import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {Location, PopStateEvent} from '@angular/common';
 
@@ -17,10 +16,7 @@ export class AppComponent implements OnInit {
 
 
   constructor(private router: Router,
-              private location: Location,
-              private translate: TranslateService) {
-    translate.setDefaultLang('it');
-
+              private location: Location) {
   }
 
   ngOnInit() {

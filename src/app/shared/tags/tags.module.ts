@@ -2,7 +2,6 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {ShowTextComponent} from './show/show-text.component';
 import {LayoutTitleComponent} from './layout/layout-title.component';
-import {TranslateModule} from '@ngx-translate/core';
 import {RouterModule} from '@angular/router';
 import {ShowLayoutComponent} from './show/show-layout.component';
 import {ListLayoutComponent} from './list/list-layout.component';
@@ -47,6 +46,7 @@ import {FormTemplateAttributiComponent} from './forms/form-template-attributi.co
 import {ShowAttributiComponent} from './show/show-attributi.component';
 import {ShowColorComponent} from './show/show-color.component';
 import {ShowBooleanComponent} from './show/show-boolean.component';
+import {TranslatePipe} from './translate/translate.pipe';
 
 @NgModule({
   declarations: [
@@ -105,7 +105,10 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
 
     // Attachement
     AttachmentComponent,
-    AttachmentListComponent
+    AttachmentListComponent,
+
+    // Translate
+    TranslatePipe
 
   ],
   imports: [
@@ -113,7 +116,6 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     ReactiveFormsModule,
     CommonModule,
     RouterModule,
-    TranslateModule.forChild(),
     BsDatepickerModule.forRoot(),
     BsDropdownModule.forRoot(),
     CollapseModule.forRoot(),
@@ -125,7 +127,6 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     ColorPickerModule
   ],
   exports: [
-    TranslateModule,
     BsDatepickerModule,
     BsDropdownModule,
     ModalModule,
@@ -185,9 +186,12 @@ import {ShowBooleanComponent} from './show/show-boolean.component';
     WizardItemComponent,
     WizardItemContentComponent,
 
-    // Attachement
+    // Attachment
     AttachmentComponent,
-    AttachmentListComponent
+    AttachmentListComponent,
+
+    // Translate
+    TranslatePipe
   ],
   providers: [
     BsModalService,
