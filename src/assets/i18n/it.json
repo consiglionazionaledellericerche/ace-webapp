@@ -1,4 +1,4 @@
-export const transate = {
+{
   "home": "Home",
 
   "configurazione": "Configurazione",
