@@ -1,5 +1,5 @@
 
-import {of as observableOf, Observable} from 'rxjs';
+import { of as observableOf, Observable, of } from 'rxjs';
 
 import {debounceTime} from 'rxjs/operators';
 import {CommonService} from './common.service';
@@ -50,39 +50,52 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public ngOnInit() {
 
-    // può creare una nuova entity
-    this.setCanCreate();
+    this.beforeOnInit().subscribe(() => {
+      // può creare una nuova entity
+      this.setCanCreate();
 
-    // Le breadcrumps devono essere generate subito al primo disegno della pagina.
-    this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
-      .withList(true);
+      // Le breadcrumps devono essere generate subito al primo disegno della pagina.
+      this.breadcrumbs = this.customBreadcrumbs() ? this.customBreadcrumbs() :
+        new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute()).withList(true);
 
-    // Inizializzo il numero della pagina selezionata (0 se è la prima esecuzione)
-    this.initializePage();
+      // Inizializzo il numero della pagina selezionata (0 se è la prima esecuzione)
+      this.initializePage();
 
-    // Costruisco la filterForm
-    this.filterForm = this.buildFilterForm();
+      // Costruisco la filterForm
+      this.filterForm = this.buildFilterForm();
 
-    // Sottoscrivo la modifica dei valori in filterForm
-    this.filterForm.valueChanges.pipe(debounceTime(300)).subscribe((changes) => {
-      this.onChangePage(0);
-    });
+      // Sottoscrivo la modifica dei valori in filterForm
+      this.filterForm.valueChanges.pipe(debounceTime(300)).subscribe((changes) => {
+        this.onChangePage(0);
+      });
 
-    // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
-    // filterFormOnChange per il primo caricamento.
-    if (this.navigationService.getStatus(this.service.getRoute())) {
-      this.filterForm.setValue(this.navigationService.getStatus(this.service.getRoute()));
-    } else {
-      this.filterFormOnChange();
-    }
-
-    // Metto a disposizione un observable per caricare le filterForm options. Una volta ottenute
-    // Chiamo il change detector.
-    this.subscription = this.filterFormFetchOptions().subscribe(
-      () => {
-        this.changeDetector.detectChanges();
+      // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
+      // filterFormOnChange per il primo caricamento.
+      if (this.navigationService.getStatus(this.service.getRoute())) {
+        this.filterForm.setValue(this.navigationService.getStatus(this.service.getRoute()));
+      } else {
+        this.filterFormOnChange();
       }
-    );
+
+      // Metto a disposizione un observable per caricare le filterForm options. Una volta ottenute
+      // Chiamo il change detector.
+      this.subscription = this.filterFormFetchOptions().subscribe(
+        () => {
+          this.changeDetector.detectChanges();
+        }
+      );
+    });
+  }
+
+  /**
+   * Operazioni asincrone prima di caricare il component (ex. se devo effettuare delle get al server).
+   */
+  public beforeOnInit(): Observable<any> {
+    return of(null);
+  }
+
+  public customBreadcrumbs() {
+    return null;
   }
 
   private loadList() {

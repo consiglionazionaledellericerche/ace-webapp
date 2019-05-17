@@ -52,6 +52,10 @@
                 </div>
                 <div *ngSwitchCase="true">
                     <a class="dropdown-item dropdown-item-navbar"
+                       [routerLink]="['/anagrafica/deleghe']">Deleghe</a>
+                </div>
+                <div *ngSwitchCase="true">
+                    <a class="dropdown-item dropdown-item-navbar"
                        (click)="onLogout()">Logout</a>
                 </div>
             </app-dropdown-navbar>

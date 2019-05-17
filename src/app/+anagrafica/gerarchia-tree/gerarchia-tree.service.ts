@@ -76,6 +76,8 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     node.eoPathTop = item.eoPathTop;
     node.eoNode = item.eoNode;
 
+    node.delegabile = item.delegabile;
+
     node.entity = JsonBaseBuilder.jsonToEntitaOrganizzativa(item.entitaOrganizzativa);
 
     node.setId(item.entitaOrganizzativa.id);
@@ -108,6 +110,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
   public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
                  dataRif: Date, force: Boolean = false, selectedId, filter): Observable<TreeView> {
 
+    debugger;
     let path = this.getRequestMapping();
     if (rootNode) {
       path = path + '/' + tipoGerarchiaId + '/' + rootNode.getId();
@@ -193,6 +196,32 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
         });
         return trees;
 
+      }));
+    }));
+  }
+
+
+  /**
+   * La gerarchia-tree su cui l'utente può delegare il ruolo.
+   * @param tipoGerarchiaId
+   * @param force
+   * @param id
+   * @returns {Observable<R|T>}
+   */
+  public gerarchieTargetDelega(utenteId: number, ruoloId: number): Observable<TreeView> {
+
+    const params = new HttpParams().set('utenteId', utenteId + '').set('ruoloId', ruoloId + '');
+
+    return this.configService.getApiBase().pipe(switchMap( apiBase => {
+
+      const path = '/ace/v1/delega/gerarchietarget';
+
+      return this.httpClient.get<Node[]>(apiBase + path, { params: params }).pipe(map( (rootsDto) => {
+
+        const tree = new TreeView();
+        tree.withNodes(rootsDto.map(root => this.buildForEntitaorganizzativa(root, 0, null,
+          null, new Date())));
+        return tree;
       }));
     }));
   }

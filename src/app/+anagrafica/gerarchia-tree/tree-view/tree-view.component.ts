@@ -23,6 +23,10 @@ import {TreeViewModel} from './model/tree-view.model';
           [node]="node"
           [focusId]="focusId"
           [showAction]="showAction"
+          [showWarning]="showWarning"
+          [showDates]="showDates"
+          [showForDelega]="showForDelega"
+          (onEntitaOrganizzativaSelect)="onEntitaOrganizzativaSelectEmit($event)"
         ></app-ng-tree-view-node>
       </div>
     </div>
@@ -38,6 +42,12 @@ export class TreeViewComponent implements OnInit {
 
   @Input() showAction = true;
 
+  @Input() showWarning = true;
+
+  @Input() showDates = true;
+
+  @Input() showForDelega = false;
+
   @Input() focusId;
 
   @Input() filter;
@@ -45,6 +55,8 @@ export class TreeViewComponent implements OnInit {
   @Output() filterChanged = new EventEmitter();
 
   @Output() focusExpired = new EventEmitter();
+
+  @Output() onEntitaOrganizzativaSelect = new EventEmitter();
 
   constructor() {}
 
@@ -68,6 +80,10 @@ export class TreeViewComponent implements OnInit {
         window.scrollTo(0, middle);
       }
     }, wait);
+  }
+
+  onEntitaOrganizzativaSelectEmit(event) {
+    this.onEntitaOrganizzativaSelect.emit(event);
   }
 
 }

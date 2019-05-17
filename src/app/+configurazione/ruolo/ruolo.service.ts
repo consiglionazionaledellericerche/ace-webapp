@@ -74,4 +74,5 @@ export class RuoloService extends CommonService<Ruolo> {
   public byTipoEntitaOrganizzativa(tipoEntitaOrganizzativaId: number): Observable<Ruolo[]> {
     return this.getAll({ 'tipoEntitaOrganizzativaId': tipoEntitaOrganizzativaId});
   }
+
 }

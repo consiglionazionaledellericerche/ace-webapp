@@ -7,23 +7,18 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
     `
     <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
 
-      <div class="pl-1 mr-1" *ngIf="node && node.eoPathBottom">
+      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoPathBottom">
         <i class="fa fa-arrow-down text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="node && node.eoPathTop">
+      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoPathTop">
         <i class="fa fa-arrow-top text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="node && node.eoNode">
+      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoNode">
         <i class="fa fa-arrow-right text-secondary"></i>
       </div>
 
-
-      <!--&lt;!&ndash; top / bottom &ndash;&gt;-->
-      <!--<div class="mr-1" *ngIf="bottom">-->
-        <!--<i class="fa fa-arrow-down"></i>-->
-      <!--</div>-->
 
       <!-- icon -->
       <div class="mr-1"
@@ -31,8 +26,6 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
            placement="right"
            triggers="mouseenter:mouseleave">
         <i class="fa fa-{{ icon() }}" aria-hidden="true" [ngStyle]="{'color': entity.tipo.colore}"></i>
-        <!--<i *ngIf="!topOrBottom()" class="fa fa-{{ icon() }} text-{{ entity.tipo.getLegend().color }}" aria-hidden="true"></i>-->
-        <!--<i *ngIf="topOrBottom()" class="fa fa-{{ icon() }}" [ngClass]="ngClass()" aria-hidden="true"></i>-->
       </div>
 
       <!-- labels -->
@@ -67,6 +60,8 @@ export class EntitaOrganizzativaLabelComponent {
 
   @Input() node;
 
+  @Input() showForDelega = false;
+
   public constructor() {}
 
   public hasCode() {
@@ -95,7 +90,12 @@ export class EntitaOrganizzativaLabelComponent {
   }
 
   public ngClass() {
-    if (this.isEo() && !this.node.eoNode) {
+    if (this.isEo() && !this.showForDelega && !this.node.eoNode) {
+      return {
+        'text-secondary': true
+      };
+    }
+    if (this.showForDelega && !this.node.delegabile) {
       return {
         'text-secondary': true
       };
