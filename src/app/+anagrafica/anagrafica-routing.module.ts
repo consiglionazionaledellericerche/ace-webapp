@@ -105,7 +105,7 @@ const adminRoutes: Routes = [
       { path: 'create', component: DelegaEditComponent },
       { path: 'edit/:id', component: DelegaEditComponent },
       { path: 'show/:id', component: DelegaShowComponent },
-    ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA} },
+    ], canActivate: [AuthGuard], data: {service: ServiceReg.DELEGA} },
 
 ];
 

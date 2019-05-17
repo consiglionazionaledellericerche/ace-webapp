@@ -115,7 +115,7 @@ import { Utente } from '../../+configurazione/utente/utente.model';
 
           <app-control-checkbox formControlName="delega" [label]="'Delegabile a sua volta'"></app-control-checkbox>
 
-          <app-button-crud [valid]="formIsValid()" [backRoute]="'/'"></app-button-crud>
+          <app-button-crud [valid]="formIsValid()" [backRoute]="getBack()"></app-button-crud>
 
       </form>
 
@@ -231,8 +231,6 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
   }
 
   public buildInstance(): Delega {
-
-    debugger;
 
     const delega = new Delega(this.form.value.id,
       this.utenteDelegato,

@@ -1,8 +1,11 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import { Delega } from './delega.model';
 import { DelegaService } from './delega.service';
+import { RuoloUtenteService } from '../../+configurazione/ruoloutente/ruoloutente.service';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-delega-show',
@@ -36,6 +39,7 @@ import { DelegaService } from './delega.service';
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
+        <app-button-delete [showLabel]="true" [entity]="entity" (confirm)="onDelete()"></app-button-delete>
       </app-buttons-layout>
 
     </div>
@@ -46,12 +50,25 @@ export class DelegaShowComponent extends CommonShowComponent<Delega> implements 
   entity: Delega;
 
   public constructor(protected service: DelegaService,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     protected router: Router,
+                     protected ruoloUtenteService: RuoloUtenteService) {
     super(service, route);
+  }
+
+  public fetchEntity(id): Observable<Delega> {
+    debugger;
+    return this.ruoloUtenteService.getById(id).pipe(map(ruoloUtente => ruoloUtente as Delega));
   }
 
   public setEntity(entity: Delega) {
     this.entity = entity;
+  }
+
+  public onDelete() {
+    this.ruoloUtenteService.delete(this.entity.getId()).subscribe( res => {
+      this.router.navigate(['../..'], {relativeTo: this.route}).then();
+    });
   }
 
 }
