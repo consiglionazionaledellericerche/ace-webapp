@@ -57,7 +57,6 @@ export class DelegaShowComponent extends CommonShowComponent<Delega> implements 
   }
 
   public fetchEntity(id): Observable<Delega> {
-    debugger;
     return this.ruoloUtenteService.getById(id).pipe(map(ruoloUtente => ruoloUtente as Delega));
   }
 

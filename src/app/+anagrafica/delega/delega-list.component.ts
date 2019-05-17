@@ -106,9 +106,6 @@ export class DelegaListComponent extends CommonListComponent<Delega> implements 
                      protected utenteService: UtenteService,
                      protected authService: AuthService) {
     super(service, route, changeDetector, navigationService);
-    // this.ruoloService.getAll().subscribe((items) => {
-    //   this.ruoli = items;
-    // });
   }
 
   public setItems(items: Delega[]) {
@@ -122,27 +119,14 @@ export class DelegaListComponent extends CommonListComponent<Delega> implements 
   }
 
   public buildFilterForm(): FormGroup {
-    debugger;
     return new FormGroup({
-      utenteId: new FormControl(11915),
+      utenteId: new FormControl(this.utenteId),
     });
-    // return new FormGroup({
-    //   ruolo: new FormControl(null),
-    //   persona: new FormControl(null),
-    //   entitaorganizzativa: new FormControl(null),
-    //   data: new FormControl(new Date()),
-    // });
   }
 
 
   public setCanCreate() {
     this.canCreate = true;
   }
-
-  // filterFormFetchOptions(): Observable<any> {
-  //   return this.ruoloService.getAll().pipe(map((items) => {
-  //     this.ruoli = items;
-  //   }));
-  // }
 
 }

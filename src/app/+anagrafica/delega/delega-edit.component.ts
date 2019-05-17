@@ -135,7 +135,7 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
   public ruolo: Ruolo;
   public utenteDelegato: Utente;
 
-  public utenteId = 11915;
+  public utenteId = null;
 
   tree: TreeView;
 
@@ -188,7 +188,7 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
     const username = this.authService.getUser().username;
     this.service.ruoliDelegabili(username).subscribe((items) => {
       this.utenteService.byUsername(this.authService.getToken().user.username).subscribe(utente => {
-
+        this.utenteId = utente.getId();
         this.ruoli = items;
         this.ruolo = this.ruoli[0];
         this.form = new FormGroup({
