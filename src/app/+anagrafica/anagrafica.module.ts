@@ -50,6 +50,10 @@ import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-crea
 import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
 import {GerarchiaEditValiditaComponent} from './gerarchia/gerarchia-edit-validita.component';
 import {EntitaOrganizzativaShowTreesComponent} from './entitaorganizzativa/entitaorganizzativa-show.trees.component';
+import { DelegaEditComponent } from './delega/delega-edit.component';
+import { DelegaService } from './delega/delega.service';
+import { DelegaListComponent } from './delega/delega-list.component';
+import { DelegaShowComponent } from './delega/delega-show.component';
 
 @NgModule({
   declarations: [
@@ -94,7 +98,11 @@ import {EntitaOrganizzativaShowTreesComponent} from './entitaorganizzativa/entit
 
     PersonaEntitaOrganizzativaListComponent,
     PersonaEntitaOrganizzativaEditComponent,
-    PersonaEntitaOrganizzativaShowComponent
+    PersonaEntitaOrganizzativaShowComponent,
+
+    DelegaListComponent,
+    DelegaEditComponent,
+    DelegaShowComponent
 
   ],
   imports: [
@@ -118,7 +126,9 @@ import {EntitaOrganizzativaShowTreesComponent} from './entitaorganizzativa/entit
     EntitaLocaleService,
     TipoEntitaLocaleService,
     TipoGerarchiaService, // capire se sono usati
-    RuoloService          // capire se sono usati
+    RuoloService,         // capire se sono usati
+
+    DelegaService,
   ],
   entryComponents: [
     EntitaLocaleEditFormComponent,

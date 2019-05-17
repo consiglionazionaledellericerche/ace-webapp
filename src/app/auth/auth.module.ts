@@ -22,6 +22,7 @@ import {UtenteService} from '../+configurazione/utente/utente.service';
 import {GerarchiaTreeService} from '../+anagrafica/gerarchia-tree/gerarchia-tree.service';
 import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
 import {CategoriaTipiEoService} from '../+configurazione/categoriatipieo/categoriatipieo.service';
+import { DelegaService } from '../+anagrafica/delega/delega.service';
 
 export enum ServiceReg {
   PERSONA = 'persona',
@@ -40,7 +41,8 @@ export enum ServiceReg {
   CATEGORIA_TIPI_EO = 'categoriaTipiEo',
   TIPO_GERARCHIA_STRUTTURA = 'tipoGerarchiaStruttura',
   TIPO_ENTITA_LOCALE = 'tipoEntitaLocale',
-  GERARCHIA_TREE = 'gerarchia-tree'
+  GERARCHIA_TREE = 'gerarchia-tree',
+  DELEGA = 'delega'
 }
 
 @NgModule({
@@ -75,7 +77,8 @@ export enum ServiceReg {
     CategoriaTipiEoService, {provide: ServiceReg.CATEGORIA_TIPI_EO, useExisting: CategoriaTipiEoService},
     TipoGerarchiaStrutturaService, {provide: ServiceReg.TIPO_GERARCHIA_STRUTTURA, useExisting: TipoGerarchiaStrutturaService},
     TipoEntitaLocaleService, {provide: ServiceReg.TIPO_ENTITA_LOCALE, useExisting: TipoEntitaLocaleService},
-    GerarchiaTreeService, {provide: ServiceReg.GERARCHIA_TREE, useExisting: GerarchiaTreeService}
+    GerarchiaTreeService, {provide: ServiceReg.GERARCHIA_TREE, useExisting: GerarchiaTreeService},
+    DelegaService, {provide: ServiceReg.DELEGA, useExisting: DelegaService},
   ]
 })
 export class AuthModule {}

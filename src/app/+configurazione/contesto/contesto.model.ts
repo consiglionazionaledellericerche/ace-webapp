@@ -1,7 +1,6 @@
 import {Base} from '../../common/model/base.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
-import {Ruolo} from '../ruolo/ruolo.model';
 
 export class Contesto extends Base {
 

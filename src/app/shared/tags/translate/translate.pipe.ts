@@ -160,6 +160,12 @@ export const translations = {
   'personaentitaorganizzativa.edit.info': 'Modifica assegnazione ',
   'personaentitaorganizzativa.validita': 'Assegnazioni valide alla data',
 
+
+  'delega': 'Delega',
+  'deleghe': 'Deleghe',
+  'delega.list': 'Deleghe',
+  'delega.edit': 'Crea Delega',
+
   'gerarchia.validita': 'Validità Ramo',
   'gerarchia.ricerca': 'Ricerca per codici o denominazioni',
   'gerarchia-tree': 'Gerarchia entità organizzative',
@@ -232,6 +238,7 @@ export const translations = {
   'presso': 'Presso',
   'email': 'Email',
   'inattivo': 'Inattivo',
+  'attivo': 'Attivo',
   'attachments': 'Allegati',
   'attachment': 'Allegato',
   'assegnabileGlobalmente': 'Assegnabile a livello Globale',

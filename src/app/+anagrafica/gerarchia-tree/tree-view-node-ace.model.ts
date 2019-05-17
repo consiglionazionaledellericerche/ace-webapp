@@ -20,6 +20,8 @@ export class TreeViewNodeAce extends TreeViewNode {
   public eoPathBottom: boolean;
   public eoNode: boolean;
 
+  public delegabile: boolean;
+
   public tipoGerarchiaId: number;
   public dataRif: Date;
 

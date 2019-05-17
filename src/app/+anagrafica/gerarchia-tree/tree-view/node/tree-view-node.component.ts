@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
 import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
@@ -25,11 +25,12 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                                              [tree]="true"
                                              [expanded]="node.isExpanded()"
                                              [hasChildren]="node.getChildren().length > 0"
+                                             [showForDelega]="showForDelega"
                                              (onClickIcon)="node.toggle()"></app-entitaorganizzativa-label>
             </div>
           </div>
 
-          <div class="col-md-3">
+          <div class="col-md-3" *ngIf="showDates">
             <div class="col-lg-12">
               <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
               <span *ngIf="node.gerarchiaTo">
@@ -48,12 +49,12 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
             <div class="row">
               <div class="col-lg-12">
 
-                <i *ngIf="node.structError" tooltip="Vincoli strutturali violati"
+                <i *ngIf="showWarning && node.structError" tooltip="Vincoli strutturali violati"
                    placement="right"
                    triggers="mouseenter:mouseleave"
                    class="fa fa-exclamation-triangle text-danger" aria-hidden="true"></i>
 
-                <i *ngIf="node.dateError" tooltip="Incongruenza con la validità del ramo genitore"
+                <i *ngIf="showWarning && node.dateError" tooltip="Incongruenza con la validità del ramo genitore"
                    placement="right"
                    triggers="mouseenter:mouseleave"
                    class="fa fa-calendar text-danger" aria-hidden="true"></i>
@@ -246,7 +247,12 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
 
 
-
+                  <div *ngIf="hover && showForDelega && node.delegabile" class="btn-group float-right" [ngClass]="hoverClass()">
+                          <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret"
+                                  (click)="onEntitaOrganizzativaSelectEmit()">
+                              <i class="fa fa-check" aria-hidden="true"></i>
+                          </button>
+                  </div>
 
 
 
@@ -281,6 +287,10 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
           [node]="child"
           [focusId]="focusId"
           [showAction]="showAction"
+          [showWarning]="showWarning"
+          [showDates]="showDates"
+          [showForDelega]="showForDelega"
+          (onEntitaOrganizzativaSelect)="onEntitaOrganizzativaSelectEmit($event)"
         ></app-ng-tree-view-node>
       </div>
     </div>
@@ -293,6 +303,14 @@ export class TreeViewNodeComponent {
   @Input() focusId;
 
   @Input() showAction = true;
+
+  @Input() showWarning = true;
+
+  @Input() showDates = true;
+
+  @Input() showForDelega = false;
+
+  @Output() onEntitaOrganizzativaSelect = new EventEmitter();
 
   wizardMode = WizardMode;
 
@@ -326,6 +344,14 @@ export class TreeViewNodeComponent {
       return true;
     }
     return false;
+  }
+
+  onEntitaOrganizzativaSelectEmit(event) {
+    if (event) {
+      this.onEntitaOrganizzativaSelect.emit(event);
+    } else {
+      this.onEntitaOrganizzativaSelect.emit(this.node.entity);
+    }
   }
 
 

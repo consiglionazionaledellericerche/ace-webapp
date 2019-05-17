@@ -58,4 +58,8 @@ export class UtenteService extends CommonService<Utente> {
     return Table.buildBaseTable(Utente.getTableKeys(), items);
   }
 
+  public byUsername(username: string): Observable<Utente> {
+    return this.getEntity('/' + username, new HttpParams());
+  }
+
 }

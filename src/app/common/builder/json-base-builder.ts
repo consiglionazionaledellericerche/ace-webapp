@@ -24,11 +24,16 @@ import {TipoGerarchiaStruttura} from '../../+configurazione/tipogerarchiastruttu
 import {Utente} from '../../+configurazione/utente/utente.model';
 import {RuoloPersona} from '../../+anagrafica/ruolopersona/ruolopersona.model';
 import {GeoNazione} from '../../+geo/geonazione/geo-nazione.model';
-import {TipoEntitaOrganizzativaAttributo} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
+import {
+  TipoEntitaOrganizzativaAttributo
+} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.model';
 import {TipoAttributo} from '../model/tipoattributo.enum';
-import {TipoEntitaOrganizzativaAttributoValore} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
+import {
+  TipoEntitaOrganizzativaAttributoValore
+} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
 import {Carattere} from '../../+anagrafica/entitaorganizzativa/carattere.enum';
 import {CategoriaTipiEo} from '../../+configurazione/categoriatipieo/categoriatipieo.model';
+import { Delega } from '../../+anagrafica/delega/delega.model';
 
 export class JsonBaseBuilder {
 
@@ -251,7 +256,8 @@ export class JsonBaseBuilder {
       entitaOrganizzativa,
       json.note,
       json.provvedimento,
-      json.admin,
+      json.attivo,
+      json.delega,
       json.inizioValidita,
       json.fineValidita);
   }
@@ -273,6 +279,29 @@ export class JsonBaseBuilder {
       json.admin,
       json.inizioValidita,
       json.fineValidita);
+  }
+
+  public static jsonToDelega(json: any): Delega {
+
+    JsonBaseBuilder.jsonRequirements(json);
+
+    let entitaOrganizzativa = null;
+    if (json.entitaOrganizzativa) {
+      entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
+    }
+
+    return new Delega(json.id,
+      JsonBaseBuilder.jsonToUtente(json.utente),
+      JsonBaseBuilder.jsonToRuolo(json.ruolo),
+      entitaOrganizzativa,
+      json.note,
+      json.provvedimento,
+      json.attivo,
+      json.delega,
+      json.inizioValidita,
+      json.fineValidita,
+      json.ruoloUtenteDelegante,
+      json.ruoloEntitaOrganizzativaDelegante);
   }
 
   public static jsonToPersonaEntitaOrganizzativa(json: any): PersonaEntitaOrganizzativa {

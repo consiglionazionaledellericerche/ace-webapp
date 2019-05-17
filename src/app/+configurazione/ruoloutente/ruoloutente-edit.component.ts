@@ -16,59 +16,61 @@ import {UtenteService} from '../utente/utente.service';
   selector: 'app-ruoloutente-edit',
   template: `
 
-    <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+      <!-- Breadcrumbs -->
+      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-    <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruoloutente'"></app-edit-header-layout>
+      <!-- Header -->
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruoloutente'"></app-edit-header-layout>
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <!-- Form -->
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-select-model
-        [path]="utenteService.getSelect2Mapping()"
-        [baseBuilder]="utenteBuilder"
-        [template]="utenteSelect2"
-        [appendText]="'*'"
-        [placeholder]="'Seleziona un utente'"
-        [ttipAppend]="'required' | translate"
-        formControlName="utente"
-      >
-      </app-control-select-model>
+          <app-control-select-model
+                  [path]="utenteService.getSelect2Mapping()"
+                  [baseBuilder]="utenteBuilder"
+                  [template]="utenteSelect2"
+                  [appendText]="'*'"
+                  [placeholder]="'Seleziona un utente'"
+                  [ttipAppend]="'required' | translate"
+                  formControlName="utente"
+          >
+          </app-control-select-model>
 
-      <app-control-select-model
-                [items]="ruoli"
-                [appendText]="'*'"
-                [ttipAppend]="'required' | translate"
-                formControlName="ruolo"
-      >
-      </app-control-select-model>
+          <app-control-select-model
+                  [items]="ruoli"
+                  [appendText]="'*'"
+                  [ttipAppend]="'required' | translate"
+                  formControlName="ruolo"
+          >
+          </app-control-select-model>
 
-      <app-control-select-model
-                [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                [template]="entitaOrganizzativaSelect2"
-                [baseBuilder]="entitaOrganizzativaBuilder"
-                [appendText]="'*'"
-                [placeholder]="'Seleziona entita organizzativa'"
-                [ttipAppend]="'required' | translate"
-                [allowClear]="true"
-                formControlName="entitaorganizzativa"
-      >
-      </app-control-select-model>
+          <app-control-select-model
+                  [path]="entitaOrganizzativaService.getSelect2Mapping()"
+                  [template]="entitaOrganizzativaSelect2"
+                  [baseBuilder]="entitaOrganizzativaBuilder"
+                  [appendText]="'*'"
+                  [placeholder]="'Seleziona entita organizzativa'"
+                  [ttipAppend]="'required' | translate"
+                  [allowClear]="true"
+                  formControlName="entitaorganizzativa"
+          >
+          </app-control-select-model>
 
-      <app-control-text formControlName="provvedimento"></app-control-text>
+          <app-control-text formControlName="provvedimento"></app-control-text>
 
-      <app-control-text formControlName="note"></app-control-text>
+          <app-control-text formControlName="note"></app-control-text>
 
-      <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
+          <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
 
-      <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-      <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
+          <app-control-checkbox formControlName="delega" [label]="'delega'"></app-control-checkbox>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+          <app-show-boolean *ngIf="isEdit()" [label]="'Attivo'" [value]="entity.attivo"></app-show-boolean>
 
-    </form>
+          <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+
+      </form>
   `
 })
 export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> implements OnInit {
@@ -77,6 +79,8 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
   public utenteSelect2 = Select2Template.utente;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+
+  public ruoloUtenteDelegante: RuoloUtente;
 
   public entity: RuoloUtente;
 
@@ -96,34 +100,36 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
   }
 
   public buildUpdateForm(id: number, entity: RuoloUtente) {
-      this.ruoloService.getAll().subscribe( (result2) => {
-        this.ruoli = result2;
-          this.form = new FormGroup({
-            id: new FormControl(id),
-            utente: new FormControl(entity.utente),
-            ruolo: new FormControl(entity.ruolo),
-            entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
-            note: new FormControl(entity.note),
-            provvedimento: new FormControl(entity.provvedimento),
-            admin: new FormControl(entity.admin),
-            inizioValidita: new FormControl(entity.getInizio()),
-            fineValidita: new FormControl(entity.getFine()),
+    this.ruoloService.getAll().subscribe( (result2) => {
+      this.ruoli = result2;
+      this.form = new FormGroup({
+        id: new FormControl(id),
+        utente: new FormControl(entity.utente),
+        ruolo: new FormControl(entity.ruolo),
+        entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
+        note: new FormControl(entity.note),
+        provvedimento: new FormControl(entity.provvedimento),
+        attivo: new FormControl(entity.attivo),
+        delega: new FormControl(entity.delega),
+        inizioValidita: new FormControl(entity.getInizio()),
+        fineValidita: new FormControl(entity.getFine()),
       });
     });
   }
 
   public buildCreateForm() {
-      this.ruoloService.getAll().subscribe( (result2) => {
-        this.ruoli = result2;
-          this.form = new FormGroup({
-            utente: new FormControl(null),
-            ruolo: new FormControl(this.ruoli[0]),
-            entitaorganizzativa: new FormControl(null),
-            note: new FormControl(''),
-            provvedimento: new FormControl(''),
-            admin: new FormControl(false),
-            inizioValidita: new FormControl(''),
-            fineValidita: new FormControl('')
+    this.ruoloService.getAll().subscribe( (result2) => {
+      this.ruoli = result2;
+      this.form = new FormGroup({
+        utente: new FormControl(null),
+        ruolo: new FormControl(this.ruoli[0]),
+        entitaorganizzativa: new FormControl(null),
+        note: new FormControl(''),
+        provvedimento: new FormControl(''),
+        attivo: new FormControl(true),
+        delega: new FormControl(false),
+        inizioValidita: new FormControl(''),
+        fineValidita: new FormControl('')
       });
     });
   }
@@ -135,7 +141,8 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
       this.form.value.entitaorganizzativa,
       this.form.value.note,
       this.form.value.provvedimento,
-      this.form.value.admin,
+      this.form.value.attivo,
+      this.form.value.delega,
       this.form.value.inizioValidita,
       this.form.value.fineValidita
     );

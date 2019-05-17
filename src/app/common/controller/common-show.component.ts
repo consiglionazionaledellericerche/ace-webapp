@@ -3,6 +3,7 @@ import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {OnInit} from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
+import { Observable } from 'rxjs';
 
 export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
@@ -20,7 +21,7 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
       this.route.queryParams.subscribe( (queryParams) => {
         this.parseQueryParams(queryParams);
         console.log(params);
-        this.service.getById(params['id']).subscribe(
+        this.fetchEntity(params['id']).subscribe(
           (entity) => {
             this.setEntity(entity);
             this.onEntityFetch();
@@ -31,6 +32,10 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
     this.breadcrumbs =  new Breadcrumbs().withModule(this.service.getModule()).withRoute(this.service.getRoute())
       .withList().withShow(true);
+  }
+
+  public fetchEntity(id): Observable<T> {
+    return this.service.getById(id);
   }
 
   public onEntityFetch() {}

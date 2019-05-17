@@ -329,13 +329,14 @@ export abstract class CommonService<T extends Base> {
    * @param {HttpParams} params
    * @returns {Observable<any>}
    */
-  public getArray(relativePath: string, params: HttpParams): Observable<T[]> {
+  public getArray(relativePath: string, params: HttpParams, customRequestMapping?: string): Observable<T[]> {
 
+    const requestMapping = customRequestMapping ? customRequestMapping :  this.getRequestMapping();
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {
 
-          return this.httpClient.get<T[]>(apiBase + this.getRequestMapping() + relativePath,{params: params})
+          return this.httpClient.get<T[]>(apiBase + requestMapping + relativePath,{params: params})
             .pipe(
               map( (result: T[]) => {
                 const items: T[] = result.map((item) => {
@@ -387,6 +388,8 @@ export abstract class CommonService<T extends Base> {
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {
+
+          debugger;
 
           return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/' + relativePath, Helpers.objToJsonObj(obj))
             .pipe(

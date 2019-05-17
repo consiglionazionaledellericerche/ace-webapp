@@ -30,7 +30,9 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
+      <app-show-text [label]="'delega'" [value]="entity.delega"></app-show-text>
+
+      <app-show-text [label]="'attivo'" [value]="entity.attivo"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -42,6 +44,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 export class RuoloUtenteShowComponent extends CommonShowComponent<RuoloUtente> implements OnInit {
 
   entity: RuoloUtente;
+
+  public ruoloUtenteDelegante: RuoloUtente;
 
   public constructor(protected service: RuoloUtenteService,
                      protected route: ActivatedRoute) {

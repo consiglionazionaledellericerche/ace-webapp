@@ -41,6 +41,10 @@ import {GerarchiaTreeSpostamentoComponent
 } from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
 import {EntitaOrganizzativaEditValiditaComponent} from './entitaorganizzativa/entitaorganizzativa-edit-validita.component';
 import {GerarchiaEditValiditaComponent} from './gerarchia/gerarchia-edit-validita.component';
+import { DelegaEditComponent } from './delega/delega-edit.component';
+import { DelegaService } from './delega/delega.service';
+import { DelegaListComponent } from './delega/delega-list.component';
+import { DelegaShowComponent } from './delega/delega-show.component';
 
 const adminRoutes: Routes = [
 
@@ -95,6 +99,14 @@ const adminRoutes: Routes = [
     { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
     { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
   ], canActivate: [AuthGuard], data: {service: ServiceReg.GERARCHIA_TREE} },
+
+  { path: DelegaService.ROUTE, component: AnagraficaSectionComponent, children: [
+      { path: '', component: DelegaListComponent },
+      { path: 'create', component: DelegaEditComponent },
+      { path: 'edit/:id', component: DelegaEditComponent },
+      { path: 'show/:id', component: DelegaShowComponent },
+    ], canActivate: [AuthGuard], data: {service: ServiceReg.DELEGA} },
+
 ];
 
 @NgModule({
