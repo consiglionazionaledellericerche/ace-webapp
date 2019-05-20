@@ -120,6 +120,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.username,
       null,
       null,
+      null,
       this.form.value.tipoContratto,
       null
     );

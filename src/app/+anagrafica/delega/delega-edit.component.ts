@@ -16,7 +16,6 @@ import { UtenteService } from '../../+configurazione/utente/utente.service';
 import { CommonEditComponent } from '../../common/controller/common-edit.component';
 import { Observable } from 'rxjs';
 import { Delega } from './delega.model';
-import { Utente } from '../../+configurazione/utente/utente.model';
 
 @Component({
   selector: 'app-createdelega',
@@ -133,7 +132,7 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
   public items: RuoloUtente[] = [];
   public ruoli: Ruolo[];
   public ruolo: Ruolo;
-  public utenteDelegato: Utente;
+  // public utenteDelegato: Utente;
 
   public utenteId = null;
 
@@ -212,15 +211,15 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
             this.updateTree();
             return;
           }
-          // quando cambia la persona si deve fetchare il suo utente
-          if ((!this.utenteDelegato && val.persona && val.persona.username)
-            || (val.persona && val.persona.username && val.persona.username !== this.utenteDelegato.username) ) {
-            // update utente delegato
-            this.utenteService.byUsername(val.persona.username).subscribe(u => {
-              this.utenteDelegato = u;
-            });
-            return;
-          }
+          // // quando cambia la persona si deve fetchare il suo utente
+          // if ((!this.utenteDelegato && val.persona && val.persona.username)
+          //   || (val.persona && val.persona.username && val.persona.username !== this.utenteDelegato.username) ) {
+          //   // update utente delegato
+          //   this.utenteService.byUsername(val.persona.username).subscribe(u => {
+          //     this.utenteDelegato = u;
+          //   });
+          //   return;
+          // }
 
         });
 
@@ -233,7 +232,7 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
   public buildInstance(): Delega {
 
     const delega = new Delega(this.form.value.id,
-      this.utenteDelegato,
+      this.form.value.persona.utente,
       this.form.value.ruolo,
       this.entitaOrganizzativa,
       this.form.value.note,
