@@ -50,7 +50,7 @@ export class DelegaService extends CommonService<Delega> {
 
   public ruoliDelegabili(username: string): Observable<Ruolo[]> {
 
-    return this.ruoloService.getArray( '/ruolidelegabili/' + 'alessandro-martelli', new HttpParams(), this.getRequestMapping());
+    return this.ruoloService.getArray( '/ruolidelegabili/' + username, new HttpParams(), this.getRequestMapping());
   }
 
 }
