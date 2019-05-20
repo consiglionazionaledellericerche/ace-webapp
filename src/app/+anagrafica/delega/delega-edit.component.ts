@@ -28,9 +28,17 @@ import { Delega } from './delega.model';
       <!-- Title -->
       <app-layout-title [title]="'deleghe'"></app-layout-title>
 
-      <div class="alert alert-info" role="alert">
+      <div *ngIf="ruolo" class="alert alert-info" role="alert">
           Crea una nuova delega.
       </div>
+
+      <div *ngIf="!ruolo && form">
+          <div class="alert alert-info" role="alert">
+              In questo momento l'utente collegato non dispone di alcun ruolo delegabile.
+          </div>
+          <app-button-back [route]="getBack()"></app-button-back>
+      </div>
+
 
 
       <!-- Form -->
