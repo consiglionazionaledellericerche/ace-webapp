@@ -2,7 +2,7 @@
 import {of as observableOf, Observable} from 'rxjs';
 
 import {map} from 'rxjs/operators';
-import {Component, Injector, OnInit} from '@angular/core';
+import {Component, Injector, OnInit, Input} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
@@ -26,13 +26,13 @@ import {Carattere} from './carattere.enum';
   template: `
 
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-breadcrumbs *ngIf="!fromCopia" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
     <div *ngIf="isLoaded()">
 
       <!-- Header -->
-      <app-edit-header-layout [form]="form" [entity]="entity"
+      <app-edit-header-layout *ngIf="!fromCopia" [form]="form" [entity]="entity"
                               [translationPrefix]="'entitaorganizzativa'"></app-edit-header-layout>
 
       <!-- Form -->
@@ -111,7 +111,7 @@ import {Carattere} from './carattere.enum';
           <app-control-text formControlName="telefono3"></app-control-text>
 
 
-        <app-button-crud [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}"
+        <app-button-crud *ngIf="!fromCopia" [valid]="form.valid" [queryParams]="{ 'ref': editBackFragment()}"
                          [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()">
         </app-button-crud>
 
@@ -139,6 +139,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   public dataRif;
 
   public entity: EntitaOrganizzativa;
+
+  @Input() public fromCopia = false;
 
   public tipi: TipoEntitaOrganizzativa[];
 
@@ -249,13 +251,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.sigla,
       this.form.value.idnsip,
       this.form.value.cdsuo,
-      this.isCreate() ? this.form.value.inizioValidita : this.entity.inizioValidita,
+      this.isCreate() || this.fromCopia ? this.form.value.inizioValidita : this.entity.inizioValidita,
       this.isCreate() ? this.form.value.fineValidita : this.entity.fineValidita,
       this.form.value.carattere,
       this.form.value.tipo,
       null,
       null,
-
       this.form.value.email,
       this.form.value.pec,
       this.form.value.sitoweb,

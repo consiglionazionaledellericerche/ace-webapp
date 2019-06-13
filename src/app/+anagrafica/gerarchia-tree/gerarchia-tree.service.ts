@@ -110,7 +110,6 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
   public getTree(tipoGerarchiaId: number, rootNode: Gerarchia,
                  dataRif: Date, force: Boolean = false, selectedId, filter): Observable<TreeView> {
 
-    debugger;
     let path = this.getRequestMapping();
     if (rootNode) {
       path = path + '/' + tipoGerarchiaId + '/' + rootNode.getId();

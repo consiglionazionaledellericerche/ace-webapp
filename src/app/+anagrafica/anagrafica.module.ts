@@ -44,6 +44,7 @@ import {RuoloPersonaShowComponent} from './ruolopersona/ruolopersona-show.compon
 import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {AnagraficaSectionComponent} from './anagrafica-section.component';
 import {GerarchiaTreeEntitaOrganizzativaComponent} from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
+import {GerarchiaTreeCopiaAssociaComponent} from './gerarchia-tree/gerarchia-tree-copia-associa/gerarchia-tree-copiaassocia.component';
 import {GerarchiaTreeDisassociazioneComponent} from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
 import {GerarchiaTreeSpostamentoComponent} from './gerarchia-tree/gerarchia-tree-spostamento/gerarchia-tree-spostamento.component';
 import {EntitaLocaleCreateModalComponent} from './entitalocale/entitalocale-create-modal.component';
@@ -67,6 +68,7 @@ import { DelegaShowComponent } from './delega/delega-show.component';
     GerarchiaTreeComponent,
     GerarchiaTreeWizardComponent,
     GerarchiaTreeEntitaOrganizzativaComponent,
+    GerarchiaTreeCopiaAssociaComponent,
     GerarchiaTreeDisassociazioneComponent,
     GerarchiaTreeSpostamentoComponent,
 

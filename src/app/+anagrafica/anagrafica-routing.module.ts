@@ -35,6 +35,7 @@ import {RuoloPersonaService} from './ruolopersona/ruolopersona.service';
 import {ServiceReg} from '../auth/auth.module';
 import {GerarchiaTreeEntitaOrganizzativaComponent
 } from './gerarchia-tree/gerarchia-tree-entita-organizzativa/gerarchia-tree-entitaorganizzativa.component';
+import {GerarchiaTreeCopiaAssociaComponent} from './gerarchia-tree/gerarchia-tree-copia-associa/gerarchia-tree-copiaassocia.component';
 import {GerarchiaTreeDisassociazioneComponent
 } from './gerarchia-tree/gerarchia-tree-disassociazione/gerarchia-tree-disassociazione.component';
 import {GerarchiaTreeSpostamentoComponent
@@ -96,6 +97,7 @@ const adminRoutes: Routes = [
     { path: '', component: GerarchiaTreeComponent },
     { path: GerarchiaTreeWizardService.INTERNAL_ROUTE, component: GerarchiaTreeWizardComponent },
     { path: GerarchiaTreeWizardService.RUOTE_ENTITA_ORGANIZZATIVA, component: GerarchiaTreeEntitaOrganizzativaComponent},
+    { path: GerarchiaTreeWizardService.RUOTE_COPIA_ASSOCIA, component: GerarchiaTreeCopiaAssociaComponent},
     { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
     { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
   ], canActivate: [AuthGuard], data: {service: ServiceReg.GERARCHIA_TREE} },

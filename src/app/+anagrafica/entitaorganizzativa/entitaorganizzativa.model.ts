@@ -78,6 +78,13 @@ export class EntitaOrganizzativa extends Period {
     return this.tipo.getId() === TipoEntitaOrganizzativa.RSU;
   }
 
+  public isLivelloPadreSedi() {
+    return this.tipo.getCategorie() && 
+      this.tipo.getCategorie().filter( categoria => {
+        return categoria.sigla === TipoEntitaOrganizzativa.LIVELLO_PADRE_SEDI;
+      }).length !== 0;
+  }
+
   public getLabelIndirizzoPrincipale(): string {
     return this.indirizzoPrincipale ? this.indirizzoPrincipale.getLabel() : null;
   }

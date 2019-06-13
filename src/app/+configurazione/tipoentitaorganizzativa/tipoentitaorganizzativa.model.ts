@@ -3,18 +3,21 @@ import {Legend} from '../../common/model/legend.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {Helpers} from '../../common/helpers/helpers';
+import {CategoriaTipiEo} from '../categoriatipieo/categoriatipieo.model';
 
+import { from } from 'rxjs';
 export class TipoEntitaOrganizzativa extends Period {
 
   public static DIPARTIMENTO = 21;
   public static ISTITUTO = 1;
   public static RSU = 33;
+  public static LIVELLO_PADRE_SEDI = 'LPS';
 
   constructor(protected id: number,
               public descr: string,
               public sigla: string,
               public colore: string,
-              public categorie: number[],
+              public categorie: any[],
               public inizioValidita: Date,
               public fineValidita: Date) {
     super(id, inizioValidita, fineValidita);
@@ -26,6 +29,10 @@ export class TipoEntitaOrganizzativa extends Period {
 
   public getLabel() {
     return this.descr;
+  }
+
+  public getCategorie() {
+    return this.categorie;
   }
 
   public getLegend(): Legend {

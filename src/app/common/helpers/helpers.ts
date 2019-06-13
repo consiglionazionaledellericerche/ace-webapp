@@ -28,6 +28,13 @@ export class Helpers {
     return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
   }
 
+  public static addDays(date: Date, noOfDays: number): Date {
+    if (date === null) {
+      return null;
+    }
+    return new Date(date.getTime() + (noOfDays * (1000 * 60 * 60 * 24)));
+  }
+
   public static formatDate(date: Date): string {
     if (date === null) {
       return null;

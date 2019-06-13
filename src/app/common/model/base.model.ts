@@ -6,7 +6,7 @@ export abstract class Base {
 
   constructor(protected id: number) {}
 
-  public getId() {
+  public getId() : number {
     return this.id;
   }
 

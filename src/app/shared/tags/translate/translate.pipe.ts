@@ -178,6 +178,7 @@ export const translations = {
   'disassociazione.ramo.in.gerarchia': 'Disassociazione ramo da gerarchia',
   'validita.entitaorganizzativa': 'Modifica validità entita organizzativa',
   'nuovaassociazione': 'Associa entità organizzativa esistente',
+  "copia-associa": "Copia entità e Associa",
 
   'id': 'Id',
   'descr' : 'Descrizione',
@@ -225,6 +226,8 @@ export const translations = {
   'padre': 'Padre',
   'figlio': 'Figlio',
   'entitaOrganizzativa': 'Entita Organizzativa',
+  'entitaOrganizzativaDaCopiare': 'Entita Organizzativa da copiare',
+  'chiudiEntitaCopiata': 'Chiudi entita copiata',
   'dataDisassociazione': 'Data Disassociazione',
   'dataSpostamento': 'Data Spostamento',
   'tipo': 'Tipo',
