@@ -117,7 +117,11 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
 
     let params = new HttpParams();
     if (tipoGerarchiaId) {
-      params = new HttpParams().set('tipo', tipoGerarchiaId + '').set('dateRif', Helpers.formatDate(dataRif));
+      params = params.set('tipo', tipoGerarchiaId + '');
+    }
+
+    if (dataRif) {
+      params = params.set('dateRif', Helpers.formatDate(dataRif));
     }
 
     return this.configService.getApiBase().pipe(switchMap( apiBase => {

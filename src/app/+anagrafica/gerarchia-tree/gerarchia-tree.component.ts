@@ -185,7 +185,7 @@ export class GerarchiaTreeComponent implements OnInit {
     this.tipoGerarchia = this.form.value.tipoGerarchia;
     const id = this.form.value.tipoGerarchia.id;
     const data = this.form.value.data;
-    if (id && data) {
+    if (id) {
       this.gerarchiaTreeService
         .getTree(id, null, data, true, this.fragment, this.filter).subscribe(tree => {
         this.tree = tree;
