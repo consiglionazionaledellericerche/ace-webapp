@@ -240,13 +240,13 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                         </a>
                       </li>
 
-                      <li *ngIf="node.entity.isLivelloPadreSedi()" role="menuitem" >
+                      <li *ngIf="node.entity.isLivelloPadreSedi()" rolse="menuitem" >
                         <a [routerLink]="['copia-associa']"
                           [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
                             gerarchiaId: node.gerarchiaId,
                             dataRif: node.getDataRif()}"
                           class="dropdown-item">
-                          <i class="fa fa-copy"></i> Copia entità e Associa
+                          <i class="fa fa-copy"></i> Associa copiando da...
                         </a>
                       </li>
                     </ul>
