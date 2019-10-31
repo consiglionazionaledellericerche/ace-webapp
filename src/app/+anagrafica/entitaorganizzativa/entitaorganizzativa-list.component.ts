@@ -50,7 +50,7 @@ import { TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipoge
           [noLabel]="true"
           [prepend]="'search'"
           [items]="tipigerarchia"
-          [placeholder]="'Tutti i Tipi gerarchia tranne'"
+          [placeholder]="'Enità non presente in gerarchia...'"
           [showValidation]="false"
           [ttip]="'tipogerarchia.filter.not.present'"
           formControlName="tipoGerarchia"

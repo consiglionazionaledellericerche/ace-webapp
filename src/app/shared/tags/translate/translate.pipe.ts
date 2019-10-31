@@ -49,6 +49,7 @@ export const translations = {
 
   'tipigerarchia': 'Tipi Gerarchia',
   'tipogerarchia': 'Tipo Gerarchia',
+  'tipogerarchia.filter.not.present': 'Non presente nel tipo Gerarchia',
   'tipogerarchia.create': 'Nuovo Tipo Gerarchia',
   'tipogerarchia.edit': 'Modifica Tipo Gerarchia',
   'tipogerarchia.show': 'Tipo Gerarchia',
