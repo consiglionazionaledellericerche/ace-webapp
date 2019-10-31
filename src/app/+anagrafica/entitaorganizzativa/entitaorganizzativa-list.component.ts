@@ -11,6 +11,8 @@ import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaor
 import {Helpers} from '../../common/helpers/helpers';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
+import { TipoGerarchia } from '../../+configurazione/tipogerarchia/tipogerarchia.model';
+import { TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -39,6 +41,19 @@ import {Observable} from 'rxjs';
             [showValidation]="false"
             [ttip]="'tipoentitaorganizzativa'"
             formControlName="tipo"
+          >
+          </app-control-select-model>
+
+          <app-control-select-model
+          [allowClear]="true"
+          [inline]="true"
+          [noLabel]="true"
+          [prepend]="'search'"
+          [items]="tipigerarchia"
+          [placeholder]="'Tutti i Tipi gerarchia tranne'"
+          [showValidation]="false"
+          [ttip]="'tipogerarchia.filter.not.present'"
+          formControlName="tipoGerarchia"
           >
           </app-control-select-model>
 
@@ -76,10 +91,13 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
 
   public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
 
+  public tipigerarchia: TipoGerarchia[];
+
   public dataRif = new Date();
 
   public constructor(public service: EntitaOrganizzativaService,
                      private tipoService: TipoEntitaOrganizzativaService,
+                     private tipoGerarchiaService: TipoGerarchiaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService) {
@@ -94,7 +112,8 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
     const fg = new FormGroup({
       term: new FormControl(''),
       data: new FormControl(new Date()),
-      tipo: new FormControl(null)
+      tipo: new FormControl(null),
+      tipoGerarchia: new FormControl(null)
     });
     return fg;
   }
@@ -107,6 +126,9 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
     this.tipoService.forSelect({'data': this.dataRif}).subscribe((items) => {
       this.tipientitaorganizzativa = items;
     });
+    this.tipoGerarchiaService.forSelect({'data': this.dataRif}).pipe(map((items) => {
+      this.tipigerarchia = items;
+    }));
   }
 
   /**
@@ -128,6 +150,8 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
   filterFormFetchOptions(): Observable<any> {
     return this.tipoService.forSelect({'data': this.dataRif}).pipe(map((items) => {
       this.tipientitaorganizzativa = items;
+    })) && this.tipoGerarchiaService.forSelect({'data': this.dataRif}).pipe(map((items) => {
+      this.tipigerarchia = items;
     }));
   }
 
