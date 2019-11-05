@@ -66,7 +66,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   public buildUpdateForm(id: number, entity: Contesto) {
     const descrUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingDescr');
     const siglaUnique = new UniqueFieldValidator(this.injector, this.entity, ContestoService, 'existingSigla');
-    debugger;
+    // debugger;
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
@@ -89,7 +89,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
   }
 
   public buildInstance(): Contesto {
-    debugger;
+    // debugger;
     return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.ruoli, this.form.value.ruoliManager);
   }
 

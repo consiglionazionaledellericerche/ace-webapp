@@ -95,7 +95,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public getBack(): String {
-    debugger;
+    // debugger;
     if (this.isCreate()) {
       return '..';
     }

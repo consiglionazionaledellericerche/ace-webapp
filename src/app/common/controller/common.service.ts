@@ -389,7 +389,7 @@ export abstract class CommonService<T extends Base> {
       .pipe(
         switchMap((apiBase) => {
 
-          debugger;
+          // debugger;
 
           return this.httpClient.post<T>(apiBase + this.getRequestMapping() + '/' + relativePath, Helpers.objToJsonObj(obj))
             .pipe(

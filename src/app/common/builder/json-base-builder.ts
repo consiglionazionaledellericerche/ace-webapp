@@ -279,7 +279,8 @@ export class JsonBaseBuilder {
       json.provvedimento,
       json.admin,
       json.inizioValidita,
-      json.fineValidita);
+      json.fineValidita,
+      false);
   }
 
   public static jsonToDelega(json: any): Delega {
