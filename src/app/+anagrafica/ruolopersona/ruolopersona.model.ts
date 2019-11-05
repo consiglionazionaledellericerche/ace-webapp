@@ -16,7 +16,8 @@ export class RuoloPersona extends Period {
                 public provvedimento: string,
                 public admin: boolean,
                 public inizioValidita: string,
-                public fineValidita: string
+                public fineValidita: string,
+                public delega: boolean
   ) {
     super(id, inizioValidita, fineValidita);
   }
