@@ -3,7 +3,7 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
@@ -11,6 +11,9 @@ import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogera
 import {Legend} from '../../common/model/legend.model';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
+import {ConfigService} from '../../core/config.service';
+import {HttpClient} from '@angular/common/http';
+import {ApiMessageService} from '../../core/api-message.service';
 
 @Component({
   selector: 'app-gerarchia',
@@ -56,7 +59,7 @@ import {Observable} from 'rxjs';
           </app-control-text>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-
+          <app-button-csv [active]="isFilterPresent()" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
@@ -89,7 +92,7 @@ import {Observable} from 'rxjs';
 
   `
 })
-export class GerarchiaListComponent extends CommonListComponent<Gerarchia> implements OnInit {
+export class GerarchiaListComponent extends CommonListCsvComponent<Gerarchia> implements OnInit {
 
   public items: Gerarchia[] = [];
 
@@ -99,8 +102,11 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
                      protected tipoService: TipoGerarchiaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected configService: ConfigService,
+                     protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
   }
 
   public setItems(items: Gerarchia[]) {
@@ -121,6 +127,10 @@ export class GerarchiaListComponent extends CommonListComponent<Gerarchia> imple
     }));
   }
 
+  public isFilterPresent(): Boolean {
+    let filter = this.filterFormValue();
+    return filter.tipo || filter.term;
+  }
 
   public getLegend() {
     const legends = Legend.legendForGerarchia(this.items)
