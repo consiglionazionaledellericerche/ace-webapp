@@ -59,7 +59,7 @@ import {ApiMessageService} from '../../core/api-message.service';
                                   [ttip]="'personaentitaorganizzativa.validita'"></app-control-datepicker>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-          <app-button-csv (click)="getCsv()"></app-button-csv>
+          <app-button-csv [active]="isFilterPresent()" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
@@ -107,6 +107,11 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {
     this.items = items;
+  }
+
+  public isFilterPresent(): Boolean {
+    let filter = this.filterFormValue();
+    return filter.persona || filter.entitaorganizzativa;
   }
 
   public buildFilterForm(): FormGroup {
