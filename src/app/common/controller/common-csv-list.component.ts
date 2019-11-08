@@ -12,6 +12,7 @@ import {CommonService} from './common.service';
 import {ActivatedRoute} from '@angular/router';
 import {NavigationService} from '../../core/navigation.service';
 import {ConfigService} from '../../core/config.service';
+import { saveAs } from 'file-saver';
 
 export abstract class CommonListCsvComponent<T extends Base> extends CommonListComponent<T> implements OnInit, OnDestroy{
   
@@ -50,16 +51,8 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
       })
     ).subscribe(
       (result: any) => {
-        const url = window.URL.createObjectURL(result);
-        const a = document.createElement('a');
-        document.body.appendChild(a);
-        a.setAttribute('style', 'display: none');
-        a.href = url;
-        a.download = this.service.getRoute() + '.csv';
-        a.click();
-        window.URL.revokeObjectURL(url);
-        a.remove(); // remove the element
-        return result;      
+        var file = new File([result], this.service.getRoute() + '.csv', {type: "text/csv;charset=utf-8"});
+        saveAs(file);   
       }
     );
   }
