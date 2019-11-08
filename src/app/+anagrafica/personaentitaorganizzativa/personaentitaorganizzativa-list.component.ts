@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
@@ -9,6 +9,9 @@ import {PersonaService} from '../persona/persona.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
+import {ConfigService} from '../../core/config.service';
+import {HttpClient} from '@angular/common/http';
+import {ApiMessageService} from '../../core/api-message.service';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
@@ -56,7 +59,7 @@ import {NavigationService} from '../../core/navigation.service';
                                   [ttip]="'personaentitaorganizzativa.validita'"></app-control-datepicker>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-
+          <app-button-csv (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
@@ -81,7 +84,7 @@ import {NavigationService} from '../../core/navigation.service';
 
   `
 })
-export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent<PersonaEntitaOrganizzativa> implements OnInit {
+export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvComponent<PersonaEntitaOrganizzativa> implements OnInit {
 
   public items: PersonaEntitaOrganizzativa[] = [];
 
@@ -95,8 +98,11 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListComponent
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected configService: ConfigService,
+                     protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
   }
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {
