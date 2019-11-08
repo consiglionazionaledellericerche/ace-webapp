@@ -9,6 +9,7 @@ import {FormLayoutComponent} from './forms/form-layout.component';
 import {FormTemplateTextComponent} from './forms/form-template-text.component';
 import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
 import {ButtonNewComponent} from './buttons/button-new.component';
+import {ButtonCsvComponent} from './buttons/button-csv.component';
 import {ButtonSaveComponent} from './buttons/button-save.component';
 import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonBackComponent} from './buttons/button-back.component';
@@ -73,6 +74,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     ButtonsLayoutComponent,
 
     ButtonNewComponent,
+    ButtonCsvComponent,
     ButtonSaveComponent,
     ButtonCancelComponent,
     ButtonBackComponent,
@@ -157,6 +159,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     ButtonsLayoutComponent,
 
     ButtonNewComponent,
+    ButtonCsvComponent,
     ButtonSaveComponent,
     ButtonCancelComponent,
     ButtonBackComponent,

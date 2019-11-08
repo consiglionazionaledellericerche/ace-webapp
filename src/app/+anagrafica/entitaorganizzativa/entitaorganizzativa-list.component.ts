@@ -3,7 +3,7 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
@@ -11,8 +11,11 @@ import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaor
 import {Helpers} from '../../common/helpers/helpers';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
-import { TipoGerarchia } from '../../+configurazione/tipogerarchia/tipogerarchia.model';
-import { TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {TipoGerarchia } from '../../+configurazione/tipogerarchia/tipogerarchia.model';
+import {TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {ConfigService} from '../../core/config.service';
+import {HttpClient} from '@angular/common/http';
+import {ApiMessageService} from '../../core/api-message.service';
 
 @Component({
   selector: 'app-entitaorganizzativa',
@@ -66,7 +69,7 @@ import { TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipoge
 
           <app-button-new [active]="canCreate"
                           class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
-
+          <app-button-csv (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
@@ -85,7 +88,7 @@ import { TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipoge
 
   `
 })
-export class EntitaOrganizzativaListComponent extends CommonListComponent<EntitaOrganizzativa> implements OnInit {
+export class EntitaOrganizzativaListComponent extends CommonListCsvComponent<EntitaOrganizzativa> implements OnInit {
 
   public items: EntitaOrganizzativa[] = [];
 
@@ -100,8 +103,11 @@ export class EntitaOrganizzativaListComponent extends CommonListComponent<Entita
                      private tipoGerarchiaService: TipoGerarchiaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected configService: ConfigService,
+                     protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
   }
 
   public setItems(items: EntitaOrganizzativa[]) {

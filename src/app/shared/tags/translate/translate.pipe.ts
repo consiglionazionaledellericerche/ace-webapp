@@ -275,6 +275,7 @@ export const translations = {
   'edit': 'Modifica',
   'remove': 'Rimuovi',
   'add': 'Aggiungi',
+  'csv': 'Estrai dati in csv',
 
   'required': 'Obbligatorio',
   'UniqueValidator': 'Deve essere unico',

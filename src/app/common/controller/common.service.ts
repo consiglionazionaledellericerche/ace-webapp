@@ -81,7 +81,6 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<T[]>}
    */
   public getAll(filter?: {}, path?: string): Observable<T[]> {
-
     path = path ? path : '';
 
     let params = new HttpParams();
@@ -133,7 +132,6 @@ export abstract class CommonService<T extends Base> {
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {
-
           return this.httpClient.get<Page<T>>(apiBase + this.getRequestMapping(), {params: params})
             .pipe(
               map((result) => {
@@ -500,7 +498,7 @@ export abstract class CommonService<T extends Base> {
    * @param {HttpParams} httpParams
    * @returns {HttpParams}
    */
-  private appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
+  public appendToImmutableHttpParams(obj: {}, httpParams: HttpParams) {
     if (obj === undefined) {
       return httpParams;
     }

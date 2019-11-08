@@ -3,13 +3,16 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleService} from './entitalocale.service';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
+import {ConfigService} from '../../core/config.service';
+import {HttpClient} from '@angular/common/http';
+import {ApiMessageService} from '../../core/api-message.service';
 
 @Component({
   selector: 'app-entitalocale',
@@ -46,7 +49,7 @@ import {Observable} from 'rxjs';
           </app-control-text>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-
+          <app-button-csv (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
@@ -77,7 +80,7 @@ import {Observable} from 'rxjs';
 
   `
 })
-export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale> implements OnInit {
+export class EntitaLocaleListComponent extends CommonListCsvComponent<EntitaLocale> implements OnInit {
 
   public items: EntitaLocale[] = [];
 
@@ -87,8 +90,11 @@ export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale>
                      private tipoService: TipoEntitaLocaleService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected configService: ConfigService,
+                     protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
   }
 
   public setItems(items: EntitaLocale[]) {
