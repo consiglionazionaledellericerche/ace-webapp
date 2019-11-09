@@ -51,8 +51,7 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
       })
     ).subscribe(
       (result: any) => {
-        var file = new File([result], this.service.getRoute() + '.csv', {type: "text/csv;charset=utf-8"});
-        saveAs(file);   
+        saveAs(result, this.service.getRoute() + '.csv');   
       }
     );
   }
