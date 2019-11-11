@@ -1,11 +1,8 @@
 
-import {map, switchMap} from 'rxjs/operators';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
-import {Observable} from 'rxjs';
-
-
-
+import {HttpClient, HttpParams, HttpErrorResponse} from '@angular/common/http';
+import {throwError as observableThrowError, Observable} from 'rxjs';
 
 import {Helpers} from '../../common/helpers/helpers';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
@@ -16,9 +13,11 @@ import {Gerarchia} from '../gerarchia/gerarchia.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {CommonService} from '../../common/controller/common.service';
-import {ApiMessageService} from '../../core/api-message.service';
+import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+
+import {SpringError} from '../../common/model/spring-error.model';
 
 @Injectable()
 export class GerarchiaTreeService extends CommonService<TreeView> {
@@ -203,6 +202,33 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     }));
   }
 
+  public getCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string) {
+    let params =  new HttpParams().set('dateRif', Helpers.formatDate(dataRif))
+      .set('tipo', tipoGerarchia.getId() + '')
+      .set('term', term);
+
+    console.log(params);
+    this.configService.getApiBase()
+    .pipe(
+      switchMap((apiBase) => {
+        return this.httpClient.get(apiBase + this.getApiService() + '/v' + this.getApiVersion() + '/' + 'gerarchia/csv', {params: params, responseType: 'blob'})
+          .pipe(
+            map((result) => {
+              return result;
+            }),
+            catchError( (error: HttpErrorResponse) => {
+              const springError = new SpringError(error);
+              this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+              return observableThrowError(error.error);
+            })
+          );
+      })
+    ).subscribe(
+      (result: any) => {
+        saveAs(result, 'gerarchia.csv');
+      }
+    );
+  }
 
   /**
    * La gerarchia-tree su cui l'utente può delegare il ruolo.

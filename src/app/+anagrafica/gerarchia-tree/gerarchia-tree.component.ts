@@ -80,7 +80,7 @@ import {Base} from '../../common/model/base.model';
               </li>
             </ul>
           </div>
-
+          <app-button-csv [active]="isFilterPresent()" (click)="getCsv()"></app-button-csv>
           <!--<app-button-new class="" [title]="'Nuova radice'" [route]="'tree-wizard'"-->
                           <!--[queryParams]="getNewRootQueryParams()"></app-button-new>-->
 
@@ -175,6 +175,14 @@ export class GerarchiaTreeComponent implements OnInit {
 
     });
 
+  }
+
+  public isFilterPresent(): Boolean {
+    return this.filter && this.filter.target.value;
+  }
+
+  public getCsv() {
+    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter.target.value);
   }
 
   private update() {

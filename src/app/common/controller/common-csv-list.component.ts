@@ -7,7 +7,7 @@ import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {catchError, map, switchMap} from 'rxjs/operators';
 import {CommonListComponent} from './common-list.component';
 import {ChangeDetectorRef, OnDestroy, OnInit} from '@angular/core';
-import {HttpClient, HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import {CommonService} from './common.service';
 import {ActivatedRoute} from '@angular/router';
 import {NavigationService} from '../../core/navigation.service';
