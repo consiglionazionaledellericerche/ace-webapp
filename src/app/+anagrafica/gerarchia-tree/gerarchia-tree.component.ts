@@ -178,7 +178,7 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   public getCsv() {
-    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter.target.value);
+    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter ? this.filter.target.value : '');
   }
 
   private update() {
