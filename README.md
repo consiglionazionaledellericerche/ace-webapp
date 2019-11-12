@@ -31,3 +31,11 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 https://stackoverflow.com/questions/40366212/angular-cli-ng-serve-livereload-not-working
 sudo sysctl fs.inotify.max_user_watches=524288
 sudo sysctl -p --system
+
+#### Aggiornamento container in produzione
+```
+docker-compose rm -f -s -v webapp  
+docker pull docker.si.cnr.it/ace/ace-webapp:latest
+docker-compose up -d webapp
+docker-compose logs -f webapp
+```
