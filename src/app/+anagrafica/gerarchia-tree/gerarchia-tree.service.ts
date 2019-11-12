@@ -203,11 +203,9 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
   }
 
   public getCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string) {
-    let params =  new HttpParams().set('data', Helpers.formatDate(dataRif))
+    let params =  new HttpParams().set('data', dataRif ? Helpers.formatDate(dataRif) : '')
       .set('tipo', tipoGerarchia.getId() + '')
       .set('term', term);
-
-    console.log(params);
     this.configService.getApiBase()
     .pipe(
       switchMap((apiBase) => {
