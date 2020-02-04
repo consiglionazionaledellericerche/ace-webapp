@@ -47,7 +47,7 @@ import { EntitaOrganizzativaService } from '../entitaorganizzativa/entitaorganiz
           >
           </app-control-select-model>
           <ng-template #popTemplate><h6>Ultimo id NSIP utilizzato <span class="text-info">{{lastIdNSIP}}</span></h6></ng-template>
-          <i class="fa fa-2x fa-line-chart text-info ml-1 mr-1" [popover]="popTemplate"></i>
+          <i class="fa fa-2x fa-sort-amount-asc fa-rotate-180 text-info ml-1 mr-1" [popover]="popTemplate"></i>
           <app-control-datepicker
             [inline]="true"
             [noLabel]="true"
