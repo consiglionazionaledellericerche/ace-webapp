@@ -14,6 +14,7 @@ import {Helpers} from '../../common/helpers/helpers';
 import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
 import {NavigationService} from '../../core/navigation.service';
 import {Base} from '../../common/model/base.model';
+import { EntitaOrganizzativaService } from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -45,7 +46,8 @@ import {Base} from '../../common/model/base.model';
             formControlName="tipoGerarchia"
           >
           </app-control-select-model>
-
+          <ng-template #popTemplate><h6>Ultimo id NSIP utilizzato <span class="text-info">{{lastIdNSIP}}</span></h6></ng-template>
+          <i class="fa fa-2x fa-line-chart text-info ml-1 mr-1" [popover]="popTemplate"></i>
           <app-control-datepicker
             [inline]="true"
             [noLabel]="true"
@@ -106,6 +108,7 @@ export class GerarchiaTreeComponent implements OnInit {
   tree: TreeView;
   tipiGerarchia: TipoGerarchia[] = [];
   tipoGerarchia: TipoGerarchia;
+  lastIdNSIP: String;
   fragment;
   filter;
 
@@ -116,6 +119,7 @@ export class GerarchiaTreeComponent implements OnInit {
    */
   public constructor(private gerarchiaTreeService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
+                     private entitaOrganizzativaService: EntitaOrganizzativaService,
                      private route: ActivatedRoute,
                      private navigationService: NavigationService) {}
 
@@ -195,6 +199,9 @@ export class GerarchiaTreeComponent implements OnInit {
         this.tree = tree;
       });
     }
+    this.entitaOrganizzativaService.lastIdnsip(id).subscribe(result => {
+      this.lastIdNSIP = result.idnsip;
+    });
   }
 
   public getLegend() {

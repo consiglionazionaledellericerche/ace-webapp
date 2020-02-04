@@ -53,4 +53,8 @@ export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativ
       .set('id', id ? id + '' : ''));
   }
 
+  public lastIdnsip(tipo: number): Observable<any> {
+    return this.getAny('/lastidnsip', new HttpParams()
+      .set('tipo', tipo ? tipo + '' : ''));
+  }
 }

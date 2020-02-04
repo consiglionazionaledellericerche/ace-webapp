@@ -381,6 +381,31 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
+    /**
+   * Get programmabile. Fornire il path relativo e i queryParams.
+   * @param {string} relativePath
+   * @param {HttpParams} params
+   * @returns {Observable<any>}
+   */
+  public getAny(relativePath: string, params: HttpParams): Observable<any> {
+
+    return this.configService.getApiBase()
+      .pipe(
+        switchMap((apiBase) => {
+
+          return this.httpClient.get<any>(apiBase + this.getRequestMapping() + relativePath,{params: params})
+            .pipe(
+              map( (result) => {
+                  return result;
+              }),
+              catchError((responseError: HttpErrorResponse) => {
+                return observableThrowError(responseError);
+              })
+            );
+        })
+      );
+  }
+
   public postEntity(relativePath: string, obj): Observable<T> {
 
     return this.configService.getApiBase()
