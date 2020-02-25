@@ -1,7 +1,7 @@
 
 import { of as observableOf, Observable, of } from 'rxjs';
 
-import {debounceTime} from 'rxjs/operators';
+import {debounceTime, switchMap, map} from 'rxjs/operators';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {Page} from '../model/page.model';
@@ -65,9 +65,23 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
       this.filterForm = this.buildFilterForm();
 
       // Sottoscrivo la modifica dei valori in filterForm
-      this.filterForm.valueChanges.pipe(debounceTime(300)).subscribe((changes) => {
-        this.onChangePage(0);
-      });
+      this.filterForm.valueChanges.pipe(
+        debounceTime(300),
+        switchMap(id =>  {
+          return this.service.getPageable(
+            this.navigationService.getPage(this.service.getRoute()), 
+            this.filterFormValue());
+        })
+      ).subscribe(
+        (pageResult: Page<T>) => {
+          this.setItems(pageResult.items);
+          this.count = pageResult.count;
+          if (!this.initialized) {
+            this.initialized = true;
+          }
+          this.changeDetector.detectChanges();
+        }
+      );
 
       // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
       // filterFormOnChange per il primo caricamento.
@@ -99,17 +113,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   }
 
   private loadList() {
-    this.service.getPageable(this.navigationService.getPage(this.service.getRoute()),
-      this.filterFormValue()).subscribe(
-      (pageResult: Page<T>) => {
-        this.setItems(pageResult.items);
-        this.count = pageResult.count;
-        if (!this.initialized) {
-          this.initialized = true;
-        }
-        this.changeDetector.detectChanges();
-      }
-    );
+    this.filterForm.updateValueAndValidity({ onlySelf: false, emitEvent: true })
   }
 
   // -------------------------------
