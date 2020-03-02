@@ -75,7 +75,7 @@ import { map } from 'rxjs/operators';
       </form>
     </app-list-header-layout>
     <!-- List -->
-    <app-list-layout [table]="service.getTable(items)"
+    <app-list-layout [loading]="loading" [table]="service.getTable(items)"
                      [items]="items" [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
       <li *ngFor="let item of items" [ngClass]="listItemClasses()">
         <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">

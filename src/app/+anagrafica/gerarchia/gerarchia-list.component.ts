@@ -64,7 +64,7 @@ import {ApiMessageService} from '../../core/api-message.service';
       </app-list-header-layout>
 
       <!-- List -->
-      <app-list-layout [table]="service.getTable(items)" [items]="items" [hasEditValidita]="true"
+      <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [hasEditValidita]="true"
                        [page]="getPage()" [count]="count" (onChangePage)="onChangePage($event)">
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
