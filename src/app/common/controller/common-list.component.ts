@@ -26,6 +26,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public canCreate = false;
 
+  public loading = false;
+
   // -------------------------------
   // Costruttore
   // -------------------------------
@@ -68,12 +70,16 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
       this.filterForm.valueChanges.pipe(
         debounceTime(300),
         switchMap(id =>  {
+          this.initialized = true;
+          this.loading = true;
+          this.changeDetector.detectChanges();
           return this.service.getPageable(
             this.navigationService.getPage(this.service.getRoute()), 
             this.filterFormValue());
         })
       ).subscribe(
         (pageResult: Page<T>) => {
+          this.loading = false;
           this.setItems(pageResult.items);
           this.count = pageResult.count;
           if (!this.initialized) {

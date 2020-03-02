@@ -9,37 +9,50 @@ import {Table} from '../../../common/model/table.model';
      `
     <div class="row">
       <div class="container">
-        <div *ngIf="items.length > 0; else nessun_item" >
 
-          <ul class="list-group" [ngClass]="classForDisplayList()">
-            <ng-content></ng-content>
-          </ul>
-
-          <table *ngIf="table" class="table table-hover table-bordered table-light" [ngClass]="classForDisplayTable()">
-            <thead class="table-secondary">
-            <th *ngFor="let key of table.keys"> {{ key | translate }}</th>
-            </thead>
-            <tbody>
-            <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
-                [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita">
-            </tr>
-            </tbody>
-          </table>
-
+        <div *ngIf="loading ; else results_table" style="text-align: center;">
+          Caricamento ...
+          <i class="fa fa-spinner fa-pulse fa-fw"></i>
         </div>
+
+        <ng-template #results_table>
+          <div *ngIf="count > 0; else nessun_item" >
+
+            <ul class="list-group" [ngClass]="classForDisplayList()">
+              <ng-content></ng-content>
+            </ul>
+
+            <table *ngIf="table" class="table table-hover table-bordered table-light" [ngClass]="classForDisplayTable()">
+              <thead class="table-secondary">
+              <th *ngFor="let key of table.keys"> {{ key | translate }}</th>
+              </thead>
+              <tbody>
+              <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
+                  [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita">
+              </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+          
+          </ng-template>
 
         <!-- Paging -->
         <app-list-pagination [items]="items" [page]="page" [count]="count" (onChangePage)="select($event)"></app-list-pagination>
 
-        <ng-template #nessun_item> {{ 'no_item' | translate }}</ng-template>
+        <ng-template #nessun_item style="text-align: center;"> {{ 'no_item' | translate }}</ng-template>
 
       </div>
     </div>
     `,
+styles: [`.loadingmask tr { color: lightgray ; }`]
 })
 export class ListLayoutComponent {
 
   @Input() table: Table = null;
+
+  @Input() loading : boolean;
 
   @Input() items = [];
 
