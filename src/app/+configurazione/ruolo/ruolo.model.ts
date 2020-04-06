@@ -20,12 +20,15 @@ export class Ruolo extends Base {
     return ['id', 'descr', 'sigla', 'contesti', 'tipiEntitaOrganizzativa'];
   }
 
-  public getLabel() {
-    let result = this.descr;
-      result += " - " + this.sigla + " [";
-      result += this.contesti.map(c => c.sigla).join(", ");
-      result += "]"
+  public getLabel(detailed?: Boolean) {
+    let result = this.descr +" - "+ this.sigla ;
+    if (detailed)
+      result += " ["+ this.getContesti() +"]";
     return result;
+  }
+
+  public getContesti() {
+    return this.contesti.map(c => c.sigla).join(", ")
   }
 
   public toTableRow(): TableRow {

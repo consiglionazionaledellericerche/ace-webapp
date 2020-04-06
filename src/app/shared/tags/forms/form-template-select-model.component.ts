@@ -36,7 +36,7 @@ declare var $: any;   // not required
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
-              {{ item.getLabel() }}
+              {{ item.getLabel(detailedLabel) }}
             </option>
 
             <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
@@ -77,6 +77,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   @Input() enums: Enum[];
 
   @Input() showAsList: false;
+
+  @Input() detailedLabel: false;
 
   @Output() onChangeEvent = new EventEmitter<any>();
 

@@ -39,6 +39,7 @@ import {UtenteService} from '../utente/utente.service';
           <app-control-select-model
                   [items]="ruoli"
                   [appendText]="'*'"
+                  [detailedLabel]="true"
                   [ttipAppend]="'required' | translate"
                   formControlName="ruolo"
           >

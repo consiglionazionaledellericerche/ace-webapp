@@ -23,7 +23,7 @@ export class RuoloPersona extends Period {
   }
 
   public static getTableKeys() {
-    return ['persona', 'entitaorganizzativa', 'ruolo', 'Inizio', 'Fine'];
+    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine'];
   }
 
   public toTableRow(): TableRow {
@@ -31,6 +31,7 @@ export class RuoloPersona extends Period {
     rowValues.set('persona', new TableRowValue(this.persona.getLabel(), null));
     rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa ? this.entitaOrganizzativa.getSigla() : null, null));
     rowValues.set('ruolo', new TableRowValue(this.ruolo.getLabel(), null));
+    rowValues.set('contesti', new TableRowValue(this.ruolo.getContesti(), null));
     rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     return new TableRow(this, rowValues);

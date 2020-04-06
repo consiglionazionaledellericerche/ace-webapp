@@ -41,6 +41,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-select-model
           [items]="ruoli"
+          [detailedLabel]="true"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
           formControlName="ruolo"
