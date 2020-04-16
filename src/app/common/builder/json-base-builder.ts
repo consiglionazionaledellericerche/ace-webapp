@@ -223,6 +223,9 @@ export class JsonBaseBuilder {
       json.dataCessazione ? new Date(json.dataCessazione) : null,
       json.dataPrevistaCessazione ? new Date(json.dataPrevistaCessazione) : null,
       json.tipoContratto ? new TipoContratto(json.tipoContratto) : null,
+      json.livello,
+      json.profilo,
+      json.dipendente,
       sede);
   }
 

@@ -48,6 +48,12 @@ import {TipoContratto} from './tipocontratto.enum';
                                   [enums]="tipiContratto"
         ></app-control-select-model>
 
+        <app-control-text formControlName="livello"></app-control-text>
+
+        <app-control-text formControlName="profilo"></app-control-text>
+
+        <app-control-checkbox formControlName="dipendente"></app-control-checkbox>
+
         <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>
 
         <app-control-text formControlName="codiceFiscale"></app-control-text>
@@ -90,7 +96,10 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(entity.dataNascita),
             codiceFiscale: new FormControl(entity.codiceFiscale),
             username: new FormControl(entity.username),
-            tipoContratto: new FormControl(entity.tipoContratto)
+            tipoContratto: new FormControl(entity.tipoContratto),
+            livello: new FormControl(entity.livello),
+            profilo: new FormControl(entity.profilo),
+            dipendente: new FormControl(entity.dipendente)
           });
   }
 
@@ -104,7 +113,10 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(null),
             codiceFiscale: new FormControl(null),
             username: new FormControl(null),
-            tipoContratto: new FormControl(null)
+            tipoContratto: new FormControl(null),
+            livello: new FormControl(null),
+            profilo: new FormControl(null),
+            dipendente: new FormControl(false)
           });
   }
 
@@ -122,6 +134,9 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       null,
       null,
       this.form.value.tipoContratto,
+      this.form.value.livello,
+      this.form.value.profilo,
+      this.form.value.dipendente,
       null
     );
   }

@@ -20,12 +20,15 @@ export class Persona extends Base {
               public dataCessazione: Date,
               public dataPrevistaCessazione: Date,
               public tipoContratto: TipoContratto,
+              public livello: string,
+              public profilo: string,
+              public dipendente: boolean,
               public sede: EntitaOrganizzativa) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'matricola', 'nome', 'cognome', 'sede', 'dataCessazione', 'tipoContratto'];
+    return ['id', 'matricola', 'nome', 'cognome', 'codiceFiscale', 'sede', 'dataCessazione', 'tipoContratto', 'livello', 'profilo', 'dipendente'];
   }
 
   public getDataCessazione() {
@@ -42,9 +45,13 @@ export class Persona extends Base {
     rowValues.set('matricola', new TableRowValue(this.matricola, null));
     rowValues.set('nome', new TableRowValue(this.nome, null));
     rowValues.set('cognome', new TableRowValue(this.cognome, null));
+    rowValues.set('codiceFiscale', new TableRowValue(this.codiceFiscale, null));
     rowValues.set('sede', new TableRowValue(this.sede ? this.sede.getSigla() : null, null));
     rowValues.set('tipoContratto', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null, true));
     rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
+    rowValues.set('livello', new TableRowValue(this.livello, null));
+    rowValues.set('profilo', new TableRowValue(this.profilo, null));
+    rowValues.set('dipendente', new TableRowValue(this.dipendente, null));
     return new TableRow(this, rowValues);
   }
 
