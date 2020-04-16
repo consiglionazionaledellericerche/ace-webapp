@@ -240,6 +240,9 @@ export class JsonBaseBuilder {
     return new Utente(json.id,
       json.username,
       json.email,
+      json.scadAccount ? new Date(json.scadAccount) : null,
+      json.ultimoAccesso ? new Date(json.ultimoAccesso) : null,
+      json.indirizzoUltimoAccesso,
       json.inattivo,
       persona);
   }

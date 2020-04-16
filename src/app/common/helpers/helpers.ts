@@ -1,11 +1,10 @@
 
 import {AbstractControlDirective, NgControl} from '@angular/forms';
-import {HttpParams} from '@angular/common/http';
 import {Base} from '../model/base.model';
 import {Enum} from '../model/enum.model';
+import {DatePipe} from '@angular/common';
 
 export class Helpers {
-
   public static capitalizeName(value: string) {
     let result = '';
     const terms = value.split(' ');
@@ -39,51 +38,28 @@ export class Helpers {
     if (date === null) {
       return null;
     }
-    let month = '' + (date.getMonth() + 1);
-    let day = '' + date.getDate();
-    const year = date.getFullYear();
-
-    if (month.length < 2) {
-      month = '0' + month;
-    }
-    if (day.length < 2) {
-      day = '0' + day;
-    }
-    return [year, month, day].join('-');
+    return new DatePipe('en-US').transform(date,"yyyy-MM-dd");
   }
 
   public static showDate(date: Date): string {
     if (date === null) {
       return null;
     }
-    let month = '' + (date.getMonth() + 1);
-    let day = '' + date.getDate();
-    const year = date.getFullYear();
-
-    if (month.length < 2) {
-      month = '0' + month;
-    }
-    if (day.length < 2) {
-      day = '0' + day;
-    }
-    return [day, month, year].join('/');
+    return new DatePipe('en-US').transform(date,"dd/MM/yyyy");
   }
 
   public static formatDateView(date: Date): string {
     if (date === null) {
       return null;
     }
-    let month = '' + (date.getMonth() + 1);
-    let day = '' + date.getDate();
-    const year = date.getFullYear();
+    return new DatePipe('en-US').transform(date,"dd/MM/yyyy");
+  }
 
-    if (month.length < 2) {
-      month = '0' + month;
+  public static formatDateTimeView(date: Date): string {
+    if (date === null) {
+      return null;
     }
-    if (day.length < 2) {
-      day = '0' + day;
-    }
-    return [day, month, year].join('/');
+    return new DatePipe('en-US').transform(date,"dd-MM-yyyy HH:mm:ss");
   }
 
   public static getLabelFromControl(label: string, controlDir: NgControl): string {

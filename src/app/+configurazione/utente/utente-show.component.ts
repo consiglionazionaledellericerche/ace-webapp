@@ -19,6 +19,12 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'email'" [value]="entity.email"></app-show-text>
 
+      <app-show-text [label]="'scadAccount'" [value]="entity.scadAccount | date: 'dd/MM/yyyy'"></app-show-text>
+
+      <app-show-text [label]="'ultimoAccesso'" [value]="entity.ultimoAccesso | date: 'dd/MM/yyyy HH:mm:ss'"></app-show-text>
+
+      <app-show-text [label]="'indirizzoUltimoAccesso'" [value]="entity.indirizzoUltimoAccesso"></app-show-text>
+
       <app-show-text [label]="'inattivo'" [value]="entity.inattivo"></app-show-text>
 
       <app-show-text *ngIf="entity.persona" [label]="'persona'" [value]="entity.persona.getLabel()"></app-show-text>

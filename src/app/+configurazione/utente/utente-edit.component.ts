@@ -27,6 +27,8 @@ import {PersonaService} from '../../+anagrafica/persona/persona.service';
 
       <app-control-text formControlName="email"></app-control-text>
 
+      <app-control-datepicker [label]="'scadAccount'" formControlName="scadAccount"></app-control-datepicker>
+
       <app-control-checkbox formControlName="inattivo"
                             [label]="'inattivo'"></app-control-checkbox>
 
@@ -75,6 +77,7 @@ export class UtenteEditComponent extends CommonEditComponent<Utente> implements 
       id: new FormControl(id),
       username: new FormControl(entity.username, [Validators.required], [usernameUnique.validator.bind(usernameUnique)]),
       email: new FormControl(entity.email, [], [emailUnique.validator.bind(emailUnique)]),
+      scadAccount: new FormControl(entity.scadAccount),
       inattivo: new FormControl(entity.inattivo),
       persona: new FormControl(entity.persona)
     });
@@ -88,6 +91,7 @@ export class UtenteEditComponent extends CommonEditComponent<Utente> implements 
     this.form = new FormGroup({
       username: new FormControl(null, [Validators.required], [usernameUnique.validator.bind(usernameUnique)]),
       email: new FormControl(null, [], [emailUnique.validator.bind(emailUnique)]),
+      scadAccount: new FormControl(null),
       inattivo: new FormControl(false),
       persona: new FormControl(null)
     });
@@ -97,6 +101,9 @@ export class UtenteEditComponent extends CommonEditComponent<Utente> implements 
     return new Utente(this.form.value.id,
       this.form.value.username,
       this.form.value.email,
+      this.form.value.scadAccount,
+      this.form.value.ultimoAccesso,
+      this.form.value.indirizzoUltimoAccesso,
       this.form.value.inattivo,
       this.form.value.persona);
   }
