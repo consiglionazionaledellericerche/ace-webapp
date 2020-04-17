@@ -18,7 +18,7 @@ export class NavigationService {
   }
 
   public resetStatus(route: string) {
-    this.filterFormMap.set(route, {});
+    this.filterFormMap.delete(route);
   }
 
   public setPage(route: string, page: number) {

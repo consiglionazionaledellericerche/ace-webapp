@@ -9,10 +9,11 @@ import {RuoloPersonaService} from './ruolopersona.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Select2Template} from '../../common/template/select2-template';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
-import {Observable} from 'rxjs';
+import {Observable, of} from 'rxjs';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -109,6 +110,9 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public items: RuoloPersona[] = [];
   public ruoli: Ruolo[];
 
+  public entitaOrganizzativa: EntitaOrganizzativa;
+  public entitaOrganizzativaId: number;
+
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
@@ -121,6 +125,23 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     });
   }
 
+  public beforeOnInit(): Observable<any> {
+    this.route.queryParams.subscribe((queryParams) => {
+      this.entitaOrganizzativaId = queryParams['entitaOrganizzativaId'];
+    });
+
+    if (this.entitaOrganizzativaId) {
+        return this.entitaOrganizzativaService.getById(this.entitaOrganizzativaId).pipe(map((entity) => {
+          if (this.navigationService.getStatus(this.service.getRoute())) {
+            this.navigationService.resetStatus(this.service.getRoute());
+          }
+          this.entitaOrganizzativa = entity;
+        }));
+    } else {
+      return of(null);
+    }
+  }
+
   public setItems(items: RuoloPersona[]) {
     this.items = items;
   }
@@ -129,7 +150,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     return new FormGroup({
       ruolo: new FormControl(null),
       persona: new FormControl(null),
-      entitaorganizzativa: new FormControl(null),
+      entitaorganizzativa: new FormControl(this.entitaOrganizzativa),
       data: new FormControl(new Date()),
     });
   }
