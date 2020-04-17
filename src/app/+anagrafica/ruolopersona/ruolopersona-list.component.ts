@@ -8,12 +8,14 @@ import {RuoloPersona} from './ruolopersona.model';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
+import {ContestoService} from '../../+configurazione/contesto/contesto.service';
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable, of} from 'rxjs';
+import { Contesto } from '../../+configurazione/contesto/contesto.model';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -69,6 +71,18 @@ import {Observable, of} from 'rxjs';
                             [placeholder]="'persone'">
           </app-control-text>
 
+          <app-control-select-model
+              [inline]="true"
+              [noLabel]="true"
+              [prepend]="'object-group'"
+              [items]="contesti"
+              [showValidation]="false"
+              [allowClear]="true"
+              [placeholder]="'Tutti i contesti'"
+              [ttip]="'contesto'"
+              formControlName="contesto">
+          </app-control-select-model>
+
           <app-control-datepicker formControlName="data"
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'ruolopersona'"></app-control-datepicker>
@@ -109,12 +123,14 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   public items: RuoloPersona[] = [];
   public ruoli: Ruolo[];
+  public contesti: Contesto[];
 
-  public entitaOrganizzativa: EntitaOrganizzativa;
-  public entitaOrganizzativaId: number;
+  public entitaOrganizzativaSearch: EntitaOrganizzativa;
+  public entitaOrganizzativaSearchId: number;
 
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
+                     protected contestoService: ContestoService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
@@ -127,15 +143,15 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
-      this.entitaOrganizzativaId = queryParams['entitaOrganizzativaId'];
+      this.entitaOrganizzativaSearchId = queryParams['entitaOrganizzativaId'];
     });
 
-    if (this.entitaOrganizzativaId) {
-        return this.entitaOrganizzativaService.getById(this.entitaOrganizzativaId).pipe(map((entity) => {
+    if (this.entitaOrganizzativaSearchId) {
+        return this.entitaOrganizzativaService.getById(this.entitaOrganizzativaSearchId).pipe(map((entity) => {
           if (this.navigationService.getStatus(this.service.getRoute())) {
             this.navigationService.resetStatus(this.service.getRoute());
           }
-          this.entitaOrganizzativa = entity;
+          this.entitaOrganizzativaSearch = entity;
         }));
     } else {
       return of(null);
@@ -150,7 +166,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     return new FormGroup({
       ruolo: new FormControl(null),
       persona: new FormControl(null),
-      entitaorganizzativa: new FormControl(this.entitaOrganizzativa),
+      entitaorganizzativa: new FormControl(this.entitaOrganizzativaSearch),
+      contesto: new FormControl(null),
       data: new FormControl(new Date()),
     });
   }
@@ -158,7 +175,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   filterFormFetchOptions(): Observable<any> {
     return this.ruoloService.getAll().pipe(map((items) => {
       this.ruoli = items;
+    })) && this.contestoService.getAll().pipe(map((items) => {
+      this.contesti = items;
     }));
   }
-
 }
