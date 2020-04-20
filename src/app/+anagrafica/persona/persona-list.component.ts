@@ -5,6 +5,9 @@ import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {NavigationService} from '../../core/navigation.service';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
   selector: 'app-persona',
@@ -13,11 +16,15 @@ import {NavigationService} from '../../core/navigation.service';
 })
 export class PersonaListComponent extends CommonListComponent<Persona> implements OnInit {
 
+  public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
+  public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+
   public items: Persona[] = [];
 
   public constructor(public service: PersonaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
+                     protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected navigationService: NavigationService) {
     super(service, route, changeDetector, navigationService);
   }
@@ -29,6 +36,7 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       term: new FormControl(''),
+      entitaorganizzativa: new FormControl(),
       data: new FormControl()
     });
   }

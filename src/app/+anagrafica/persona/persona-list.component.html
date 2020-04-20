@@ -10,14 +10,28 @@
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-            <app-control-text formControlName="term" [inline]="true"
-                              [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
-            </app-control-text>
+            <app-control-select-model
+                [path]="entitaOrganizzativaService.getSelect2Mapping()"
+                [template]="entitaOrganizzativaSelect2"
+                [baseBuilder]="entitaOrganizzativaBuilder"
+                [inline]="true"
+                [noLabel]="true"
+                [prepend]="'cube'"
+                [showValidation]="false"
+                [allowClear]="true"
+                [placeholder]="'Tutte le entità organizzative'"
+                [ttip]="'entitaorganizzativa'"
+                formControlName="entitaorganizzativa">
+            </app-control-select-model>
 
             <app-control-datepicker formControlName="data"
                                     [inline]="true" [noLabel]="true"
                                     [showValidation]="false" [ttip]="'appartenenza'"></app-control-datepicker>
 
+            <app-control-text formControlName="term" [inline]="true"
+                                    [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
+            </app-control-text>
+     
             <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>

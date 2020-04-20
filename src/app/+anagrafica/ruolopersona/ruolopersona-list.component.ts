@@ -198,7 +198,6 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   public showBackFragment() {
-    console.log(this.entorgGerarchiaSearch);
     return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
   }
 }
