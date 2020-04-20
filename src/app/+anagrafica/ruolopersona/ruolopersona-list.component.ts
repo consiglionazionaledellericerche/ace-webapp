@@ -16,8 +16,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable, of} from 'rxjs';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
-import {HttpParams} from '../../../../node_modules/@angular/common/http';
 import {switchMap} from 'rxjs/operators';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -114,8 +114,9 @@ import {switchMap} from 'rxjs/operators';
         </li>
       </app-list-layout>
     </div>
-
-
+    <app-buttons-layout>
+      <app-button-back *ngIf="back" [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
+    </app-buttons-layout>
   `
 })
 export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona> implements OnInit {
@@ -126,6 +127,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public items: RuoloPersona[] = [];
   public ruoli: Ruolo[];
   public contesti: Contesto[];
+
+  public back;
 
   public form: FormGroup;
 
@@ -149,11 +152,13 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.back = queryParams['back'];
     });
     if (this.entorgGerarchiaSearchId) {
       return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
         this.entorgGerarchiaSearch = entity;
         return this.contestoService.getContestoIstituzionale().pipe(switchMap((result) => {
+          this.navigationService.resetStatus(this.service.getRoute());
           this.contestoIstituzionale = result;
           return of(null);
         }));
@@ -168,8 +173,6 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   public buildFilterForm(): FormGroup {
-    console.log(this.entorgGerarchiaSearch);
-    console.log(this.contestoIstituzionale);
     return new FormGroup({
       ruolo: new FormControl(null),
       persona: new FormControl(null),
@@ -185,5 +188,19 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     })) && this.contestoService.getAll().pipe(map((items) => {
       this.contesti = items;
     }));
+  }
+
+  public getBack(): String {
+    const backRoute = this.showBackRoute() ? this.showBackRoute() : '../..';
+    return backRoute;
+  }
+  
+  public showBackRoute() {
+    return '../../gerarchia-tree';
+  }
+
+  public showBackFragment() {
+    console.log(this.entorgGerarchiaSearch);
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
   }
 }
