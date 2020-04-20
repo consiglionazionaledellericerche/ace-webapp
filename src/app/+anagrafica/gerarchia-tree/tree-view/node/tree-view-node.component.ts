@@ -146,6 +146,16 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                           <i class="fa fa-eye"></i> Visualizza ruoli entità organizzativa
                         </a>
                       </li>
+
+                      <!-- VISUALIZZA PERSONE ENTITA ORGANIZZATIVA -->
+
+                      <li role="menuitem">
+                        <a [routerLink]="['/anagrafica/persona']"
+                           [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), back: '1'}"
+                           class="dropdown-item" href="#">
+                          <i class="fa fa-eye"></i> Visualizza persone entità organizzativa
+                        </a>
+                      </li>
                     </ul>
                   </div>
 

@@ -55,5 +55,8 @@
             </app-list-item>
         </li>
     </app-list-layout>
+    <app-buttons-layout>
+        <app-button-back *ngIf="back" [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
+    </app-buttons-layout>
 </div>
 

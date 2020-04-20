@@ -8,6 +8,10 @@ import {NavigationService} from '../../core/navigation.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Select2Template} from '../../common/template/select2-template';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {Observable, of} from 'rxjs';
+import {switchMap} from 'rxjs/operators';
+import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
   selector: 'app-persona',
@@ -21,12 +25,33 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
 
   public items: Persona[] = [];
 
+  public back;
+
+  public entorgGerarchiaSearch: EntitaOrganizzativa;
+  public entorgGerarchiaSearchId: number;
+
   public constructor(public service: PersonaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected navigationService: NavigationService) {
     super(service, route, changeDetector, navigationService);
+  }
+
+  public beforeOnInit(): Observable<any> {
+    this.route.queryParams.subscribe((queryParams) => {
+      this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.back = queryParams['back'];
+    });
+    if (this.entorgGerarchiaSearchId) {
+      return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
+        this.entorgGerarchiaSearch = entity;
+        this.navigationService.resetStatus(this.service.getRoute());
+        return of(null);
+      }));
+    } else {
+      return of(null);
+    }
   }
 
   public setItems(items: Persona[]) {
@@ -36,9 +61,21 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       term: new FormControl(''),
-      entitaorganizzativa: new FormControl(),
+      entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
       data: new FormControl()
     });
   }
 
+  public getBack(): String {
+    const backRoute = this.showBackRoute() ? this.showBackRoute() : '../..';
+    return backRoute;
+  }
+  
+  public showBackRoute() {
+    return '../../gerarchia-tree';
+  }
+
+  public showBackFragment() {
+    return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
+  }
 }
