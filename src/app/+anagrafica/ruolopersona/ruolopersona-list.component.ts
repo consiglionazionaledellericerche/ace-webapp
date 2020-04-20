@@ -144,9 +144,6 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService) {
     super(service, route, changeDetector, navigationService);
-    this.ruoloService.getAll().subscribe((items) => {
-      this.ruoli = items;
-    });
   }
 
   public beforeOnInit(): Observable<any> {
@@ -183,10 +180,11 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   filterFormFetchOptions(): Observable<any> {
-    return this.ruoloService.getAll().pipe(map((items) => {
+    return this.ruoloService.getAll().pipe(switchMap((items) => {
       this.ruoli = items;
-    })) && this.contestoService.getAll().pipe(map((items) => {
-      this.contesti = items;
+      return this.contestoService.getAll().pipe(map((result) => {
+        this.contesti = result;
+      }));
     }));
   }
 

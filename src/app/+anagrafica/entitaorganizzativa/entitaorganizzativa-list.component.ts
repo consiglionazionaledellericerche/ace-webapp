@@ -53,7 +53,7 @@ import {ApiMessageService} from '../../core/api-message.service';
           [noLabel]="true"
           [prepend]="'search'"
           [items]="tipigerarchia"
-          [placeholder]="'Enità non presente in gerarchia...'"
+          [placeholder]="'Entità non presente in gerarchia...'"
           [showValidation]="false"
           [ttip]="'tipogerarchia.filter.not.present'"
           formControlName="tipoGerarchia"
