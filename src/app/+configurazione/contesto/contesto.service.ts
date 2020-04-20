@@ -58,4 +58,7 @@ export class ContestoService extends CommonService<Contesto> {
     return Table.buildBaseTable(Contesto.getTableKeys(), items);
   }
 
+  public getContestoIstituzionale(): Observable<any> {
+    return this.getAny('/istituzionale', new HttpParams());
+  }
 }

@@ -15,7 +15,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable, of} from 'rxjs';
-import { Contesto } from '../../+configurazione/contesto/contesto.model';
+import {Contesto} from '../../+configurazione/contesto/contesto.model';
+import {HttpParams} from '../../../../node_modules/@angular/common/http';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -125,8 +126,11 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public ruoli: Ruolo[];
   public contesti: Contesto[];
 
-  public entitaOrganizzativaSearch: EntitaOrganizzativa;
-  public entitaOrganizzativaSearchId: number;
+  public form: FormGroup;
+
+  public entorgGerarchiaSearch: EntitaOrganizzativa;
+  public entorgGerarchiaSearchId: number;
+  public contestoIstituzionale: Contesto;
 
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
@@ -141,20 +145,23 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     });
   }
 
-  public beforeOnInit(): Observable<any> {
+  public ngOnInit() {
+    super.ngOnInit();
     this.route.queryParams.subscribe((queryParams) => {
-      this.entitaOrganizzativaSearchId = queryParams['entitaOrganizzativaId'];
+      this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
     });
-
-    if (this.entitaOrganizzativaSearchId) {
-        return this.entitaOrganizzativaService.getById(this.entitaOrganizzativaSearchId).pipe(map((entity) => {
-          if (this.navigationService.getStatus(this.service.getRoute())) {
-            this.navigationService.resetStatus(this.service.getRoute());
-          }
-          this.entitaOrganizzativaSearch = entity;
-        }));
-    } else {
-      return of(null);
+    if (this.entorgGerarchiaSearchId) {
+      if (this.navigationService.getStatus(this.service.getRoute())) {
+        this.navigationService.resetStatus(this.service.getRoute());
+      }
+      this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
+        this.entorgGerarchiaSearch = entity;
+        super.ngOnInit();
+      });
+      this.contestoService.getContestoIstituzionale().subscribe((result) => {
+        this.contestoIstituzionale = result;
+        super.ngOnInit();
+      });
     }
   }
 
@@ -163,13 +170,24 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   public buildFilterForm(): FormGroup {
-    return new FormGroup({
-      ruolo: new FormControl(null),
-      persona: new FormControl(null),
-      entitaorganizzativa: new FormControl(this.entitaOrganizzativaSearch),
-      contesto: new FormControl(null),
-      data: new FormControl(new Date()),
+    this.route.queryParams.subscribe((queryParams) => {
+      const entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      if (entorgGerarchiaSearchId) {
+        this.navigationService.resetStatus(this.service.getRoute());
+        this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entorgGerarchiaSearch) => {
+          this.contestoService.getContestoIstituzionale().subscribe((contestoIstituzionale) => {
+            this.form =  new FormGroup({
+              ruolo: new FormControl(null),
+              persona: new FormControl(null),
+              entitaorganizzativa: new FormControl(entorgGerarchiaSearch),
+              contesto: new FormControl(contestoIstituzionale),
+              data: new FormControl(new Date()),
+            });
+          });
+        });
+      }
     });
+    return this.form;
   }
 
   filterFormFetchOptions(): Observable<any> {
