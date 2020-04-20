@@ -1,10 +1,7 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
-
-
-
-
+import {map} from 'rxjs/operators';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Contesto} from './contesto.model';
 import {Observable} from 'rxjs';
@@ -58,7 +55,10 @@ export class ContestoService extends CommonService<Contesto> {
     return Table.buildBaseTable(Contesto.getTableKeys(), items);
   }
 
-  public getContestoIstituzionale(): Observable<any> {
-    return this.getAny('/istituzionale', new HttpParams());
+  public getContestoIstituzionale(): Observable<Contesto> {
+    return this.getAny('/istituzionale', new HttpParams()).pipe(map((item) => {
+      const instance: Contesto = this._buildInstance(item);
+      return instance;
+    }));
   }
 }

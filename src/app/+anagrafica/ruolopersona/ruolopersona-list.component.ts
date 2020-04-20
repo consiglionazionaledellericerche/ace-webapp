@@ -17,6 +17,7 @@ import {NavigationService} from '../../core/navigation.service';
 import {Observable, of} from 'rxjs';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {HttpParams} from '../../../../node_modules/@angular/common/http';
+import {switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -145,23 +146,20 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     });
   }
 
-  public ngOnInit() {
-    super.ngOnInit();
+  public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
     });
     if (this.entorgGerarchiaSearchId) {
-      if (this.navigationService.getStatus(this.service.getRoute())) {
-        this.navigationService.resetStatus(this.service.getRoute());
-      }
-      this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
+      return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
         this.entorgGerarchiaSearch = entity;
-        super.ngOnInit();
-      });
-      this.contestoService.getContestoIstituzionale().subscribe((result) => {
-        this.contestoIstituzionale = result;
-        super.ngOnInit();
-      });
+        return this.contestoService.getContestoIstituzionale().pipe(switchMap((result) => {
+          this.contestoIstituzionale = result;
+          return of(null);
+        }));
+      }));
+    } else {
+      return of(null);
     }
   }
 
@@ -170,24 +168,15 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   public buildFilterForm(): FormGroup {
-    this.route.queryParams.subscribe((queryParams) => {
-      const entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
-      if (entorgGerarchiaSearchId) {
-        this.navigationService.resetStatus(this.service.getRoute());
-        this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entorgGerarchiaSearch) => {
-          this.contestoService.getContestoIstituzionale().subscribe((contestoIstituzionale) => {
-            this.form =  new FormGroup({
-              ruolo: new FormControl(null),
-              persona: new FormControl(null),
-              entitaorganizzativa: new FormControl(entorgGerarchiaSearch),
-              contesto: new FormControl(contestoIstituzionale),
-              data: new FormControl(new Date()),
-            });
-          });
-        });
-      }
+    console.log(this.entorgGerarchiaSearch);
+    console.log(this.contestoIstituzionale);
+    return new FormGroup({
+      ruolo: new FormControl(null),
+      persona: new FormControl(null),
+      entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
+      contesto: new FormControl(this.contestoIstituzionale),
+      data: new FormControl(new Date()),
     });
-    return this.form;
   }
 
   filterFormFetchOptions(): Observable<any> {
