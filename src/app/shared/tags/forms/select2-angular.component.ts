@@ -106,7 +106,7 @@ export abstract class Select2AngularComponent extends FormCommonTag {
 
       this.configService.getApiBase().subscribe( apiBase => {
           obj['ajax'] = {
-            'url': apiBase + this.path + '?' + Helpers.objToQueryParam(this.pathParams),
+            'url': apiBase + this.path,
             'delay': '600',
             'dataType': 'json',
             'transport': this.transport.bind(this)
@@ -140,6 +140,7 @@ export abstract class Select2AngularComponent extends FormCommonTag {
    * @returns {Subscription}
    */
   public transport(params, success, failure) {
+    params.url = params.url + '?' + Helpers.objToQueryParam(this.pathParams);
     return this.authService.getRefreshedToken().subscribe( (tok) => {
       params['headers'] = {'Authorization': 'Bearer' + tok.access_token};
       const $request = $.ajax(params);

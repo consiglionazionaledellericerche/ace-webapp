@@ -51,6 +51,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
           <app-control-select-model
             [path]="entitaOrganizzativaService.getSelect2Mapping()"
+            [pathParams]="{'data': getFilterFormValueData()}"
             [template]="entitaOrganizzativaSelect2"
             [baseBuilder]="entitaOrganizzativaBuilder"
             [inline]="true"
@@ -150,7 +151,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
-    });
+    }); 
+
     if (this.entorgGerarchiaSearchId) {
       return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
         this.entorgGerarchiaSearch = entity;
@@ -164,7 +166,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       return of(null);
     }
   }
-
+  
   public setItems(items: RuoloPersona[]) {
     this.items = items;
   }
@@ -179,7 +181,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     });
   }
 
-  filterFormFetchOptions(): Observable<any> {
+  public filterFormFetchOptions(): Observable<any> {
     return this.ruoloService.getAll().pipe(switchMap((items) => {
       this.ruoli = items;
       return this.contestoService.getAll().pipe(map((result) => {
@@ -200,4 +202,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public showBackFragment() {
     return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
   }
+
+  getFilterFormValueData() {
+    return this.filterForm.value.data;
+ }
 }
