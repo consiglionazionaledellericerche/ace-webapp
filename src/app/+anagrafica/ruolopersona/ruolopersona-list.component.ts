@@ -136,6 +136,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
   public contestoIstituzionale: Contesto;
+  public dataRif: Date;
 
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
@@ -150,6 +151,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       this.back = queryParams['back'];
     }); 
 
@@ -177,7 +179,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
       contesto: new FormControl(this.contestoIstituzionale),
-      data: new FormControl(new Date()),
+      data: new FormControl(this.dataRif),
     });
   }
 

@@ -12,6 +12,7 @@
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
             <app-control-select-model
                 [path]="entitaOrganizzativaService.getSelect2Mapping()"
+                [pathParams]="{'data': getFilterFormValueData()}"
                 [template]="entitaOrganizzativaSelect2"
                 [baseBuilder]="entitaOrganizzativaBuilder"
                 [inline]="true"

@@ -29,7 +29,8 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
 
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
-
+  public dataRif: Date;
+  
   public constructor(public service: PersonaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
@@ -41,6 +42,7 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
   public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       this.back = queryParams['back'];
     });
     if (this.entorgGerarchiaSearchId) {
@@ -62,7 +64,7 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
     return new FormGroup({
       term: new FormControl(''),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
-      data: new FormControl()
+      data: new FormControl(this.dataRif)
     });
   }
 
@@ -78,4 +80,8 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
   public showBackFragment() {
     return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
   }
+
+  getFilterFormValueData() {
+    return this.filterForm.value.data;
+ }
 }
