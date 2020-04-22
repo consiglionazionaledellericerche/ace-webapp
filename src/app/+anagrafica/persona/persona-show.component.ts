@@ -28,9 +28,7 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-enum [label]="'tipoContratto'" [enumerate]="entity.tipoContratto"></app-show-enum>
 
-      <app-show-text [label]="'livello'" [value]="entity.livello"></app-show-text>
-
-      <app-show-text [label]="'profilo'" [value]="entity.profilo"></app-show-text>
+      <app-show-text [label]="'descLivelloProfilo'" [value]="entity.getLabelLivelloProfilo()"></app-show-text>
 
       <app-show-boolean [label]="'dipendente'" [value]="entity.dipendente"></app-show-boolean>
 

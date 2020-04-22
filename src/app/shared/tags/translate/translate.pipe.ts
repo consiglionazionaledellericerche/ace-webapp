@@ -193,6 +193,7 @@ export const translations = {
   'tipoContratto': 'Tipo Contratto',
   'livello': 'Livello',
   'profilo': 'Profilo',
+  'descLivelloProfilo': 'Livello/Profilo',
   'scadAccount': 'Scadenza Account',
   'ultimoAccesso': 'Ultimo Accesso',
   'indirizzoUltimoAccesso': 'Indirizzo Ultimo Accesso',

@@ -5,6 +5,7 @@ import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {LivelloProfilo} from './livello-profilo.enum';
 
 export class Persona extends Base {
 
@@ -28,7 +29,7 @@ export class Persona extends Base {
   }
 
   public static getTableKeys() {
-    return ['id', 'matricola', 'nome', 'cognome', 'codiceFiscale', 'sede', 'dataCessazione', 'tipoContratto', 'livello', 'profilo', 'dipendente'];
+    return ['id', 'matricola', 'nome', 'cognome', 'codiceFiscale', 'sede', 'dataCessazione', 'tipoContratto', 'descLivelloProfilo', 'dipendente'];
   }
 
   public getDataCessazione() {
@@ -49,10 +50,15 @@ export class Persona extends Base {
     rowValues.set('sede', new TableRowValue(this.sede ? this.sede.getSigla() : null, null));
     rowValues.set('tipoContratto', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null, true));
     rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
+    rowValues.set('descLivelloProfilo', new TableRowValue(this.getLabelLivelloProfilo(), null));
     rowValues.set('livello', new TableRowValue(this.livello, null));
     rowValues.set('profilo', new TableRowValue(this.profilo, null));
     rowValues.set('dipendente', new TableRowValue(this.dipendente, null));
     return new TableRow(this, rowValues);
+  }
+
+  getLabelLivelloProfilo() {
+    return LivelloProfilo['LIV' + this.livello + 'PROF' + this.profilo];
   }
 
   public getLabel() {

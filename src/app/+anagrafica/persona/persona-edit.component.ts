@@ -48,10 +48,6 @@ import {TipoContratto} from './tipocontratto.enum';
                                   [enums]="tipiContratto"
         ></app-control-select-model>
 
-        <app-control-text formControlName="livello"></app-control-text>
-
-        <app-control-text formControlName="profilo"></app-control-text>
-
         <app-control-checkbox formControlName="dipendente"></app-control-checkbox>
 
         <app-control-datepicker [label]="'dataNascita'" formControlName="dataNascita"></app-control-datepicker>

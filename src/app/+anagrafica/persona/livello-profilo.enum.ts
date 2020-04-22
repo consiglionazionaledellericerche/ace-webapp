@@ -1,0 +1,21 @@
+export enum LivelloProfilo {
+  LIV01PROF1 = 'I livello - Dirigente di Ricerca',
+  LIV01PROF2 = 'I livello - Dirigente Tecnologo',
+  LIV02PROF1 = 'II livello - I Ricercatore',
+  LIV02PROF2 = 'II livello - I Tecnologo',
+  LIV03PROF1 = 'III livello - Ricercatore',
+  LIV03PROF2 = 'III livello - Tecnologo',
+  LIV04PROF3 = 'IV livello - Funzionario di Amministrazione',
+  LIV04PROF4 = 'IV livello - Collaboratore Tecnico E.R.',
+  LIV05PROF3 = 'V livello - Funzionario di Amministrazione',
+  LIV05PROF4 = 'V livello - Collaboratore Tecnico E.R.',
+  LIV05PROF5 = 'V livello - Collaboratore di Amministrazione',
+  LIV06PROF4 = 'VI livello - Collaboratore Tecnico E.R.',
+  LIV06PROF5 = 'VI livello - Collaboratore di Amministrazione',
+  LIV06PROF6 = 'VI livello - Operatore Tecnico',
+  LIV07PROF5 = 'VII livello - Collaboratore di Amministrazione',
+  LIV07PROF6 = 'VII livello - Operatore Tecnico',
+  LIV07PROF7 = 'VII livello - Oeratore di Amministrazione',
+  LIV08PROF6 = 'VIII livello - Operatore Tecnico',
+  LIV08PROF7 = 'VIII livello - Oeratore di Amministrazione'
+}
