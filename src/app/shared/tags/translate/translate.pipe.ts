@@ -191,6 +191,7 @@ export const translations = {
   'codiceFiscale': 'Codice Fiscale',
   'username': 'Username',
   'tipoContratto': 'Tipo Contratto',
+  'contratto': 'Contratto',
   'livello': 'Livello',
   'profilo': 'Profilo',
   'descLivelloProfilo': 'Livello/Profilo',

@@ -21,6 +21,7 @@ export class Persona extends Base {
               public dataCessazione: Date,
               public dataPrevistaCessazione: Date,
               public tipoContratto: TipoContratto,
+              public contratto: string,
               public livello: string,
               public profilo: string,
               public dipendente: boolean,
@@ -51,6 +52,7 @@ export class Persona extends Base {
     rowValues.set('tipoContratto', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null, true));
     rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
     rowValues.set('descLivelloProfilo', new TableRowValue(this.getLabelLivelloProfilo(), null));
+    rowValues.set('contratto', new TableRowValue(this.contratto, null));
     rowValues.set('livello', new TableRowValue(this.livello, null));
     rowValues.set('profilo', new TableRowValue(this.profilo, null));
     rowValues.set('dipendente', new TableRowValue(this.dipendente, null));
@@ -58,7 +60,12 @@ export class Persona extends Base {
   }
 
   getLabelLivelloProfilo() {
-    return LivelloProfilo['LIV' + this.livello + 'PROF' + this.profilo];
+    const desclivello = LivelloProfilo[this.contratto + 'LIV' + this.livello + 'PROF' + this.profilo];
+    if (desclivello===undefined)
+      return 'Contratto: ' + (this.contratto===null?'non definito':this.contratto) + 
+             ' - Livello:' + (this.livello===null?'non definito':this.livello) + 
+             ' - Profilo:' + (this.profilo===null?'non definito':this.profilo);
+    return desclivello;
   }
 
   public getLabel() {

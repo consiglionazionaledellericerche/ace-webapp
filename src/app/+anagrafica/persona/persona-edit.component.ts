@@ -93,6 +93,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             codiceFiscale: new FormControl(entity.codiceFiscale),
             username: new FormControl(entity.username),
             tipoContratto: new FormControl(entity.tipoContratto),
+            contratto: new FormControl(entity.contratto),
             livello: new FormControl(entity.livello),
             profilo: new FormControl(entity.profilo),
             dipendente: new FormControl(entity.dipendente)
@@ -110,6 +111,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             codiceFiscale: new FormControl(null),
             username: new FormControl(null),
             tipoContratto: new FormControl(null),
+            contratto: new FormControl(null),
             livello: new FormControl(null),
             profilo: new FormControl(null),
             dipendente: new FormControl(false)
@@ -130,6 +132,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       null,
       null,
       this.form.value.tipoContratto,
+      this.form.value.contratto,
       this.form.value.livello,
       this.form.value.profilo,
       this.form.value.dipendente,
