@@ -14,12 +14,17 @@ import {ButtonSaveComponent} from './buttons/button-save.component';
 import {ButtonCancelComponent} from './buttons/button-cancel.component';
 import {ButtonBackComponent} from './buttons/button-back.component';
 import {ButtonsLayoutComponent} from './buttons/buttons-layout.component';
+
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {
-  AlertModule, BsDropdownModule, BsModalService, CollapseModule,
-  ModalModule, PaginationModule, PopoverModule, TooltipModule
-} from 'ngx-bootstrap';
-import { BsDatepickerModule } from 'ngx-bootstrap';
+import {AlertModule} from 'ngx-bootstrap/alert';
+import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
+import {CollapseModule} from 'ngx-bootstrap/collapse';
+import {BsModalService, ModalModule} from 'ngx-bootstrap/modal';
+import {PaginationModule} from 'ngx-bootstrap/pagination';
+import {PopoverModule} from 'ngx-bootstrap/popover';
+import {TooltipModule} from 'ngx-bootstrap/tooltip';
+
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import {ListItemComponent} from './list/list-item.component';
 import {ButtonCrudComponent} from './buttons/button-crud.component';
 import {ButtonDeleteComponent} from './buttons/button-delete.component';

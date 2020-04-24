@@ -11,8 +11,8 @@ const appRoutes: Routes = [
 
   { path: 'bad-request', component: BadRequestComponent },
   { path: '', component: HomeComponent },
-  { path: MODULE_ANAGRAFICA, loadChildren: './+anagrafica/anagrafica.module#AnagraficaModule'},
-  { path: MODULE_CONFIGURAZIONE, loadChildren: './+configurazione/configurazione.module#ConfigurazioneModule'}
+  { path: MODULE_ANAGRAFICA, loadChildren: () => import('./+anagrafica/anagrafica.module').then(m => m.AnagraficaModule)},
+  { path: MODULE_CONFIGURAZIONE, loadChildren: () => import('./+configurazione/configurazione.module').then(m => m.ConfigurazioneModule)}
 
 ];
 

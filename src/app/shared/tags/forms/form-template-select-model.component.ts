@@ -230,7 +230,6 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   }
 
   private updateMultiSync(data) {
-
     const s = this.cssSelector();
     $(s).val(null).trigger('change');
 

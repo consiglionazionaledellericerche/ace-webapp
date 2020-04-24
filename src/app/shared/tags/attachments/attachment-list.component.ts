@@ -1,19 +1,11 @@
 
 import {catchError, map, switchMap} from 'rxjs/operators';
-import {
-  ChangeDetectorRef,
-  Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self, TemplateRef, ViewChild
-} from '@angular/core';
-import {
-  AbstractControlDirective, ControlValueAccessor, FormGroup, NgControl
-} from '@angular/forms';
-import {ValidationHelper} from '../../../common/validation/validation-helper';
-import {Helpers} from '../../../common/helpers/helpers';
+import {Component, EventEmitter, Input, OnInit, Output, TemplateRef} from '@angular/core';
+import {FormGroup} from '@angular/forms';
 import {Attachment} from '../../../common/model/attachment.model';
-import {BsModalRef, BsModalService} from 'ngx-bootstrap';
+import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 import {ConfigService} from '../../../core/config.service';
-import {ResponseContentType} from '@angular/http';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 import {ApiMessageService} from '../../../core/api-message.service';

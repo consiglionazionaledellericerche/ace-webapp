@@ -7,7 +7,7 @@ import {EntitaLocaleService} from './entitalocale.service';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleEditFormComponent} from './entitalocale-edit-form.component';
 import {SpringError} from '../../common/model/spring-error.model';
-import {BsModalRef, BsModalService} from 'ngx-bootstrap';
+import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {Subject} from 'rxjs';
 import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/tipoentitalocale.service';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';

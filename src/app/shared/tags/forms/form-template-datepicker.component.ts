@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
 } from '@angular/core';
 import {ControlValueAccessor, NgControl} from '@angular/forms';
-import {BsDatepickerConfig, BsLocaleService} from 'ngx-bootstrap';
+import {BsDatepickerConfig, BsLocaleService} from 'ngx-bootstrap/datepicker';
 import { defineLocale } from 'ngx-bootstrap/chronos';
 import { itLocale } from 'ngx-bootstrap/locale';
 defineLocale('it', itLocale);

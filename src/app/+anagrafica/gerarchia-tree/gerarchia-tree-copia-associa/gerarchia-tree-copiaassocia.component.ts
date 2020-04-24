@@ -114,8 +114,8 @@ export class GerarchiaTreeCopiaAssociaComponent implements OnInit, AfterViewChec
 
   public tipo: TipoGerarchia;
   public figlio: EntitaOrganizzativa;
-  @ViewChild('entitaOrganizzativaEdit') entitaOrganizzativaEdit: EntitaOrganizzativaEditComponent;
-  @ViewChild('inizioValiditaComponent') inizioValiditaComponent: FormTemplateDatepickerComponent;
+  @ViewChild('entitaOrganizzativaEdit', {static: true}) entitaOrganizzativaEdit: EntitaOrganizzativaEditComponent;
+  @ViewChild('inizioValiditaComponent', {static: true}) inizioValiditaComponent: FormTemplateDatepickerComponent;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoGerarchiaService: TipoGerarchiaService,

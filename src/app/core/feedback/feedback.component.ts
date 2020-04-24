@@ -1,9 +1,5 @@
 import { Component, OnInit, HostListener, ChangeDetectorRef, ViewEncapsulation } from '@angular/core';
-import { Subject } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
 import * as html2canvas from 'html2canvas';
-import { detectChanges } from '@angular/core/src/render3';
-import { TipoGerarchiaStrutturaService } from '../../+configurazione/tipogerarchiastruttura/tipogerarchiastruttura.service';
 
 declare var $: any;   // not required
 

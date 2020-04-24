@@ -135,6 +135,17 @@
     "use-pipe-transform-interface": true,
     "component-class-suffix": true,
     "directive-class-suffix": true,
-    "invoke-injectable": true
-  }
+    "invoke-injectable": true,
+    "prefer-mapped-imports": [
+      true,
+      {
+        "prefix": "@src/",
+        "prefix-mapped-to": "src/",
+        "base-url": "src/"
+      }
+    ]
+  },
+  "extends": [
+    "@nativescript/tslint-rules"
+  ]
 }

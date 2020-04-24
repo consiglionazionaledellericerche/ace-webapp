@@ -223,7 +223,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
       })
     ).subscribe(
       (result: any) => {
-        saveAs(result, 'gerarchia.csv');
+        //saveAs(result, 'gerarchia.csv');
       }
     );
   }

@@ -73,7 +73,7 @@ export class AttachmentComponent implements ControlValueAccessor, OnInit {
 
   @Input() focus = false;
 
-  @ViewChild('input') input: ElementRef;
+  @ViewChild('input', {static: true}) input: ElementRef;
 
   fileToUpload: File = null;
 

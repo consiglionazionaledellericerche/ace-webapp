@@ -5,7 +5,7 @@ import {CommonEditComponent} from '../../common/controller/common-edit.component
 
 import {GeoIndirizzo} from './geo-indirizzo.model';
 import {GeoIndirizzoService} from './geo-indirizzo.service';
-import {BsModalRef} from 'ngx-bootstrap';
+import {BsModalRef} from 'ngx-bootstrap/modal';
 import {GeoComuneService} from '../geocomune/geo-comune.service';
 import {GeoCapService} from '../geocap/geo-cap.service';
 import {GeoCap} from '../geocap/geo-cap.model';

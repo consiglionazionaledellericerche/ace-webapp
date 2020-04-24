@@ -3,7 +3,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaLocaleService} from './entitalocale.service';
 
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
-import {BsModalRef, BsModalService} from 'ngx-bootstrap';
+import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {GeoIndirizzoCreateComponent} from '../../+geo/geoindirizzo/geo-indirizzo-create.component';
 import {Subject} from 'rxjs';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';

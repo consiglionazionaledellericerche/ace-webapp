@@ -54,7 +54,7 @@ export class FormTemplateTextComponent extends FormCommonTag implements ControlV
 
   @Input() nullIfEmpty = false;
 
-  @ViewChild('input') input: ElementRef;
+  @ViewChild('input', {static: true}) input: ElementRef;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
