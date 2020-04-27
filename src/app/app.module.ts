@@ -9,14 +9,11 @@ import {CoreModule} from './core/core.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {AppRoutingModule} from './app-routing.module';
 import {GlobalErrorHandler} from './core/global-error-handler.service';
-import { HomeComponent } from './core/home/home.component';
-
 
 @NgModule({
 
   declarations: [
-    AppComponent,
-    HomeComponent
+    AppComponent
   ],
 
   imports: [
