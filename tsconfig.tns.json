@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "baseUrl": "./",
     "module": "es2015",
     "moduleResolution": "node",
     "skipLibCheck": true,
