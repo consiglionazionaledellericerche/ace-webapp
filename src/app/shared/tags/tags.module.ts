@@ -63,7 +63,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     LayoutLegendComponent,
     LayoutWaitComponent,
     FormTemplateAttributiComponent,
-
+    
     // Form
     FormLayoutComponent,
     FormValidationErrorLayoutComponent,

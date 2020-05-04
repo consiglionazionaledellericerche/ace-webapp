@@ -2,6 +2,7 @@
 import { platformNativeScriptDynamic } from 'nativescript-angular/platform';
 import { enableProdMode } from '@angular/core';
 import { AppModule } from './app/app.module.tns';
+import { environment } from './environments/environment';
 
 // A traditional NativeScript application starts by initializing global objects,
 // setting up global CSS rules, creating, and navigating to the main page.
@@ -10,4 +11,4 @@ import { AppModule } from './app/app.module.tns';
 // so we provide a wrapper platform object, platformNativeScriptDynamic,
 // that sets up a NativeScript application and can bootstrap the Angular framework.
 enableProdMode();
-platformNativeScriptDynamic().bootstrapModule(AppModule);
+platformNativeScriptDynamic({ startPageActionBarHidden: true }).bootstrapModule(AppModule);

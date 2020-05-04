@@ -54,6 +54,10 @@ export class UtenteListComponent extends CommonListComponent<Utente> implements 
     this.items = items;
   }
 
+  public getItems(): Utente[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       username: new FormControl('')

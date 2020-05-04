@@ -54,6 +54,10 @@ export class ContestoListComponent extends CommonListComponent<Contesto> impleme
     this.items = items;
   }
 
+  public getItems(): Contesto[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       descr: new FormControl('')

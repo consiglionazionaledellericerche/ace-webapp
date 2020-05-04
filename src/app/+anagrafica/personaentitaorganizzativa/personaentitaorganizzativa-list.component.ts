@@ -16,73 +16,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 @Component({
   selector: 'app-personaentitaorganizzativa',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
-    <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
-
-    <!-- Title -->
-    <app-layout-title [title]="'personaentitaorganizzativa.list'"></app-layout-title>
-
-    <app-layout-wait [loaded]="initialized"></app-layout-wait>
-    <div *ngIf="initialized">
-      <!-- Header : filtro e tasto new -->
-      <app-list-header-layout>
-        <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
-
-          <app-control-text formControlName="persona"
-                            [inline]="true"
-                            [showValidation]="false"
-                            [noLabel]="true"
-                            [prepend]="'users'"
-                            [ttip]="'persone'"
-                            [placeholder]="'persone'">
-          </app-control-text>
-
-          <app-control-select-model
-            [path]="entitaOrganizzativaService.getSelect2Mapping()"
-            [template]="entitaOrganizzativaSelect2"
-            [baseBuilder]="entitaOrganizzativaBuilder"
-            [inline]="true"
-            [noLabel]="true"
-            [prepend]="'cube'"
-            [showValidation]="false"
-            [allowClear]="true"
-            [placeholder]="'Tutte le entità organizzative'"
-            [ttip]="'entitaorganizzativa'"
-            formControlName="entitaorganizzativa"
-          >
-          </app-control-select-model>
-
-          <app-control-datepicker formControlName="data"
-                                  [inline]="true" [noLabel]="true" [showValidation]="false"
-                                  [ttip]="'personaentitaorganizzativa.validita'"></app-control-datepicker>
-
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-          <app-button-csv [active]="isFilterPresent()" (click)="getCsv()"></app-button-csv>
-        </form>
-      </app-list-header-layout>
-
-      <!-- List -->
-      <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)">
-        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-
-            <div class="col-sm">
-              {{ item.persona.getLabel() }}
-            </div>
-            <div class="col-sm-6">
-              <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
-            </div>
-
-          </app-list-item>
-        </li>
-      </app-list-layout>
-    </div>
-
-
-  `
+  templateUrl: './personaentitaorganizzativa-list.component.html'
 })
 export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvComponent<PersonaEntitaOrganizzativa> implements OnInit {
 
@@ -107,6 +41,10 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {
     this.items = items;
+  }
+
+  public getItems(): PersonaEntitaOrganizzativa[] {
+    return this.items;
   }
 
   public isFilterPresent(): Boolean {

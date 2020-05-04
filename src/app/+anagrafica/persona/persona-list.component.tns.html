@@ -1,0 +1,27 @@
+<Page class="page">
+    <ActionBar>
+        <GridLayout columns="auto, *, auto">
+            <Label row="0" col="0" class="font-weight-bold t-18" text="{{ 'persona.list' | translate}}"></Label>
+            <SearchBar row="0" col="1" *ngIf="searching" hint="Cerca..." (textChange)="onTermChanged($event, 'term')"></SearchBar>
+            <Label row="0" col="2" text="&#xf002;" class="fa t-20" (tap)="onSearchShow('term')"></Label>
+        </GridLayout>
+    </ActionBar>    
+    <GridLayout>
+        <ListView [items]="items" marginRight="-2" (loadMoreItems)="loadMoreItems()">
+            <ng-template let-item="item">
+                <GridLayout verticalAlignment="bottom">
+                    <StackLayout paddingTop="8" paddingBottom="8" paddingLeft="16" paddingRight="16" (tap)="onItemTap(item)">
+                        <GridLayout columns="*, auto">
+                            <Label row="0" col="0" text="{{ item.getLabel() }}" class="font-weight-bold t-18"></Label>
+                            <Label row="0" col="1" text="{{ item.dataNascita| date: 'dd/MM/yyyy' }}"></Label>
+                        </GridLayout>    
+
+                        <Label text="Matricola: {{ item.matricola }}"></Label>
+                        <Label text="CF: {{ item.codiceFiscale }}"></Label>
+                    </StackLayout>
+                </GridLayout>
+            </ng-template>
+        </ListView>
+        <FAB:fab text="&#xf067;" class="fab-button fa" *ngIf="canCreate"  (tap)="routerLink('create')" />
+    </GridLayout>
+</Page>

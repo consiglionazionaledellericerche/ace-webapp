@@ -54,6 +54,10 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
     this.items = items;
   }
 
+  public getItems(): Ruolo[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       descr: new FormControl('')

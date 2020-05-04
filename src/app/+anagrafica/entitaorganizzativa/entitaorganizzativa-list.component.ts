@@ -20,73 +20,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 @Component({
   selector: 'app-entitaorganizzativa',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
-    <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
-
-    <!-- Title -->
-    <app-layout-title [title]="'entitaorganizzativa.list'"></app-layout-title>
-
-    <app-layout-wait [loaded]="initialized"></app-layout-wait>
-    <div *ngIf="initialized">
-      <!-- Header : filtro e tasto new -->
-      <app-list-header-layout>
-        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
-
-          <app-control-select-model
-            [allowClear]="true"
-            [inline]="true"
-            [noLabel]="true"
-            [prepend]="'cubes'"
-            [items]="tipientitaorganizzativa"
-            [placeholder]="'Tutte le tipologie'"
-            [showValidation]="false"
-            [ttip]="'tipoentitaorganizzativa'"
-            formControlName="tipo"
-          >
-          </app-control-select-model>
-
-          <app-control-select-model
-          [allowClear]="true"
-          [inline]="true"
-          [noLabel]="true"
-          [prepend]="'search'"
-          [items]="tipigerarchia"
-          [placeholder]="'Entità non presente in gerarchia...'"
-          [showValidation]="false"
-          [ttip]="'tipogerarchia.filter.not.present'"
-          formControlName="tipoGerarchia"
-          >
-          </app-control-select-model>
-
-          <app-control-datepicker formControlName="data"
-                                  [inline]="true" [noLabel]="true" [showValidation]="false" [ttip]="'validità'"></app-control-datepicker>
-
-          <app-control-text formControlName="term" [inline]="true"
-                            [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
-          </app-control-text>
-
-          <app-button-new [active]="canCreate"
-                          class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
-          <app-button-csv (click)="getCsv()"></app-button-csv>
-        </form>
-      </app-list-header-layout>
-
-      <!-- List -->
-      <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)" [hasEditValidita]="true">
-        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-          <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
-            <div class="pl-2">
-              <app-entitaorganizzativa-label [entity]="item"></app-entitaorganizzativa-label>
-            </div>
-          </app-list-item>
-        </li>
-      </app-list-layout>
-    </div>
-
-  `
+  templateUrl: './entitaorganizzativa-list.component.html'
 })
 export class EntitaOrganizzativaListComponent extends CommonListCsvComponent<EntitaOrganizzativa> implements OnInit {
 
@@ -112,6 +46,10 @@ export class EntitaOrganizzativaListComponent extends CommonListCsvComponent<Ent
 
   public setItems(items: EntitaOrganizzativa[]) {
     this.items = items;
+  }
+
+  public getItems(): EntitaOrganizzativa[] {
+    return this.items;
   }
 
   public buildFilterForm(): FormGroup {

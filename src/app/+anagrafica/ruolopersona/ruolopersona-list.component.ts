@@ -173,6 +173,10 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     this.items = items;
   }
 
+  public getItems(): RuoloPersona[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       ruolo: new FormControl(null),

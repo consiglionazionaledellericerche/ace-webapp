@@ -56,6 +56,10 @@ export class TipoGerarchiaListComponent extends CommonListComponent<TipoGerarchi
     this.items = items;
   }
 
+  public getItems(): TipoGerarchia[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       descr: new FormControl('')

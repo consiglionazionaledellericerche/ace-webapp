@@ -112,6 +112,10 @@ export class DelegaListComponent extends CommonListComponent<Delega> implements 
     this.items = items;
   }
 
+  public getItems(): Delega[] {
+    return this.items;
+  }
+
   public beforeOnInit(): Observable<any> {
     return this.utenteService.byUsername(this.authService.getUser().username).pipe(map(utente => {
       this.utenteId = utente.getId();

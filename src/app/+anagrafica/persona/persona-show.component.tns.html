@@ -1,0 +1,17 @@
+<Page class="page">
+        <ActionBar>
+            <Label class="font-weight-bold t-18" text="{{ 'persona.show' | translate}}"></Label>
+            <Label class="t-8" text="{{entity.getLabel()}}"></Label>
+        </ActionBar>
+
+        <GridLayout verticalAlignment="bottom">
+                <StackLayout paddingTop="8" paddingBottom="8" paddingLeft="16" paddingRight="16">
+                    <GridLayout columns="*, auto">
+                        <Label row="0" col="0" text="{{ entity.getLabel() }}" class="font-weight-bold t-18"></Label>
+                        <Label row="0" col="1" text="{{ entity.dataNascita| date: 'dd/MM/yyyy' }}"></Label>
+                    </GridLayout>    
+                    <Label text="Matricola: {{ entity.matricola }}"></Label>
+                    <Label text="CF: {{ entity.codiceFiscale }}"></Label>
+                </StackLayout>
+            </GridLayout>
+</Page>        

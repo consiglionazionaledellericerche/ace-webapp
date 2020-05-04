@@ -113,6 +113,10 @@ export class GerarchiaListComponent extends CommonListCsvComponent<Gerarchia> im
     this.items = items;
   }
 
+  public getItems(): Gerarchia[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       term: new FormControl(''),

@@ -28,6 +28,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public loading = false;
 
+  public searching = false;
+
   // -------------------------------
   // Costruttore
   // -------------------------------
@@ -42,6 +44,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   // -------------------------------
 
   public abstract setItems(list: T[]);
+
+  public abstract getItems(): T[];
 
   public abstract buildFilterForm(): FormGroup;
 
@@ -224,6 +228,62 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
     };
   }
 
+  loadMoreItems() {
+    this.initialized = true;
+    this.loading = true;
+    this.navigationService.setPage(
+      this.service.getRoute(), 
+      this.navigationService.getPage(this.service.getRoute()) + 1
+    );
+    this.service.getPageable(
+      this.navigationService.getPage(this.service.getRoute()), 
+      this.filterFormValue())
+      .subscribe((pageResult: Page<T>) => {
+        this.loading = false;
+        this.setItems(this.getItems().concat(pageResult.items));
+        this.count = pageResult.count;
+        if (!this.initialized) {
+          this.initialized = true;
+        }
+        this.changeDetector.detectChanges();
+      });
+  }
+
+  onTermChanged(event: any, field: string) {
+    if (event) {
+      this.filterForm.value[field] = event.object.text;
+    } else {
+      this.filterForm.value[field] = '';
+    }
+    this.navigationService.setPage(this.service.getRoute(), 0);
+    this.service.getPageable(
+      this.navigationService.getPage(this.service.getRoute()), 
+      this.filterFormValue())
+      .subscribe((pageResult: Page<T>) => {
+        this.loading = false;
+        this.setItems(pageResult.items);
+        this.count = pageResult.count;
+        if (!this.initialized) {
+          this.initialized = true;
+        }
+        this.changeDetector.detectChanges();
+      });
+  }
+
+  onSearchShow(field: string) {
+    this.searching = !this.searching;
+    if (!this.searching) {
+      this.onTermChanged(undefined, field);
+    }
+  }
+
+  routerLink(link: string) {
+    this.service.navigate([link], this.route);
+  }
+  
+  public onItemTap(item: T) {
+    this.service.navigate(['show/' + item.getId()], this.route);
+  }
   // -------------------------------
   // On Destroy.
   // -------------------------------

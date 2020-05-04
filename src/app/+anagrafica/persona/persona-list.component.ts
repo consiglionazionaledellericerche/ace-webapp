@@ -60,6 +60,10 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
     this.items = items;
   }
 
+  public getItems(): Persona[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       term: new FormControl(''),

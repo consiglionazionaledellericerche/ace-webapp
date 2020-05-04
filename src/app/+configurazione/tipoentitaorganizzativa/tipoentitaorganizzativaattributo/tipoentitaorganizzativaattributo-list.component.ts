@@ -51,6 +51,10 @@ export class TipoEntitaOrganizzativaAttributoListComponent extends CommonListCom
     this.items = items;
   }
 
+  public getItems(): TipoEntitaOrganizzativaAttributo[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       // descr: new FormControl(''),

@@ -16,6 +16,7 @@ import {Enum} from '../model/enum.model';
 import {ConfigService} from '../../core/config.service';
 import {Attachment} from '../model/attachment.model';
 import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
+import {ActivatedRoute} from '@angular/router';
 
 export abstract class CommonService<T extends Base> {
 
@@ -602,5 +603,7 @@ export abstract class CommonService<T extends Base> {
     return list.filter(entity => ids.includes(entity.getId()));
   }
 
-
+  public navigate(path: string[], route: ActivatedRoute) {
+    this.router.navigate(path, {relativeTo: route, replaceUrl: true});
+  }
 }

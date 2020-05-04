@@ -101,6 +101,10 @@ export class EntitaLocaleListComponent extends CommonListCsvComponent<EntitaLoca
     this.items = items;
   }
 
+  public getItems(): EntitaLocale[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       term: new FormControl(''),

@@ -48,14 +48,14 @@ export class FeedbackComponent implements OnInit {
   constructor(public changeDetector: ChangeDetectorRef) {
   }
 
-   @HostListener('document:keydown', ['$event']) onKeydownHandler(event: KeyboardEvent) {
+   @HostListener('document:keydown', ['$event']) onKeydownHandler(event: any) {
     if (event.ctrlKey && event.shiftKey && event.keyCode === 49) {
       console.log('ok');
       this.activate();
     }
   }
 
-  @HostListener('document:keydown.escape', ['$event']) onKeydownEscapeHandler(event: KeyboardEvent) {
+  @HostListener('document:keydown.escape', ['$event']) onKeydownEscapeHandler(event: any) {
     if (!this.active) {
       return;
     }
@@ -90,7 +90,7 @@ export class FeedbackComponent implements OnInit {
     }
   }
 
-  @HostListener('mousedown', ['$event']) onMouseDown(event: MouseEvent) {
+  @HostListener('mousedown', ['$event']) onMouseDown(event: any) {
 
     if (!this.active) {
       this.activate();
@@ -100,7 +100,7 @@ export class FeedbackComponent implements OnInit {
     this.canvasStatus.line = true;
     this.canvasStatus.drawingElement = new MyCanvasElement();
     this.canvasStatus.drawingElement.type = CanvasElementType.LINE;
-    this.canvasStatus.drawingElement.points = [new Point(event.clientX, event.clientY)];
+    this.canvasStatus.drawingElement.points = [new Point(event['clientX'], event['clientY'])];
   }
 
   @HostListener('mouseup', ['$event']) onMouseUp(event) {
@@ -146,7 +146,7 @@ export class FeedbackComponent implements OnInit {
 
       this.canvasDrawBorders();
 
-      document.querySelector('#shot').appendChild((<HTMLElement>canvas));
+      document.querySelector('#shot').appendChild((canvas));
 
       this.restoreCanvasEnhancements(enhancements);
 

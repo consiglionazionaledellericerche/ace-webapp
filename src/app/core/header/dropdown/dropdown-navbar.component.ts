@@ -42,10 +42,10 @@ export class DropdownNavbarComponent implements AfterContentInit {
 
   opened = false;
 
-  @ContentChild('rla') rla: RouterLinkActive;
+  @ContentChild('rla', {static: true}) rla: RouterLinkActive;
 
   @HostListener('document:click', ['$event', '$event.target'])
-  onClick(event: MouseEvent, targetElement: HTMLElement): void {
+  onClick(event: any, targetElement: any): void {
     if (!targetElement) {
       return;
     }

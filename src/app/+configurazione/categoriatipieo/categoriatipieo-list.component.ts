@@ -54,6 +54,10 @@ export class CategoriaTipiEoListComponent extends CommonListComponent<CategoriaT
     this.items = items;
   }
 
+  public getItems(): CategoriaTipiEo[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       descr: new FormControl('')

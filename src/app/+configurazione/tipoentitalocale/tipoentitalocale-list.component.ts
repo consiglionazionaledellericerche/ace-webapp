@@ -54,6 +54,10 @@ export class TipoEntitaLocaleListComponent extends CommonListComponent<TipoEntit
     this.items = items;
   }
 
+  public getItems(): TipoEntitaLocale[] {
+    return this.items;
+  }
+
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       descr: new FormControl('')
