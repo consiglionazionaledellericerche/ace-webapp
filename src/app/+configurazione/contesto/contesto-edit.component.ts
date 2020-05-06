@@ -30,8 +30,18 @@ import {RuoloService} from '../ruolo/ruolo.service';
 
       <app-control-select-model
           [multiple]="true"
-          [label]="'Ruoli Manager'"
+          [label]="'Ruoli Gestore'"
           [placeholder]="'Selezione uno o più ruoli gestori di questo contesto'"
+          [allowClear]="true"
+          [items]="ruoliGestore"
+          formControlName="ruoliGestore"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+          [multiple]="true"
+          [label]="'Ruoli Manager'"
+          [placeholder]="'Selezione uno o più ruoli manager di questo contesto'"
           [allowClear]="true"
           [items]="ruoliManager"
           formControlName="ruoliManager"
@@ -48,6 +58,8 @@ import {RuoloService} from '../ruolo/ruolo.service';
 export class ContestoEditComponent extends CommonEditComponent<Contesto> implements OnInit {
 
   public entity: Contesto;
+
+  public ruoliGestore: Ruolo[] = [];
 
   public ruoliManager: Ruolo[] = [];
 
@@ -71,6 +83,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      ruoliGestore: new FormControl(this.ruoliGestore.filter(rm => entity.ruoliGestore.includes(rm.getId()))),
       ruoliManager: new FormControl(this.ruoliManager.filter(rm => entity.ruoliManager.includes(rm.getId())))
     });
     // debugger;
@@ -84,19 +97,21 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      ruoliGestore: new FormControl([]),
       ruoliManager: new FormControl([])
     });
   }
 
   public buildInstance(): Contesto {
     // debugger;
-    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.ruoli, this.form.value.ruoliManager);
+    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.ruoli, this.form.value.ruoliGestore, this.form.value.ruoliManager);
   }
 
   public beforeFormCreation(): Observable<any> {
     return this.ruoloService.getAll().pipe(
         map(ruoli => {
           this.ruoliManager = ruoli;
+          this.ruoliGestore = ruoli;
         })
     );
 

@@ -8,6 +8,7 @@ export class Contesto extends Base {
               public descr: string,
               public sigla: string,
               public ruoli: number[],
+              public ruoliGestore: number[],
               public ruoliManager: number[]) {
     super(id);
   }

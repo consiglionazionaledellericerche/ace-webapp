@@ -142,8 +142,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.form.value.admin,
       this.form.value.inizioValidita,
       this.form.value.fineValidita,
+      null,
       false
     );
   }
-
 }

@@ -24,6 +24,8 @@ import {take} from 'rxjs/operators';
 
       <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
 
+      <app-show-multi [label]="'ruoliGestore'" [values]="ruoliGestore"></app-show-multi>
+
       <app-show-multi [label]="'ruoliManager'" [values]="ruoliManager"></app-show-multi>
 
       <app-buttons-layout>
@@ -38,6 +40,8 @@ export class ContestoShowComponent extends CommonShowComponent<Contesto> impleme
   entity: Contesto;
 
   ruoli: Ruolo[] = [];
+
+  ruoliGestore: Ruolo[] = [];
 
   ruoliManager: Ruolo[] = [];
 
@@ -54,6 +58,7 @@ export class ContestoShowComponent extends CommonShowComponent<Contesto> impleme
   public onEntityFetch() {
     this.ruoloService.getAll().pipe(take(1)).subscribe(value => {
       this.ruoli = value.filter(r => this.entity.ruoli.includes(r.getId()));
+      this.ruoliGestore = value.filter(r => this.entity.ruoliGestore.includes(r.getId()));
       this.ruoliManager = value.filter(r => this.entity.ruoliManager.includes(r.getId()));
     });
   }

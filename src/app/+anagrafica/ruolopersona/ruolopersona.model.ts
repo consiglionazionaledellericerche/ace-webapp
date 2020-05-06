@@ -17,13 +17,14 @@ export class RuoloPersona extends Period {
                 public admin: boolean,
                 public inizioValidita: string,
                 public fineValidita: string,
+                public personaDelegante: Persona,
                 public delega: boolean
   ) {
     super(id, inizioValidita, fineValidita);
   }
 
   public static getTableKeys() {
-    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine'];
+    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine', 'personaDelegante'];
   }
 
   public toTableRow(): TableRow {
@@ -34,6 +35,7 @@ export class RuoloPersona extends Period {
     rowValues.set('contesti', new TableRowValue(this.ruolo.getContesti(), null));
     rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
+    rowValues.set('personaDelegante', new TableRowValue(this.personaDelegante ? this.personaDelegante.getLabel(): null, null));
     return new TableRow(this, rowValues);
   }
 

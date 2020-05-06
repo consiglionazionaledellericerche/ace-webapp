@@ -187,7 +187,7 @@ export class JsonBaseBuilder {
 
   public static jsonToContesto(json: any): Contesto {
     JsonBaseBuilder.jsonRequirements(json);
-    return new Contesto(json.id, json.descr, json.sigla,json.ruoli, json.ruoliManager);
+    return new Contesto(json.id, json.descr, json.sigla,json.ruoli, json.ruoliGestore, json.ruoliManager);
   }
 
   public static jsonToTipoGerarchiaStruttura(json: any): TipoGerarchiaStruttura {
@@ -278,6 +278,11 @@ export class JsonBaseBuilder {
       entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
     }
 
+    let personaDelegante = null;
+    if (json.ruoloUtenteDelegante) {
+      personaDelegante = JsonBaseBuilder.jsonToPersona(json.ruoloUtenteDelegante.utente.persona);
+    }
+
     return new RuoloPersona(json.id,
       JsonBaseBuilder.jsonToPersona(json.utente.persona),
       JsonBaseBuilder.jsonToRuolo(json.ruolo),
@@ -287,6 +292,7 @@ export class JsonBaseBuilder {
       json.admin,
       json.inizioValidita,
       json.fineValidita,
+      personaDelegante,
       false);
   }
 
