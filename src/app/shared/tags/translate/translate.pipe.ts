@@ -38,6 +38,9 @@ export const translations = {
   'contesto.create.info': 'Creazione di un nuovo ',
   'contesto.edit.info': 'Modifica contesto ',
 
+  'contestiGestore': 'Gestore dei Contesti',
+  'contestiManager': 'Manager dei Contesti',
+
   'utenti': 'Utenti',
   'utente': 'Utente',
   'utente.create': 'Nuovo Utente',

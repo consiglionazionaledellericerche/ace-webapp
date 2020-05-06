@@ -138,6 +138,18 @@ export class JsonBaseBuilder {
         return JsonBaseBuilder.jsonToContesto(item);
       });
     }
+    let contestiGestore = null;
+    if (json.contestiGestore) {
+      contestiGestore = json.contestiGestore.map(item => {
+        return JsonBaseBuilder.jsonToContesto(item);
+      });
+    }
+    let contestiManager = null;
+    if (json.contestiManager) {
+      contestiManager = json.contestiManager.map(item => {
+        return JsonBaseBuilder.jsonToContesto(item);
+      });
+    }
     let tipiEntitaOrganizzativa = null;
     if (json.tipiEntitaOrganizzativa) {
       tipiEntitaOrganizzativa = json.tipiEntitaOrganizzativa.map(item => {
@@ -145,7 +157,7 @@ export class JsonBaseBuilder {
       });
     }
 
-    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, tipiEntitaOrganizzativa);
+    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, contestiGestore, contestiManager, tipiEntitaOrganizzativa);
   }
 
   public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {

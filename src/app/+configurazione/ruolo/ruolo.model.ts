@@ -12,12 +12,14 @@ export class Ruolo extends Base {
               public padre: number,
               public assegnabileGlobalmente: boolean,
               public contesti: Contesto[],
+              public contestiGestore: Contesto[],
+              public contestiManager: Contesto[],
               public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[]) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'descr', 'sigla', 'contesti', 'tipiEntitaOrganizzativa'];
+    return ['id', 'descr', 'sigla', 'contesti', 'contestiGestore', 'contestiManager', 'tipiEntitaOrganizzativa'];
   }
 
   public getLabel(detailed?: Boolean) {
@@ -37,6 +39,8 @@ export class Ruolo extends Base {
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('sigla', new TableRowValue(this.sigla, null));
     rowValues.set('contesti', new TableRowValue(this.contesti.length, null));
+    rowValues.set('contestiGestore', new TableRowValue(this.contestiGestore?this.contestiGestore.length:0, null));
+    rowValues.set('contestiManager', new TableRowValue(this.contestiManager?this.contestiManager.length:0, null));
     rowValues.set('tipiEntitaOrganizzativa', new TableRowValue(this.tipiEntitaOrganizzativa.length, null));
     return new TableRow(this, rowValues);
   }

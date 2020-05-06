@@ -23,6 +23,10 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-multi [label]="'contesti'" [values]="entity.contesti"></app-show-multi>
 
+      <app-show-multi [label]="'ruolo.contestiGestore'" [values]="entity.contestiGestore"></app-show-multi>
+
+      <app-show-multi [label]="'ruolo.contestiManager'" [values]="entity.contestiManager"></app-show-multi>
+
       <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
       <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>

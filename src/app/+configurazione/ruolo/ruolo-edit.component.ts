@@ -9,7 +9,6 @@ import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
-
 import {Contesto} from '../contesto/contesto.model';
 import {ContestoService} from '../contesto/contesto.service';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
@@ -42,11 +41,31 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-select-model
           [multiple]="true"
-          [label]="'Contesti'"
-          [placeholder]="'Associa contesti'"
+          [label]="'Appartenenza ai Contesti'"
+          [placeholder]="'Associa i contesti al quale appartiene il ruolo'"
           [allowClear]="true"
           [items]="contesti"
           formControlName="contesti"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+        [multiple]="true"
+        [label]="'Gestore dei Contesti'"
+        [placeholder]="'Associa i contesti di cui è gestore il ruolo'"
+        [allowClear]="true"
+        [items]="contestiGestore"
+        formControlName="contestiGestore"
+      >
+      </app-control-select-model>
+
+      <app-control-select-model
+        [multiple]="true"
+        [label]="'Manager dei Contesti'"
+        [placeholder]="'Associa i contesti di cui è manager il ruolo'"
+        [allowClear]="true"
+        [items]="contestiManager"
+        formControlName="contestiManager"
       >
       </app-control-select-model>
 
@@ -74,6 +93,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public entity: Ruolo;
 
   public contesti: Contesto[];
+
+  public contestiGestore: Contesto[];
+
+  public contestiManager: Contesto[];
 
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
 
@@ -106,6 +129,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
       ruoloPadre: new FormControl(this.padre),
       contesti: new FormControl(entity.contesti),
+      contestiGestore: new FormControl(entity.contestiGestore),
+      contestiManager: new FormControl(entity.contestiManager),
       tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
     });
   }
@@ -121,6 +146,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       assegnabileGlobalmente: new FormControl(false),
       ruoloPadre: new FormControl(null),
       contesti: new FormControl([]),
+      contestiGestore: new FormControl([]),
+      contestiManager: new FormControl([]),
       tipiEntitaOrganizzativa: new FormControl([])
     });
   }
@@ -132,6 +159,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
         this.form.value.assegnabileGlobalmente,
         this.form.value.contesti,
+        this.form.value.contestiGestore,
+        this.form.value.contestiManager,
         this.form.value.tipiEntitaOrganizzativa
     );
   }
@@ -140,6 +169,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     return this.contestoService.getAll().pipe(switchMap(
         (contesti) => {
           this.contesti = contesti;
+          this.contestiGestore = contesti;
+          this.contestiManager = contesti;
           return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
               (tipiEntitaOrganizzatia) => {
                 this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
