@@ -36,7 +36,12 @@ declare var $: any;   // not required
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
-              {{ item.getLabel(detailedLabel) }}
+              <div *ngIf="template">
+                {{template(item)}}
+              </div>
+              <div *ngIf="!template">
+                {{ item.getLabel(detailedLabel) }}
+              </div>
             </option>
 
             <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">

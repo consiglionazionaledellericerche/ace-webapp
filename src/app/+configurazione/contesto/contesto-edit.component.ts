@@ -5,6 +5,7 @@ import {ContestoService} from './contesto.service';
 import {Contesto} from './contesto.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
+import {Select2Template} from '../../common/template/select2-template';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 import {Ruolo} from '../ruolo/ruolo.model';
 import {Observable} from 'rxjs';
@@ -30,6 +31,7 @@ import {RuoloService} from '../ruolo/ruolo.service';
       
       <app-control-select-model
           [multiple]="true"
+          [template]="ruoloTemplate"
           [label]="'Ruoli'"
           [placeholder]="'Selezione uno o più ruoli di questo contesto'"
           [allowClear]="true"
@@ -40,6 +42,7 @@ import {RuoloService} from '../ruolo/ruolo.service';
 
       <app-control-select-model
           [multiple]="true"
+          [template]="ruoloTemplate"
           [label]="'Ruoli Gestore'"
           [placeholder]="'Selezione uno o più ruoli gestori di questo contesto'"
           [allowClear]="true"
@@ -50,6 +53,7 @@ import {RuoloService} from '../ruolo/ruolo.service';
 
       <app-control-select-model
           [multiple]="true"
+          [template]="ruoloTemplate"
           [label]="'Ruoli Manager'"
           [placeholder]="'Selezione uno o più ruoli manager di questo contesto'"
           [allowClear]="true"
@@ -68,6 +72,8 @@ import {RuoloService} from '../ruolo/ruolo.service';
 export class ContestoEditComponent extends CommonEditComponent<Contesto> implements OnInit {
 
   public entity: Contesto;
+
+  public ruoloTemplate = Select2Template.ruolo;
 
   public ruoli: Ruolo[] = [];
 

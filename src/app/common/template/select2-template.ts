@@ -267,4 +267,33 @@ export class Select2Template {
     }
   }
 
+  private static ruoloIcon(entity, color): string {
+    const html =  Select2Template.icon('graduation-cap', color);
+    return html;
+  }
+
+  public static ruolo(entity, selection: boolean, placeholder: string): string {
+
+    if (entity instanceof Array) {
+      return placeholder;
+    }
+
+    if (selection) {
+      return Select2Template.ruoloIcon(entity, 'primary') + ' ' + entity.descr;
+    } else {
+
+      let html =
+        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
+        +   '<div class=\"mr-1\">'
+        +    Select2Template.ruoloIcon(entity, 'primary') + '</div><div>';
+      html = html + '<span><small> ' + entity.descr + '</small></span>';
+      if (entity.sigla) {
+        html = html + '<br>';
+        html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
+      }
+      html = html + '</div></div>';
+
+      return html;
+    }
+  }
 }
