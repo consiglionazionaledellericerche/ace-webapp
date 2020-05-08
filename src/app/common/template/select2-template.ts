@@ -296,4 +296,34 @@ export class Select2Template {
       return html;
     }
   }
+
+  private static contestoIcon(entity, color): string {
+    const html =  Select2Template.icon('object-group', color);
+    return html;
+  }
+
+  public static contesto(entity, selection: boolean, placeholder: string): string {
+
+    if (entity instanceof Array) {
+      return placeholder;
+    }
+
+    if (selection) {
+      return Select2Template.contestoIcon(entity, 'primary') + ' ' + entity.descr;
+    } else {
+
+      let html =
+        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
+        +   '<div class=\"mr-1\">'
+        +    Select2Template.contestoIcon(entity, 'primary') + '</div><div>';
+      html = html + '<span><small> ' + entity.descr + '</small></span>';
+      if (entity.sigla) {
+        html = html + '<br>';
+        html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
+      }
+      html = html + '</div></div>';
+
+      return html;
+    }
+  }
 }

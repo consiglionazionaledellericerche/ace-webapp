@@ -3,6 +3,7 @@ import {ActivatedRoute} from '@angular/router';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
+import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
   selector: 'app-ruolo-show',
@@ -21,11 +22,11 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text *ngIf="padre" [label]="'padre'" [value]="padre.getLabel()"></app-show-text>
 
-      <app-show-multi [label]="'contesti'" [values]="entity.contesti"></app-show-multi>
+      <app-show-multi [label]="'contesti'" [template]="contestoTemplate" [values]="entity.contesti"></app-show-multi>
 
-      <app-show-multi [label]="'ruolo.contestiGestore'" [values]="entity.contestiGestore"></app-show-multi>
+      <app-show-multi [label]="'contestiGestore'" [template]="contestoTemplate" [values]="entity.contestiGestore"></app-show-multi>
 
-      <app-show-multi [label]="'ruolo.contestiManager'" [values]="entity.contestiManager"></app-show-multi>
+      <app-show-multi [label]="'contestiManager'" [template]="contestoTemplate" [values]="entity.contestiManager"></app-show-multi>
 
       <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
@@ -41,6 +42,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements OnInit {
 
   entity: Ruolo;
+
+  public contestoTemplate = Select2Template.contesto;
 
   padre: Ruolo;
 

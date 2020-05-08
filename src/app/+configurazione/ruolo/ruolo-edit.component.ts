@@ -14,6 +14,7 @@ import {ContestoService} from '../contesto/contesto.service';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
+import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
   selector: 'app-ruolo-edit',
@@ -41,6 +42,7 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-select-model
           [multiple]="true"
+          [template]="contestoTemplate"
           [label]="'Appartenenza ai Contesti'"
           [placeholder]="'Associa i contesti al quale appartiene il ruolo'"
           [allowClear]="true"
@@ -51,6 +53,7 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-select-model
         [multiple]="true"
+        [template]="contestoTemplate"
         [label]="'Gestore dei Contesti'"
         [placeholder]="'Associa i contesti di cui è gestore il ruolo'"
         [allowClear]="true"
@@ -61,6 +64,7 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
       <app-control-select-model
         [multiple]="true"
+        [template]="contestoTemplate"
         [label]="'Manager dei Contesti'"
         [placeholder]="'Associa i contesti di cui è manager il ruolo'"
         [allowClear]="true"
@@ -91,6 +95,8 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements OnInit {
 
   public entity: Ruolo;
+
+  public contestoTemplate = Select2Template.contesto;
 
   public contesti: Contesto[];
 
