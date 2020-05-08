@@ -7,6 +7,8 @@ import {Ruolo} from '../ruolo/ruolo.model';
 import {RuoloService} from '../ruolo/ruolo.service';
 import {take} from 'rxjs/operators';
 
+import {Select2Template} from '../../common/template/select2-template';
+
 @Component({
   selector: 'app-contesto-show',
   template:
@@ -22,11 +24,11 @@ import {take} from 'rxjs/operators';
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
-      <app-show-multi [label]="'ruoli'" [values]="ruoli"></app-show-multi>
+      <app-show-multi [label]="'ruoli'" [template]="ruoloTemplate" [values]="ruoli"></app-show-multi>
 
-      <app-show-multi [label]="'ruoliGestore'" [values]="ruoliGestore"></app-show-multi>
+      <app-show-multi [label]="'ruoliGestore'" [template]="ruoloTemplate" [values]="ruoliGestore"></app-show-multi>
 
-      <app-show-multi [label]="'ruoliManager'" [values]="ruoliManager"></app-show-multi>
+      <app-show-multi [label]="'ruoliManager'" [template]="ruoloTemplate" [values]="ruoliManager"></app-show-multi>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -38,6 +40,8 @@ import {take} from 'rxjs/operators';
 export class ContestoShowComponent extends CommonShowComponent<Contesto> implements OnInit {
 
   entity: Contesto;
+
+  public ruoloTemplate = Select2Template.ruolo;
 
   ruoli: Ruolo[] = [];
 
