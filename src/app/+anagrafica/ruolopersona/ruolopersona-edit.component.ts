@@ -41,6 +41,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-select-model
           [items]="ruoli"
+          [template]="ruoloTemplate"
           [detailedLabel]="true"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
@@ -80,6 +81,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public personaSelect2 = Select2Template.persona;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public ruoloTemplate = Select2Template.ruolo;
 
   public entity: RuoloPersona;
 

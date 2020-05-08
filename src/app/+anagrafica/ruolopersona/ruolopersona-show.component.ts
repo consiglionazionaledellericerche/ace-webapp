@@ -3,6 +3,7 @@ import {ActivatedRoute} from '@angular/router';
 import {RuoloPersona} from './ruolopersona.model';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
+import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
   selector: 'app-ruolopersona-show',
@@ -19,7 +20,7 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-show-text [label]="'persona'" [value]="entity.persona.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'ruolo'" [value]="entity.ruolo.getLabel()"></app-show-text>
+      <app-show-item [label]="'ruolo'" [template]="ruoloTemplate" [item]="entity.ruolo"></app-show-item>
 
       <app-show-text *ngIf="entity.entitaOrganizzativa"
                      [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
@@ -44,6 +45,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona> implements OnInit {
 
   entity: RuoloPersona;
+
+  public ruoloTemplate = Select2Template.ruolo;
 
   public constructor(protected service: RuoloPersonaService,
                      protected route: ActivatedRoute) {

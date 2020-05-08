@@ -267,29 +267,33 @@ export class Select2Template {
     }
   }
 
-  private static ruoloIcon(entity, color): string {
+  private static ruoloIcon(color): string {
     const html =  Select2Template.icon('graduation-cap', color);
     return html;
   }
 
-  public static ruolo(entity, selection: boolean, placeholder: string): string {
+  public static ruolo(entity, selection: boolean, placeholder: string, detail: boolean): string {
 
     if (entity instanceof Array) {
       return placeholder;
     }
 
     if (selection) {
-      return Select2Template.ruoloIcon(entity, 'primary') + ' ' + entity.descr;
+      return Select2Template.ruoloIcon('primary') + ' ' + entity.descr;
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"mr-1\">'
-        +    Select2Template.ruoloIcon(entity, 'primary') + '</div><div>';
+        +    Select2Template.ruoloIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + entity.descr + '</small></span>';
       if (entity.sigla) {
         html = html + '<br>';
-        html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
+        html = html + '<span><small>Sigla: ' + entity.sigla + '</small> </span>';
+      }
+      if (detail && entity.contesti) {
+        html = html + '<br>';
+        html = html + '<span><small>Contesti: ' + entity.contesti.map(c => c.sigla).join(", ") + '</small> </span>';
       }
       html = html + '</div></div>';
 
@@ -297,7 +301,11 @@ export class Select2Template {
     }
   }
 
-  private static contestoIcon(entity, color): string {
+  public static ruoloWithDetail(entity, selection: boolean, placeholder: string): string {
+    return Select2Template.ruolo(entity, selection, placeholder, true);
+  }
+
+  private static contestoIcon(color): string {
     const html =  Select2Template.icon('object-group', color);
     return html;
   }
@@ -309,13 +317,13 @@ export class Select2Template {
     }
 
     if (selection) {
-      return Select2Template.contestoIcon(entity, 'primary') + ' ' + entity.descr;
+      return Select2Template.contestoIcon('primary') + ' ' + entity.descr;
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"mr-1\">'
-        +    Select2Template.contestoIcon(entity, 'primary') + '</div><div>';
+        +    Select2Template.contestoIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + entity.descr + '</small></span>';
       if (entity.sigla) {
         html = html + '<br>';

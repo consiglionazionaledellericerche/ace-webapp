@@ -1,5 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
+import {ShowItemComponent} from './show/show-item.component';
 import {ShowTextComponent} from './show/show-text.component';
 import {LayoutTitleComponent} from './layout/layout-title.component';
 import {RouterModule} from '@angular/router';
@@ -94,6 +95,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     ShowColorComponent,
     ShowAttributiComponent,
     ShowBooleanComponent,
+    ShowItemComponent,
 
     // List
     ListLayoutComponent,
@@ -178,6 +180,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     ShowColorComponent,
     ShowAttributiComponent,
     ShowBooleanComponent,
+    ShowItemComponent,
 
     // List
     ListLayoutComponent,

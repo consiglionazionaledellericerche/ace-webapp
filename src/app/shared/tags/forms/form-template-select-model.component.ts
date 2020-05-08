@@ -36,12 +36,7 @@ declare var $: any;   // not required
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
-              <div *ngIf="template">
-                {{template(item)}}
-              </div>
-              <div *ngIf="!template">
                 {{ item.getLabel(detailedLabel) }}
-              </div>
             </option>
 
             <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
@@ -208,6 +203,11 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     // update value
     this.selected = this.items.filter((item) => item.getId() === +data.id)[0];
 
+    if (this.template) {
+      const s = this.cssSelector();
+      $(s).val(this.selected.id).trigger('change');
+    }
+        
     this.completeOnChange();
   }
 

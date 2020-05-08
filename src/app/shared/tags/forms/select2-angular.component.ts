@@ -86,8 +86,9 @@ export abstract class Select2AngularComponent extends FormCommonTag {
         if (data instanceof Base) {
           return this.template(data); // TODO: verificarlo nel caso di not async.
         }
-        if (data.text) {
-          return data.text;
+        const option = this.items.filter((item) => item.getId() === +data.id)[0];
+        if (option) {
+          return this.template(option);
         }
         return data;
       }.bind(this);
