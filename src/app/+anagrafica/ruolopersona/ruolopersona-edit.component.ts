@@ -81,7 +81,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public personaSelect2 = Select2Template.persona;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
-  public ruoloTemplate = Select2Template.ruolo;
+  public ruoloTemplate = Select2Template.ruoloWithDetail;
 
   public entity: RuoloPersona;
 

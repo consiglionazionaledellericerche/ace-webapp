@@ -24,7 +24,7 @@ export class RuoloPersona extends Period {
   }
 
   public static getTableKeys() {
-    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine', 'personaDelegante'];
+    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine'];
   }
 
   public toTableRow(): TableRow {

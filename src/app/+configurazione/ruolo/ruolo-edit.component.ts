@@ -35,6 +35,7 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-control-select-model
           [items]="ruoliPadre"
+          [template]="ruoloTemplate"
           formControlName="ruoloPadre"
           [allowClear]="true"
           [placeholder]="'Specifica ruolo padre'"
@@ -97,6 +98,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public entity: Ruolo;
 
   public contestoTemplate = Select2Template.contesto;
+
+  public ruoloTemplate = Select2Template.ruolo;
 
   public contesti: Contesto[];
 
