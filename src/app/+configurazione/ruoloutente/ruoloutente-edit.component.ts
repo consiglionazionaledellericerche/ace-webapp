@@ -38,6 +38,7 @@ import {UtenteService} from '../utente/utente.service';
 
           <app-control-select-model
                   [items]="ruoli"
+                  [template]="ruoloTemplate"
                   [appendText]="'*'"
                   [detailedLabel]="true"
                   [ttipAppend]="'required' | translate"
@@ -80,6 +81,7 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
   public utenteSelect2 = Select2Template.utente;
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public ruoloTemplate = Select2Template.ruoloWithDetail;
 
   public ruoloUtenteDelegante: RuoloUtente;
 
