@@ -5,8 +5,8 @@ services:
   ace:
     image: docker.si.cnr.it/##{CONTAINER_ID}##
     environment:
-      GATEWAY_HOST: "ace-webapp.test.si.cnr.it"
-      GATEWAY_PORT: "5555"
+      GATEWAY_HOST: "zuul-server.test.si.cnr.it"
+      GATEWAY_PORT: "80"
     network_mode: bridge
     tmpfs:
     - /tmp/
