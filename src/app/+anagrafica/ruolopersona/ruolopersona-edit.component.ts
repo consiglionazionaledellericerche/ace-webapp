@@ -101,7 +101,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public buildUpdateForm(id: number, entity: RuoloPersona) {
-      this.ruoloService.getAll().subscribe( (result2) => {
+      this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
         this.ruoli = result2;
           this.form = new FormGroup({
             id: new FormControl(id),
@@ -118,7 +118,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public buildCreateForm() {
-      this.ruoloService.getAll().subscribe( (result2) => {
+      this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
         this.ruoli = result2;
           this.form = new FormGroup({
             id: new FormControl(''),

@@ -13,10 +13,6 @@ import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
 import {TipoGerarchiaStruttura} from './tipogerarchiastruttura.model';
-import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
-import {EntitaOrganizzativa} from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
-import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
-import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
 
 @Injectable()
 export class TipoGerarchiaStrutturaService extends CommonService<TipoGerarchiaStruttura> {
