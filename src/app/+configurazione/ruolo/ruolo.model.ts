@@ -23,14 +23,11 @@ export class Ruolo extends Base {
   }
 
   public getLabel(detailed?: Boolean) {
-    let result = this.descr +" - "+ this.sigla ;
-    if (detailed)
-      result += " ["+ this.getContesti() +"]";
-    return result;
+    return this.descr;
   }
 
   public getContesti() {
-    return this.contesti.map(c => c.sigla).join(", ")
+    return this.contesti.map(c => c.descr).join(", ")
   }
 
   public toTableRow(): TableRow {
