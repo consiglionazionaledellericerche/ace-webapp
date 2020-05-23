@@ -99,7 +99,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                       <!-- MODIFICA ENTITA ORGANIZZATIVA -->
 
-                      <li *ngIf="showModificaEntitaOrganizzativa()" role="menuitem">
+                      <li *ngIf="showModificaEntitaOrganizzativa() && showVoceMenuEntitaOrganizzativa()" role="menuitem">
                         <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
                            [queryParams]="{back: '1'}"
                            class="dropdown-item">
@@ -116,7 +116,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                           <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
                         </a>
                       </li>
-                      <li *ngIf="!showModificaEntitaOrganizzativa()" role="menuitem">
+                      <li *ngIf="!showModificaEntitaOrganizzativa()  && showVoceMenuEntitaOrganizzativa()" role="menuitem">
                         <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
                            [queryParams]="{back: '1'}"
                            class="dropdown-item">
@@ -129,7 +129,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                       <!-- DISASSOCIA ENTITA ORGANIZZATIVA -->
 
-                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                      <li *ngIf="!node.gerarchiaTo && showVoceMenuGerarchia()" role="menuitem">
                         <a [routerLink]="['disassociazione']"
                            [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
                            class="dropdown-item" href="#">
@@ -139,7 +139,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                       <!-- VISUALIZZA RUOLI ENTITA ORGANIZZATIVA -->
 
-                      <li role="menuitem">
+                      <li *ngIf="!node.gerarchiaTo && showVoceMenuRuoloPersona()" role="menuitem">
                         <a [routerLink]="['/anagrafica/ruolopersona']"
                            [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}"
                            class="dropdown-item" href="#">
@@ -149,7 +149,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                       <!-- VISUALIZZA PERSONE ENTITA ORGANIZZATIVA -->
 
-                      <li role="menuitem">
+                      <li *ngIf="!node.gerarchiaTo && showVoceMenuPersona()" role="menuitem">
                         <a [routerLink]="['/anagrafica/persona']"
                            [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}"
                            class="dropdown-item" href="#">
@@ -160,7 +160,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                   </div>
 
 
-                  <div dropdown placement="bottom right">
+                  <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
                     <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
                       <i class="fa fa-code-fork"></i>
                     </button>
@@ -192,7 +192,8 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 
                     </ul>
                   </div>
-                  <div dropdown placement="bottom right">
+
+                  <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
                     <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
                       <i class="fa fa-plus"></i>
                     </button>
@@ -318,6 +319,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
           [showWarning]="showWarning"
           [showDates]="showDates"
           [showForDelega]="showForDelega"
+          [vociMenuAttive]="vociMenuAttive"
           (onEntitaOrganizzativaSelect)="onEntitaOrganizzativaSelectEmit($event)"
         ></app-ng-tree-view-node>
       </div>
@@ -337,6 +339,8 @@ export class TreeViewNodeComponent {
   @Input() showDates = true;
 
   @Input() showForDelega = false;
+
+  @Input() vociMenuAttive;
 
   @Output() onEntitaOrganizzativaSelect = new EventEmitter();
 
@@ -382,6 +386,28 @@ export class TreeViewNodeComponent {
     }
   }
 
+  public showVoceMenuEntitaOrganizzativa() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['entitaorganizzativa'] == true;
+    return false;
+  }
 
+  public showVoceMenuGerarchia() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['gerarchia'] == true;
+    return false;
+  }
+
+  public showVoceMenuRuoloPersona() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['ruolopersona'] == true;
+    return false;
+  }
+
+  public showVoceMenuPersona() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['persona'] == true;
+    return false;
+  }
 
 }

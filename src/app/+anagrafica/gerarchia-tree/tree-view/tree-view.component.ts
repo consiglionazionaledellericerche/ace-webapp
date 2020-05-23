@@ -26,6 +26,7 @@ import {TreeViewModel} from './model/tree-view.model';
           [showWarning]="showWarning"
           [showDates]="showDates"
           [showForDelega]="showForDelega"
+          [vociMenuAttive]="vociMenuAttive"
           (onEntitaOrganizzativaSelect)="onEntitaOrganizzativaSelectEmit($event)"
         ></app-ng-tree-view-node>
       </div>
@@ -51,6 +52,8 @@ export class TreeViewComponent implements OnInit {
   @Input() focusId;
 
   @Input() filter;
+
+  @Input() vociMenuAttive;
 
   @Output() filterChanged = new EventEmitter();
 

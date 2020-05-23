@@ -5,6 +5,7 @@ import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.m
 import {ActivatedRoute} from '@angular/router';
 import {GerarchiaTreeService} from './gerarchia-tree.service';
 import {TipoGerarchiaService} from '../../+configurazione/tipogerarchia/tipogerarchia.service';
+import {GerarchiaService} from '../../+anagrafica/gerarchia/gerarchia.service';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Legend} from '../../common/model/legend.model';
 import {TreeView} from './tree-view/model/tree-view-default.model';
@@ -14,7 +15,9 @@ import {Helpers} from '../../common/helpers/helpers';
 import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
 import {NavigationService} from '../../core/navigation.service';
 import {Base} from '../../common/model/base.model';
-import { EntitaOrganizzativaService } from '../entitaorganizzativa/entitaorganizzativa.service';
+import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
+import {RuoloPersonaService} from '../ruolopersona/ruolopersona.service';
+import {PersonaService} from '../persona/persona.service';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -57,7 +60,7 @@ import { EntitaOrganizzativaService } from '../entitaorganizzativa/entitaorganiz
           >
           </app-control-datepicker>
 
-          <div class="btn-group ml-auto" dropdown placement="bottom right">
+          <div class="btn-group ml-auto" dropdown placement="bottom right" *ngIf="showVoceMenuEntitaOrganizzativa()">
             <button id="button-basic" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i class="fa fa-plus"></i> Nuova radice
@@ -94,7 +97,7 @@ import { EntitaOrganizzativaService } from '../entitaorganizzativa/entitaorganiz
     <app-list-header-layout></app-list-header-layout>
 
     <div *ngIf="tree">
-      <app-ng-tree-view [tree]="tree" [focusId]="fragment" [filter]="filter"
+      <app-ng-tree-view [tree]="tree" [focusId]="fragment" [filter]="filter" [vociMenuAttive]="vociMenuAttive"
                       (filterChanged)="onFilterChange($event)" (focusExpired)="fragment = null"></app-ng-tree-view>
     </div>
     <br>
@@ -109,6 +112,7 @@ export class GerarchiaTreeComponent implements OnInit {
   tipiGerarchia: TipoGerarchia[] = [];
   tipoGerarchia: TipoGerarchia;
   lastIdNSIP: String;
+  vociMenuAttive: {} = {};
   fragment;
   filter;
 
@@ -119,6 +123,9 @@ export class GerarchiaTreeComponent implements OnInit {
    */
   public constructor(private gerarchiaTreeService: GerarchiaTreeService,
                      private tipoGerarchiaService: TipoGerarchiaService,
+                     private gerarchiaService: GerarchiaService,
+                     private ruoloPersonaService: RuoloPersonaService,
+                     private personaService: PersonaService,
                      private entitaOrganizzativaService: EntitaOrganizzativaService,
                      private route: ActivatedRoute,
                      private navigationService: NavigationService) {}
@@ -177,8 +184,19 @@ export class GerarchiaTreeComponent implements OnInit {
         .withRoute('gerarchia-tree') // TODO: spostare nel GerarchiaTreeService.ROUTE
         .addFromRoute('', 'gerarchia-tree', true);
 
-    });
-
+      this.entitaOrganizzativaService.pCheck().subscribe(val=>{
+        this.vociMenuAttive['entitaorganizzativa'] = val;
+      });
+      this.gerarchiaService.pCheck().subscribe(val=>{
+        this.vociMenuAttive['gerarchia'] = val;
+      });
+      this.ruoloPersonaService.pCheck().subscribe(val=>{
+        this.vociMenuAttive['ruolopersona'] = val;
+      });
+      this.personaService.pCheck().subscribe(val=>{
+        this.vociMenuAttive['persona'] = val;
+      });
+  });
   }
 
   public getCsv() {
@@ -244,4 +262,9 @@ export class GerarchiaTreeComponent implements OnInit {
     this.navigationService.setStatus(GerarchiaTreeService.ROUTE, this.form.value);
   }
 
+  public showVoceMenuEntitaOrganizzativa() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['entitaorganizzativa'] == true;
+    return false;
+  }
 }
