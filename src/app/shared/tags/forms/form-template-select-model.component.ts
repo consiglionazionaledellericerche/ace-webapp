@@ -32,7 +32,7 @@ declare var $: any;   // not required
                        [showValidation]="showValidation"
                        >
 
-          <select class="custom-select select2-single"
+          <select [disabled]="disabled" class="custom-select select2-single"
                   [ngClass]="selectClasses()">
             <option *ngIf="allowClear"></option>
             <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
@@ -79,6 +79,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   @Input() showAsList: false;
 
   @Input() detailedLabel: false;
+
+  @Input() disabled: false;
 
   @Output() onChangeEvent = new EventEmitter<any>();
 
