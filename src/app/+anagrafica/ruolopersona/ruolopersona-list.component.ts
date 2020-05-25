@@ -61,6 +61,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
             [allowClear]="true"
             [placeholder]="'Tutte le entità organizzative'"
             [ttip]="'entitaorganizzativa'"
+            [disabled]="entorgGerarchiaSearchId!=null"
             formControlName="entitaorganizzativa"
           >
           </app-control-select-model>
@@ -211,5 +212,5 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   getFilterFormValueData() {
     return this.filterForm.value.data;
- }
+  }
 }
