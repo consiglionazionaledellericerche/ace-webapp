@@ -136,7 +136,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
-  public contestoIstituzionale: Contesto;
+  public contestoSearch: Contesto;
   public dataRif: Date;
 
   public constructor(public service: RuoloPersonaService,
@@ -156,18 +156,30 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       this.back = queryParams['back'];
     }); 
 
-    if (this.entorgGerarchiaSearchId) {
-      return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
-        this.entorgGerarchiaSearch = entity;
-        return this.contestoService.getContestoIstituzionale().pipe(switchMap((result) => {
+    return this.contestoService.getAll().pipe(switchMap((result) => {
+      this.contesti = result;
+
+      if (this.entorgGerarchiaSearchId) {
+        if (result.length==1) {
+          this.contestoSearch = result[0];
+        } else {
+          const contestoIstituzionale = result.filter(contesto=>{
+                                          return contesto.sigla==="istituzionale";
+                                        });
+          if (contestoIstituzionale.length>0) {
+            this.contestoSearch = contestoIstituzionale[0];
+          }
+        }
+
+        return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
+          this.entorgGerarchiaSearch = entity;
           this.navigationService.resetStatus(this.service.getRoute());
-          this.contestoIstituzionale = result;
           return of(null);
-        }));
-      }));
-    } else {
-      return of(null);
-    }
+         }));
+      } else {
+        return of(null);
+      }
+    }));
   }
   
   public setItems(items: RuoloPersona[]) {
@@ -183,17 +195,14 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       ruolo: new FormControl(null),
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
-      contesto: new FormControl(this.contestoIstituzionale),
+      contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
     });
   }
 
   public filterFormFetchOptions(): Observable<any> {
-    return this.ruoloService.getAll().pipe(switchMap((items) => {
+    return this.ruoloService.getAll().pipe(map((items) => {
       this.ruoli = items;
-      return this.contestoService.getAll().pipe(map((result) => {
-        this.contesti = result;
-      }));
     }));
   }
 
