@@ -5,6 +5,7 @@ import {RuoloPersonaService} from './ruolopersona.service';
 import {RuoloPersona} from './ruolopersona.model';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
@@ -55,6 +56,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [baseBuilder]="entitaOrganizzativaBuilder"
           [placeholder]="'Seleziona entita organizzativa'"
           [allowClear]="true"
+          [disable]="entorgGerarchiaSearchId!=null"
           formControlName="entitaorganizzativa"
         >
         </app-control-select-model>
@@ -87,6 +89,9 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
 
   public ruoli: Ruolo[];
 
+  public entorgGerarchiaSearch: EntitaOrganizzativa;
+  public entorgGerarchiaSearchId: number;
+
   public constructor(protected service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected personaService: PersonaService,
@@ -118,19 +123,38 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public buildCreateForm() {
-      this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
-        this.ruoli = result2;
+    this.route.queryParams.subscribe((queryParams) => {
+      this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+    });
+    this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
+      this.ruoli = result2;
+      if (this.entorgGerarchiaSearchId) {
+        this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
           this.form = new FormGroup({
             id: new FormControl(''),
             persona: new FormControl(null,  [Validators.required]),
             ruolo: new FormControl(this.ruoli[0], [Validators.required]),
-            entitaorganizzativa: new FormControl(null),
+            entitaorganizzativa: new FormControl(entity),
             note: new FormControl(''),
             provvedimento: new FormControl(''),
             admin: new FormControl(false),
             inizioValidita: new FormControl(''),
             fineValidita: new FormControl('')
-      });
+          });
+        });
+      } else {
+        this.form = new FormGroup({
+          id: new FormControl(''),
+          persona: new FormControl(null,  [Validators.required]),
+          ruolo: new FormControl(this.ruoli[0], [Validators.required]),
+          entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
+          note: new FormControl(''),
+          provvedimento: new FormControl(''),
+          admin: new FormControl(false),
+          inizioValidita: new FormControl(''),
+          fineValidita: new FormControl('')
+        });
+      }
     });
   }
 

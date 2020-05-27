@@ -29,6 +29,8 @@ export abstract class Select2AngularComponent extends FormCommonTag {
 
   @Input() multiple;
 
+  @Input() disable;
+
   id = 'select' + this.randomId();
 
   asyncInitialized = false;
@@ -57,7 +59,8 @@ export abstract class Select2AngularComponent extends FormCommonTag {
       allowClear: this.allowClear,
       placeholder: this.placeholder,
       containerCssClass: ':all:',
-      language: this.language()
+      language: this.language(),
+      disabled: this.disable
     };
 
     obj['escapeMarkup'] = function(markup) {

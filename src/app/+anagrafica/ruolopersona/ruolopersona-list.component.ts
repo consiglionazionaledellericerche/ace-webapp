@@ -61,7 +61,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
             [allowClear]="true"
             [placeholder]="'Tutte le entità organizzative'"
             [ttip]="'entitaorganizzativa'"
-            [disabled]="entorgGerarchiaSearchId!=null"
+            [disable]="entorgGerarchiaSearchId!=null"
             formControlName="entitaorganizzativa"
           >
           </app-control-select-model>
@@ -91,7 +91,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'ruolopersona'"></app-control-datepicker>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="{ 'entorgGerarchiaSearchId': entorgGerarchiaSearchId}"></app-button-new>
 
         </form>
       </app-list-header-layout>
