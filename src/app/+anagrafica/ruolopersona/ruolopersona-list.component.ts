@@ -91,7 +91,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'ruolopersona'"></app-control-datepicker>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="{ 'entorgGerarchiaSearchId': entorgGerarchiaSearchId}"></app-button-new>
+          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
 
         </form>
       </app-list-header-layout>
@@ -221,5 +221,12 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   getFilterFormValueData() {
     return this.filterForm.value.data;
+  }
+
+  private getQueryParamsCreateButton() {
+    if (this.entorgGerarchiaSearchId)
+      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+               'back': 1};
+    return {};
   }
 }

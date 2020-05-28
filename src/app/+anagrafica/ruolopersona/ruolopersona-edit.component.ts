@@ -71,7 +71,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
 
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="getQueryParamsBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
       </form>
     </div>
@@ -88,6 +88,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entity: RuoloPersona;
 
   public ruoli: Ruolo[];
+  public back;
 
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
@@ -125,6 +126,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public buildCreateForm() {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.back = queryParams['back'];
     });
     this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
       this.ruoli = result2;
@@ -171,5 +173,12 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       null,
       false
     );
+  }
+
+  private getQueryParamsBack() {
+    if (this.entorgGerarchiaSearchId)
+      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+               'back': 1};
+    return {};
   }
 }
