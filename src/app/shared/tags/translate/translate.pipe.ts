@@ -215,6 +215,8 @@ export const translations = {
   'figlioGuida': 'Figlio Guida',
   'guida': 'Guida',
   'provvedimento': 'Provvedimento',
+  'indennita': 'Indennita',
+  'importoIndennita': 'Importo Indennita',
   'note': 'Note',
   'admin': 'Admin',
   'tipoAppartenenza': 'Tipo Appartenenza',

@@ -19,7 +19,7 @@ import {ApiMessageService} from '../../../core/api-message.service';
         <span>
           <em> {{ attachmentText() }}</em>
         </span>
-        <button class="btn btn-sm btn-light d-inline-block ml-3"
+        <button *ngIf="attachments.length > 0 || uploadEnabled" class="btn btn-sm btn-light d-inline-block ml-3"
                 data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
                 (click)="openModal(template)">
           <i class="fa fa-folder-open-o" aria-hidden="true"></i>
@@ -63,10 +63,10 @@ import {ApiMessageService} from '../../../core/api-message.service';
               </tbody>
             </table>
 
-            <div class="card bg-light mt-5">
+            <div *ngIf="attachmentForm && uploadEnabled" class="card bg-light mt-5">
               <h5 class="d-inline-block p-3"><i class="fa fa-paperclip"></i> Aggiungi allegato</h5>
 
-              <form *ngIf="attachmentForm" [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
+              <form [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
                 <app-control-attachment formControlName="file"></app-control-attachment>
                 <app-control-text formControlName="descr"></app-control-text>
                 <app-buttons-layout>
@@ -91,6 +91,8 @@ export class AttachmentListComponent implements OnInit {
   @Input() attachments: Attachment[];
 
   @Input() attachmentForm: FormGroup;
+
+  @Input() uploadEnabled: boolean = true;
 
   @Output() attachmentFormSubmit = new EventEmitter<any>();
 

@@ -61,6 +61,10 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-select-model>
 
+        <app-control-checkbox formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+
+        <app-control-text formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+
         <app-control-text formControlName="provvedimento"></app-control-text>
 
         <app-control-text formControlName="note"></app-control-text>
@@ -116,6 +120,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
             note: new FormControl(entity.note),
             provvedimento: new FormControl(entity.provvedimento),
+            indennita: new FormControl(entity.indennita),
+            importoIndennita: new FormControl(entity.importoIndennita),
             admin: new FormControl(entity.admin),
             inizioValidita: new FormControl(entity.getInizio()),
             fineValidita: new FormControl(entity.getFine()),
@@ -139,9 +145,11 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             entitaorganizzativa: new FormControl(entity),
             note: new FormControl(''),
             provvedimento: new FormControl(''),
+            indennita: new FormControl(true),
+            importoIndennita: new FormControl(''),
             admin: new FormControl(false),
-            inizioValidita: new FormControl(''),
-            fineValidita: new FormControl('')
+            inizioValidita: new FormControl(null),
+            fineValidita: new FormControl(null)
           });
         });
       } else {
@@ -152,9 +160,11 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
           note: new FormControl(''),
           provvedimento: new FormControl(''),
+          indennita: new FormControl(true),
+          importoIndennita: new FormControl(''),
           admin: new FormControl(false),
-          inizioValidita: new FormControl(''),
-          fineValidita: new FormControl('')
+          inizioValidita: new FormControl(null),
+          fineValidita: new FormControl(null)
         });
       }
     });
@@ -171,7 +181,9 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.form.value.inizioValidita,
       this.form.value.fineValidita,
       null,
-      false
+      false,
+      this.form.value.indennita,
+      this.form.value.importoIndennita
     );
   }
 

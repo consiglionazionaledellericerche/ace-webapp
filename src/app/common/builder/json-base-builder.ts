@@ -305,7 +305,10 @@ export class JsonBaseBuilder {
       json.inizioValidita,
       json.fineValidita,
       personaDelegante,
-      false);
+      json.delega,
+      json.indennita,
+      json.importoIndennita
+      );
   }
 
   public static jsonToDelega(json: any): Delega {

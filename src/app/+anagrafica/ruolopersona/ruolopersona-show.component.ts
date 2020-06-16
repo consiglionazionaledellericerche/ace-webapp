@@ -4,6 +4,9 @@ import {RuoloPersona} from './ruolopersona.model';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {Select2Template} from '../../common/template/select2-template';
+import {Attachment} from '../../common/model/attachment.model';
+import {FormControl, FormGroup} from '@angular/forms';
+import {Permission} from '../../common/model/permission.enum';
 
 @Component({
   selector: 'app-ruolopersona-show',
@@ -25,6 +28,10 @@ import {Select2Template} from '../../common/template/select2-template';
       <app-show-text *ngIf="entity.entitaOrganizzativa"
                      [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
 
+      <app-show-text [label]="'indennita'" [value]="entity.indennita"></app-show-text>
+
+      <app-show-text [label]="'importoIndennita'" [value]="entity.importoIndennita"></app-show-text>
+
       <app-show-text [label]="'provvedimento'" [value]="entity.provvedimento"></app-show-text>
 
       <app-show-text [label]="'note'" [value]="entity.note"></app-show-text>
@@ -34,6 +41,11 @@ import {Select2Template} from '../../common/template/select2-template';
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
+
+      <app-attachment-list [entity]="entity" [attachments]="attachments" [attachmentForm]="attachmentForm" [uploadEnabled]="uploadEnabled"
+        (attachmentFormSubmit)="onAttachmentSubmit()"
+        (attachmentDelete)="onAttachmentDelete($event)">
+      </app-attachment-list>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
@@ -46,6 +58,12 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
 
   entity: RuoloPersona;
 
+  attachmentForm: FormGroup;
+
+  attachments: Attachment[];
+
+  uploadEnabled: boolean;
+
   public ruoloTemplate = Select2Template.ruolo;
 
   public constructor(protected service: RuoloPersonaService,
@@ -57,4 +75,34 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
     this.entity = entity;
   }
 
+  public onEntityFetch() {
+    if (this.entity) {
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+
+      this.attachmentForm = new FormGroup({
+          file: new FormControl(null),
+          descr: new FormControl(null)
+        }
+      );
+      this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
+    }
+  }
+
+  public onAttachmentSubmit() {
+    this.service.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+    });
+  }
+
+  public onAttachmentDelete(key: string) {
+    this.service.deleteFile(key).subscribe((result) => {
+      this.service.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+    });
+  }
 }
