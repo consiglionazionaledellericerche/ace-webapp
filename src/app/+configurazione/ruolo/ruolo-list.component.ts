@@ -1,10 +1,16 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Ruolo} from './ruolo.model';
 import {RuoloService} from './ruolo.service';
+import {ContestoService} from '../../+configurazione/contesto/contesto.service';
+import {TipoEntitaOrganizzativaService} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {NavigationService} from '../../core/navigation.service';
+import {Observable, of} from 'rxjs';
+import {Contesto} from '../../+configurazione/contesto/contesto.model';
+import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'app-ruolo',
@@ -23,6 +29,30 @@ import {NavigationService} from '../../core/navigation.service';
           <app-control-text formControlName="descr" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
+
+          <app-control-select-model
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'object-group'"
+            [items]="contesti"
+            [showValidation]="false"
+            [allowClear]="true"
+            [placeholder]="'Tutti i contesti'"
+            [ttip]="'contesto'"
+            formControlName="contestoId">
+          </app-control-select-model>
+
+          <app-control-select-model
+            [allowClear]="true"
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'cubes'"
+            [items]="tipientitaorganizzativa"
+            [placeholder]="'Tutte le tipologie'"
+            [showValidation]="false"
+            [ttip]="'tipoentitaorganizzativa'"
+            formControlName="tipoEntitaOrganizzativaId">
+          </app-control-select-model>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
         </form>
@@ -43,11 +73,26 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public items: Ruolo[] = [];
 
+  public contesti: Contesto[];
+  public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
+
   public constructor(public service: RuoloService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
+                     protected contestoService: ContestoService,
+                     private tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected navigationService: NavigationService) {
     super(service, route, changeDetector, navigationService);
+  }
+
+  public beforeOnInit(): Observable<any> {
+    return this.contestoService.getAll().pipe(switchMap((result) => {
+      this.contesti = result;
+      return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap((result2) => {
+        this.tipientitaorganizzativa = result2;
+        return of(null);
+      }));
+    }));
   }
 
   public setItems(items: Ruolo[]) {
@@ -60,6 +105,8 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public buildFilterForm(): FormGroup {
     return new FormGroup({
+      contestoId: new FormControl(null),
+      tipoEntitaOrganizzativaId: new FormControl(null),
       descr: new FormControl('')
     });
   }
