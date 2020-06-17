@@ -3,7 +3,7 @@ import {Persona} from './persona.model';
 import {PersonaService} from './persona.service';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {NavigationService} from '../../core/navigation.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
@@ -12,13 +12,16 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 import {Observable, of} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
+import {ConfigService} from '../../core/config.service';
+import {HttpClient} from '@angular/common/http';
+import {ApiMessageService} from '../../core/api-message.service';
 
 @Component({
   selector: 'app-persona',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './persona-list.component.html'
 })
-export class PersonaListComponent extends CommonListComponent<Persona> implements OnInit {
+export class PersonaListComponent extends CommonListCsvComponent<Persona> implements OnInit {
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
@@ -35,8 +38,11 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected configService: ConfigService,
+                     protected httpClient: HttpClient,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
   }
 
   public beforeOnInit(): Observable<any> {
