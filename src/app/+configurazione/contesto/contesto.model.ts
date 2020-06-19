@@ -7,6 +7,7 @@ export class Contesto extends Base {
   constructor(protected id: number,
               public descr: string,
               public sigla: string,
+              public indennita: boolean,
               public ruoli: number[],
               public ruoliGestore: number[],
               public ruoliManager: number[]) {

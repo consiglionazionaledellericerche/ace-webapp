@@ -29,6 +29,8 @@ import {RuoloService} from '../ruolo/ruolo.service';
 
       <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
       
+      <app-control-checkbox formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+
       <app-control-select-model
           [multiple]="true"
           [template]="ruoloTemplate"
@@ -101,6 +103,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      indennita: new FormControl(entity.indennita, [Validators.required]),
       ruoli: new FormControl(this.ruoli.filter(rm => entity.ruoli.includes(rm.getId()))),
       ruoliGestore: new FormControl(this.ruoliGestore.filter(rm => entity.ruoliGestore.includes(rm.getId()))),
       ruoliManager: new FormControl(this.ruoliManager.filter(rm => entity.ruoliManager.includes(rm.getId())))
@@ -116,6 +119,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
     this.form = new FormGroup({
       descr: new FormControl('', [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl('', [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      indennita: new FormControl(false, [Validators.required]),
       ruoli: new FormControl([]),
       ruoliGestore: new FormControl([]),
       ruoliManager: new FormControl([])
@@ -124,7 +128,7 @@ export class ContestoEditComponent extends CommonEditComponent<Contesto> impleme
 
   public buildInstance(): Contesto {
     // debugger;
-    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.ruoli, this.form.value.ruoliGestore, this.form.value.ruoliManager);
+    return new Contesto(this.form.value.id, this.form.value.descr, this.form.value.sigla,this.form.value.indennita,this.form.value.ruoli, this.form.value.ruoliGestore, this.form.value.ruoliManager);
   }
 
   public beforeFormCreation(): Observable<any> {

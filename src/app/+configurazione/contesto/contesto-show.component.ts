@@ -24,6 +24,8 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
+      <app-show-text [label]="'indennita'" [value]="entity.indennita"></app-show-text>
+
       <app-show-multi [label]="'ruoli'" [template]="ruoloTemplate" [values]="ruoli"></app-show-multi>
 
       <app-show-multi [label]="'ruoliGestore'" [template]="ruoloTemplate" [values]="ruoliGestore"></app-show-multi>
