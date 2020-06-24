@@ -167,6 +167,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.sigla,
         this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
         this.form.value.assegnabileGlobalmente,
+        null,
         this.form.value.contesti,
         this.form.value.contestiGestore,
         this.form.value.contestiManager,

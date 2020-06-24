@@ -61,10 +61,10 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-select-model>
 
-        <app-control-checkbox formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+        <app-control-checkbox *ngIf="this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
 
-        <app-control-text formControlName="importoIndennita" [type]="'number'" ></app-control-text>
-
+        <app-control-text *ngIf="this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+        
         <app-control-text formControlName="provvedimento"></app-control-text>
 
         <app-control-text formControlName="note"></app-control-text>
@@ -111,20 +111,20 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public buildUpdateForm(id: number, entity: RuoloPersona) {
-      this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
-        this.ruoli = result2;
-          this.form = new FormGroup({
-            id: new FormControl(id),
-            persona: new FormControl(entity.persona, [Validators.required]),
-            ruolo: new FormControl(entity.ruolo, [Validators.required]),
-            entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
-            note: new FormControl(entity.note),
-            provvedimento: new FormControl(entity.provvedimento),
-            indennita: new FormControl(entity.indennita),
-            importoIndennita: new FormControl(entity.importoIndennita),
-            admin: new FormControl(entity.admin),
-            inizioValidita: new FormControl(entity.getInizio()),
-            fineValidita: new FormControl(entity.getFine()),
+    this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
+      this.ruoli = result2;
+      this.form = new FormGroup({
+        id: new FormControl(id),
+        persona: new FormControl(entity.persona, [Validators.required]),
+        ruolo: new FormControl(entity.ruolo, [Validators.required]),
+        entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
+        note: new FormControl(entity.note),
+        provvedimento: new FormControl(entity.provvedimento),
+        indennita: new FormControl(entity.indennita),
+        importoIndennita: new FormControl(entity.importoIndennita),
+        admin: new FormControl(entity.admin),
+        inizioValidita: new FormControl(entity.getInizio()),
+        fineValidita: new FormControl(entity.getFine()),
       });
     });
   }

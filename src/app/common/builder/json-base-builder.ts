@@ -157,7 +157,7 @@ export class JsonBaseBuilder {
       });
     }
 
-    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, contesti, contestiGestore, contestiManager, tipiEntitaOrganizzativa);
+    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, json.indennita, contesti, contestiGestore, contestiManager, tipiEntitaOrganizzativa);
   }
 
   public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {
