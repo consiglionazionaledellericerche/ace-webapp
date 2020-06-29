@@ -15,11 +15,11 @@ export class RuoloUtente extends Period {
                 public note: string,
                 public provvedimento: string,
                 public attivo: boolean,
-
                 public delega: boolean,
-
                 public inizioValidita: string,
-                public fineValidita: string
+                public fineValidita: string,
+                public indennita: boolean,
+                public importoIndennita: number
   ) {
     super(id, inizioValidita, fineValidita);
   }

@@ -279,7 +279,9 @@ export class JsonBaseBuilder {
       json.attivo,
       json.delega,
       json.inizioValidita,
-      json.fineValidita);
+      json.fineValidita,
+      json.indennita,
+      json.importoIndennita);
   }
 
   public static jsonToRuoloPersona(json: any): RuoloPersona {
@@ -330,6 +332,8 @@ export class JsonBaseBuilder {
       json.delega,
       json.inizioValidita,
       json.fineValidita,
+      json.indennita,
+      json.importoIndennita,
       json.ruoloUtenteDelegante,
       json.ruoloEntitaOrganizzativaDelegante);
   }

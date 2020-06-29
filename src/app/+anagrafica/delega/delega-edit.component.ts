@@ -250,6 +250,8 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
       this.form.value.inizioValidita,
       this.form.value.fineValidita,
       null,
+      null,
+      null,
       null
       );
     delega['utenteDelegante'] = this.utenteId;

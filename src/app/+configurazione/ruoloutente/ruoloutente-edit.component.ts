@@ -58,6 +58,10 @@ import {UtenteService} from '../utente/utente.service';
           >
           </app-control-select-model>
 
+          <app-control-checkbox *ngIf="this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+
+          <app-control-text *ngIf="this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+  
           <app-control-text formControlName="provvedimento"></app-control-text>
 
           <app-control-text formControlName="note"></app-control-text>
@@ -112,6 +116,8 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
         entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
         note: new FormControl(entity.note),
         provvedimento: new FormControl(entity.provvedimento),
+        indennita: new FormControl(entity.indennita),
+        importoIndennita: new FormControl(entity.importoIndennita),
         attivo: new FormControl(entity.attivo),
         delega: new FormControl(entity.delega),
         inizioValidita: new FormControl(entity.getInizio()),
@@ -147,7 +153,9 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
       this.form.value.attivo,
       this.form.value.delega,
       this.form.value.inizioValidita,
-      this.form.value.fineValidita
+      this.form.value.fineValidita,
+      this.form.value.indennita,
+      this.form.value.importoIndennita
     );
   }
 
