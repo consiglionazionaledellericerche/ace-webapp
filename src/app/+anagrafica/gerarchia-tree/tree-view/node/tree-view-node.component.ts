@@ -143,7 +143,7 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                         <a [routerLink]="['/anagrafica/ruolopersona']"
                            [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}"
                            class="dropdown-item" href="#">
-                          <i class="fa fa-eye"></i> Visualizza ruoli entità organizzativa
+                          <i class="fa fa-graduation-cap"></i> Gestione ruoli entità organizzativa
                         </a>
                       </li>
 
