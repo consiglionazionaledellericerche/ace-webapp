@@ -58,9 +58,9 @@ import {UtenteService} from '../utente/utente.service';
           >
           </app-control-select-model>
 
-          <app-control-checkbox *ngIf="this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+          <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
 
-          <app-control-text *ngIf="this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+          <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
   
           <app-control-text formControlName="provvedimento"></app-control-text>
 
