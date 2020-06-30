@@ -576,6 +576,18 @@ export abstract class CommonService<T extends Base> {
     return this.performPCheck('/delete');
   }
 
+  /**
+   * Check se utente collegato è SUPERUTENTE o DEVELOPER
+   * Viene passato un path inesistente.... se true vuol dire
+   * ce ci troviamo di fronte ad un utente di tipo 
+   * SUPERUTENTE o DEVELOPER
+   * @param {T} entity
+   * @returns {Observable<boolean>}
+   */
+  public pCheckSuperUtente(): Observable<boolean> {
+    return this.performPCheck('/pathnonesistente');
+  }
+
   private performPCheck(path: string): Observable<boolean> {
 
     path = path ? path : '';

@@ -52,27 +52,29 @@ import {Select2Template} from '../../common/template/select2-template';
       >
       </app-control-select-model>
 
-      <app-control-select-model
-        [multiple]="true"
-        [template]="contestoTemplate"
-        [label]="'Gestore dei Contesti'"
-        [placeholder]="'Associa i contesti di cui è gestore il ruolo'"
-        [allowClear]="true"
-        [items]="contestiGestore"
-        formControlName="contestiGestore"
-      >
-      </app-control-select-model>
+      <div *ngIf="pImpostaContestiManager">
+        <app-control-select-model
+          [multiple]="true"
+          [template]="contestoTemplate"
+          [label]="'Gestore dei Contesti'"
+          [placeholder]="'Associa i contesti di cui è gestore il ruolo'"
+          [allowClear]="true"
+          [items]="contestiGestore"
+          formControlName="contestiGestore"
+        >
+        </app-control-select-model>
 
-      <app-control-select-model
-        [multiple]="true"
-        [template]="contestoTemplate"
-        [label]="'Manager dei Contesti'"
-        [placeholder]="'Associa i contesti di cui è manager il ruolo'"
-        [allowClear]="true"
-        [items]="contestiManager"
-        formControlName="contestiManager"
-      >
-      </app-control-select-model>
+        <app-control-select-model
+          [multiple]="true"
+          [template]="contestoTemplate"
+          [label]="'Manager dei Contesti'"
+          [placeholder]="'Associa i contesti di cui è manager il ruolo'"
+          [allowClear]="true"
+          [items]="contestiManager"
+          formControlName="contestiManager"
+        >
+        </app-control-select-model>
+      </div>
 
       <app-control-select-model
           [multiple]="true"
@@ -112,6 +114,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public ruoliPadre: Ruolo[];
 
   public padre: Ruolo;
+
+  pImpostaContestiManager: boolean;
 
   public constructor(protected service: RuoloService,
                      protected contestoService: ContestoService,
@@ -176,14 +180,17 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   }
 
   public beforeFormCreation(): Observable<any> {
-    return this.contestoService.getAll().pipe(switchMap(
+    return this.service.pCheckSuperUtente().pipe(switchMap((val)=>{
+      this.pImpostaContestiManager = val;
+
+      return this.contestoService.getAll().pipe(switchMap(
         (contesti) => {
           this.contesti = contesti;
           this.contestiGestore = contesti;
           this.contestiManager = contesti;
           return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
-              (tipiEntitaOrganizzatia) => {
-                this.tipiEntitaOrganizzativa = tipiEntitaOrganizzatia;
+              (tipiEntitaOrganizzativa) => {
+                this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
                 return this.service.getAll().pipe(switchMap((ruoli) => {
                   this.ruoliPadre = ruoli;
                   if (this.entity && this.entity.padre) {
@@ -195,5 +202,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                 }));
               }));
         }));
-  }
+      }));
+    }
 }
