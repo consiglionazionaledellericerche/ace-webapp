@@ -7,6 +7,7 @@ import {Select2Template} from '../../common/template/select2-template';
 import {Attachment} from '../../common/model/attachment.model';
 import {FormControl, FormGroup} from '@angular/forms';
 import {Permission} from '../../common/model/permission.enum';
+import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
   selector: 'app-ruolopersona-show',
@@ -48,9 +49,8 @@ import {Permission} from '../../common/model/permission.enum';
       </app-attachment-list>
 
       <app-buttons-layout>
-        <app-button-back [route]="'../..'"></app-button-back>
+        <app-button-back [route]="'../..'" [queryparams]="getQueryParamsBack()"></app-button-back>
       </app-buttons-layout>
-
     </div>
   `
 })
@@ -63,6 +63,10 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
   attachments: Attachment[];
 
   uploadEnabled: boolean;
+  
+  public entorgGerarchiaSearch: EntitaOrganizzativa;
+  public entorgGerarchiaSearchId: number;
+  public back;
 
   public ruoloTemplate = Select2Template.ruolo;
 
@@ -76,6 +80,10 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
   }
 
   public onEntityFetch() {
+    this.route.queryParams.subscribe((queryParams) => {
+      this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.back = queryParams['back'];
+    });
     if (this.entity) {
       this.service.getFiles(this.entity).subscribe(files => {
         this.attachments = files;
@@ -104,5 +112,12 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
         this.attachments = files;
       });
     });
+  }
+
+  private getQueryParamsBack() {
+    if (this.entorgGerarchiaSearchId)
+      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+               'back': 1};
+    return {};
   }
 }

@@ -69,10 +69,11 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-text formControlName="note"></app-control-text>
 
+<!--
         <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
 
         <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
-
+-->
         <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
 
         <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="getQueryParamsBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
@@ -111,6 +112,10 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public buildUpdateForm(id: number, entity: RuoloPersona) {
+    this.route.queryParams.subscribe((queryParams) => {
+      this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.back = queryParams['back'];
+    });
     this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
       this.ruoli = result2;
       this.form = new FormGroup({

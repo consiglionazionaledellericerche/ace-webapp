@@ -98,7 +98,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)">
+                       [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()">
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 

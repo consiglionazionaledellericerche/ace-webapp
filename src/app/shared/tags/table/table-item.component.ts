@@ -37,7 +37,8 @@ import {DomSanitizer} from '@angular/platform-browser';
 
            <button *ngIf="hasUpdate()" class="btn btn-primary btn-sm"
                    [disabled]="!hasUpdate()"
-                   [routerLink]="[editRoute + getItem().getId()]">
+                   [routerLink]="[editRoute + getItem().getId()]"
+                   [queryParams]="queryparams">
              <i class="fa fa-edit"></i></button>
 
            <button *ngIf="hasUpdateValidity()"
