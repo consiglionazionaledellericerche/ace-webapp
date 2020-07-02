@@ -1,0 +1,118 @@
+
+import {catchError, map, switchMap} from 'rxjs/operators';
+import {Component, OnInit, } from '@angular/core';
+import {FormControl, FormGroup} from '@angular/forms';
+import {Attachment} from '../../../common/model/attachment.model';
+import {BsModalRef} from 'ngx-bootstrap/modal';
+import {Base} from '../../../common/model/base.model';
+import {ConfigService} from '../../../core/config.service';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
+import {ApiMessageService} from '../../../core/api-message.service';
+import {CommonService} from '../../../common/controller/common.service';
+import {Permission} from '../../../common/model/permission.enum';
+
+@Component({
+  selector: 'app-attachment-modal',
+  template:
+    `
+      <div class="modal-header">
+        <h4 *ngIf="entity" class="modal-title pull-left">Gestione allegati per {{ entity.getLabel() }}</h4>
+        <h4 *ngIf="!entity" class="modal-title pull-left">Gestione allegati</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <thead class="thead-light">
+          <tr class="">
+            <th scope="col">Nome</th>
+            <th scope="col">Descrizione</th>
+            <th scope="col">Elimina</th>
+          </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let attachment of attachments">
+              <td> {{ attachment.filename }}
+                <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename)">
+                  <i class="fa fa-download" aria-hidden="true"></i>
+                </button>
+              </td>
+              <td>{{ attachment.description }}</td>
+              <td class="text-center">
+                <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)">
+                  <i class="fa fa-trash" aria-hidden="true"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="attachmentForm && uploadEnabled" class="card bg-light mt-5">
+          <h5 class="d-inline-block p-3"><i class="fa fa-paperclip"></i> Aggiungi allegato</h5>
+
+          <form [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
+            <app-control-attachment formControlName="file"></app-control-attachment>
+            <app-control-text formControlName="descr"></app-control-text>
+            <app-buttons-layout>
+              <app-button-save></app-button-save>
+            </app-buttons-layout>
+          </form>
+        </div>
+
+      </div>
+    `,
+  styles:
+    [
+    ]
+})
+export class AttachmentModalComponent implements OnInit {
+
+  entity: Base;
+
+  attachments: Attachment[];
+
+  attachmentForm: FormGroup;
+
+  serviceCall: CommonService<any>;
+  
+  uploadEnabled: boolean = false;
+
+  constructor(public modalRef: BsModalRef,
+              private configService: ConfigService,
+              protected apiMessageService: ApiMessageService,
+              private httpClient: HttpClient) {}
+
+  ngOnInit() {
+    if (!this.attachments) {
+      this.serviceCall.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+      });
+    }
+    this.attachmentForm = new FormGroup({
+        file: new FormControl(null),
+        descr: new FormControl(null)
+      }
+    );
+    this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
+  }
+
+  onSubmit() {
+    this.modalRef.hide();
+    this.serviceCall.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
+    });
+  }
+
+  onDelete(key: string) {
+    this.modalRef.hide();
+    this.serviceCall.deleteFile(this.entity,key).subscribe((result) => {
+    });
+  }
+
+  getBlob(key: string, filename: string) {
+    return this.serviceCall.getBlob(this.entity, key, filename);
+  }
+
+}
+
