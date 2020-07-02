@@ -4,9 +4,6 @@ import {RuoloPersona} from './ruolopersona.model';
 import {RuoloPersonaService} from './ruolopersona.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {Select2Template} from '../../common/template/select2-template';
-import {Attachment} from '../../common/model/attachment.model';
-import {FormControl, FormGroup} from '@angular/forms';
-import {Permission} from '../../common/model/permission.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
@@ -43,9 +40,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 
       <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
 
-      <app-attachment-list [entity]="entity" [attachments]="attachments" [attachmentForm]="attachmentForm" [uploadEnabled]="uploadEnabled"
-        (attachmentFormSubmit)="onAttachmentSubmit()"
-        (attachmentDelete)="onAttachmentDelete($event)">
+      <app-attachment-list [entity]="entity" [serviceCall]="service">
       </app-attachment-list>
 
       <app-buttons-layout>
@@ -58,12 +53,6 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
 
   entity: RuoloPersona;
 
-  attachmentForm: FormGroup;
-
-  attachments: Attachment[];
-
-  uploadEnabled: boolean;
-  
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
   public back;
@@ -83,34 +72,6 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
-    });
-    if (this.entity) {
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
-
-      this.attachmentForm = new FormGroup({
-          file: new FormControl(null),
-          descr: new FormControl(null)
-        }
-      );
-      this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
-    }
-  }
-
-  public onAttachmentSubmit() {
-    this.service.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
-    });
-  }
-
-  public onAttachmentDelete(key: string) {
-    this.service.deleteFile(key).subscribe((result) => {
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
     });
   }
 

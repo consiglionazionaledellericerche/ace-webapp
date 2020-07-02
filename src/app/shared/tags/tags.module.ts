@@ -47,6 +47,7 @@ import {LayoutLegendComponent} from './layout/layout-legend.component';
 import {LayoutWaitComponent} from './layout/layout-wait.component';
 import {AttachmentComponent} from './attachments/attachment.component';
 import {AttachmentListComponent} from './attachments/attachment-list.component';
+import {AttachmentModalComponent} from './attachments/attachment-modal.component';
 import {ColorPickerModule} from 'ngx-color-picker';
 import {FormTemplateColorPickerComponent} from './forms/form-template-colorpicker.component';
 import {FormTemplateAttributiComponent} from './forms/form-template-attributi.component';
@@ -115,6 +116,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     // Attachement
     AttachmentComponent,
     AttachmentListComponent,
+    AttachmentModalComponent,
 
     // Translate
     TranslatePipe
@@ -200,6 +202,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     // Attachment
     AttachmentComponent,
     AttachmentListComponent,
+    AttachmentModalComponent,
 
     // Translate
     TranslatePipe
@@ -209,6 +212,7 @@ import {TranslatePipe} from './translate/translate.pipe';
   //   I18n
   //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
   //   // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}
-   ]
+   ],
+   bootstrap: [AttachmentModalComponent]
 })
 export class AceTagsModule {}

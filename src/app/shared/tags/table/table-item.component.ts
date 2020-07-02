@@ -80,6 +80,8 @@ export class TableItemComponent {
 
   @Input() noEdit = false;
 
+  @Input() hasAttachments = false;
+
   @Output() delete = new EventEmitter();
 
   @Input() filterForm;

@@ -437,17 +437,17 @@ export abstract class CommonService<T extends Base> {
    * @param {number} id
    * @returns {any}
    */
-  public deleteFile(key: string) {
+  public deleteFile(entity: T, key: string) {
 
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {
 
-          const deletePath = '/ace/v1/docs/delete';
+          const deletePath = '/' + entity.getId() + '/docs/delete';
 
           const queryParams = {'key': key};
 
-          return this.httpClient.delete<any>(apiBase + deletePath, {params: queryParams})
+          return this.httpClient.delete<any>(apiBase + this.getRequestMapping() + deletePath, {params: queryParams})
             .pipe(
               map((result) => {
                 this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Allegato eliminato correttamente');
@@ -511,6 +511,32 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
+  public getBlob(entity: T, key: string, filename: string) {
+    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
+      const endpoint = '/' + entity.getId() + '/docs/download?key=' + key;
+
+      return this.httpClient.get(apiBase + this.getRequestMapping() + endpoint, {responseType: 'blob'}).pipe(map( (res) => {
+
+        const url = window.URL.createObjectURL(res);
+        const a = document.createElement('a');
+        document.body.appendChild(a);
+        a.setAttribute('style', 'display: none');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        window.URL.revokeObjectURL(url);
+        a.remove(); // remove the element
+
+        return res;
+      }),catchError((responseError: HttpErrorResponse) => {
+
+        this.apiMessageService.onApiMessage.error('Immpossibile scaricare il file allegato');
+
+        return ErrorObservable.create(responseError);
+      }),);
+    })).subscribe( () => {});
+  }
+  
   /**
    * Aggiunge i campi presenti in obj in httpParams.
    *

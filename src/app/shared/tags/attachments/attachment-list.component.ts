@@ -1,83 +1,29 @@
-
-import {catchError, map, switchMap} from 'rxjs/operators';
-import {Component, EventEmitter, Input, OnInit, Output, TemplateRef} from '@angular/core';
-import {FormGroup} from '@angular/forms';
+import {Subscription } from 'rxjs';
+import {Component, Input, OnInit} from '@angular/core';
 import {Attachment} from '../../../common/model/attachment.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
-import {ConfigService} from '../../../core/config.service';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
-import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 import {ApiMessageService} from '../../../core/api-message.service';
+import {AttachmentModalComponent} from '../attachments/attachment-modal.component';
+import {CommonService} from '../../../common/controller/common.service';
+import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
   selector: 'app-attachment-list',
   template:
      `
-    <app-show-layout *ngIf="initialized" [strong]='true' [label]="'attachments'">
+    <app-show-layout [strong]='true' [label]="'attachments'">
       <div *ngIf="attachments" [ngStyle]="{'position': 'relative', 'top': '-4px'}">
         <span>
           <em> {{ attachmentText() }}</em>
         </span>
         <button *ngIf="attachments.length > 0 || uploadEnabled" class="btn btn-sm btn-light d-inline-block ml-3"
                 data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
-                (click)="openModal(template)">
+                (click)="openAttachmentModal()"
+                >
           <i class="fa fa-folder-open-o" aria-hidden="true"></i>
         </button>
       </div>
-
-      <ng-template #template>
-          <div class="modal-header">
-            <h4 class="modal-title pull-left">Gestione allegati per {{ entity.getLabel() }}</h4>
-            <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
-              <span aria-hidden="true">&times;</span>
-            </button>
-          </div>
-          <div class="modal-body">
-
-            <table class="table table-bordered">
-              <thead class="thead-light">
-              <tr class="">
-                <th scope="col">Nome</th>
-                <th scope="col">Descrizione</th>
-                <th scope="col">Elimina</th>
-              </tr>
-              </thead>
-              <tbody>
-
-              <tr *ngFor="let attachment of attachments">
-                <td> {{ attachment.filename }}
-
-                  <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename)">
-                    <i class="fa fa-download" aria-hidden="true"></i>
-                  </button>
-
-                </td>
-                <td>{{ attachment.description }}</td>
-                <td class="text-center">
-                  <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)">
-                    <i class="fa fa-trash" aria-hidden="true"></i>
-                  </button>
-                </td>
-              </tr>
-              </tbody>
-            </table>
-
-            <div *ngIf="attachmentForm && uploadEnabled" class="card bg-light mt-5">
-              <h5 class="d-inline-block p-3"><i class="fa fa-paperclip"></i> Aggiungi allegato</h5>
-
-              <form [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
-                <app-control-attachment formControlName="file"></app-control-attachment>
-                <app-control-text formControlName="descr"></app-control-text>
-                <app-buttons-layout>
-                  <app-button-save></app-button-save>
-                </app-buttons-layout>
-              </form>
-            </div>
-
-          </div>
-       </ng-template>
-
     </app-show-layout>
     `,
   styles:
@@ -88,33 +34,24 @@ export class AttachmentListComponent implements OnInit {
 
   @Input() entity: Base;
 
-  @Input() attachments: Attachment[];
+  @Input() serviceCall: CommonService<any>;
 
-  @Input() attachmentForm: FormGroup;
+  attachments: Attachment[];
 
-  @Input() uploadEnabled: boolean = true;
-
-  @Output() attachmentFormSubmit = new EventEmitter<any>();
-
-  @Output() attachmentDelete = new EventEmitter<string>();
-
-  downloadPath;
+  subscriptions: Subscription[] = [];
 
   modalRef: BsModalRef;
 
+  uploadEnabled: boolean = true;
+
   constructor(private modalService: BsModalService,
-              private configService: ConfigService,
-              protected apiMessageService: ApiMessageService,
-              private httpClient: HttpClient) {}
+              protected apiMessageService: ApiMessageService) {}
 
   ngOnInit() {
-    this.configService.getApiBase().subscribe((apiBase) => {
-      this.downloadPath = apiBase + '/ace/v1/docs?key=';
+    this.serviceCall.getFiles(this.entity).subscribe(files => {
+      this.attachments = files;
     });
-  }
-
-  public initialized() {
-    return this.downloadPath;
+    this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
   }
 
   public attachmentText() {
@@ -127,51 +64,25 @@ export class AttachmentListComponent implements OnInit {
     return 'Presenti ' + this.attachments.length + ' files allegati.';
   }
 
-  openModal(template: TemplateRef<any>) {
+  openAttachmentModal() {
     const config = {
       class: 'modal-dialog-centered modal-lg'
     };
-    this.modalRef = this.modalService.show(template, config);
+    const initialState = {
+      class: 'modal-dialog-centered modal-lg',
+      entity: this.entity,
+      attachments: this.attachments,
+      serviceCall: this.serviceCall
+    };
+    this.subscriptions.push(
+      this.modalService.onHide.subscribe((reason: string) => {
+        this.serviceCall.getFiles(this.entity).subscribe(files => {
+          this.attachments = files;
+        });
+      })
+    );
+    
+    this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
   }
-
-  onSubmit() {
-    this.modalRef.hide();
-    this.attachmentFormSubmit.emit();
-  }
-
-  onDelete(key: string) {
-    this.modalRef.hide();
-    this.attachmentDelete.emit(key);
-  }
-
-  getBlob(key: string, filename: string) {
-
-    const endpoint = '/ace/v1/docs?key=' + key;
-
-    return this.configService.getApiBase().pipe(switchMap((apiBase) => {
-
-      return this.httpClient.get(apiBase + endpoint, {responseType: 'blob'}).pipe(map( (res) => {
-
-        const url = window.URL.createObjectURL(res);
-        const a = document.createElement('a');
-        document.body.appendChild(a);
-        a.setAttribute('style', 'display: none');
-        a.href = url;
-        a.download = filename;
-        a.click();
-        window.URL.revokeObjectURL(url);
-        a.remove(); // remove the element
-
-        return res;
-      }),catchError((responseError: HttpErrorResponse) => {
-
-        this.apiMessageService.onApiMessage.error('Immpossibile scaricare il file allegato');
-
-        return ErrorObservable.create(responseError);
-      }),);
-    })).subscribe( () => {});
-  }
-
-
 }
 

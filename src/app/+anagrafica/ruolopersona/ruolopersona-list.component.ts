@@ -18,6 +18,8 @@ import {Observable, of} from 'rxjs';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
+import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
+import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment-modal.component';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -98,22 +100,8 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()">
-        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-
-            <div class="col-sm">
-              {{ item.persona.getLabel() }}
-            </div>
-            <div class="col-sm">
-              {{ item.ruolo.getLabel() }}
-            </div>
-            <div class="col-sm-6" *ngIf="item.entitaOrganizzativa">
-              <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
-            </div>
-
-          </app-list-item>
-        </li>
+                       [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()"
+                       [hasAttachments]="true">
       </app-list-layout>
     </div>
     <app-buttons-layout>
@@ -139,13 +127,16 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public contestoSearch: Contesto;
   public dataRif: Date;
 
+  modalRef: BsModalRef;
+
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected contestoService: ContestoService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
+                     protected navigationService: NavigationService,
+                     private modalService: BsModalService) {
     super(service, route, changeDetector, navigationService);
   }
 
@@ -229,4 +220,6 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
                'back': 1};
     return {};
   }
+
+
 }

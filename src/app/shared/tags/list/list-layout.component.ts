@@ -1,5 +1,4 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
-import {CommonService} from '../../../common/controller/common.service';
 import {Table} from '../../../common/model/table.model';
 
 @Component({
@@ -28,7 +27,8 @@ import {Table} from '../../../common/model/table.model';
               </thead>
               <tbody>
               <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
-                  [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita">
+                  [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita"
+                  [hasAttachments]="hasAttachments">
               </tr>
               </tbody>
             </table>
@@ -64,12 +64,13 @@ export class ListLayoutComponent {
 
   @Input() hasEditValidita = false;
 
+  @Input() hasAttachments = false;
+
   @Input() noEdit = false;
 
   @Output() onChangePage = new EventEmitter();
 
   @Output() delete = new EventEmitter();
-
 
   public select(i: number) {
     this.onChangePage.emit(i);

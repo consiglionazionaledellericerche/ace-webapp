@@ -5,8 +5,6 @@ import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
-import {FormControl, FormGroup} from '@angular/forms';
-import {Attachment} from '../../common/model/attachment.model';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
@@ -55,10 +53,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <hr>
 
-      <app-attachment-list [entity]="entity" [attachments]="attachments" [attachmentForm]="attachmentForm"
-                           (attachmentFormSubmit)="onAttachmentSubmit()"
-                           (attachmentDelete)="onAttachmentDelete($event)"
-      ></app-attachment-list>
+      <app-attachment-list [entity]="entity" [serviceCall]="service"></app-attachment-list>
 
       <app-buttons-layout>
         <app-button-back [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
@@ -78,10 +73,6 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 export class EntitaOrganizzativaShowComponent extends CommonShowComponent<EntitaOrganizzativa> implements OnInit {
 
   entity: EntitaOrganizzativa;
-
-  attachmentForm: FormGroup;
-
-  attachments: Attachment[];
 
   public back;
 
@@ -108,34 +99,7 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
       this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(trees => {
         this.trees = trees;
       });
-
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
-
-      this.attachmentForm = new FormGroup({
-          file: new FormControl(null),
-          descr: new FormControl(null)
-        }
-      );
     }
-  }
-
-  public onAttachmentSubmit() {
-
-    this.service.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
-    });
-  }
-
-  public onAttachmentDelete(key: string) {
-    this.service.deleteFile(key).subscribe((result) => {
-      this.service.getFiles(this.entity).subscribe(files => {
-        this.attachments = files;
-      });
-    });
   }
 
   public parseQueryParams(params) {
