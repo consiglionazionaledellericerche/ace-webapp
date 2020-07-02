@@ -40,8 +40,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 
       <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
 
-      <app-attachment-list [entity]="entity" [serviceCall]="service">
-      </app-attachment-list>
+      <app-attachment-list [entity]="entity" [serviceAttachment]="service"></app-attachment-list>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'" [queryparams]="getQueryParamsBack()"></app-button-back>

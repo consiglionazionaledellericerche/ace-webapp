@@ -75,7 +75,7 @@ export class AttachmentModalComponent implements OnInit {
 
   attachmentForm: FormGroup;
 
-  serviceCall: CommonService<any>;
+  serviceAttachment: CommonService<any>;
   
   uploadEnabled: boolean = false;
 
@@ -86,7 +86,7 @@ export class AttachmentModalComponent implements OnInit {
 
   ngOnInit() {
     if (!this.attachments) {
-      this.serviceCall.getFiles(this.entity).subscribe(files => {
+      this.serviceAttachment.getFiles(this.entity).subscribe(files => {
         this.attachments = files;
       });
     }
@@ -100,18 +100,18 @@ export class AttachmentModalComponent implements OnInit {
 
   onSubmit() {
     this.modalRef.hide();
-    this.serviceCall.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
+    this.serviceAttachment.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
     });
   }
 
   onDelete(key: string) {
     this.modalRef.hide();
-    this.serviceCall.deleteFile(this.entity,key).subscribe((result) => {
+    this.serviceAttachment.deleteFile(this.entity,key).subscribe((result) => {
     });
   }
 
   getBlob(key: string, filename: string) {
-    return this.serviceCall.getBlob(this.entity, key, filename);
+    return this.serviceAttachment.getBlob(this.entity, key, filename);
   }
 
 }

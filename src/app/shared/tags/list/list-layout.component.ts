@@ -1,5 +1,6 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
 import {Table} from '../../../common/model/table.model';
+import {CommonService} from '../../../common/controller/common.service';
 
 @Component({
   selector: 'app-list-layout',
@@ -28,7 +29,7 @@ import {Table} from '../../../common/model/table.model';
               <tbody>
               <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
                   [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita"
-                  [hasAttachments]="hasAttachments">
+                  [serviceAttachment]="serviceAttachment">
               </tr>
               </tbody>
             </table>
@@ -64,7 +65,7 @@ export class ListLayoutComponent {
 
   @Input() hasEditValidita = false;
 
-  @Input() hasAttachments = false;
+  @Input() serviceAttachment: CommonService<any>;
 
   @Input() noEdit = false;
 

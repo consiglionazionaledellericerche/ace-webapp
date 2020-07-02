@@ -34,7 +34,7 @@ export class AttachmentListComponent implements OnInit {
 
   @Input() entity: Base;
 
-  @Input() serviceCall: CommonService<any>;
+  @Input() serviceAttachment: CommonService<any>;
 
   attachments: Attachment[];
 
@@ -48,7 +48,7 @@ export class AttachmentListComponent implements OnInit {
               protected apiMessageService: ApiMessageService) {}
 
   ngOnInit() {
-    this.serviceCall.getFiles(this.entity).subscribe(files => {
+    this.serviceAttachment.getFiles(this.entity).subscribe(files => {
       this.attachments = files;
     });
     this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
@@ -72,11 +72,11 @@ export class AttachmentListComponent implements OnInit {
       class: 'modal-dialog-centered modal-lg',
       entity: this.entity,
       attachments: this.attachments,
-      serviceCall: this.serviceCall
+      serviceAttachment: this.serviceAttachment
     };
     this.subscriptions.push(
       this.modalService.onHide.subscribe((reason: string) => {
-        this.serviceCall.getFiles(this.entity).subscribe(files => {
+        this.serviceAttachment.getFiles(this.entity).subscribe(files => {
           this.attachments = files;
         });
       })

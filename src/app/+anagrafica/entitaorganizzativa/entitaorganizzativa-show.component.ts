@@ -53,7 +53,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <hr>
 
-      <app-attachment-list [entity]="entity" [serviceCall]="service"></app-attachment-list>
+      <app-attachment-list [entity]="entity" [serviceAttachment]="service"></app-attachment-list>
 
       <app-buttons-layout>
         <app-button-back [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>

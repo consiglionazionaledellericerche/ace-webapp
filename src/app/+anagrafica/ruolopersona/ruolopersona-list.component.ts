@@ -101,7 +101,7 @@ import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
                        [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()"
-                       [hasAttachments]="true">
+                       [serviceAttachment]="service">
       </app-list-layout>
     </div>
     <app-buttons-layout>
@@ -220,6 +220,5 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
                'back': 1};
     return {};
   }
-
 
 }

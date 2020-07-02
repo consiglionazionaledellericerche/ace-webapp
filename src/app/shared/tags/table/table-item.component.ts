@@ -10,6 +10,9 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
 import {Permission} from '../../../common/model/permission.enum';
 import {DomSanitizer} from '@angular/platform-browser';
+import {CommonService} from '../../../common/controller/common.service';
+import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
+import {AttachmentModalComponent} from '../attachments/attachment-modal.component';
 
 @Component({
   selector: '[app-table-item]',
@@ -48,6 +51,12 @@ import {DomSanitizer} from '@angular/platform-browser';
              <i class="fa fa-calendar"></i>
            </button>
 
+           <button *ngIf="hasEnableAttachments" 
+                   class="btn btn-sm btn-light"
+                   data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
+                   (click)="openAttachmentModal(getItem())">
+             <i class="fa fa-folder-open-o" aria-hidden="true"></i>
+           </button>
          </div>
        </div>
      </td>
@@ -62,7 +71,8 @@ import {DomSanitizer} from '@angular/platform-browser';
 })
 export class TableItemComponent {
 
-  constructor(private router: Router, private route: ActivatedRoute, private sanitizer: DomSanitizer) {}
+  constructor(private modalService: BsModalService,
+    private router: Router, private route: ActivatedRoute, private sanitizer: DomSanitizer) {}
 
   @Input() keys: string;
 
@@ -80,7 +90,7 @@ export class TableItemComponent {
 
   @Input() noEdit = false;
 
-  @Input() hasAttachments = false;
+  @Input() serviceAttachment: CommonService<any>;
 
   @Output() delete = new EventEmitter();
 
@@ -89,6 +99,8 @@ export class TableItemComponent {
   @Input() page;
 
   @Input() queryparams = {};
+
+  modalRef: BsModalRef;
 
   public navigateShow(key) {
     this.router.navigate([this.showRoute + this.getItem().getId()],
@@ -156,8 +168,20 @@ export class TableItemComponent {
     return this.hasEditValidita && !this.noEdit && this.getItem().hasPermission(Permission.UPDATE_VALIDITY);
   }
 
+  public hasEnableAttachments() {
+    return this.serviceAttachment && this.hasUpdate();
+  }
 
-
-
+  openAttachmentModal(entity) {
+    const config = {
+      class: 'modal-dialog-centered modal-lg'
+    };
+    const initialState = {
+      class: 'modal-dialog-centered modal-lg',
+      entity: entity,
+      serviceAttachment: this.serviceAttachment
+    };
+    this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
+  }
 }
 
