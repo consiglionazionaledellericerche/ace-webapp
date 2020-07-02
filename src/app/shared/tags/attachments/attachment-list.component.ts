@@ -69,7 +69,6 @@ export class AttachmentListComponent implements OnInit {
       class: 'modal-dialog-centered modal-lg'
     };
     const initialState = {
-      class: 'modal-dialog-centered modal-lg',
       entity: this.entity,
       attachments: this.attachments,
       serviceAttachment: this.serviceAttachment

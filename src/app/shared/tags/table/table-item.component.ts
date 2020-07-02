@@ -51,8 +51,8 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
              <i class="fa fa-calendar"></i>
            </button>
 
-           <button *ngIf="hasEnableAttachments" 
-                   class="btn btn-sm btn-light"
+           <button *ngIf="hasEnableAttachments()" 
+                   class="btn btn-sm btn-success"
                    data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
                    (click)="openAttachmentModal(getItem())">
              <i class="fa fa-folder-open-o" aria-hidden="true"></i>
@@ -177,7 +177,6 @@ export class TableItemComponent {
       class: 'modal-dialog-centered modal-lg'
     };
     const initialState = {
-      class: 'modal-dialog-centered modal-lg',
       entity: entity,
       serviceAttachment: this.serviceAttachment
     };

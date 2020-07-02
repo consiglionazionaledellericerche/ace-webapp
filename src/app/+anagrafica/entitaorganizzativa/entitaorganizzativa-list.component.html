@@ -51,13 +51,6 @@
 
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)" [hasEditValidita]="true">
-        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-          <app-list-item [hasEditValidita]="true" [item]="item" (onDelete)="onDelete(item.getId())">
-            <div class="pl-2">
-              <app-entitaorganizzativa-label [entity]="item"></app-entitaorganizzativa-label>
-            </div>
-          </app-list-item>
-        </li>
+            [count]="count" (onChangePage)="onChangePage($event)" [hasEditValidita]="true" [serviceAttachment]="service">
       </app-list-layout>
     </div>
