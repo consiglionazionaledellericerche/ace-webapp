@@ -35,7 +35,6 @@ import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.comp
 import {ShowEnumComponent} from './show/show-enum.component';
 import {FormTemplateSelectModelComponent} from './forms/form-template-select-model.component';
 import {FormTemplateButtonEventComponent} from './forms/form-template-button-event.component';
-import {ListPaginationComponent} from './list/list-pagination.component';
 import {TableItemComponent} from './table/table-item.component';
 import {WizardComponent} from './wizard/wizard.component';
 import {WizardItemComponent} from './wizard/wizard-item.component';
@@ -102,7 +101,6 @@ import {TranslatePipe} from './translate/translate.pipe';
     ListLayoutComponent,
     ListHeaderLayoutComponent,
     ListItemComponent,
-    ListPaginationComponent,
     TableItemComponent,
 
     // Edit
@@ -188,7 +186,6 @@ import {TranslatePipe} from './translate/translate.pipe';
     ListLayoutComponent,
     ListHeaderLayoutComponent,
     ListItemComponent,
-    ListPaginationComponent,
     TableItemComponent,
 
     // Edit

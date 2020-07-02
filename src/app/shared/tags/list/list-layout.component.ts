@@ -40,7 +40,8 @@ import {CommonService} from '../../../common/controller/common.service';
           </ng-template>
 
         <!-- Paging -->
-        <app-list-pagination [items]="items" [page]="page" [count]="count" (onChangePage)="select($event)"></app-list-pagination>
+        <pagination [boundaryLinks]="true" [totalItems]="count"  [maxSize]="5" [(ngModel)]="currentPage" (pageChanged)="pageChanged($event)"
+                    class="pagination-sm" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
 
         <ng-template #nessun_item style="text-align: center;"> {{ 'no_item' | translate }}</ng-template>
 
@@ -73,8 +74,8 @@ export class ListLayoutComponent {
 
   @Output() delete = new EventEmitter();
 
-  public select(i: number) {
-    this.onChangePage.emit(i);
+  pageChanged(event: any): void {
+    this.onChangePage.emit(event.page-1);
   }
 
   public classForDisplayList() {
