@@ -1,5 +1,5 @@
 
-import {throwError as observableThrowError, of as observableOf, Observable} from 'rxjs';
+import {throwError as observableThrowError, of as observableOf, Observable, empty} from 'rxjs';
 
 import {catchError, map, switchMap} from 'rxjs/operators';
 import {HttpClient, HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
@@ -469,7 +469,7 @@ export abstract class CommonService<T extends Base> {
     const formData: FormData = new FormData();
 
     formData.append('file', fileToUpload, fileToUpload.name);
-    formData.append('descr', descr);
+    formData.append('descr', descr?descr:'');
 
     return this.configService.getApiBase()
       .pipe(

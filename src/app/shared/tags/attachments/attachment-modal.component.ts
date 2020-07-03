@@ -35,13 +35,13 @@ import {Permission} from '../../../common/model/permission.enum';
           <tbody>
             <tr *ngFor="let attachment of attachments">
               <td> {{ attachment.filename }}
-                <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename)">
+                <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename)" [disabled]="disabled">
                   <i class="fa fa-download" aria-hidden="true"></i>
                 </button>
               </td>
               <td>{{ attachment.description }}</td>
               <td class="text-center">
-                <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)">
+                <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)" [disabled]="disabled">
                   <i class="fa fa-trash" aria-hidden="true"></i>
                 </button>
               </td>
@@ -53,10 +53,10 @@ import {Permission} from '../../../common/model/permission.enum';
           <h5 class="d-inline-block p-3"><i class="fa fa-paperclip"></i> Aggiungi allegato</h5>
 
           <form [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
-            <app-control-attachment formControlName="file"></app-control-attachment>
-            <app-control-text formControlName="descr"></app-control-text>
+            <app-control-attachment formControlName="file" [disabled]="disabled"></app-control-attachment>
+            <app-control-text formControlName="descr" [disabled]="disabled"></app-control-text>
             <app-buttons-layout>
-              <app-button-save></app-button-save>
+              <app-button-save [disable]="disabled"></app-button-save>
             </app-buttons-layout>
           </form>
         </div>
@@ -79,6 +79,8 @@ export class AttachmentModalComponent implements OnInit {
   
   uploadEnabled: boolean = false;
 
+  disabled: boolean = false;
+
   constructor(public modalRef: BsModalRef,
               private configService: ConfigService,
               protected apiMessageService: ApiMessageService,
@@ -99,14 +101,27 @@ export class AttachmentModalComponent implements OnInit {
   }
 
   onSubmit() {
-    this.modalRef.hide();
+    this.disabled = true;
     this.serviceAttachment.postFile(this.entity, this.attachmentForm.value.file, this.attachmentForm.value.descr).subscribe( (result) => {
+      this.serviceAttachment.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+        this.attachmentForm = new FormGroup({
+          file: new FormControl(null),
+          descr: new FormControl(null)
+        }
+      );
+      this.disabled = false;
+      });
     });
   }
 
   onDelete(key: string) {
-    this.modalRef.hide();
+    this.disabled = true;
     this.serviceAttachment.deleteFile(this.entity,key).subscribe((result) => {
+      this.serviceAttachment.getFiles(this.entity).subscribe(files => {
+        this.attachments = files;
+        this.disabled = false;
+      });
     });
   }
 
