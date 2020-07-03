@@ -40,7 +40,7 @@ import {CommonService} from '../../../common/controller/common.service';
           </ng-template>
 
         <!-- Paging -->
-        <pagination [boundaryLinks]="true" [totalItems]="count"  [maxSize]="5" [(ngModel)]="currentPage" (pageChanged)="pageChanged($event)"
+        <pagination [boundaryLinks]="true" [totalItems]="count"  [maxSize]="5" (pageChanged)="pageChanged($event)"
                     class="pagination-sm" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
 
         <ng-template #nessun_item style="text-align: center;"> {{ 'no_item' | translate }}</ng-template>
