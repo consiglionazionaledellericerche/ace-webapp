@@ -1,6 +1,7 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Persona} from './persona.model';
 import {PersonaService} from './persona.service';
+import {TipoContratto} from './tipocontratto.enum';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
@@ -21,7 +22,7 @@ import {ApiMessageService} from '../../core/api-message.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './persona-list.component.html'
 })
-export class PersonaListComponent extends CommonListCsvComponent<Persona> implements OnInit {
+export class PersonaListComponent extends CommonListCsvComponent<Persona> implements OnInit { 
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
@@ -33,6 +34,7 @@ export class PersonaListComponent extends CommonListCsvComponent<Persona> implem
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
   public dataRif: Date;
+  public tipiContratto = TipoContratto.values();
   
   public constructor(public service: PersonaService,
                      protected route: ActivatedRoute,
@@ -74,7 +76,8 @@ export class PersonaListComponent extends CommonListCsvComponent<Persona> implem
     return new FormGroup({
       term: new FormControl(''),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
-      data: new FormControl(this.dataRif)
+      data: new FormControl(this.dataRif),
+      tipocontratto: new FormControl('')
     });
   }
 

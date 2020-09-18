@@ -25,6 +25,18 @@
                 formControlName="entitaorganizzativa">
             </app-control-select-model>
 
+            <app-control-select-model
+                    [inline]="true"
+                    [noLabel]="true"
+                    [prepend]="'briefcase'"
+                    [showValidation]="false"
+                    [allowClear]="true"
+                    [placeholder]="'Tutti i tipi di contratto'"
+                    [ttip]="'tipocontratto'"
+                    [enums]="tipiContratto"
+                    formControlName="tipocontratto">
+            </app-control-select-model>
+
             <app-control-datepicker formControlName="data"
                                     [inline]="true" [noLabel]="true"
                                     [showValidation]="false" [ttip]="'appartenenza'"></app-control-datepicker>
@@ -32,7 +44,7 @@
             <app-control-text formControlName="term" [inline]="true"
                                     [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
             </app-control-text>
-     
+
             <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
             <app-button-csv (click)="getCsv()"></app-button-csv>
         </form>
