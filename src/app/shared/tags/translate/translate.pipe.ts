@@ -308,6 +308,8 @@ export const translations = {
   'not_assigned': 'Non assegnato',
   'true': 'Si',
   'false': 'No',
+  'TRUE': 'Dipendenti',
+  'FALSE': 'Non Dipendenti',
 
   'cancel': 'Annulla',
   'save': 'Salva',
