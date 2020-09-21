@@ -183,7 +183,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     return this.service.pCheckSuperUtente().pipe(switchMap((val)=>{
       this.pImpostaContestiManager = val;
 
-      return this.contestoService.getAll().pipe(switchMap(
+      return this.contestoService.getContestiGestiti().pipe(switchMap(
         (contesti) => {
           this.contesti = contesti;
           this.contestiGestore = contesti;
