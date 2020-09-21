@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@an
 import {Persona} from './persona.model';
 import {PersonaService} from './persona.service';
 import {TipoContratto} from './tipocontratto.enum';
+import {BooleanEnum} from '../../common/model/boolean.enum';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
@@ -35,6 +36,7 @@ export class PersonaListComponent extends CommonListCsvComponent<Persona> implem
   public entorgGerarchiaSearchId: number;
   public dataRif: Date;
   public tipiContratto = TipoContratto.values();
+  public dipendente = BooleanEnum.values();
   
   public constructor(public service: PersonaService,
                      protected route: ActivatedRoute,
@@ -77,7 +79,8 @@ export class PersonaListComponent extends CommonListCsvComponent<Persona> implem
       term: new FormControl(''),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
       data: new FormControl(this.dataRif),
-      tipocontratto: new FormControl('')
+      tipocontratto: new FormControl(''),
+      dipendente: new FormControl('')
     });
   }
 

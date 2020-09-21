@@ -31,6 +31,18 @@
                     [prepend]="'briefcase'"
                     [showValidation]="false"
                     [allowClear]="true"
+                    [placeholder]="'Dipendente'"
+                    [ttip]="'dipendente'"
+                    [enums]="dipendente"
+                    formControlName="dipendente">
+            </app-control-select-model>
+
+            <app-control-select-model
+                    [inline]="true"
+                    [noLabel]="true"
+                    [prepend]="'briefcase'"
+                    [showValidation]="false"
+                    [allowClear]="true"
                     [placeholder]="'Tutti i tipi di contratto'"
                     [ttip]="'tipocontratto'"
                     [enums]="tipiContratto"
