@@ -61,4 +61,8 @@ export class ContestoService extends CommonService<Contesto> {
       return instance;
     }));
   }
+
+  public getContestiGestiti(): Observable<Contesto[]> {
+    return this.getArray('/gestiti', new HttpParams());
+  }
 }
