@@ -32,6 +32,8 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
 
+      <app-show-boolean [label]="'monoContesto'" [value]="entity.monoContesto"></app-show-boolean>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

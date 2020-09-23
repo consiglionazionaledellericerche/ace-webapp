@@ -259,6 +259,7 @@ export const translations = {
   'attachments': 'Allegati',
   'attachment': 'Allegato',
   'assegnabileGlobalmente': 'Assegnabile a livello Globale',
+  'monoContesto': 'Assegnabile ad un solo Contesto',
   'ruoloPadre' : 'Ruolo Padre',
   'pec': 'Pec',
   'sitoweb': 'Sito Web',

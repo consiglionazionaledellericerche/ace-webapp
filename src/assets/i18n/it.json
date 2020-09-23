@@ -238,6 +238,7 @@
   "attachment": "Allegato",
   "assegnabileGlobalmente": "Assegnabile a livello Globale",
   "assegnatoGlobalmente": "Assegnato Globalmente",
+  "monoContesto": "Assegnabile ad un solo Contesto",
   "ruoloPadre" : "Ruolo Padre",
   "pec": "Pec",
   "sitoweb": "Sito Web",

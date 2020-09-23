@@ -43,41 +43,6 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-control-select-model
           [multiple]="true"
-          [template]="contestoTemplate"
-          [label]="'Appartenenza ai Contesti'"
-          [placeholder]="'Associa i contesti al quale appartiene il ruolo'"
-          [allowClear]="true"
-          [items]="contesti"
-          formControlName="contesti"
-      >
-      </app-control-select-model>
-
-      <div *ngIf="pImpostaContestiManager">
-        <app-control-select-model
-          [multiple]="true"
-          [template]="contestoTemplate"
-          [label]="'Gestore dei Contesti'"
-          [placeholder]="'Associa i contesti di cui è gestore il ruolo'"
-          [allowClear]="true"
-          [items]="contestiGestore"
-          formControlName="contestiGestore"
-        >
-        </app-control-select-model>
-
-        <app-control-select-model
-          [multiple]="true"
-          [template]="contestoTemplate"
-          [label]="'Manager dei Contesti'"
-          [placeholder]="'Associa i contesti di cui è manager il ruolo'"
-          [allowClear]="true"
-          [items]="contestiManager"
-          formControlName="contestiManager"
-        >
-        </app-control-select-model>
-      </div>
-
-      <app-control-select-model
-          [multiple]="true"
           [label]="'Tipi entita organizzativa'"
           [placeholder]="'Associa tipi entita organizzativa'"
           [allowClear]="true"
@@ -88,6 +53,9 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-control-checkbox formControlName="assegnabileGlobalmente"
                             [label]="'assegnabileGlobalmente'"></app-control-checkbox>
+
+      <app-control-checkbox formControlName="monoContesto"
+                            [label]="'monoContesto'"></app-control-checkbox>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
@@ -115,8 +83,6 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public padre: Ruolo;
 
-  pImpostaContestiManager: boolean;
-
   public constructor(protected service: RuoloService,
                      protected contestoService: ContestoService,
                      protected tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
@@ -140,10 +106,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
+      monoContesto: new FormControl(entity.monoContesto),
       ruoloPadre: new FormControl(this.padre),
-      contesti: new FormControl(entity.contesti),
-      contestiGestore: new FormControl(entity.contestiGestore),
-      contestiManager: new FormControl(entity.contestiManager),
       tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
     });
   }
@@ -157,10 +121,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(false),
+      monoContesto: new FormControl(false),
       ruoloPadre: new FormControl(null),
-      contesti: new FormControl([]),
-      contestiGestore: new FormControl([]),
-      contestiManager: new FormControl([]),
       tipiEntitaOrganizzativa: new FormControl([])
     });
   }
@@ -171,37 +133,28 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.sigla,
         this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
         this.form.value.assegnabileGlobalmente,
+        this.form.value.monoContesto,
         null,
-        this.form.value.contesti,
-        this.form.value.contestiGestore,
-        this.form.value.contestiManager,
+        null,
+        null,
+        null,
         this.form.value.tipiEntitaOrganizzativa
     );
   }
 
   public beforeFormCreation(): Observable<any> {
-    return this.service.pCheckSuperUtente().pipe(switchMap((val)=>{
-      this.pImpostaContestiManager = val;
-
-      return this.contestoService.getContestiGestiti().pipe(switchMap(
-        (contesti) => {
-          this.contesti = contesti;
-          this.contestiGestore = contesti;
-          this.contestiManager = contesti;
-          return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
-              (tipiEntitaOrganizzativa) => {
-                this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
-                return this.service.getAll().pipe(switchMap((ruoli) => {
-                  this.ruoliPadre = ruoli;
-                  if (this.entity && this.entity.padre) {
-                    return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
-                      this.padre = ruolo;
-                    }));
-                  }
-                  return observableOf(null);
-                }));
+    return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
+        (tipiEntitaOrganizzativa) => {
+          this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
+          return this.service.getAll().pipe(switchMap((ruoli) => {
+            this.ruoliPadre = ruoli;
+            if (this.entity && this.entity.padre) {
+              return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
+                this.padre = ruolo;
               }));
+            }
+            return observableOf(null);
+          }));
         }));
-      }));
-    }
+  }
 }
