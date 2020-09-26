@@ -38,8 +38,7 @@ export const translations = {
   'contesto.create.info': 'Creazione di un nuovo ',
   'contesto.edit.info': 'Modifica contesto ',
 
-  'contestiGestore': 'Gestore dei Contesti',
-  'contestiManager': 'Manager dei Contesti',
+  'contestiVisualizzatore': 'Contesti Visualizzatori',
 
   'utenti': 'Utenti',
   'utente': 'Utente',
@@ -259,7 +258,6 @@ export const translations = {
   'attachments': 'Allegati',
   'attachment': 'Allegato',
   'assegnabileGlobalmente': 'Assegnabile a livello Globale',
-  'monoContesto': 'Assegnabile ad un solo Contesto',
   'ruoloPadre' : 'Ruolo Padre',
   'pec': 'Pec',
   'sitoweb': 'Sito Web',
@@ -336,8 +334,13 @@ export const translations = {
   'occurrences': 'occorrenze',
   'search': 'Cerca',
   'previous': 'Indietro',
-  'next': 'Avanti'
+  'next': 'Avanti',
 
+  'tipoRuolo': 'Tipologia',
+  'GENERICO': 'Generico',
+  'GESTORE_CONTESTO': 'Gestore del Contesto',
+  'MANAGER_CONTESTO': 'Manager del Contesto',
+  'TIPO_GRUPPO': 'Gruppo di Ruoli'
 }
 
 //   'tree-wizard': 'Nuova entita organizzativa in gerarchia',

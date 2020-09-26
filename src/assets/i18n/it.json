@@ -23,8 +23,7 @@
   "contesto.create.info": "Creazione di un nuovo ",
   "contesto.edit.info": "Modifica contesto ",
 
-  "contestiGestore": "Gestore dei Contesti",
-  "contestiManager": "Manager dei Contesti",
+  "contestiVisualizzatore": "Contesti Visualizzatori",
 
   "utenti": "Utenti",
   "utente": "Utente",
@@ -238,7 +237,6 @@
   "attachment": "Allegato",
   "assegnabileGlobalmente": "Assegnabile a livello Globale",
   "assegnatoGlobalmente": "Assegnato Globalmente",
-  "monoContesto": "Assegnabile ad un solo Contesto",
   "ruoloPadre" : "Ruolo Padre",
   "pec": "Pec",
   "sitoweb": "Sito Web",
@@ -312,6 +310,8 @@
   "occurrences": "occorrenze",
   "search": "Cerca",
   "previous": "Indietro",
-  "next": "Avanti"
+  "next": "Avanti",
+
+  "tipoRuolo": "Tipologia"
 
 }

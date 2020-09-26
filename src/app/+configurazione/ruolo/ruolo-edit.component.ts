@@ -7,6 +7,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloService} from './ruolo.service';
 import {Ruolo} from './ruolo.model';
+import {TipoRuolo} from './tipo-ruolo.enum';
 import {CommonEditComponent} from '../../common/controller/common-edit.component';
 
 import {Contesto} from '../contesto/contesto.model';
@@ -29,9 +30,18 @@ import {Select2Template} from '../../common/template/select2-template';
     <!-- Form -->
     <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="descr" [focus]="true"></app-control-text>
+      <app-control-text 
+          formControlName="descr" 
+          [focus]="true"           
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+      ></app-control-text>
 
-      <app-control-text formControlName="sigla"></app-control-text>
+      <app-control-text 
+          formControlName="sigla"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+      ></app-control-text>
 
       <app-control-select-model
           [items]="ruoliPadre"
@@ -42,23 +52,54 @@ import {Select2Template} from '../../common/template/select2-template';
       ></app-control-select-model>
 
       <app-control-select-model
-          [multiple]="true"
-          [label]="'Tipi entita organizzativa'"
-          [placeholder]="'Associa tipi entita organizzativa'"
+          [items]="contesti"
+          [template]="contestoTemplate"
+          formControlName="contesto"
           [allowClear]="true"
-          [items]="tipiEntitaOrganizzativa"
-          formControlName="tipiEntitaOrganizzativa"
-      >
-      </app-control-select-model>
+          [placeholder]="'Seleziona il contesto di appartenenza'"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+      ></app-control-select-model>
 
-      <app-control-checkbox formControlName="assegnabileGlobalmente"
-                            [label]="'assegnabileGlobalmente'"></app-control-checkbox>
+      <app-control-select-model 
+          formControlName="tipoRuolo"
+          [allowClear]="true"
+          [placeholder]="'Seleziona il tipo di ruolo'"
+          [enums]="tipiRuolo"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          (onChangeEvent)="onChangeTipoRuolo()"
+      ></app-control-select-model>
 
-      <app-control-checkbox formControlName="monoContesto"
-                            [label]="'monoContesto'"></app-control-checkbox>
+      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()!='GESTORE_CONTESTO' && 
+      this.form.value.tipoRuolo.getEnumValue()!='MANAGER_CONTESTO'">
+        <app-control-select-model
+          [multiple]="true"
+          [items]="contestiVisualizzatore"
+          [template]="contestoTemplate"
+          formControlName="contestiVisualizzatore"
+          [label]="'Visualizzato dai Contesti'"
+          [allowClear]="true"
+          [placeholder]="'Associa i contesti che possono visualizzare il ruolo'"
+        ></app-control-select-model>
+
+        <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()!='TIPO_GRUPPO'">
+          <app-control-select-model
+              [multiple]="true"
+              [label]="'Tipi entita organizzativa'"
+              [placeholder]="'Associa tipi entita organizzativa'"
+              [allowClear]="true"
+              [items]="tipiEntitaOrganizzativa"
+              formControlName="tipiEntitaOrganizzativa"
+          ></app-control-select-model>
+
+          <app-control-checkbox formControlName="assegnabileGlobalmente"
+                                [label]="'assegnabileGlobalmente'"></app-control-checkbox>
+
+        </div>
+      </div>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
-
     </form>
 
   `
@@ -73,15 +114,15 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public contesti: Contesto[];
 
-  public contestiGestore: Contesto[];
-
-  public contestiManager: Contesto[];
+  public contestiVisualizzatore: Contesto[];
 
   public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
 
   public ruoliPadre: Ruolo[];
 
   public padre: Ruolo;
+
+  public tipiRuolo = TipoRuolo.values();
 
   public constructor(protected service: RuoloService,
                      protected contestoService: ContestoService,
@@ -106,8 +147,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
-      monoContesto: new FormControl(entity.monoContesto),
       ruoloPadre: new FormControl(this.padre),
+      contesto: new FormControl(entity.contesto, [Validators.required]),
+      tipoRuolo: new FormControl(entity.tipoRuolo, [Validators.required]),
+      contestiVisualizzatore: new FormControl(entity.contestiVisualizzatore),
       tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
     });
   }
@@ -121,8 +164,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(false),
-      monoContesto: new FormControl(false),
       ruoloPadre: new FormControl(null),
+      contesto: new FormControl(null),
+      tipoRuolo: new FormControl(null),
+      contestiVisualizzatore: new FormControl([]),
       tipiEntitaOrganizzativa: new FormControl([])
     });
   }
@@ -133,28 +178,49 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.sigla,
         this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
         this.form.value.assegnabileGlobalmente,
-        this.form.value.monoContesto,
         null,
-        null,
-        null,
-        null,
+        this.form.value.contesto,
+        this.form.value.tipoRuolo,
+        this.form.value.contestiVisualizzatore,
         this.form.value.tipiEntitaOrganizzativa
     );
   }
 
   public beforeFormCreation(): Observable<any> {
-    return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
-        (tipiEntitaOrganizzativa) => {
-          this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
-          return this.service.getAll().pipe(switchMap((ruoli) => {
-            this.ruoliPadre = ruoli;
-            if (this.entity && this.entity.padre) {
-              return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
-                this.padre = ruolo;
+    return this.contestoService.getAll().pipe(switchMap(
+      (contesti) => {
+        this.contesti = contesti;
+      return this.contestoService.getContestiNonGestiti().pipe(switchMap(
+          (contestiNonGestiti) => {
+            this.contestiVisualizzatore = contestiNonGestiti;
+        return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
+            (tipiEntitaOrganizzativa) => {
+              this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
+              return this.service.getAll().pipe(switchMap((ruoli) => {
+                this.ruoliPadre = ruoli;
+                if (this.entity && this.entity.padre) {
+                  return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
+                    this.padre = ruolo;
+                  }));
+                }
+                return observableOf(null);
               }));
-            }
-            return observableOf(null);
-          }));
         }));
+      }));
+    }));
   }
+
+  public onChangeTipoRuolo() {
+    if (this.form.value.tipoRuolo) { 
+      if (this.form.value.tipoRuolo.getEnumValue()!='GENERICO') {
+        if (this.form.value.tipiEntitaOrganizzativa.length>0)
+          this.form.patchValue({tipiEntitaOrganizzativa: []});
+      }
+      if (this.form.value.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO' || this.form.value.tipoRuolo.getEnumValue()=='MANAGER_CONTESTO') {
+        if (this.form.value.contestiVisualizzatore.length>0)
+          this.form.patchValue({contestiVisualizzatore: []});
+      }
+    }
+  }
+
 }

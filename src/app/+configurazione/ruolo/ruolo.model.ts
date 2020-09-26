@@ -3,6 +3,7 @@ import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {Contesto} from '../contesto/contesto.model';
 import {TipoEntitaOrganizzativa} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import {TipoRuolo} from './tipo-ruolo.enum';
 
 export class Ruolo extends Base {
 
@@ -11,17 +12,16 @@ export class Ruolo extends Base {
               public sigla: string,
               public padre: number,
               public assegnabileGlobalmente: boolean,
-              public monoContesto: boolean,
               public indennita: boolean,
-              public contesti: Contesto[],
-              public contestiGestore: Contesto[],
-              public contestiManager: Contesto[],
+              public contesto: Contesto,
+              public tipoRuolo: TipoRuolo,
+              public contestiVisualizzatore: Contesto[],
               public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[]) {
     super(id);
   }
 
   public static getTableKeys() {
-    return ['id', 'descr', 'sigla'];
+    return ['id', 'descr', 'sigla', 'contesto', 'tipoRuolo'];
   }
 
   public getLabel(detailed?: Boolean) {
@@ -29,7 +29,7 @@ export class Ruolo extends Base {
   }
 
   public getContesti() {
-    return this.contesti.map(c => c.descr).join(", ")
+    return this.contesto.descr
   }
 
   public toTableRow(): TableRow {
@@ -37,6 +37,8 @@ export class Ruolo extends Base {
     rowValues.set('id', new TableRowValue(this.id, null));
     rowValues.set('descr', new TableRowValue(this.descr, null));
     rowValues.set('sigla', new TableRowValue(this.sigla, null));
+    rowValues.set('contesto', new TableRowValue(this.contesto.getLabel(), null));
+    rowValues.set('tipoRuolo', new TableRowValue(this.tipoRuolo.getEnumValue(), null));
     return new TableRow(this, rowValues);
   }
 

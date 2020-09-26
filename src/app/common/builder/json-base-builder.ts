@@ -3,10 +3,10 @@ import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizza
 import {Gerarchia} from '../../+anagrafica/gerarchia/gerarchia.model';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
+import {Genere} from '../../+anagrafica/persona/genere.enum';
 import {Persona} from '../../+anagrafica/persona/persona.model';
 import {RuoloUtente} from '../../+configurazione/ruoloutente/ruoloutente.model';
 import {PersonaEntitaOrganizzativa} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
-import {Genere} from '../../+anagrafica/persona/genere.enum';
 import {TipoAppartenenza} from '../../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
@@ -33,7 +33,8 @@ import {
 } from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributovalore/tipoentitaorganizzativaattributovalore.model';
 import {Carattere} from '../../+anagrafica/entitaorganizzativa/carattere.enum';
 import {CategoriaTipiEo} from '../../+configurazione/categoriatipieo/categoriatipieo.model';
-import { Delega } from '../../+anagrafica/delega/delega.model';
+import {Delega} from '../../+anagrafica/delega/delega.model';
+import {TipoRuolo} from '../../+configurazione/ruolo/tipo-ruolo.enum';
 
 export class JsonBaseBuilder {
 
@@ -132,21 +133,9 @@ export class JsonBaseBuilder {
 
   public static jsonToRuolo(json: any): Ruolo {
     JsonBaseBuilder.jsonRequirements(json);
-    let contesti = null;
-    if (json.contesti) {
-      contesti = json.contesti.map(item => {
-        return JsonBaseBuilder.jsonToContesto(item);
-      });
-    }
-    let contestiGestore = null;
-    if (json.contestiGestore) {
-      contestiGestore = json.contestiGestore.map(item => {
-        return JsonBaseBuilder.jsonToContesto(item);
-      });
-    }
-    let contestiManager = null;
-    if (json.contestiManager) {
-      contestiManager = json.contestiManager.map(item => {
+    let contestiVisualizzatore = null;
+    if (json.contestiVisualizzatore) {
+      contestiVisualizzatore = json.contestiVisualizzatore.map(item => {
         return JsonBaseBuilder.jsonToContesto(item);
       });
     }
@@ -157,7 +146,16 @@ export class JsonBaseBuilder {
       });
     }
 
-    return new Ruolo(json.id, json.descr, json.sigla,json.padre, json.assegnabileGlobalmente, json.monoContesto, json.indennita, contesti, contestiGestore, contestiManager, tipiEntitaOrganizzativa);
+    return new Ruolo(json.id, 
+      json.descr, 
+      json.sigla,
+      json.padre, 
+      json.assegnabileGlobalmente, 
+      json.indennita, 
+      JsonBaseBuilder.jsonToContesto(json.contesto),
+      json.tipoRuolo ? new TipoRuolo(json.tipoRuolo) : null,
+      contestiVisualizzatore, 
+      tipiEntitaOrganizzativa);
   }
 
   public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {

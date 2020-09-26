@@ -22,17 +22,15 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-text *ngIf="padre" [label]="'padre'" [value]="padre.getLabel()"></app-show-text>
 
-      <app-show-multi [label]="'contesti'" [template]="contestoTemplate" [values]="entity.contesti"></app-show-multi>
+      <app-show-text [label]="'contesti'" [value]="entity.contesto.getLabel()"></app-show-text>
 
-      <app-show-multi [label]="'contestiGestore'" [template]="contestoTemplate" [values]="entity.contestiGestore"></app-show-multi>
+      <app-show-enum [label]="'tipoRuolo'" [enumerate]="entity.tipoRuolo"></app-show-enum>
 
-      <app-show-multi [label]="'contestiManager'" [template]="contestoTemplate" [values]="entity.contestiManager"></app-show-multi>
+      <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
 
       <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
       <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
-
-      <app-show-boolean [label]="'monoContesto'" [value]="entity.monoContesto"></app-show-boolean>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
