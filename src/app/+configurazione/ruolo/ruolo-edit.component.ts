@@ -68,14 +68,13 @@ import {Select2Template} from '../../common/template/select2-template';
           [enums]="tipiRuolo"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
-          (onChangeEvent)="onChangeTipoRuolo()"
       ></app-control-select-model>
 
       <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()!='GESTORE_CONTESTO' && 
       this.form.value.tipoRuolo.getEnumValue()!='MANAGER_CONTESTO'">
         <app-control-select-model
           [multiple]="true"
-          [items]="contestiVisualizzatore"
+          [items]="contestiVisualizzatoreItems"
           [template]="contestoTemplate"
           formControlName="contestiVisualizzatore"
           [label]="'Visualizzato dai Contesti'"
@@ -89,7 +88,7 @@ import {Select2Template} from '../../common/template/select2-template';
               [label]="'Tipi entita organizzativa'"
               [placeholder]="'Associa tipi entita organizzativa'"
               [allowClear]="true"
-              [items]="tipiEntitaOrganizzativa"
+              [items]="tipiEntitaOrganizzativaItems"
               formControlName="tipiEntitaOrganizzativa"
           ></app-control-select-model>
 
@@ -114,9 +113,9 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public contesti: Contesto[];
 
-  public contestiVisualizzatore: Contesto[];
+  public contestiVisualizzatoreItems: Contesto[];
 
-  public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[];
+  public tipiEntitaOrganizzativaItems: TipoEntitaOrganizzativa[];
 
   public ruoliPadre: Ruolo[];
 
@@ -192,10 +191,10 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.contesti = contesti;
       return this.contestoService.getContestiNonGestiti().pipe(switchMap(
           (contestiNonGestiti) => {
-            this.contestiVisualizzatore = contestiNonGestiti;
+            this.contestiVisualizzatoreItems = contestiNonGestiti;
         return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
             (tipiEntitaOrganizzativa) => {
-              this.tipiEntitaOrganizzativa = tipiEntitaOrganizzativa;
+              this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;
               return this.service.getAll().pipe(switchMap((ruoli) => {
                 this.ruoliPadre = ruoli;
                 if (this.entity && this.entity.padre) {
@@ -209,18 +208,4 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       }));
     }));
   }
-
-  public onChangeTipoRuolo() {
-    if (this.form.value.tipoRuolo) { 
-      if (this.form.value.tipoRuolo.getEnumValue()!='GENERICO') {
-        if (this.form.value.tipiEntitaOrganizzativa.length>0)
-          this.form.patchValue({tipiEntitaOrganizzativa: []});
-      }
-      if (this.form.value.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO' || this.form.value.tipoRuolo.getEnumValue()=='MANAGER_CONTESTO') {
-        if (this.form.value.contestiVisualizzatore.length>0)
-          this.form.patchValue({contestiVisualizzatore: []});
-      }
-    }
-  }
-
 }
