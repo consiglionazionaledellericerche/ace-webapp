@@ -291,9 +291,9 @@ export class Select2Template {
         html = html + '<br>';
         html = html + '<span><small>Sigla: ' + entity.sigla + '</small> </span>';
       }
-      if (detail && entity.contesti) {
+      if (detail && entity.contesto) {
         html = html + '<br>';
-        html = html + '<span><small>Contesti: ' + entity.contesti.map(c => c.sigla).join(", ") + '</small> </span>';
+        html = html + '<span><small>Contesto: ' + entity.contesto.sigla + '</small> </span>';
       }
       html = html + '</div></div>';
 

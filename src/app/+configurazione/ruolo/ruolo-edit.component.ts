@@ -44,14 +44,6 @@ import {Select2Template} from '../../common/template/select2-template';
       ></app-control-text>
 
       <app-control-select-model
-          [items]="ruoliPadre"
-          [template]="ruoloTemplate"
-          formControlName="ruoloPadre"
-          [allowClear]="true"
-          [placeholder]="'Specifica ruolo padre'"
-      ></app-control-select-model>
-
-      <app-control-select-model
           [items]="contesti"
           [template]="contestoTemplate"
           formControlName="contesto"
@@ -70,8 +62,7 @@ import {Select2Template} from '../../common/template/select2-template';
           [ttipAppend]="'required' | translate"
       ></app-control-select-model>
 
-      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()!='GESTORE_CONTESTO' && 
-      this.form.value.tipoRuolo.getEnumValue()!='MANAGER_CONTESTO'">
+      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()=='GENERICO'">
         <app-control-select-model
           [multiple]="true"
           [items]="contestiVisualizzatoreItems"
@@ -81,8 +72,9 @@ import {Select2Template} from '../../common/template/select2-template';
           [allowClear]="true"
           [placeholder]="'Associa i contesti che possono visualizzare il ruolo'"
         ></app-control-select-model>
+      </div>
 
-        <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()!='TIPO_GRUPPO'">
+      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.getEnumValue()=='GENERICO' || this.form.value.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO')">
           <app-control-select-model
               [multiple]="true"
               [label]="'Tipi entita organizzativa'"
@@ -95,7 +87,6 @@ import {Select2Template} from '../../common/template/select2-template';
           <app-control-checkbox formControlName="assegnabileGlobalmente"
                                 [label]="'assegnabileGlobalmente'"></app-control-checkbox>
 
-        </div>
       </div>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
@@ -189,9 +180,9 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     return this.contestoService.getAll().pipe(switchMap(
       (contesti) => {
         this.contesti = contesti;
-      return this.contestoService.getContestiNonGestiti().pipe(switchMap(
-          (contestiNonGestiti) => {
-            this.contestiVisualizzatoreItems = contestiNonGestiti;
+      return this.contestoService.getAllContesti().pipe(switchMap(
+          (allContesti) => {
+            this.contestiVisualizzatoreItems = allContesti;
         return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
             (tipiEntitaOrganizzativa) => {
               this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;

@@ -13,7 +13,7 @@ export class NavbarMenu {
       menu.items.forEach( menuitem => {
         if (!menuitem.dependent) {
           // il path viene preso dal servizio ...
-          menuitem.pathToCheck = injector.get(menuitem.name).getApiPath();
+          menuitem.pathToCheck = injector.get(menuitem.name).getApiPath()+"/menu";
           paths.push(menuitem.pathToCheck);
         }
       });

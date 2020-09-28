@@ -197,7 +197,7 @@ export class JsonBaseBuilder {
 
   public static jsonToContesto(json: any): Contesto {
     JsonBaseBuilder.jsonRequirements(json);
-    return new Contesto(json.id, json.descr, json.sigla, json.indennita, json.ruoli, json.ruoliGestore, json.ruoliManager);
+    return new Contesto(json.id, json.descr, json.sigla, json.indennita, json.ruoliGenerici, json.ruoliGestore, json.ruoliManager, json.ruoliVisualizzati);
   }
 
   public static jsonToTipoGerarchiaStruttura(json: any): TipoGerarchiaStruttura {

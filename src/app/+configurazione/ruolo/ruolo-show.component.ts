@@ -22,15 +22,19 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-text *ngIf="padre" [label]="'padre'" [value]="padre.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'contesti'" [value]="entity.contesto.getLabel()"></app-show-text>
+      <app-show-text [label]="'contesto'" [value]="entity.contesto.getLabel()"></app-show-text>
 
       <app-show-enum [label]="'tipoRuolo'" [enumerate]="entity.tipoRuolo"></app-show-enum>
 
-      <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
+      <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.getEnumValue()=='GENERICO'">
+        <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
+      </div>
 
-      <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
+      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.getEnumValue()=='GENERICO' || entity.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO')">
+        <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
-      <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
+        <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
+      </div>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>

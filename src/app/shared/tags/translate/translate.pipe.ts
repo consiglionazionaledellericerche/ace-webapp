@@ -39,6 +39,10 @@ export const translations = {
   'contesto.edit.info': 'Modifica contesto ',
 
   'contestiVisualizzatore': 'Contesti Visualizzatori',
+  'ruoliGenerici': 'Ruoli Generici',
+  'ruoliGestore': 'Ruoli Gestore',
+  'ruoliManager': 'Ruoli Manager',
+  'ruoliVisualizzati': 'Ruoli di altri contesti visualizzati',
 
   'utenti': 'Utenti',
   'utente': 'Utente',
