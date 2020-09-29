@@ -16,4 +16,19 @@ export class TipoRuolo extends Enum {
     ];
   }
 
+  public isGenerico(): boolean {
+    return this.getEnumValue()=='GENERICO';
+  }
+
+  public isManagerContesto(): boolean {
+    return this.getEnumValue()=='MANAGER_CONTESTO';
+  }
+
+  public isGestoreContesto(): boolean {
+    return this.getEnumValue()=='GESTORE_CONTESTO';
+  }
+
+  public isTipoGruppo(): boolean {
+    return this.getEnumValue()=='TIPO_GRUPPO';
+  }
 }

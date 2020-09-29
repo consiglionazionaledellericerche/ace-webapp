@@ -145,6 +145,12 @@ export class JsonBaseBuilder {
         return JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(item);
       });
     }
+    let ruoliAssociati = null;
+    if (json.ruoliAssociati) {
+      ruoliAssociati = json.ruoliAssociati.map(item => {
+        return JsonBaseBuilder.jsonToRuolo(item);
+      });
+    }
 
     return new Ruolo(json.id, 
       json.descr, 
@@ -155,7 +161,8 @@ export class JsonBaseBuilder {
       JsonBaseBuilder.jsonToContesto(json.contesto),
       json.tipoRuolo ? new TipoRuolo(json.tipoRuolo) : null,
       contestiVisualizzatore, 
-      tipiEntitaOrganizzativa);
+      tipiEntitaOrganizzativa,
+      ruoliAssociati);
   }
 
   public static jsonToTipoEntitaLocale(json): TipoEntitaLocale {

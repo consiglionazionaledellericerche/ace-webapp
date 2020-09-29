@@ -26,14 +26,18 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-enum [label]="'tipoRuolo'" [enumerate]="entity.tipoRuolo"></app-show-enum>
 
-      <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.getEnumValue()=='GENERICO'">
+      <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isGenerico()">
         <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
       </div>
 
-      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.getEnumValue()=='GENERICO' || entity.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO')">
+      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.isGenerico() || entity.tipoRuolo.isGestoreContesto())">
         <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
         <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
+      </div>
+
+      <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isTipoGruppo()">
+        <app-show-multi [label]="'ruoliAssociati'" [template]="ruoloTemplate" [values]="entity.ruoliAssociati"></app-show-multi>
       </div>
 
       <app-buttons-layout>
@@ -47,6 +51,8 @@ export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements On
 
   entity: Ruolo;
 
+  public ruoloTemplate = Select2Template.ruolo;
+  
   public contestoTemplate = Select2Template.contesto;
 
   padre: Ruolo;

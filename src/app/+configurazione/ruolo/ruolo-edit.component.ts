@@ -62,7 +62,7 @@ import {Select2Template} from '../../common/template/select2-template';
           [ttipAppend]="'required' | translate"
       ></app-control-select-model>
 
-      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.getEnumValue()=='GENERICO'">
+      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.isGenerico()">
         <app-control-select-model
           [multiple]="true"
           [items]="contestiVisualizzatoreItems"
@@ -74,7 +74,7 @@ import {Select2Template} from '../../common/template/select2-template';
         ></app-control-select-model>
       </div>
 
-      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.getEnumValue()=='GENERICO' || this.form.value.tipoRuolo.getEnumValue()=='GESTORE_CONTESTO')">
+      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.isGenerico() || this.form.value.tipoRuolo.isGestoreContesto())">
           <app-control-select-model
               [multiple]="true"
               [label]="'Tipi entita organizzativa'"
@@ -89,6 +89,17 @@ import {Select2Template} from '../../common/template/select2-template';
 
       </div>
 
+      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.isTipoGruppo()">
+          <app-control-select-model
+              [multiple]="true"
+              [label]="'Ruoli associati al gruppo'"
+              [placeholder]="'Associa i ruoli al gruppo'"
+              [allowClear]="true"
+              [items]="ruoliAssociabiliItems"
+              [template]="ruoloTemplate"
+              formControlName="ruoliAssociati"
+          ></app-control-select-model>
+      </div>
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
     </form>
 
@@ -107,6 +118,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public contestiVisualizzatoreItems: Contesto[];
 
   public tipiEntitaOrganizzativaItems: TipoEntitaOrganizzativa[];
+  
+  public ruoliAssociabiliItems: Ruolo[];
 
   public ruoliPadre: Ruolo[];
 
@@ -141,7 +154,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       contesto: new FormControl(entity.contesto, [Validators.required]),
       tipoRuolo: new FormControl(entity.tipoRuolo, [Validators.required]),
       contestiVisualizzatore: new FormControl(entity.contestiVisualizzatore),
-      tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa)
+      tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa),
+      ruoliAssociati: new FormControl(entity.ruoliAssociati)
     });
   }
 
@@ -158,7 +172,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       contesto: new FormControl(null),
       tipoRuolo: new FormControl(null),
       contestiVisualizzatore: new FormControl([]),
-      tipiEntitaOrganizzativa: new FormControl([])
+      tipiEntitaOrganizzativa: new FormControl([]),
+      ruoliAssociati: new FormControl([])
     });
   }
 
@@ -172,7 +187,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.contesto,
         this.form.value.tipoRuolo,
         this.form.value.contestiVisualizzatore,
-        this.form.value.tipiEntitaOrganizzativa
+        this.form.value.tipiEntitaOrganizzativa,
+        this.form.value.ruoliAssociati
     );
   }
 
@@ -191,6 +207,11 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                 if (this.entity && this.entity.padre) {
                   return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
                     this.padre = ruolo;
+                  }));
+                }
+                if (this.entity && this.entity.contesto) {
+                  return this.service.byContesto(this.entity.contesto.getId()).pipe(map((ruoli) => {
+                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isGenerico());
                   }));
                 }
                 return observableOf(null);
