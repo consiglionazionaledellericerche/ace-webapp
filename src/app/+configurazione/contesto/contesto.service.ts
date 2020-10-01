@@ -63,6 +63,6 @@ export class ContestoService extends CommonService<Contesto> {
   }
 
   public getAllContesti(): Observable<Contesto[]> {
-    return this.getArray('/allcontesti', new HttpParams());
+    return this.getArray('/all', new HttpParams());
   }
 }
