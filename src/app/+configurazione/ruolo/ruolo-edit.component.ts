@@ -62,7 +62,7 @@ import {Select2Template} from '../../common/template/select2-template';
           [ttipAppend]="'required' | translate"
       ></app-control-select-model>
 
-      <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.isGenerico()">
+      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.isGenerico() || this.form.value.tipoRuolo.isTipoGruppo())">
         <app-control-select-model
           [multiple]="true"
           [items]="contestiVisualizzatoreItems"

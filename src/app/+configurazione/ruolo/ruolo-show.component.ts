@@ -26,7 +26,7 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-enum [label]="'tipoRuolo'" [enumerate]="entity.tipoRuolo"></app-show-enum>
 
-      <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isGenerico()">
+      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.isGenerico() || entity.tipoRuolo.isTipoGruppo())">
         <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
       </div>
 
