@@ -60,7 +60,7 @@ import {PersonaService} from '../persona/persona.service';
           >
           </app-control-datepicker>
 
-          <div class="btn-group ml-auto" dropdown placement="bottom right" *ngIf="showVoceMenuEntitaOrganizzativa()">
+          <div class="btn-group ml-auto" dropdown placement="bottom right" *ngIf="hasGrantEditEntitaOrganizzativa()">
             <button id="button-basic" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i class="fa fa-plus"></i> Nuova radice
@@ -187,6 +187,9 @@ export class GerarchiaTreeComponent implements OnInit {
       this.entitaOrganizzativaService.pCheck().subscribe(val=>{
         this.vociMenuAttive['entitaorganizzativa'] = val;
       });
+      this.entitaOrganizzativaService.pCheckCreate().subscribe(val=>{
+        this.vociMenuAttive['entitaorganizzativa/create'] = val;
+      });
       this.gerarchiaService.pCheck().subscribe(val=>{
         this.vociMenuAttive['gerarchia'] = val;
       });
@@ -263,8 +266,18 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   public showVoceMenuEntitaOrganizzativa() {
+    return this.hasGrantViewEntitaOrganizzativa() || this.hasGrantEditEntitaOrganizzativa();
+  }
+
+  public hasGrantViewEntitaOrganizzativa() {
     if (this.vociMenuAttive !== null)
       return this.vociMenuAttive['entitaorganizzativa'] == true;
+    return false;
+  }
+
+  public hasGrantEditEntitaOrganizzativa() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['entitaorganizzativa/create'] == true;
     return false;
   }
 }

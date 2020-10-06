@@ -369,6 +369,9 @@ export class TreeViewNodeComponent {
   }
 
   public showModificaEntitaOrganizzativa() {
+    if (!this.hasGrantEditEntitaOrganizzativa()) {
+      return false;
+    }
     if (this.node.tipoGerarchiaId !== 3) {
       return true;
     }
@@ -387,8 +390,18 @@ export class TreeViewNodeComponent {
   }
 
   public showVoceMenuEntitaOrganizzativa() {
+    return this.hasGrantViewEntitaOrganizzativa() || this.hasGrantEditEntitaOrganizzativa();
+  }
+
+  public hasGrantViewEntitaOrganizzativa() {
     if (this.vociMenuAttive !== null)
       return this.vociMenuAttive['entitaorganizzativa'] == true;
+    return false;
+  }
+
+  public hasGrantEditEntitaOrganizzativa() {
+    if (this.vociMenuAttive !== null)
+      return this.vociMenuAttive['entitaorganizzativa/create'] == true;
     return false;
   }
 
