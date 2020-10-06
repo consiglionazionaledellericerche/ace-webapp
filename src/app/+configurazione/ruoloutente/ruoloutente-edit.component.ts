@@ -138,6 +138,7 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
         attivo: new FormControl(true),
         delega: new FormControl(false),
         indennita: new FormControl(false),
+        importoIndennita: new FormControl(''),
         inizioValidita: new FormControl(''),
         fineValidita: new FormControl('')
       });
