@@ -10,6 +10,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {TranslateService} from '@ngx-translate/core';
 
 @Injectable()
 export class RuoloService extends CommonService<Ruolo> {
@@ -19,7 +20,8 @@ export class RuoloService extends CommonService<Ruolo> {
   public constructor(protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService,
                      protected router: Router,
-                     protected configService: ConfigService) {
+                     protected configService: ConfigService,
+                     protected translateService: TranslateService) {
     super(httpClient, apiMessageService, router, configService);
   }
 
@@ -60,7 +62,7 @@ export class RuoloService extends CommonService<Ruolo> {
   }
 
   public getTable(items: Ruolo[]): Table {
-    return Table.buildBaseTable(Ruolo.getTableKeys(), items);
+    return Table.buildBaseTable(Ruolo.getTableKeys(), items, this.translateService);
   }
 
   public byContesto(contestoId: number): Observable<Ruolo[]> {

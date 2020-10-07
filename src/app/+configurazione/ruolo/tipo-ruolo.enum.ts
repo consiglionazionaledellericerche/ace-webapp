@@ -9,15 +9,19 @@ export class TipoRuolo extends Enum {
 
   public static values(): TipoRuolo[] {
     return [
-      new TipoRuolo('GENERICO'),
-      new TipoRuolo('GESTORE_CONTESTO'),
+      new TipoRuolo('ROLE_ADMIN'),
+      new TipoRuolo('ROLE_USER'),
+      new TipoRuolo('ROLE_SUPERUSER'),
+      new TipoRuolo('ROLE_ANONYMOUS'),
       new TipoRuolo('MANAGER_CONTESTO'),
-      new TipoRuolo('TIPO_GRUPPO')
+      new TipoRuolo('GESTORE_CONTESTO'),
+      new TipoRuolo('ROLE_GROUP')
     ];
   }
 
   public isGenerico(): boolean {
-    return this.getEnumValue()=='GENERICO';
+    return this.getEnumValue()=='ROLE_ADMIN' || this.getEnumValue()=='ROLE_USER' || 
+           this.getEnumValue()=='ROLE_SUPERUSER' || this.getEnumValue()=='ROLE_ANONYMOUS';
   }
 
   public isManagerContesto(): boolean {
@@ -29,6 +33,6 @@ export class TipoRuolo extends Enum {
   }
 
   public isTipoGruppo(): boolean {
-    return this.getEnumValue()=='TIPO_GRUPPO';
+    return this.getEnumValue()=='ROLE_GROUP';
   }
 }

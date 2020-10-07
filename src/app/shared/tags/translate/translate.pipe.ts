@@ -342,10 +342,13 @@ export const translations = {
   'next': 'Avanti',
 
   'tipoRuolo': 'Tipologia',
-  'GENERICO': 'Generico',
+  'ROLE_USER': 'Utente Applicativo',
+  'ROLE_SUPERUSER': 'SuperUtente Applicativo',
+  'ROLE_ANONYMOUS': 'Utente Anonimo Applicativo',
+  'ROLE_ADMIN': 'Amministratore Applicativo',
   'GESTORE_CONTESTO': 'Gestore del Contesto',
   'MANAGER_CONTESTO': 'Manager del Contesto',
-  'TIPO_GRUPPO': 'Gruppo di Ruoli'
+  'ROLE_GROUP': 'Gruppo di Ruoli'
 }
 
 //   'tree-wizard': 'Nuova entita organizzativa in gerarchia',

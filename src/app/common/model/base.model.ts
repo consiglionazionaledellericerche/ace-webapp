@@ -1,4 +1,5 @@
 import {Permission} from './permission.enum';
+import {TranslateService} from '@ngx-translate/core';
 
 export abstract class Base {
 
@@ -18,7 +19,7 @@ export abstract class Base {
     return this.getId();
   }
 
-  public toTableRow() {
+  public toTableRow(translate?: TranslateService) {
     return null;
   }
 

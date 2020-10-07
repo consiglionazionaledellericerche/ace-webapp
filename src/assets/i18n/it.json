@@ -312,6 +312,12 @@
   "previous": "Indietro",
   "next": "Avanti",
 
-  "tipoRuolo": "Tipologia"
-
+  "tipoRuolo": "Tipologia",
+  "ROLE_USER": "Utente Applicativo",
+  "ROLE_SUPERUSER": "SuperUtente Applicativo",
+  "ROLE_ANONYMOUS": "Utente Anonimo Applicativo",
+  "ROLE_ADMIN": "Amministratore Applicativo",
+  "GESTORE_CONTESTO": "Gestore del Contesto",
+  "MANAGER_CONTESTO": "Manager del Contesto",
+  "ROLE_GROUP": "Gruppo di Ruoli"
 }
