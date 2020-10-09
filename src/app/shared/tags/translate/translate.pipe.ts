@@ -346,6 +346,7 @@ export const translations = {
   'ROLE_SUPERUSER': 'SuperUtente Applicativo',
   'ROLE_ANONYMOUS': 'Utente Anonimo Applicativo',
   'ROLE_ADMIN': 'Amministratore Applicativo',
+  'ROLE_GENERIC': 'Ruolo Generico',
   'GESTORE_CONTESTO': 'Gestore del Contesto',
   'MANAGER_CONTESTO': 'Manager del Contesto',
   'ROLE_GROUP': 'Gruppo di Ruoli'
