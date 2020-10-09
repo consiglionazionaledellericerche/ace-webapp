@@ -97,4 +97,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  OnClickHelp() {
+    window.open("https://consiglionazionaledellericerche.github.io/ace-docs/");
+  }
 }
