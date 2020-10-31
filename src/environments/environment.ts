@@ -5,5 +5,5 @@
 
 export const environment = {
   production: false,
-  zuul_uri: 'https://api.ace.cnr.it:443'
+  zuul_uri: 'http://zuul-server.test.si.cnr.it'
 };
