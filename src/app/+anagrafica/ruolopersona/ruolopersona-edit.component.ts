@@ -138,7 +138,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
     });
-    this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
+    this.ruoloService.getAll().subscribe( (result2) => {
       this.ruoli = result2;
       if (this.entorgGerarchiaSearchId) {
         this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
