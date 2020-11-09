@@ -6,7 +6,7 @@ import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {Page} from '../model/page.model';
 import {ActivatedRoute} from '@angular/router';
-import {ChangeDetectorRef, OnDestroy, OnInit} from '@angular/core';
+import {ChangeDetectorRef, OnDestroy, OnInit, ViewRef} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 
@@ -72,34 +72,23 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
       // Sottoscrivo la modifica dei valori in filterForm
       this.filterForm.valueChanges.pipe(
-        debounceTime(300),
+        debounceTime(100),
         switchMap(id =>  {
-          this.initialized = true;
-          this.loading = true;
-          this.changeDetector.detectChanges();
-          return this.service.getPageable(
-            this.navigationService.getPage(this.service.getRoute()), 
-            this.filterFormValue());
+          this.initializePage();
+          return this.executePageable();
         })
       ).subscribe(
         (pageResult: Page<T>) => {
-          this.loading = false;
-          this.setItems(pageResult.items);
-          this.count = pageResult.count;
-          if (!this.initialized) {
-            this.initialized = true;
-          }
-          this.changeDetector.detectChanges();
+          this.pageableResult(pageResult);
         }
       );
 
       // Se ho uno stato precedente modifico la form (parte la sottoscrizione precedente) oppure eseguo la
       // filterFormOnChange per il primo caricamento.
-      if (this.navigationService.getStatus(this.service.getRoute())) {
-        this.filterForm.setValue(this.navigationService.getStatus(this.service.getRoute()));
-      } else {
-        this.filterFormOnChange();
-      }
+      //if (this.navigationService.getStatus(this.service.getRoute())) {
+      //this.filterForm.setValue(this.navigationService.getStatus(this.service.getRoute()));
+      //}
+      this.filterFormOnChange();
 
       // Metto a disposizione un observable per caricare le filterForm options. Una volta ottenute
       // Chiamo il change detector.
@@ -109,6 +98,34 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
         }
       );
     });
+  }
+
+  private executePageable(): Observable<Page<T>> {
+    this.initialized = true;
+    this.loading = true;
+    setTimeout(() => {
+      if (this.changeDetector && !(this.changeDetector as ViewRef).destroyed) {
+        this.changeDetector.detectChanges();
+      }
+    });
+    return this.service.getPageable(
+      this.navigationService.getPage(this.service.getRoute()), 
+      this.filterFormValue()
+    );
+  }
+
+  private pageableResult(pageResult: Page<T>) {
+    this.loading = false;
+    this.setItems(pageResult.items);
+    this.count = pageResult.count;
+    if (!this.initialized) {
+      this.initialized = true;
+    }
+    setTimeout(() => {
+      if (this.changeDetector && !(this.changeDetector as ViewRef).destroyed) {
+        this.changeDetector.detectChanges();
+      }
+    });  
   }
 
   /**
@@ -131,10 +148,7 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   // -------------------------------
 
   private initializePage() {
-    const page = this.navigationService.getPage(this.service.getRoute());
-    if (!page) {
-      this.navigationService.setPage(this.service.getRoute(), 0);
-    }
+    this.navigationService.setPage(this.service.getRoute(), 0);
   }
 
   public getPage() {
@@ -143,7 +157,9 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public onChangePage(page: number) {
     this.navigationService.setPage(this.service.getRoute(), page);
-    this.filterFormOnChange();
+    this.executePageable().subscribe((pageResult: Page<T>) => {
+      this.pageableResult(pageResult);
+    });
   }
 
   // -------------------------------
