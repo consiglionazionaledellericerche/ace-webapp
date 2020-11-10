@@ -5,6 +5,5 @@
 
 export const environment = {
   production: false,
-  //zuul_uri: 'http://zuul-server.test.si.cnr.it'
-  zuul_uri: 'http://localhost:5555'
+  zuul_uri: 'http://zuul-server.test.si.cnr.it'
 };
