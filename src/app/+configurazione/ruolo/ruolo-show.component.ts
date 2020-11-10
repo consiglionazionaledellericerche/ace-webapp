@@ -36,8 +36,14 @@ import {Select2Template} from '../../common/template/select2-template';
         <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>
       </div>
 
+      <div *ngIf="entity.tipoRuolo && !entity.tipoRuolo.isTipoGruppo() && !entity.tipoRuolo.isManagerContesto()">
+        <app-show-multi [label]="'ruoliGruppoAssegnati'" [template]="ruoloTemplate" [values]="entity.ruoliGruppoAssegnati"></app-show-multi>
+      </div>
+
       <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isTipoGruppo()">
         <app-show-multi [label]="'ruoliAssociati'" [template]="ruoloTemplate" [values]="entity.ruoliAssociati"></app-show-multi>
+
+        <app-show-multi [label]="'ruoliAssegnati'" [template]="ruoloTemplate" [values]="entity.ruoliAssegnati"></app-show-multi>
       </div>
 
       <app-buttons-layout>
