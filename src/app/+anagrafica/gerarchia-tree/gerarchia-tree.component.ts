@@ -85,7 +85,7 @@ import {PersonaService} from '../persona/persona.service';
               </li>
             </ul>
           </div>
-          <app-button-csv (click)="getCsv()"></app-button-csv>
+          <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
           <!--<app-button-new class="" [title]="'Nuova radice'" [route]="'tree-wizard'"-->
                           <!--[queryParams]="getNewRootQueryParams()"></app-button-new>-->
 

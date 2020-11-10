@@ -49,7 +49,7 @@ import {ApiMessageService} from '../../core/api-message.service';
           </app-control-text>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-          <app-button-csv (click)="getCsv()"></app-button-csv>
+          <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
