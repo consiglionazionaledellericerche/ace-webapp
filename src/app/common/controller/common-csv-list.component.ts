@@ -21,7 +21,8 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
   // Costruttore
   // -------------------------------
 
-  public constructor(protected service: CommonService<T>,
+  public constructor(
+    protected service: CommonService<T>,
     protected route: ActivatedRoute,
     protected changeDetector: ChangeDetectorRef,
     protected navigationService: NavigationService,
@@ -29,11 +30,12 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
     protected httpClient: HttpClient,
     protected apiMessageService: ApiMessageService) {
       super(service, route, changeDetector,navigationService);
-    }
+  }
+  public loadingCsv = false;
 
   public getCsv() {
     let params = this.service.appendToImmutableHttpParams(this.filterFormValue(), new HttpParams());
-
+    this.loadingCsv = true; 
     this.configService.getApiBase()
     .pipe(
       switchMap((apiBase) => {
@@ -51,6 +53,8 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
       })
     ).subscribe(
       (result: any) => {
+        this.loadingCsv = false;
+        this.changeDetector.detectChanges();
         saveAs(result, this.service.getRoute() + '.csv');   
       }
     );
