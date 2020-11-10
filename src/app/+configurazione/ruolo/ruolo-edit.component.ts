@@ -89,6 +89,18 @@ import {Select2Template} from '../../common/template/select2-template';
 
       </div>
 
+      <div *ngIf="this.form.value.tipoRuolo && !this.form.value.tipoRuolo.isTipoGruppo() && !this.form.value.tipoRuolo.isManagerContesto()">
+          <app-control-select-model
+              [multiple]="true"
+              [label]="'Assegnato al gruppo'"
+              [placeholder]="'Assegna il ruolo al gruppo'"
+              [allowClear]="true"
+              [items]="gruppoRuoliAssegnabiliItems"
+              [template]="ruoloTemplate"
+              formControlName="ruoliGruppoAssegnati"
+          ></app-control-select-model>
+      </div>
+
       <div *ngIf="this.form.value.tipoRuolo && this.form.value.tipoRuolo.isTipoGruppo()">
           <app-control-select-model
               [multiple]="true"
@@ -120,6 +132,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
   public tipiEntitaOrganizzativaItems: TipoEntitaOrganizzativa[];
   
   public ruoliAssociabiliItems: Ruolo[];
+
+  public gruppoRuoliAssegnabiliItems: Ruolo[];
 
   public ruoliPadre: Ruolo[];
 
@@ -155,7 +169,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       tipoRuolo: new FormControl(entity.tipoRuolo, [Validators.required]),
       contestiVisualizzatore: new FormControl(entity.contestiVisualizzatore),
       tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa),
-      ruoliAssociati: new FormControl(entity.ruoliAssociati)
+      ruoliAssociati: new FormControl(entity.ruoliAssociati),
+      ruoliGruppoAssegnati: new FormControl(entity.ruoliGruppoAssegnati)
     });
   }
 
@@ -173,7 +188,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       tipoRuolo: new FormControl(null),
       contestiVisualizzatore: new FormControl([]),
       tipiEntitaOrganizzativa: new FormControl([]),
-      ruoliAssociati: new FormControl([])
+      ruoliAssociati: new FormControl([]),
+      ruoliGruppoAssegnati: new FormControl([])
     });
   }
 
@@ -188,7 +204,9 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.tipoRuolo,
         this.form.value.contestiVisualizzatore,
         this.form.value.tipiEntitaOrganizzativa,
-        this.form.value.ruoliAssociati
+        this.form.value.ruoliAssociati,
+        null,
+        this.form.value.ruoliGruppoAssegnati
     );
   }
 
@@ -210,8 +228,9 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                   }));
                 }
                 if (this.entity && this.entity.contesto) {
-                  return this.service.byContesto(this.entity.contesto.getId()).pipe(map((ruoli) => {
+                  return this.service.getAll(this.entity.contesto.getId()).pipe(map((ruoli) => {
                     this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isGenerico());
+                    this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
                   }));
                 }
                 return observableOf(null);

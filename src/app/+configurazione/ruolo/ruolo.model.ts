@@ -18,7 +18,9 @@ export class Ruolo extends Base {
               public tipoRuolo: TipoRuolo,
               public contestiVisualizzatore: Contesto[],
               public tipiEntitaOrganizzativa: TipoEntitaOrganizzativa[],
-              public ruoliAssociati: Ruolo[]) {
+              public ruoliAssociati: Ruolo[],
+              public ruoliAssegnati: Ruolo[],
+              public ruoliGruppoAssegnati: Ruolo[]) {
     super(id);
   }
 

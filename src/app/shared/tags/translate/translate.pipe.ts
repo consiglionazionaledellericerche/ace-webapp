@@ -263,6 +263,8 @@ export const translations = {
   'attachment': 'Allegato',
   'assegnabileGlobalmente': 'Assegnabile a livello Globale',
   'ruoliAssociati': 'Ruoli associati al gruppo',
+  'ruoliAssegnati': 'Ruoli assegnati al gruppo',
+  'ruoliGruppoAssegnati': 'Assegnato ai gruppi',
   'ruoloPadre' : 'Ruolo Padre',
   'pec': 'Pec',
   'sitoweb': 'Sito Web',
