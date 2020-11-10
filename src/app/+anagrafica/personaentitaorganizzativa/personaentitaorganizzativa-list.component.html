@@ -8,7 +8,7 @@
     <div *ngIf="initialized">
       <!-- Header : filtro e tasto new -->
       <app-list-header-layout>
-        <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
+        <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline clearfix" [formGroup]="filterForm">
 
           <app-control-text formControlName="persona"
                             [inline]="true"

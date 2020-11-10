@@ -9,7 +9,7 @@
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
-        <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
+        <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline" [formGroup]="filterForm">
             <app-control-select-model
                 [path]="entitaOrganizzativaService.getSelect2Mapping()"
                 [pathParams]="{'data': getFilterFormValueData()}"

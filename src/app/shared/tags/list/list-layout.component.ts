@@ -40,9 +40,30 @@ import {CommonService} from '../../../common/controller/common.service';
           </ng-template>
 
         <!-- Paging -->
-        <pagination [boundaryLinks]="true" [totalItems]="count"  [maxSize]="5" (pageChanged)="pageChanged($event)"
-                    class="pagination-sm" previousText="&lsaquo;" nextText="&rsaquo;" firstText="&laquo;" lastText="&raquo;"></pagination>
-
+        <div class="row pt-1">
+          <div class="col-md-6">
+            <pagination 
+              *ngIf="count > page_offset"
+              [boundaryLinks]="true" 
+              [totalItems]="count"  
+              [maxSize]="5" 
+              (pageChanged)="pageChanged($event)"
+              previousText="&lsaquo;" 
+              nextText="&rsaquo;" 
+              firstText="&laquo;" 
+              lastText="&raquo;">
+            </pagination>
+          </div>  
+          <div class="col-md-6">
+            <!-- Recap -->
+            <div *ngIf="count > 0" class="d-inline-block float-right" [ngClass]="{'mt-3': showPage && count > page_offset}">
+              <small>
+              {{ 'present' | translate }} <span class="font-weight-bold">{{ count }}</span> {{ 'occurrences' | translate }}.
+                  {{ 'shown_from' | translate }} {{ showFrom() }} {{ 'shown_to' | translate }} {{ showTo() }}.
+              </small>
+            </div>
+          </div>
+        </div>  
         <ng-template #nessun_item style="text-align: center;"> {{ 'no_item' | translate }}</ng-template>
 
       </div>
@@ -74,6 +95,10 @@ export class ListLayoutComponent {
 
   @Output() delete = new EventEmitter();
 
+  @Input() showPage: boolean = true;
+
+  @Input() page_offset = CommonService.PAGE_OFFSET;
+
   pageChanged(event: any): void {
     this.onChangePage.emit(event.page-1);
   }
@@ -101,5 +126,15 @@ export class ListLayoutComponent {
   public onDelete(event) {
     this.delete.emit(event);
   }
+
+  public showFrom() {
+    return this.page * this.page_offset + 1;
+  }
+
+  public showTo() {
+    const to = this.showFrom() + this.page_offset;
+    return to > this.count ? this.count : to - 1;
+  }
+
 }
 
