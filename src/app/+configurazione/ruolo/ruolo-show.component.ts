@@ -42,8 +42,6 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isTipoGruppo()">
         <app-show-multi [label]="'ruoliAssociati'" [template]="ruoloTemplate" [values]="entity.ruoliAssociati"></app-show-multi>
-
-        <app-show-multi [label]="'ruoliAssegnati'" [template]="ruoloTemplate" [values]="entity.ruoliAssegnati"></app-show-multi>
       </div>
 
       <app-buttons-layout>
