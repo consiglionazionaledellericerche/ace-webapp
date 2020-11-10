@@ -6,6 +6,7 @@ import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {LivelloProfilo} from './livello-profilo.enum';
+import { Optional } from '@angular/core';
 
 export class Persona extends Base {
 
@@ -60,11 +61,17 @@ export class Persona extends Base {
   }
 
   getLabelLivelloProfilo() {
-    const desclivello = LivelloProfilo[this.contratto + 'LIV' + this.livello + 'PROF' + this.profilo];
-    if (desclivello===undefined)
-      return 'Contratto: ' + (this.contratto===null?'non definito':this.contratto) + 
-             ' - Livello:' + (this.livello===null?'non definito':this.livello) + 
-             ' - Profilo:' + (this.profilo===null?'non definito':this.profilo);
+    var desclivello = LivelloProfilo[this.contratto + 'LIV' + this.livello + 'PROF' + this.profilo];
+    if (desclivello===undefined && (this.contratto!=null||this.livello!=null||this.profilo!=null)) {
+      var arr = new Array();
+      if (this.contratto!=null) 
+        arr = arr.concat('Contratto: '+this.contratto);
+      if (this.livello!=null) 
+        arr = arr.concat('Livello: '+this.livello);
+      if (this.profilo!=null) 
+        arr = arr.concat('Profilo: '+this.profilo);
+      desclivello = arr.join(" - ");
+    }
     return desclivello;
   }
 
