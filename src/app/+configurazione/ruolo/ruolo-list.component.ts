@@ -11,6 +11,7 @@ import {Observable, of} from 'rxjs';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {switchMap} from 'rxjs/operators';
+import {TipoRuolo} from './tipo-ruolo.enum';
 
 @Component({
   selector: 'app-ruolo',
@@ -48,12 +49,24 @@ import {switchMap} from 'rxjs/operators';
             [noLabel]="true"
             [prepend]="'cubes'"
             [items]="tipientitaorganizzativa"
-            [placeholder]="'Tutte le tipologie'"
+            [placeholder]="'Tutti i tipi entità organizzativa'"
             [showValidation]="false"
             [ttip]="'tipoentitaorganizzativa'"
             formControlName="tipoEntitaOrganizzativaId">
           </app-control-select-model>
 
+          <app-control-select-model 
+            [allowClear]="true"
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'briefcase'"
+            [enums]="tipiRuolo"
+            [placeholder]="'Tutti i tipi ruolo'"
+            [showValidation]="false"
+            [ttip]="'tipoRuolo'"
+            formControlName="tipoRuolo">
+          </app-control-select-model>
+          
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
@@ -75,6 +88,7 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
 
   public contesti: Contesto[];
   public tipientitaorganizzativa: TipoEntitaOrganizzativa[];
+  public tipiRuolo = TipoRuolo.values();
 
   public constructor(public service: RuoloService,
                      protected route: ActivatedRoute,
@@ -107,6 +121,7 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
     return new FormGroup({
       contestoId: new FormControl(null),
       tipoEntitaOrganizzativaId: new FormControl(null),
+      tipoRuolo: new FormControl(''),
       descr: new FormControl('')
     });
   }
