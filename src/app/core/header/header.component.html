@@ -3,6 +3,7 @@
     <!-- Brand -->
     <a class="navbar-brand" [routerLink]="['/']">
         <img src="/assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">
+        <span class="navbar-version">{{version}}</span>
         <!--<span class="d-sm-none">xs</span>-->
         <!--<span class="d-md-none">sm</span>-->
         <!--<span class="d-lg-none">md</span>-->
@@ -40,7 +41,10 @@
         </ul>
 
         <div class="navbar-nav">
-            <button class="btn btn-navbar" (click)="OnClickHelp()"><i class="fa fa-question"></i></button>
+            <button class="btn btn-navbar" (click)="OnClickHelp()">
+                <i class="fa fa-info-circle"></i>
+                <span jhiTranslate="global.menu.help">Help</span>
+            </button>
         </div>
 
         <!-- Right side -->
