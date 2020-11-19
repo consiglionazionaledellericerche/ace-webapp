@@ -41,10 +41,12 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         </app-control-select-model>
 
         <app-control-select-model
+          [placeholder]="'Seleziona il ruolo'"
           [items]="ruoli"
           [template]="ruoloTemplate"
           [detailedLabel]="true"
           [appendText]="'*'"
+          [allowClear]="true"
           [ttipAppend]="'required' | translate"
           formControlName="ruolo"
         >
@@ -57,6 +59,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [placeholder]="'Seleziona entita organizzativa'"
           [allowClear]="true"
           [disable]="entorgGerarchiaSearchId!=null"
+          [pathParams]="{'data': getParamDataInizioValidita()}"
           formControlName="entitaorganizzativa"
         >
         </app-control-select-model>
@@ -88,12 +91,14 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
   public ruoloTemplate = Select2Template.ruoloWithDetail;
-
+  
   public entity: RuoloPersona;
 
   public ruoli: Ruolo[];
   public back;
 
+  private today = new Date();
+  
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
 
@@ -138,7 +143,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
     });
-    this.ruoloService.getAll().subscribe( (result2) => {
+    this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
       this.ruoli = result2;
       if (this.entorgGerarchiaSearchId) {
         this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
@@ -160,7 +165,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         this.form = new FormGroup({
           id: new FormControl(''),
           persona: new FormControl(null,  [Validators.required]),
-          ruolo: new FormControl(this.ruoli[0], [Validators.required]),
+          ruolo: new FormControl(null, [Validators.required]),
           entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
           note: new FormControl(''),
           provvedimento: new FormControl(''),
@@ -196,5 +201,12 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
                'back': 1};
     return {};
+  }
+
+  getParamDataInizioValidita() {  
+    if (this.form.value.inizioValidita === null || this.form.value.inizioValidita === undefined)
+      return this.today;
+    else
+      return this.form.value.inizioValidita;
   }
 }
