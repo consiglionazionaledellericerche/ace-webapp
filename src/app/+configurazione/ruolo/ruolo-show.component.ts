@@ -26,11 +26,11 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-enum [label]="'tipoRuolo'" [enumerate]="entity.tipoRuolo"></app-show-enum>
 
-      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.isGenerico() || entity.tipoRuolo.isTipoGruppo())">
+      <div *ngIf="entity.tipoRuolo && !(entity.tipoRuolo.isManagerContesto() || entity.tipoRuolo.isGestoreContesto() || entity.tipoRuolo.isRuoloApplicativo())">
         <app-show-multi [label]="'contestiVisualizzatore'" [template]="contestoTemplate" [values]="entity.contestiVisualizzatore"></app-show-multi>
       </div>
 
-      <div *ngIf="entity.tipoRuolo && (entity.tipoRuolo.isGenerico() || entity.tipoRuolo.isGestoreContesto())">
+      <div *ngIf="entity.tipoRuolo && !(entity.tipoRuolo.isManagerContesto())">
         <app-show-multi [label]="'tipiEntitaOrganizzativa'" [values]="entity.tipiEntitaOrganizzativa"></app-show-multi>
 
         <app-show-boolean [label]="'assegnabileGlobalmente'" [value]="entity.assegnabileGlobalmente"></app-show-boolean>

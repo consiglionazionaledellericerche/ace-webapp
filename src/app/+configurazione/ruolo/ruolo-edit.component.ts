@@ -62,7 +62,8 @@ import {Select2Template} from '../../common/template/select2-template';
           [ttipAppend]="'required' | translate"
       ></app-control-select-model>
 
-      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.isGenerico() || this.form.value.tipoRuolo.isTipoGruppo())">
+      <div *ngIf="this.form.value.tipoRuolo && !(this.form.value.tipoRuolo.isManagerContesto() || 
+      this.form.value.tipoRuolo.isGestoreContesto() || this.form.value.tipoRuolo.isRuoloApplicativo())">
         <app-control-select-model
           [multiple]="true"
           [items]="contestiVisualizzatoreItems"
@@ -74,7 +75,7 @@ import {Select2Template} from '../../common/template/select2-template';
         ></app-control-select-model>
       </div>
 
-      <div *ngIf="this.form.value.tipoRuolo && (this.form.value.tipoRuolo.isGenerico() || this.form.value.tipoRuolo.isGestoreContesto())">
+      <div *ngIf="this.form.value.tipoRuolo && !(this.form.value.tipoRuolo.isManagerContesto())">
           <app-control-select-model
               [multiple]="true"
               [label]="'Tipi entita organizzativa'"
@@ -229,7 +230,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                 }
                 if (this.entity && this.entity.contesto) {
                   return this.service.getAll(this.entity.contesto.getId()).pipe(map((ruoli) => {
-                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isGenerico());
+                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloGenerico());
                     this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
                   }));
                 }

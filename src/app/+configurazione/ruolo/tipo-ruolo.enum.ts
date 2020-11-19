@@ -20,8 +20,15 @@ export class TipoRuolo extends Enum {
     ];
   }
 
-  public isGenerico(): boolean {
+  public isRuoloGenerico(): boolean {
     return this.getEnumValue()=='ROLE_GENERIC';
+  }
+
+  public isRuoloApplicativo(): boolean {
+    return this.getEnumValue()=='ROLE_ADMIN' ||
+           this.getEnumValue()=='ROLE_USER' ||
+           this.getEnumValue()=='ROLE_SUPERUSER' ||
+           this.getEnumValue()=='ROLE_ANONYMOUS';
   }
 
   public isManagerContesto(): boolean {
