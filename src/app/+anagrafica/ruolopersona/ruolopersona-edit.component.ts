@@ -76,8 +76,6 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
         <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-        <app-control-checkbox formControlName="admin" [label]="'admin'"></app-control-checkbox>
-
         <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="getQueryParamsBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
       </form>
@@ -131,7 +129,6 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         provvedimento: new FormControl(entity.provvedimento),
         indennita: new FormControl(entity.indennita),
         importoIndennita: new FormControl(entity.importoIndennita),
-        admin: new FormControl(entity.admin),
         inizioValidita: new FormControl(entity.getInizio()),
         fineValidita: new FormControl(entity.getFine()),
       });
@@ -156,7 +153,6 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             provvedimento: new FormControl(''),
             indennita: new FormControl(true),
             importoIndennita: new FormControl(''),
-            admin: new FormControl(false),
             inizioValidita: new FormControl(null),
             fineValidita: new FormControl(null)
           });
@@ -171,7 +167,6 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           provvedimento: new FormControl(''),
           indennita: new FormControl(true),
           importoIndennita: new FormControl(''),
-          admin: new FormControl(false),
           inizioValidita: new FormControl(null),
           fineValidita: new FormControl(null)
         });
@@ -186,7 +181,6 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.form.value.entitaorganizzativa,
       this.form.value.note,
       this.form.value.provvedimento,
-      this.form.value.admin,
       this.form.value.inizioValidita,
       this.form.value.fineValidita,
       null,

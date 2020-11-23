@@ -14,7 +14,6 @@ export class RuoloPersona extends Period {
                 public entitaOrganizzativa: EntitaOrganizzativa,
                 public note: string,
                 public provvedimento: string,
-                public admin: boolean,
                 public inizioValidita: string,
                 public fineValidita: string,
                 public personaDelegante: Persona,

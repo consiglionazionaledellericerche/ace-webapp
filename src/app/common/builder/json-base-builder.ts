@@ -322,7 +322,6 @@ export class JsonBaseBuilder {
       entitaOrganizzativa,
       json.note,
       json.provvedimento,
-      json.admin,
       json.inizioValidita,
       json.fineValidita,
       personaDelegante,
