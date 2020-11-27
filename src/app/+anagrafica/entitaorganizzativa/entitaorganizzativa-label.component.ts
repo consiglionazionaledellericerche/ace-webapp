@@ -35,8 +35,12 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
         <span *ngIf="entity.indirizzoPrincipale"> {{entity.indirizzoPrincipale.comune}} </span>
         <br *ngIf="hasCode()">
         <span><small>{{entity.denominazione }}</small></span>
-        <div *ngIf="entity.idnsip">
-          <span><small>{{ entity.idnsip }}</small></span>
+        <div *ngIf="entity.idnsip || entity.cdsuo">
+          <span>
+            <small *ngIf="entity.idnsip">{{ entity.idnsip }}</small>
+            <small *ngIf="entity.idnsip && entity.cdsuo"> - </small>
+            <small *ngIf="entity.cdsuo">{{ entity.cdsuo }}</small>
+          </span>
         </div>
       </div>
 
