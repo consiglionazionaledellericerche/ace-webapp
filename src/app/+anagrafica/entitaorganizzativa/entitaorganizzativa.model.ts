@@ -5,6 +5,7 @@ import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {Carattere} from './carattere.enum';
+import { EntitaLocale } from '../entitalocale/entitalocale.model';
 
 export class EntitaOrganizzativa extends Period {
 
@@ -85,9 +86,13 @@ export class EntitaOrganizzativa extends Period {
       }).length !== 0;
   }
 
-  public getLabelIndirizzoPrincipale(): string {
-    return this.indirizzoPrincipale ? this.indirizzoPrincipale.getLabel() : null;
+  public getLabelIndirizzoPrincipale(entitaLocale: EntitaLocale): string {
+    var descIndirizzo = new Array();
+    if (entitaLocale!==null && entitaLocale.descr!==null) 
+      descIndirizzo = descIndirizzo.concat(entitaLocale.descr);
+    if (this.indirizzoPrincipale!==null &&  this.indirizzoPrincipale!==undefined) 
+      descIndirizzo = descIndirizzo.concat(this.indirizzoPrincipale.getLabel() );
+    return descIndirizzo.join(" - ");
   }
-
 }
 
