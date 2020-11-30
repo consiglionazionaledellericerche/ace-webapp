@@ -2,6 +2,8 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
+import {EntitaLocale} from '../entitalocale/entitalocale.model';
+import {EntitaLocaleService} from '../entitalocale/entitalocale.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
@@ -35,7 +37,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 
       <app-show-text [label]="'tipoentitaorganizzativa'" [value]="entity.tipo.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'indirizzoPrincipale'" [value]="entity.getLabelIndirizzoPrincipale()"></app-show-text>
+      <app-show-text [label]="'indirizzoPrincipale'" [value]="entity.getLabelIndirizzoPrincipale(entitaLocale)"></app-show-text>
 
       <app-show-text [label]="'inizioValidita'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
@@ -79,9 +81,11 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
   public dataRif;
 
   public trees: TreeView[];
+  public entitaLocale: EntitaLocale;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
+                     protected entitaLocaleService: EntitaLocaleService,
                      protected route: ActivatedRoute) {
     super(service, route);
   }
@@ -98,6 +102,11 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
     if (this.entity) {
       this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(trees => {
         this.trees = trees;
+      });
+    }
+    if (this.entity.entitaLocaleId) {
+      this.entitaLocaleService.getById(this.entity.entitaLocaleId).subscribe(entitaLocale => {
+        this.entitaLocale = entitaLocale;
       });
     }
   }
