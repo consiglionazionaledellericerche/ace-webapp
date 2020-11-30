@@ -83,8 +83,14 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
 
     public buildCreateForm() {
         this.form = new FormGroup({
-            firstName: new FormControl({value:this.utente.persona.nome, disabled: true}, [Validators.required]),
-            lastName: new FormControl({value:this.utente.persona.cognome, disabled: true}, [Validators.required]),
+            firstName: new FormControl({
+                value: this.utente.persona ? this.utente.persona.nome : this.utente.username, 
+                disabled: true
+            }, [Validators.required]),
+            lastName: new FormControl({
+                value: this.utente.persona ? this.utente.persona.cognome : this.utente.username, 
+                disabled: true
+            }, [Validators.required]),
             email: new FormControl({value:this.utente.email, disabled: true}, [Validators.required]),
             titolo: new FormControl('', [Validators.required]),
             descrizione: new FormControl('', [Validators.required]),
@@ -95,8 +101,8 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     public buildInstance(): Problem {
         return new Problem(
             undefined,
-            this.utente.persona.nome,
-            this.utente.persona.cognome,
+            this.utente.persona ? this.utente.persona.nome: this.utente.username,
+            this.utente.persona ? this.utente.persona.cognome: this.utente.username,
             this.utente.email,
             this.utente.username,
             this.form.value.titolo,
@@ -120,7 +126,7 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     }
 
     private subscribeToSaveResponse(result: Observable<HttpResponse<IProblem>>) {
-        result.subscribe((res: HttpResponse<IProblem>) => this.onSaveSuccess(), (res: HttpErrorResponse) => this.onSaveError());
+        result.subscribe((res: HttpResponse<IProblem>) => this.onSaveSuccess(), (res: HttpErrorResponse) => this.onSaveError(res));
     }
 
     private onSaveSuccess() {
@@ -129,8 +135,9 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
         this.previousState();
     }
 
-    private onSaveError() {
+    private onSaveError(res) {
         this.isSaving = false;
+        this.apiMessageService.sendMessage(MessageType.ERROR, res.error.message);
     }
 
     get problem() {
