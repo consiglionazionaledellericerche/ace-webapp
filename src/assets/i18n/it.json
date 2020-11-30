@@ -323,5 +323,7 @@
   "ROLE_GENERIC": "Ruolo Generico",
   "GESTORE_CONTESTO": "Gestore del Contesto",
   "MANAGER_CONTESTO": "Manager del Contesto",
-  "ROLE_GROUP": "Gruppo di Ruoli"
+  "ROLE_GROUP": "Gruppo di Ruoli",
+  "helpdesk.create": "HelpDesk",
+  "helpdesk.create.info": "Apri una nuova segnalazione "
 }

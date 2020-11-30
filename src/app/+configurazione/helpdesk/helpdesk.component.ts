@@ -1,0 +1,219 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { of as observableOf, Observable } from 'rxjs';
+
+import { HelpDeskService } from './helpdesk.service';
+import { IProblem, Problem } from './problem.model';
+import { AuthService } from '../../auth/auth.service';
+import { UtenteService } from '../utente/utente.service';
+import { Utente } from '../utente/utente.model';
+import { CommonEditComponent } from '../../common/controller/common-edit.component';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { switchMap } from 'rxjs/operators';
+import { Category } from './category.model';
+import { ApiMessageService, MessageType } from '../../core/api-message.service';
+
+@Component({
+    selector: 'helpdesk',
+    templateUrl: './helpdesk.component.html'
+})
+export class HelpDeskComponent extends CommonEditComponent<Problem> implements OnInit {
+    private _problem: IProblem;
+    allegatoFileName: string;
+    allegatoContentType: string;
+    allegato: string;
+    isSaving: boolean;
+    utente: Utente;
+    public categories: Category[];
+    public categoryTemplate = HelpDeskComponent.categoryTemplateSelect;
+
+    constructor(
+        protected authService: AuthService,
+        protected utenteService: UtenteService,
+        protected helpdeskService: HelpDeskService,
+        protected router: Router,
+        protected route: ActivatedRoute,
+        protected apiMessageService: ApiMessageService
+    ) {
+        super(helpdeskService, router, route)
+    }
+
+    public beforeFormCreation(): Observable<any> {
+        return this.utenteService.byUsername(this.authService.getUser().username).pipe(switchMap(
+            (utente: Utente) => {
+            this.utente = utente;
+            return this.helpdeskService.getAllCategories().pipe(switchMap((allCategories) => {
+                const items: Category[] = allCategories.map((item) => {
+                    const instance: Category = new Category(item.id, item.idPadre, item.nome, item.descrizione);
+                    return instance;
+                });
+                this.categories = items;
+                return observableOf(null);
+            }));
+        }));
+    }
+    
+    public static categoryTemplateSelect(entity, selection: boolean, placeholder: string): string {
+
+        if (entity instanceof Array) {
+          return placeholder;
+        }
+    
+        if (selection) {
+          return entity.descrizione;
+        } else {
+    
+          let html =
+            '<div class=\"d-sm-flex align-items-start>'
+            +   '<div class=\"mr-1\">'
+            +    '</div><div>';
+          html = html + '<span><small> ' + entity.descrizione + '</small></span>';
+          html = html + '</div></div>';
+          return html;
+        }
+    }
+
+    public setEntity(entity: Problem) {
+        this._problem = entity;
+    }
+
+    public buildUpdateForm(id: number, entity: Problem) {
+    }
+
+    public buildCreateForm() {
+        this.form = new FormGroup({
+            firstName: new FormControl({value:this.utente.persona.nome, disabled: true}, [Validators.required]),
+            lastName: new FormControl({value:this.utente.persona.cognome, disabled: true}, [Validators.required]),
+            email: new FormControl({value:this.utente.email, disabled: true}, [Validators.required]),
+            titolo: new FormControl('', [Validators.required]),
+            descrizione: new FormControl('', [Validators.required]),
+            categoria: new FormControl('', [Validators.required]),
+        });
+    }
+
+    public buildInstance(): Problem {
+        return new Problem(
+            undefined,
+            this.utente.persona.nome,
+            this.utente.persona.cognome,
+            this.utente.email,
+            this.utente.username,
+            this.form.value.titolo,
+            this.form.value.descrizione,
+            this.form.value.categoria.id,
+            this.form.value.categoria.descrizione,
+            'n',
+            undefined,
+            undefined,
+            this.allegato
+        );
+    }
+
+    previousState() {
+        window.history.back();
+    }
+
+    save() {
+        this.isSaving = true;
+        this.subscribeToSaveResponse(this.helpdeskService.post(this.buildInstance(), this.allegatoContentType, this.allegatoFileName));
+    }
+
+    private subscribeToSaveResponse(result: Observable<HttpResponse<IProblem>>) {
+        result.subscribe((res: HttpResponse<IProblem>) => this.onSaveSuccess(), (res: HttpErrorResponse) => this.onSaveError());
+    }
+
+    private onSaveSuccess() {
+        this.isSaving = false;
+        this.apiMessageService.sendMessage(MessageType.SUCCESS, 'Segnalazione aperta correttamente.');
+        this.previousState();
+    }
+
+    private onSaveError() {
+        this.isSaving = false;
+    }
+
+    get problem() {
+        return this._problem;
+    }
+
+    set problem(problem: IProblem) {
+        this._problem = problem;
+    }
+
+    endsWith (suffix, str) {
+        return str.indexOf(suffix, str.length - suffix.length) !== -1;
+    };
+
+    paddingSize (value) {
+        if (this.endsWith('==', value)) {
+            return 2;
+        }
+        if (this.endsWith('=', value)) {
+            return 1;
+        }
+        return 0;
+    };
+
+    size (value) {
+        return value.length / 4 * 3 - this.paddingSize(value);
+    };
+
+    formatAsBytes (size) {
+        return size.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' bytes';
+    };
+
+    byteSize(field) {
+        return this.formatAsBytes(this.size(field));
+    }
+
+
+    openFile(contentType, data) {
+        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+            // To support IE and Edge
+            var byteCharacters = atob(data);
+            var byteNumbers = new Array(byteCharacters.length);
+            for (var i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            var byteArray = new Uint8Array(byteNumbers);
+            var blob = new Blob([byteArray], {
+                type: contentType
+            });
+            window.navigator.msSaveOrOpenBlob(blob);
+        } else {
+            // Other browsers
+            var fileURL = "data:" + contentType + ";base64," + data;
+            var win = window.open();
+            win.document.write('<iframe src="' + fileURL + '" frameborder="0" style="border:0; top:0px; left:0px; bottom:0px; right:0px; width:100%; height:100%;" allowfullscreen></iframe>');
+        }
+    }
+
+    toBase64(file, cb) {
+        var fileReader = new FileReader();
+        fileReader.readAsDataURL(file);
+        fileReader.onload = function (e) {
+            var base64Data = fileReader.result.toString().substr(fileReader.result.toString().indexOf('base64,') + 'base64,'.length);
+            cb(base64Data);
+        };
+    };
+
+    setAllegato(allegato: string) {
+        this.allegato = allegato;
+    }
+
+    setFileData(event, entity, field, isImage) {
+        this.allegatoFileName = event.target.files[0].name;
+        this.allegatoContentType = event.target.files[0].type;
+        var that = this;
+        if (event && event.target.files && event.target.files[0]) {
+            var file_1 = event.target.files[0];
+            if (isImage && !/^image\//.test(file_1.type)) {
+                return;
+            }
+            this.toBase64(file_1, function (base64Data) {
+                that.setAllegato(base64Data);
+            });
+        }
+    }
+}

@@ -1,0 +1,48 @@
+<!--
+  ~ Copyright (C) 2020 Consiglio Nazionale delle Ricerche
+  ~
+  ~                 This program is free software: you can redistribute it and/or modify
+  ~                 it under the terms of the GNU Affero General Public License as
+  ~                 published by the Free Software Foundation, either version 3 of the
+  ~                 License, or (at your option) any later version.
+  ~
+  ~                 This program is distributed in the hope that it will be useful,
+  ~                 but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~                 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  ~                 GNU Affero General Public License for more details.
+  ~
+  ~                 You should have received a copy of the GNU Affero General Public License
+  ~                 along with this program. If not, see https://www.gnu.org/licenses/
+  -->
+<!-- Header -->
+<app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'helpdesk'"></app-edit-header-layout>
+
+<!-- Form -->
+<form *ngIf="form" [formGroup]="form" (ngSubmit)="save()">
+    <app-control-text formControlName="firstName" [disabled]="true"></app-control-text>
+    <app-control-text formControlName="lastName" [disabled]="true"></app-control-text>
+    <app-control-text formControlName="email" [disabled]="true"></app-control-text>
+    <app-control-text formControlName="titolo"></app-control-text>
+    <app-control-textarea formControlName="descrizione" rows="5"></app-control-textarea>
+    <app-control-select-model
+        [items]="categories"
+        [template]="categoryTemplate"
+        formControlName="categoria"
+        [allowClear]="true"
+        [placeholder]="'Seleziona la categoria'"
+        [appendText]="'*'"
+        [ttipAppend]="'required' | translate"></app-control-select-model>
+
+    <div class="mb-1 my-form-layout-row row">
+        <label class="col-sm-2 col-form-label text-sm-right text-xs-left" for="field_allegato">Allegato</label>
+        <div class="col-sm-10">
+            <div *ngIf="allegato" class="form-text text-danger clearfix">
+                <a class="pull-left" (click)="openFile(allegatoContentType, allegato)">open</a><br>
+                <span class="pull-left">{{allegatoContentType}}, {{byteSize(allegato)}}</span>
+            </div>
+            <input type="file" id="file_allegato" (change)="setFileData($event, problem, 'allegato', false)"/>
+        </div>
+    </div>
+    <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity"></app-button-crud>
+
+</form>

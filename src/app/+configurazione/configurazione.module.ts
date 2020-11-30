@@ -51,6 +51,8 @@ import {CategoriaTipiEoListComponent} from './categoriatipieo/categoriatipieo-li
 import {CategoriaTipiEoEditComponent} from './categoriatipieo/categoriatipieo-edit.component';
 import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-show.component';
 import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service';
+import {HelpDeskComponent} from './helpdesk/helpdesk.component';
+import {HelpDeskService} from './helpdesk/helpdesk.service';
 
 @NgModule({
   declarations: [
@@ -97,9 +99,9 @@ import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service'
 
     TipoEntitaLocaleListComponent,
     TipoEntitaLocaleEditComponent,
-    TipoEntitaLocaleShowComponent
+    TipoEntitaLocaleShowComponent,
 
-
+    HelpDeskComponent
   ],
   imports: [
     FormsModule,
@@ -125,8 +127,9 @@ import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service'
     RuoloUtenteService,
 
     PersonaService,
-    EntitaOrganizzativaService
+    EntitaOrganizzativaService,
 
+    HelpDeskService
   ]
 
 })

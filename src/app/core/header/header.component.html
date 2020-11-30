@@ -39,15 +39,27 @@
           <i *ngIf="spinner" class="fa fa-spinner fa-spin fa-2x fa-fw" [ngStyle]="{'color': 'white'}"></i>
         </ul>
 
-        <div class="navbar-nav">
+        <div *ngSwitchCase="false" class="navbar-nav">
             <button class="btn btn-navbar" (click)="OnClickHelp()">
-                <i class="fa fa-info-circle"></i>
+                <i class="fa fa-info-circle pl-2"></i>
                 <span jhiTranslate="global.menu.help">Help</span>
             </button>
         </div>
 
         <!-- Right side -->
         <ul class="navbar-nav">
+            <app-dropdown-navbar *ngSwitchCase="true" dropdownTitle="Help" rightAlignment="true" [fa]="'info-circle'">
+                <div>
+                    <a class="dropdown-item dropdown-item-navbar" href="#" (click)="OnClickHelp()">
+                        <span jhiTranslate="global.menu.help">Help</span>
+                    </a>    
+                </div>
+                <div>
+                    <a class="dropdown-item dropdown-item-navbar"
+                       [routerLink]="['/configurazione/helpdesk/new']">Apri Segnalazione</a>
+                </div>
+            </app-dropdown-navbar>
+
             <app-dropdown-navbar dropdownTitle="Account" rightAlignment="true" [user]="user" [fa]="'user'">
                 <div *ngSwitchCase="false">
                     <a class="dropdown-item dropdown-item-navbar"

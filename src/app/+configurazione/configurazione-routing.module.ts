@@ -44,10 +44,12 @@ import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service'
 import {CategoriaTipiEoListComponent} from './categoriatipieo/categoriatipieo-list.component';
 import {CategoriaTipiEoEditComponent} from './categoriatipieo/categoriatipieo-edit.component';
 import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-show.component';
-
+import {HelpDeskComponent} from './helpdesk/helpdesk.component';
+ 
 const configurazioneRoutes: Routes = [
 
   { path: '', component: ConfigurazioneComponent },
+  { path: 'helpdesk/new', component: HelpDeskComponent },
 
   { path: RuoloService.ROUTE, component: ConfigurazioneSectionComponent, children: [
     { path: '', component: RuoloListComponent },

@@ -351,7 +351,11 @@ export const translations = {
   'ROLE_GENERIC': 'Ruolo Generico',
   'GESTORE_CONTESTO': 'Gestore del Contesto',
   'MANAGER_CONTESTO': 'Manager del Contesto',
-  'ROLE_GROUP': 'Gruppo di Ruoli'
+  'ROLE_GROUP': 'Gruppo di Ruoli',
+  'firstName': 'Nome',
+  'lastName': 'Cognome',
+  'helpdesk.create': 'HelpDesk',
+  'helpdesk.create.info': 'Apri una nuova segnalazione '
 }
 
 //   'tree-wizard': 'Nuova entita organizzativa in gerarchia',

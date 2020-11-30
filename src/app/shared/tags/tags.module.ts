@@ -8,6 +8,8 @@ import {ShowLayoutComponent} from './show/show-layout.component';
 import {ListLayoutComponent} from './list/list-layout.component';
 import {FormLayoutComponent} from './forms/form-layout.component';
 import {FormTemplateTextComponent} from './forms/form-template-text.component';
+import {FormTemplateTextAreaComponent} from './forms/form-template-textarea.component';
+
 import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
 import {ButtonNewComponent} from './buttons/button-new.component';
 import {ButtonCsvComponent} from './buttons/button-csv.component';
@@ -70,6 +72,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     FormValidationErrorLayoutComponent,
 
     FormTemplateTextComponent,
+    FormTemplateTextAreaComponent,
     FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
@@ -155,6 +158,7 @@ import {TranslatePipe} from './translate/translate.pipe';
 
     // Form
     FormTemplateTextComponent,
+    FormTemplateTextAreaComponent,
     FormTemplateCheckboxComponent,
     FormTemplateDatepickerComponent,
     FormTemplateSelectModelComponent,
