@@ -28,7 +28,6 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       <!-- Form -->
       <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
-
         <app-control-select-model
           [path]="personaService.getSelect2Mapping()"
           [baseBuilder]="personaBuilder"
@@ -37,6 +36,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [placeholder]="'Seleziona persona'"
           [ttipAppend]="'required' | translate"
           formControlName="persona"
+          [showAsList]="true"
         >
         </app-control-select-model>
 
@@ -46,9 +46,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [template]="ruoloTemplate"
           [detailedLabel]="true"
           [appendText]="'*'"
-          [allowClear]="true"
           [ttipAppend]="'required' | translate"
           formControlName="ruolo"
+          [showAsList]="true"
         >
         </app-control-select-model>
 
@@ -61,6 +61,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [disable]="entorgGerarchiaSearchId!=null"
           [pathParams]="{'data': getParamDataInizioValidita()}"
           formControlName="entitaorganizzativa"
+          [showAsList]="true"
         >
         </app-control-select-model>
 

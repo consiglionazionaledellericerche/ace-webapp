@@ -2,6 +2,7 @@ import {Legend} from '../model/legend.model';
 import {Indirizzo} from '../../+anagrafica/entitalocale/indirizzo.model';
 import {GeoIndirizzo} from '../../+geo/geoindirizzo/geo-indirizzo.model';
 import {Stradario} from '../../+geo/stradario/stradario.model';
+import {Helpers} from '../helpers/helpers';
 
 export class Select2Template {
 
@@ -15,13 +16,15 @@ export class Select2Template {
     return 'data-toggle="\tooltip\" data-placement=\"right\" data-trigger="hover" title="' + label + '\"';
   }
 
-  public static entitaOrganizzativa(entity, selection: boolean, placeholder: string): string {
+  public static entitaOrganizzativa(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
 
     if (entity instanceof Array) {
       return placeholder;
     }
 
-    if (selection) {
+    if (showAsList) {
+      return null;
+    } else if (selection) {
       let html = Select2Template.entitaOrganizzativaIcon(entity);
       if (entity.idnsip) {
         html = html + ' ' + entity.idnsip;
@@ -207,13 +210,15 @@ export class Select2Template {
     return html;
   }
 
-  public static persona(entity, selection: boolean, placeholder: string): string {
+  public static persona(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
 
     if (entity instanceof Array) {
       return placeholder;
     }
 
-    if (selection) {
+    if (showAsList) {
+      return null;
+    } else if (selection) {
       return Select2Template.personaIcon(entity, 'info') + ' ' + entity.getLabel();
     } else {
 
@@ -221,13 +226,17 @@ export class Select2Template {
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"mr-1\">'
         +    Select2Template.personaIcon(entity, 'info') + '</div><div>';
-      html = html + '<span><small> ' + entity.getLabel() + '</small></span>';
-      if (entity.sede) {
-         html = html + '<br>';
-        html = html + '<span><small>  ' + entity.sede.getSigla() + '</small> </span>';
-      }
-      if (entity.matricola) {
-        html = html + '<br><span><small>  ' + entity.matricola + '</small> </span>';
+      html = html + '<span><small> ' + entity.getLabel() + '</small>';
+      if (entity.dataNascita)
+        html = html + '<i><small> (' + Helpers.showDate(entity.dataNascita) + ')</small></i></span>';
+      if (entity.sede)
+        html = html + '<br><span><small>' + entity.sede.getSigla() + '</small> </span>';
+      if (entity.matricola)
+        html = html + '<br><span><small><b>Matr:</b> ' + entity.matricola + '</small> </span>';
+      if (entity.getLabelLivelloProfilo()) {
+        if (entity.matricola)
+          html = html + ' - ';
+        html = html + '<span><small>[' + entity.getLabelLivelloProfilo() + ']</small> </span>';
       }
       html = html + '</div></div>';
 
@@ -272,13 +281,15 @@ export class Select2Template {
     return html;
   }
 
-  public static ruolo(entity, selection: boolean, placeholder: string, detail: boolean): string {
+  public static ruolo(entity, selection: boolean, placeholder: string, detail: boolean, showAsList: boolean): string {
 
     if (entity instanceof Array) {
       return placeholder;
     }
 
-    if (selection) {
+    if (showAsList) {
+      return null;
+    } else if (selection) {
       return Select2Template.ruoloIcon('primary') + ' ' + entity.descr;
     } else {
 
@@ -301,8 +312,8 @@ export class Select2Template {
     }
   }
 
-  public static ruoloWithDetail(entity, selection: boolean, placeholder: string): string {
-    return Select2Template.ruolo(entity, selection, placeholder, true);
+  public static ruoloWithDetail(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
+    return Select2Template.ruolo(entity, selection, placeholder, true, showAsList);
   }
 
   private static contestoIcon(color): string {

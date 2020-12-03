@@ -23,30 +23,41 @@ declare var $: any;   // not required
                        [inline]="inline"
                        [label]="label"
                        [noLabel]="noLabel"
-                       [prepend]="prepend"
                        [ttip]="ttip"
-                       [append]="append"
-                       [appendText]="appendText"
-                       [prependText]="prependText"
                        [ttipAppend]="ttipAppend"
                        [showValidation]="showValidation"
                        >
+          <div [ngClass]="divSelectClass()">
+            <div *ngIf="prepend || prependText" class="input-group-prepend" tooltip="{{ ttip | translate }}">
+              <div class="input-group-text">
+                <i class="fa fa-{{ prepend }}" aria-hidden="true"></i>
+                {{ prependText }}
+              </div>
+            </div>
+          
+            <select class="custom-select select2-single"
+                    [ngClass]="selectClasses()">
+              <option *ngIf="allowClear"></option>
+              <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
+                  {{ item.getLabel(detailedLabel) }}
+              </option>
 
-          <select class="custom-select select2-single"
-                  [ngClass]="selectClasses()">
-            <option *ngIf="allowClear"></option>
-            <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
-                {{ item.getLabel(detailedLabel) }}
-            </option>
+              <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
+                {{ item.getEnumValue() | translate }}
+              </option>
 
-            <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
-              {{ item.getEnumValue() | translate }}
-            </option>
+              <!--<option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>-->
+            </select>
 
-            <!--<option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>-->
-          </select>
+            <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
+              <div class="input-group-text">
+                <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
+                {{ appendText }}
+              </div>
+            </div>
+          </div>
 
-        <div *ngIf="showList()" class="col-12 p-0 mt-0">
+          <div *ngIf="showList()" class="col-12 p-0 mt-0">
             <ul class="list-group">
               <li *ngFor="let s of showListItems()" class="list-group-item pt-1 pb-1 pr-1">
                 <div class="d-flex">
@@ -55,19 +66,24 @@ declare var $: any;   // not required
                     {{ s.getLabel() }}
                   </div>
                   <div class="ml-auto">
-                    <button type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 pl-1 pr-1"
-                            (click)="unselect(s)"
-                    >
+                    <button *ngIf="!this.multiple && !editing" type="button" class="btn btn-outline-primary btn-sm pt-0 pb-0 pl-1 pr-1"
+                            (click)="editing=true" title="Modifica">
+                      <i class="fa fa-pencil-square-o"></i>
+                    </button>
+                    <button *ngIf="editing" type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 pl-1 pr-1"
+                              (click)="editing=false" title="Annulla Modifica">
+                      <i class="fa fa-undo"></i>
+                    </button>
+                    <button *ngIf="!editing" type="button" class="btn btn-outline-danger btn-sm pt-0 pb-0 pl-1 pr-1"
+                              (click)="unselect(s)" title="Elimina">
                       <i class="fa fa-times"></i>
                     </button>
                   </div>
                 </div>
               </li>
             </ul>
-        </div>
-
-    </app-form-layout>
-
+          </div>
+      </app-form-layout>
     `
 })
 export class FormTemplateSelectModelComponent extends Select2AngularComponent implements ControlValueAccessor, OnInit, OnChanges {
@@ -83,6 +99,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   @Output() onChangeEvent = new EventEmitter<any>();
 
   selected;
+
+  editing: false;
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -125,6 +143,8 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   protected select(e) {
 
     const data = e.params.data;
+
+    this.editing = false;
 
     if (this.isSingleSync()) {
       this.updateSigleSync(data);
@@ -380,5 +400,17 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
     return data.id;
   }
+
+  divSelectClass() {
+    const classes = {
+      'input-group': true,
+      'd-none': !this.showSelect()
+    };
+    return classes;
+  };
+
+  showSelect() {
+    return this.multiple || !this.showAsList || this.editing || this.selected == null;
+  };
 }
 

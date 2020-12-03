@@ -31,6 +31,8 @@ export abstract class Select2AngularComponent extends FormCommonTag {
 
   @Input() disable;
 
+  @Input() showAsList: false;
+
   id = 'select' + this.randomId();
 
   asyncInitialized = false;
@@ -100,9 +102,9 @@ export abstract class Select2AngularComponent extends FormCommonTag {
           return this.placeholder;
         }
         if (this.selected.entity) {
-          return this.template(this.baseBuilder(this.selected.entity), true, Select2AngularComponent.ADD_ANOTHER);
+          return this.template(this.baseBuilder(this.selected.entity), true, Select2AngularComponent.ADD_ANOTHER, this.showAsList);
         }
-        return this.template(this.selected, true, Select2AngularComponent.ADD_ANOTHER);
+        return this.template(this.selected, true, Select2AngularComponent.ADD_ANOTHER, this.showAsList);
       }.bind(this);
     }
 
