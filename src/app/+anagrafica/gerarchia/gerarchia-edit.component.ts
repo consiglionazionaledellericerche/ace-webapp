@@ -1,7 +1,7 @@
 
 import {of as observableOf, Observable} from 'rxjs';
 
-import {map} from 'rxjs/operators';
+import {catchError, map} from 'rxjs/operators';
 import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -17,6 +17,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.model';
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-gerarchia-edit',
@@ -102,6 +103,15 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
           </p>
         </div>
       </div>
+
+      <div *ngIf="errCurrentTree" class="card">
+        <div class="card-body">
+          <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
+          <p>
+            {{errCurrentTree}}
+          </p>
+        </div>
+      </div>
     </div>
   `
 })
@@ -116,6 +126,7 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
 
   public tree: TreeView;
   public noCurrentTree = false;
+  public errCurrentTree;
 
   public back;
 
@@ -133,20 +144,27 @@ export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> imple
   }
 
   public isLoaded() {
-    return (this.form && this.isCreate()) || (this.tree && super.isLoaded() || (this.noCurrentTree && super.isLoaded()));
+    return (this.form && this.isCreate()) || (this.tree && super.isLoaded() || (this.noCurrentTree && super.isLoaded()) || (this.errCurrentTree && super.isLoaded()));
   }
 
   public completeEntityFetch(): Observable<any> {
     if (this.entity) {
-      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo).pipe(map(tree => {
-        if (tree.getNodes()) {
-          this.tree = tree;
-          this.tree.onExpandTree();
-        } else {
-          this.noCurrentTree = true;
-        }
-        return;
-      }));
+      return this.gerarchiaTreeService.treeByEntitaOrganizzativa(this.entity.figlio, new Date(), this.entity.tipo)
+        .pipe(
+          map(tree => {
+            if (tree.getNodes()) {
+              this.tree = tree;
+              this.tree.onExpandTree();
+            } else {
+              this.noCurrentTree = true;
+            }
+            return;
+          }),
+          catchError( (httpError: HttpErrorResponse) => {
+            this.errCurrentTree = httpError.error.message;
+            return observableOf(null);
+          })
+      );
     }
     return observableOf(null);
   }
