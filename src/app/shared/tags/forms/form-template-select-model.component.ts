@@ -108,7 +108,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
    * @param {NgControl} controlDir
    */
   constructor(@Optional() @Self() public controlDir: NgControl,
-              private ref: ChangeDetectorRef,
+              public ref: ChangeDetectorRef,
               protected authService: AuthService,
               protected configService: ConfigService) {
     super(authService, configService);

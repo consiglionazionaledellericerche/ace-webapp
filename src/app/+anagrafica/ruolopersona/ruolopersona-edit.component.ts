@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloPersonaService} from './ruolopersona.service';
@@ -14,6 +14,7 @@ import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Persona} from '../persona/persona.model';
 import {SiperRecapitoService} from '../../+siper/siperrecapito/siper-recapito.service';
+import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 
 @Component({
   selector: 'app-ruolopersona-edit',
@@ -39,7 +40,8 @@ import {SiperRecapitoService} from '../../+siper/siperrecapito/siper-recapito.se
           [ttipAppend]="'required' | translate"
           formControlName="persona"
           [showAsList]="true"
-          (onChangeEvent)="onChangePersona()"
+          #selectPersona
+          (onChangeEvent)="onChangePersona($event)"
         >
         </app-control-select-model>
 
@@ -93,7 +95,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
   public ruoloTemplate = Select2Template.ruoloWithDetail;
-  
+  @ViewChild('selectPersona', {static: false}) selectPersona: FormTemplateSelectModelComponent;
+
   public entity: RuoloPersona;
 
   public ruoli: Ruolo[];
@@ -117,6 +120,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
 
   public setEntity(entity: RuoloPersona) {
     this.entity = entity;
+    this.onChangePersona(entity.persona);
   }
 
   public buildUpdateForm(id: number, entity: RuoloPersona) {
@@ -198,8 +202,10 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
 
   private getQueryParamsBack() {
     if (this.entorgGerarchiaSearchId)
-      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
-               'back': 1};
+      return { 
+        'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+        'back': 1
+      };
     return {};
   }
 
@@ -211,13 +217,12 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public onChangePersona(persona: Persona) {
-    if (this.form.value.persona && this.form.value.persona instanceof Persona) {
-      if (!this.form.value.persona.siperRecapito) {
-        this.siperRecapitoService.byMatricola(this.form.value.persona.matricola).subscribe( (result2) => {
-          this.form.value.persona.siperRecapito = result2;
-        });
-      }
+    if (!persona.siperRecapito) {
+      this.siperRecapitoService.byMatricola(String(persona.matricola)).subscribe((result2) => {
+        persona.siperRecapito = result2;
+        this.selectPersona.selected = persona;
+        this.selectPersona.ref.detectChanges();
+      });
     }
-    this.changeDetector.detectChanges();
   }
 }

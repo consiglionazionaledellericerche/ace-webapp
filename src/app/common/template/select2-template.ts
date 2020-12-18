@@ -211,7 +211,6 @@ export class Select2Template {
   }
 
   public static persona(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
-
     if (entity instanceof Array) {
       return placeholder;
     }
@@ -238,7 +237,6 @@ export class Select2Template {
           html = html + ' - ';
         html = html + '<span><small>[' + entity.getLabelLivelloProfilo() + ']</small> </span>';
       }
-      html = html + '<div show="entity.siperRecapito!=null && entity.siperRecapito!==undefined">'+entity.siperRecapito+'</div>'
       if (entity.siperRecapito) {
         if (entity.siperRecapito.getLabel()) {
           html = html + '<br><span><small><b>Indirizzo:</b> ' + entity.siperRecapito.getLabel() + '</small> </span>';
