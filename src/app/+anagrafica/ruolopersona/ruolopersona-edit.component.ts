@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloPersonaService} from './ruolopersona.service';
@@ -12,6 +12,8 @@ import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
+import {Persona} from '../persona/persona.model';
+import {SiperRecapitoService} from '../../+siper/siperrecapito/siper-recapito.service';
 
 @Component({
   selector: 'app-ruolopersona-edit',
@@ -37,6 +39,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
           [ttipAppend]="'required' | translate"
           formControlName="persona"
           [showAsList]="true"
+          (onChangeEvent)="onChangePersona()"
         >
         </app-control-select-model>
 
@@ -105,8 +108,10 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
                      protected ruoloService: RuoloService,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
+                     protected siperRecapitoService: SiperRecapitoService,
                      protected router: Router,
-                     protected route: ActivatedRoute) {
+                     protected route: ActivatedRoute,
+                     private changeDetector: ChangeDetectorRef) {
     super(service, router, route);
   }
 
@@ -203,5 +208,16 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       return this.today;
     else
       return this.form.value.inizioValidita;
+  }
+
+  public onChangePersona(persona: Persona) {
+    if (this.form.value.persona && this.form.value.persona instanceof Persona) {
+      if (!this.form.value.persona.siperRecapito) {
+        this.siperRecapitoService.byMatricola(this.form.value.persona.matricola).subscribe( (result2) => {
+          this.form.value.persona.siperRecapito = result2;
+        });
+      }
+    }
+    this.changeDetector.detectChanges();
   }
 }

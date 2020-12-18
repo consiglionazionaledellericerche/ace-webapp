@@ -7,6 +7,7 @@ import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {LivelloProfilo} from './livello-profilo.enum';
 import { Optional } from '@angular/core';
+import {SiperRecapito} from '../../+siper/siperrecapito/siper-recapito.model';
 
 export class Persona extends Base {
 
@@ -26,7 +27,8 @@ export class Persona extends Base {
               public livello: string,
               public profilo: string,
               public dipendente: boolean,
-              public sede: EntitaOrganizzativa) {
+              public sede: EntitaOrganizzativa,
+              public siperRecapito: SiperRecapito) {
     super(id);
   }
 

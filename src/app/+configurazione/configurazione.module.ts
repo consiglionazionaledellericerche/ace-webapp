@@ -109,7 +109,7 @@ import {HelpDeskService} from './helpdesk/helpdesk.service';
 
     SharedModule,
 
-    ConfigurazioneRoutingModule,
+    ConfigurazioneRoutingModule
 
   ],
   providers: [

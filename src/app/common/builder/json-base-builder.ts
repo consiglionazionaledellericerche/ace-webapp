@@ -35,6 +35,7 @@ import {Carattere} from '../../+anagrafica/entitaorganizzativa/carattere.enum';
 import {CategoriaTipiEo} from '../../+configurazione/categoriatipieo/categoriatipieo.model';
 import {Delega} from '../../+anagrafica/delega/delega.model';
 import {TipoRuolo} from '../../+configurazione/ruolo/tipo-ruolo.enum';
+import { SiperRecapito } from '../../+siper/siperrecapito/siper-recapito.model';
 
 export class JsonBaseBuilder {
 
@@ -258,7 +259,8 @@ export class JsonBaseBuilder {
       json.livello,
       json.profilo,
       json.dipendente,
-      sede);
+      sede,
+      null);
   }
 
   public static jsonToUtente(json: any): Utente {
@@ -464,4 +466,17 @@ export class JsonBaseBuilder {
       json.valore);
   }
 
+  public static jsonToSiperRecapito(json): SiperRecapito {
+
+    JsonBaseBuilder.jsonRequirements(json);
+    return new SiperRecapito(json.id,
+      json.provincia,
+      json.comune,
+      json.indirizzo,
+      json.cap,
+      json.statoId,
+      json.telefono,
+      json.cellulare,
+      json.email);
+  }
 }

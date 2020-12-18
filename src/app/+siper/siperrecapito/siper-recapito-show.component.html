@@ -1,0 +1,19 @@
+<!-- Breadcrumbs -->
+<app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+<app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+<div *ngIf="isLoaded()">
+
+    <app-layout-title [title]="'persona.show'"
+                    [subTitle]="entity.getLabel()"></app-layout-title>
+
+    <app-show-text [label]="'indirizzo'" [value]="entity.indirizzo"></app-show-text>
+    <app-show-text [label]="'telefono'" [value]="entity.telefono"></app-show-text>
+    <app-show-text [label]="'cellulare'" [value]="entity.cellulare"></app-show-text>
+    <app-show-text [label]="'email'" [value]="entity.cellulare"></app-show-text>
+
+    <app-buttons-layout>
+        <app-button-back [route]="'../..'"></app-button-back>
+    </app-buttons-layout>
+
+</div>

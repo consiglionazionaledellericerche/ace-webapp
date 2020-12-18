@@ -55,6 +55,8 @@ import { DelegaEditComponent } from './delega/delega-edit.component';
 import { DelegaService } from './delega/delega.service';
 import { DelegaListComponent } from './delega/delega-list.component';
 import { DelegaShowComponent } from './delega/delega-show.component';
+import {SiperModule} from '../+siper/siper.module';
+import {SiperRecapitoService} from '../+siper/siperrecapito/siper-recapito.service';
 
 @NgModule({
   declarations: [
@@ -113,7 +115,8 @@ import { DelegaShowComponent } from './delega/delega-show.component';
 
     SharedModule,
     AnagraficaRoutingModule,
-    GeoModule
+    GeoModule,
+    SiperModule
   ],
   providers: [
     // Servizi necessari solo al AdminModule.
@@ -131,6 +134,7 @@ import { DelegaShowComponent } from './delega/delega-show.component';
     RuoloService,         // capire se sono usati
 
     DelegaService,
+    SiperRecapitoService
   ],
   entryComponents: [
     EntitaLocaleEditFormComponent,

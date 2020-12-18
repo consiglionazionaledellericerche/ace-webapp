@@ -20,6 +20,7 @@ export class ConfigService {
 
   public static ACE = '/ace';
   public static GEO = '/geo';
+  public static SIPER = '/siper';
 
   private config: Config = null;
 

@@ -6,6 +6,7 @@ import {BadRequestComponent} from './core/badrequest/badrequest.component';
 export const MODULE_ANAGRAFICA = 'anagrafica';
 export const MODULE_CONFIGURAZIONE = 'configurazione';
 export const MODULE_GEO = 'geo';
+export const MODULE_SIPER = 'siper';
 
 const appRoutes: Routes = [
 
