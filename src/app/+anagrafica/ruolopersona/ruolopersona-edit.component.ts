@@ -220,8 +220,10 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     if (!persona.siperRecapito) {
       this.siperRecapitoService.byMatricola(String(persona.matricola)).subscribe((result2) => {
         persona.siperRecapito = result2;
-        this.selectPersona.selected = persona;
-        this.selectPersona.ref.detectChanges();
+        if (this.selectPersona!==undefined) {
+          this.selectPersona.selected = persona;
+          this.selectPersona.ref.detectChanges();
+        }
       });
     }
   }

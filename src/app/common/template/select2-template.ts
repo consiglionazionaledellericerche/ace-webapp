@@ -238,9 +238,12 @@ export class Select2Template {
         html = html + '<span><small>[' + entity.getLabelLivelloProfilo() + ']</small> </span>';
       }
       if (entity.siperRecapito) {
-        if (entity.siperRecapito.getLabel()) {
-          html = html + '<br><span><small><b>Indirizzo:</b> ' + entity.siperRecapito.getLabel() + '</small> </span>';
-        }
+        if (entity.siperRecapito.getLabel())
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('home', 'info') + '<small class="ml-2">' + entity.siperRecapito.getLabel() + '</small> </span>';
+        if (entity.siperRecapito.telefono)
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('phone', 'info') + '<small class="ml-2 mr-2">' + entity.siperRecapito.telefono + '</small> </span>';
+        if (entity.siperRecapito.cellulare)
+          html = html + '<span class="align-items-center">' + Select2Template.icon('mobile', 'info') + '<small class="ml-2">' + entity.siperRecapito.cellulare + '</small> </span>';
       }
 
       html = html + '</div></div>';
