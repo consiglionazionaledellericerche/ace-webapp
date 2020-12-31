@@ -88,7 +88,7 @@ export class EntitaOrganizzativa extends Period {
 
   public getLabelIndirizzoPrincipale(entitaLocale: EntitaLocale): string {
     var descIndirizzo = new Array();
-    if (entitaLocale!==null && entitaLocale.descr!==null) 
+    if (entitaLocale!==null && entitaLocale!==undefined && entitaLocale.descr!==null && entitaLocale.descr!==undefined) 
       descIndirizzo = descIndirizzo.concat(entitaLocale.descr);
     if (this.indirizzoPrincipale!==null &&  this.indirizzoPrincipale!==undefined) 
       descIndirizzo = descIndirizzo.concat(this.indirizzoPrincipale.getLabel() );
