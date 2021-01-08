@@ -62,6 +62,8 @@ export class MenuService {
 
     confItems.push(new MenuItem(ServiceReg.CONTESTO, 'object-group', '/configurazione/contesto', 'Contesti', [allConfItem]));
 
+    confItems.push(new MenuItem(ServiceReg.FASCIA, 'credit-card', '/configurazione/fascia', 'Fasce', [allConfItem]));
+
     confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_ORGANIZZATIVA, 'cubes',
       '/configurazione/tipoentitaorganizzativa', 'Tipi Entita Organizzative', [allConfItem]));
 

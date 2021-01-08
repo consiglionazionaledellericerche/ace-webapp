@@ -36,6 +36,7 @@ import {CategoriaTipiEo} from '../../+configurazione/categoriatipieo/categoriati
 import {Delega} from '../../+anagrafica/delega/delega.model';
 import {TipoRuolo} from '../../+configurazione/ruolo/tipo-ruolo.enum';
 import { SiperRecapito } from '../../+siper/siperrecapito/siper-recapito.model';
+import { Fascia } from '../../+configurazione/fascia/fascia.model';
 
 export class JsonBaseBuilder {
 
@@ -129,7 +130,8 @@ export class JsonBaseBuilder {
       json.colore,
       json.categorie,
       json.inizioValidita,
-      json.fineValidita);
+      json.fineValidita,
+      json.fasciaRequired);
   }
 
   public static jsonToRuolo(json: any): Ruolo {
@@ -479,4 +481,12 @@ export class JsonBaseBuilder {
       json.cellulare,
       json.email);
   }
+
+  public static jsonToFascia(json: any): Fascia {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new Fascia(json.id, 
+      json.descr, 
+      json.sigla);
+  }
+
 }

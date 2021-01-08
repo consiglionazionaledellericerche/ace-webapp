@@ -54,6 +54,10 @@ import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service'
 
 import { NativeScriptCommonModule } from "nativescript-angular/common";
 import { NativeScriptFormsModule } from "nativescript-angular/forms";
+import { FasciaListComponent } from './fascia/fascia-list.component';
+import { FasciaShowComponent } from './fascia/fascia-show.component';
+import { FasciaEditComponent } from './fascia/fascia-edit.component';
+import { FasciaService } from './fascia/fascia.service';
 
 @NgModule({
   declarations: [
@@ -78,6 +82,10 @@ import { NativeScriptFormsModule } from "nativescript-angular/forms";
     ContestoListComponent,
     ContestoEditComponent,
     ContestoShowComponent,
+
+    FasciaListComponent,
+    FasciaEditComponent,
+    FasciaShowComponent,
 
     TipoGerarchiaListComponent,
     TipoGerarchiaEditComponent,
@@ -122,6 +130,7 @@ import { NativeScriptFormsModule } from "nativescript-angular/forms";
     UtenteService,
     RuoloService,
     ContestoService,
+    FasciaService,
     TipoEntitaOrganizzativaService,
     TipoEntitaOrganizzativaAttributoService,
     TipoEntitaOrganizzativaAttributoValoreService,

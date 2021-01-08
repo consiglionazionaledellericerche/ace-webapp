@@ -19,7 +19,8 @@ export class TipoEntitaOrganizzativa extends Period {
               public colore: string,
               public categorie: any[],
               public inizioValidita: Date,
-              public fineValidita: Date) {
+              public fineValidita: Date,
+              public fasciaRequired: boolean) {
     super(id, inizioValidita, fineValidita);
   }
 

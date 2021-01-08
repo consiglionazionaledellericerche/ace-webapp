@@ -45,6 +45,10 @@ import {CategoriaTipiEoListComponent} from './categoriatipieo/categoriatipieo-li
 import {CategoriaTipiEoEditComponent} from './categoriatipieo/categoriatipieo-edit.component';
 import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-show.component';
 import {HelpDeskComponent} from './helpdesk/helpdesk.component';
+import { FasciaService } from './fascia/fascia.service';
+import { FasciaListComponent } from './fascia/fascia-list.component';
+import { FasciaEditComponent } from './fascia/fascia-edit.component';
+import { FasciaShowComponent } from './fascia/fascia-show.component';
  
 const configurazioneRoutes: Routes = [
 
@@ -78,6 +82,13 @@ const configurazioneRoutes: Routes = [
     { path: 'edit/:id', component: ContestoEditComponent },
     { path: 'show/:id', component: ContestoShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.CONTESTO} },
+
+  { path: FasciaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: FasciaListComponent },
+    { path: 'create', component: FasciaEditComponent },
+    { path: 'edit/:id', component: FasciaEditComponent },
+    { path: 'show/:id', component: FasciaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.FASCIA} },
 
   { path: TipoGerarchiaService.ROUTE, component: ConfigurazioneSectionComponent, children: [
     { path: '', component: TipoGerarchiaListComponent },

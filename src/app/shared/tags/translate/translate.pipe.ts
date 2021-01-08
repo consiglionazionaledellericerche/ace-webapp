@@ -29,6 +29,7 @@ export const translations = {
   'ruolo.list': 'Ruoli',
   'ruolo.create.info': 'Creazione di un nuovo ',
   'ruolo.edit.info': 'Modifica ruolo ',
+
   'contesti': 'Contesti',
   'contesto': 'Contesto',
   'contesto.create': 'Nuovo Contesto',
@@ -39,6 +40,16 @@ export const translations = {
   'contesto.edit.info': 'Modifica contesto ',
 
   'contestiVisualizzatore': 'Contesti Visualizzatori',
+
+  'fasce': 'Fasce',
+  'fascia': 'Fascia',
+  'fascia.create': 'Nuova Fascia',
+  'fascia.edit': 'Modifica Fascia',
+  'fascia.show': 'Fascia',
+  'fascia.list': 'Fasce',
+  'fascia.create.info': 'Creazione di una nuova ',
+  'fascia.edit.info': 'Modifica fascia ',
+
   'ruoliGenerici': 'Ruoli Generici',
   'ruoliGestore': 'Ruoli Gestore',
   'ruoliManager': 'Ruoli Manager',
@@ -272,7 +283,8 @@ export const translations = {
   'telefono2': 'Telefono 2',
   'telefono3': 'Telefono 3',
   'fax': 'Fax',
-
+  'fasciaRequired': 'Associa Fascia',
+  
   'M': 'Uomo',
   'F': 'Donna',
   'SEDE': 'Sede',

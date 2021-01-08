@@ -43,6 +43,8 @@ import {CategoriaTipiEo} from '../categoriatipieo/categoriatipieo.model';
 
       <app-show-text [label]="'fineValidita'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
+      <app-show-text [label]="'fasciaRequired'" [value]="entity.fasciaRequired"></app-show-text>
+
       <app-show-attributi [valoriAttributi]="valoriAttributi"></app-show-attributi>
 
       <app-buttons-layout>

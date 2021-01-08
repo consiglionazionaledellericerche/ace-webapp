@@ -53,6 +53,10 @@ import {CategoriaTipiEoShowComponent} from './categoriatipieo/categoriatipieo-sh
 import {CategoriaTipiEoService} from './categoriatipieo/categoriatipieo.service';
 import {HelpDeskComponent} from './helpdesk/helpdesk.component';
 import {HelpDeskService} from './helpdesk/helpdesk.service';
+import { FasciaShowComponent } from './fascia/fascia-show.component';
+import { FasciaEditComponent } from './fascia/fascia-edit.component';
+import { FasciaListComponent } from './fascia/fascia-list.component';
+import { FasciaService } from './fascia/fascia.service';
 
 @NgModule({
   declarations: [
@@ -77,6 +81,10 @@ import {HelpDeskService} from './helpdesk/helpdesk.service';
     ContestoListComponent,
     ContestoEditComponent,
     ContestoShowComponent,
+
+    FasciaListComponent,
+    FasciaEditComponent,
+    FasciaShowComponent,
 
     TipoGerarchiaListComponent,
     TipoGerarchiaEditComponent,
@@ -118,6 +126,7 @@ import {HelpDeskService} from './helpdesk/helpdesk.service';
     UtenteService,
     RuoloService,
     ContestoService,
+    FasciaService,
     TipoEntitaOrganizzativaService,
     TipoEntitaOrganizzativaAttributoService,
     TipoEntitaOrganizzativaAttributoValoreService,

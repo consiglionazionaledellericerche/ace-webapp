@@ -60,6 +60,8 @@ import {switchMap} from 'rxjs/operators';
 
       <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
+      <app-control-checkbox formControlName="fasciaRequired" [label]="'fasciaRequired'"></app-control-checkbox>
+
       <app-form-layout-attributi [attributiForm]="attributiForm" [attributi]="attributi"></app-form-layout-attributi>
 
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
@@ -105,7 +107,8 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       colore: new FormControl(entity.colore),
       categorie: new FormControl(this.categorieTipiEoService.turnIdsIntoEntities(entity.categorie, this.categorieTipiEo)),
       inizioValidita: new FormControl(entity.getInizio(), [Validators.required]),
-      fineValidita: new FormControl(entity.getFine())
+      fineValidita: new FormControl(entity.getFine()),
+      fasciaRequired: new FormControl(entity.fasciaRequired)
     });
   }
 
@@ -122,7 +125,8 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       colore: new FormControl(null),
       categorie: new FormControl([]),
       inizioValidita: new FormControl(null, [Validators.required]),
-      fineValidita: new FormControl(null)
+      fineValidita: new FormControl(null),
+      fasciaRequired: new FormControl(true)
     });
   }
 
@@ -133,7 +137,8 @@ export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<Ti
       this.form.value.colore,
       this.form.value.categorie,
       this.form.value.inizioValidita,
-      this.form.value.fineValidita);
+      this.form.value.fineValidita,
+      this.form.value.fasciaRequired);
   }
 
   public hasAttributes(): boolean {

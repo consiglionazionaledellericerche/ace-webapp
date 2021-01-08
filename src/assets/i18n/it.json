@@ -14,6 +14,7 @@
   "ruolo.list": "Ruoli",
   "ruolo.create.info": "Creazione di un nuovo ",
   "ruolo.edit.info": "Modifica ruolo ",
+  
   "contesti": "Contesti",
   "contesto": "Contesto",
   "contesto.create": "Nuovo Contesto",
@@ -24,6 +25,15 @@
   "contesto.edit.info": "Modifica contesto ",
 
   "contestiVisualizzatore": "Contesti Visualizzatori",
+
+  "fasce": "Fasce",
+  "fascia": "Fascia",
+  "fascia.create": "Nuova Fascia",
+  "fascia.edit": "Modifica Fascia",
+  "fascia.show": "Fascia",
+  "fascia.list": "Fasce",
+  "fascia.create.info": "Creazione di una nuova ",
+  "fascia.edit.info": "Modifica fascia ",
 
   "utenti": "Utenti",
   "utente": "Utente",
