@@ -45,6 +45,15 @@ export abstract class CommonService<T extends Base> {
     return null;
   }
 
+  protected generateError(responseError: HttpErrorResponse): Observable<T>{
+    if (responseError.status === 204) {  // No Content
+      return observableOf(null);
+    }
+    const springError = new SpringError(responseError);
+    this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+    return observableThrowError(responseError);
+  }
+
   public getRequestMapping(): string {
     return this.getApiService() + this.getApiPath();
   }
@@ -310,12 +319,7 @@ export abstract class CommonService<T extends Base> {
                 return instance;
               }),
               catchError((responseError: HttpErrorResponse) => {
-                if (responseError.status === 204) {  // No Content
-                  return observableOf(null);
-                }
-                const springError = new SpringError(responseError);
-                this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-                return observableThrowError(responseError);
+                return this.generateError(responseError);
               })
             );
         })

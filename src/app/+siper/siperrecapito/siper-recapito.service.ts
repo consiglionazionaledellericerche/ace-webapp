@@ -1,9 +1,9 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 
 import {ApiMessageService} from '../../core/api-message.service';
-import {Observable} from 'rxjs';
+import {Observable, of as observableOf} from 'rxjs';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
@@ -38,6 +38,11 @@ export class SiperRecapitoService extends CommonService<SiperRecapito> {
     return SiperRecapitoService.ROUTE;
   }
 
+  protected generateError(responseError: HttpErrorResponse): Observable<SiperRecapito>{
+    console.log(responseError.status);
+    return observableOf(null);
+  }
+  
   public byMatricola(matricola: string): Observable<SiperRecapito> {
     return this.getEntity('/recapito/' + matricola, new HttpParams());
   }
