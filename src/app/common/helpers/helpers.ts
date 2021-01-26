@@ -2,6 +2,8 @@
 import {AbstractControlDirective, NgControl} from '@angular/forms';
 import {Base} from '../model/base.model';
 import {Enum} from '../model/enum.model';
+import {Persistent} from '../model/persistent.model';
+
 import {DatePipe} from '@angular/common';
 
 export class Helpers {
@@ -120,6 +122,9 @@ export class Helpers {
   public static valueToJson(value) {
     if (value === null || value === undefined) {
       return;
+    }
+    if (value instanceof Persistent) {
+      return Helpers.objToJsonObj(value);
     }
     if (value instanceof Base) {
       return value.referenceValue();

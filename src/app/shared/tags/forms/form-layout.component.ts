@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, Output, EventEmitter} from '@angular/core';
 import {AbstractControlDirective, NgControl} from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {Helpers} from '../../../common/helpers/helpers';
@@ -26,11 +26,11 @@ import {Helpers} from '../../../common/helpers/helpers';
           <ng-content></ng-content>
 
           <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
-			<div class="input-group-text">
+			      <div (click)="runOnAppendClick()" class="input-group-text">
               <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
               {{ appendText }}
             </div>
-		  </div>
+		      </div>
 
         </div>
       <!--</div>-->
@@ -78,6 +78,10 @@ export class FormLayoutComponent {
 
   @Input() checkbox = false;
 
+  @Input() appendParam;
+
+  @Output() public onAppendClick = new EventEmitter();
+  
   /*
     Utils.
   */
@@ -120,6 +124,10 @@ export class FormLayoutComponent {
     if (this.controlDir && this.controlDir.control) {
       return Helpers.getLabelFromControl(this.label, this.controlDir);
     }
+  }
+
+  runOnAppendClick(): void {
+    this.onAppendClick.emit(this.appendParam);
   }
 }
 

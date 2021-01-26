@@ -9,6 +9,7 @@ import {ListLayoutComponent} from './list/list-layout.component';
 import {FormLayoutComponent} from './forms/form-layout.component';
 import {FormTemplateTextComponent} from './forms/form-template-text.component';
 import {FormTemplateTextAreaComponent} from './forms/form-template-textarea.component';
+import {FormTemplateValoreAttributiComponent} from './forms/form-template-valore-attributi.component';
 
 import {FormTemplateDatepickerComponent} from './forms/form-template-datepicker.component';
 import {ButtonNewComponent} from './buttons/button-new.component';
@@ -78,6 +79,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     FormTemplateSelectModelComponent,
     FormTemplateButtonEventComponent,
     FormTemplateColorPickerComponent,
+    FormTemplateValoreAttributiComponent,
 
     // Buttons
     ButtonsLayoutComponent,
@@ -165,6 +167,7 @@ import {TranslatePipe} from './translate/translate.pipe';
     FormTemplateButtonEventComponent,
     FormValidationErrorLayoutComponent,
     FormTemplateColorPickerComponent,
+    FormTemplateValoreAttributiComponent,
 
     // Buttons
     ButtonsLayoutComponent,

@@ -1,9 +1,9 @@
 
 import {of as observableOf, Observable} from 'rxjs';
 
-import {map} from 'rxjs/operators';
-import {Component, Injector, OnInit, Input} from '@angular/core';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {map, switchMap} from 'rxjs/operators';
+import {Component, Injector, OnInit, Input, ViewChild} from '@angular/core';
+import {FormControl, FormGroup, Validator, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
@@ -20,6 +20,10 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 import {Carattere} from './carattere.enum';
+import { AttributoService } from '../../+configurazione/attributo/attributo.service';
+import { AttributoEntity } from '../../common/model/attributoentity.model';
+import { FormTemplateValoreAttributiComponent } from '../../shared/tags/forms/form-template-valore-attributi.component';
+import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
 @Component({
   selector: 'app-entitaorganizzativa-edit',
@@ -102,11 +106,40 @@ import {Carattere} from './carattere.enum';
 
         <div class="wr-label"><strong>Contatti</strong></div>
 
-          <app-control-text [prepend]="'envelope-o'" formControlName="email"></app-control-text>
+          <app-control-text 
+            [prepend]="'envelope-o'" 
+            [ttipAppend]="'Aggiungi un nuovo indirizzo EMail'" 
+            [append]="'plus text-primary btn btn-sm btn-link'" 
+            (onAppendClick)="addEmailItem($event)" 
+            formControlName="email">
+          </app-control-text>
+          <app-form-layout-valore-attributi #attributiEMail 
+            [attributiForm]="form"
+            [validator]="validatorEmail" 
+            [formAttributiName]="'emails'"
+            [prepend]="'envelope-o'" 
+            [filter]="'emailufficiale'" 
+            [valoreattributi]="entity.valoreAttributoWebDtos">
+          </app-form-layout-valore-attributi>
+          
           <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
           <app-control-text [prepend]="'globe'" formControlName="sitoweb"></app-control-text>
           <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
-          <app-control-text [prepend]="'phone'" formControlName="telefono"></app-control-text>
+          <app-control-text 
+            [prepend]="'phone'" 
+            [ttipAppend]="'Aggiungi un nuovo Telefono'" 
+            [append]="'plus text-primary btn btn-sm btn-link'" 
+            (onAppendClick)="addPhoneItem($event)"          
+            formControlName="telefono">
+          </app-control-text>
+          <app-form-layout-valore-attributi #attributiTelefono 
+            [attributiForm]="form" 
+            [formAttributiName]="'phones'"
+            [prepend]="'phone'" 
+            [filter]="'telefono'" 
+            [valoreattributi]="entity.valoreAttributoWebDtos">
+          </app-form-layout-valore-attributi>
+   
           <app-control-text formControlName="telefono2"></app-control-text>
           <app-control-text formControlName="telefono3"></app-control-text>
 
@@ -148,10 +181,20 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public trees: TreeView[];
 
+  public attributoEMail: AttributoEntity;
+
+  public attributoTelefono: AttributoEntity;
+
+  public validatorEmail = Validators.email;
+
+  @ViewChild('attributiEMail', {static: false}) attributiEMail: FormTemplateValoreAttributiComponent;
+  @ViewChild('attributiTelefono', {static: false}) attributiTelefono: FormTemplateValoreAttributiComponent;
+
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,
                      protected entitaLocaleService: EntitaLocaleService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
+                     protected attributoService: AttributoService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private injector: Injector) {
@@ -266,6 +309,24 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.fax
     );
     instance['entitaLocale'] = this.form.value.entitaLocale;
+    const valoreAttributos: ValoreAttributo[] = [];
+    this.form.value['emails'].forEach(value => {
+      valoreAttributos.push(new ValoreAttributo(
+          undefined,
+          this.attributoEMail,
+          value
+        )
+      );
+    });
+    this.form.value['phones'].forEach(value => {
+      valoreAttributos.push(new ValoreAttributo(
+          undefined,
+          this.attributoTelefono,
+          value
+        )
+      );
+    });
+    instance['valoreAttributoWebDtos'] = valoreAttributos;
     return instance;
   }
 
@@ -280,6 +341,44 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public editBackFragment() {
     return GerarchiaTreeComponent.handleBackFragment(this.back, this.entity);
+  }
+
+  public beforeFormCreation(): Observable<any> {
+    return this.attributoService.get('emailufficiale', 'entita_organizzativa').pipe(switchMap(
+      (attributo) => {
+        this.attributoEMail = attributo;
+        return this.attributoService.get('telefono', 'entita_organizzativa').pipe(switchMap(
+          (attributo) => {
+            this.attributoTelefono = attributo;
+            return observableOf(null);
+          }));    
+      }));
+  }
+
+  public addEmailItem(event) {
+    let valoreAttributo = new ValoreAttributo(
+      undefined,
+      this.attributoEMail,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined
+    );
+    this.attributiEMail.addItem(valoreAttributo);
+  }
+
+  public addPhoneItem(event) {
+    let valoreAttributo = new ValoreAttributo(
+      undefined,
+      this.attributoTelefono,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined
+    );
+    this.attributiTelefono.addItem(valoreAttributo);
   }
 
 }

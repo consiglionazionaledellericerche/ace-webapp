@@ -57,6 +57,7 @@ import { FasciaShowComponent } from './fascia/fascia-show.component';
 import { FasciaEditComponent } from './fascia/fascia-edit.component';
 import { FasciaListComponent } from './fascia/fascia-list.component';
 import { FasciaService } from './fascia/fascia.service';
+import { AttributoService } from './attributo/attributo.service';
 
 @NgModule({
   declarations: [
@@ -127,6 +128,7 @@ import { FasciaService } from './fascia/fascia.service';
     RuoloService,
     ContestoService,
     FasciaService,
+    AttributoService,
     TipoEntitaOrganizzativaService,
     TipoEntitaOrganizzativaAttributoService,
     TipoEntitaOrganizzativaAttributoValoreService,

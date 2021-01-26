@@ -6,6 +6,7 @@ import {TableRow} from '../../common/model/table-row.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {Carattere} from './carattere.enum';
 import { EntitaLocale } from '../entitalocale/entitalocale.model';
+import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
 export class EntitaOrganizzativa extends Period {
 
@@ -27,7 +28,8 @@ export class EntitaOrganizzativa extends Period {
                 public telefono: string,
                 public telefono2: string,
                 public telefono3: string,
-                public fax: string
+                public fax: string,
+                public valoreAttributoWebDtos: ValoreAttributo[] = undefined
   ) {
     super(id, inizioValidita, fineValidita);
   }

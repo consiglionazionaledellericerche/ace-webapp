@@ -1,6 +1,6 @@
 import {
   ChangeDetectorRef,
-  Component, ElementRef, Input, OnInit, Optional, Self, ViewChild
+  Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self, ViewChild
 } from '@angular/core';
 import {ControlValueAccessor, NgControl} from '@angular/forms';
 import {ValidationHelper} from '../../../common/validation/validation-helper';
@@ -29,6 +29,8 @@ import {FormCommonTag} from './form-common-tag';
               [appendText]="appendText"
               [ttipAppend]="ttipAppend"
               [noLabel]="noLabel"
+              [appendParam]="appendParam"
+              (onAppendClick)="notifyOnAppendClick($event)"
               [showValidation]="showValidation"
       >
 
@@ -55,6 +57,8 @@ export class FormTemplateTextComponent extends FormCommonTag implements ControlV
   @Input() nullIfEmpty = false;
 
   @ViewChild('input', {static: true}) input: ElementRef;
+  
+  @Output() public onAppendClick = new EventEmitter();
 
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
@@ -128,5 +132,8 @@ export class FormTemplateTextComponent extends FormCommonTag implements ControlV
     // return ValidationHelper.showValid(this.controlDir, this.showValidation);
   }
 
+  notifyOnAppendClick(event) {
+    this.onAppendClick.emit(event);
+  }
 }
 

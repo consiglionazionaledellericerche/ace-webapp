@@ -37,6 +37,8 @@ import {Delega} from '../../+anagrafica/delega/delega.model';
 import {TipoRuolo} from '../../+configurazione/ruolo/tipo-ruolo.enum';
 import { SiperRecapito } from '../../+siper/siperrecapito/siper-recapito.model';
 import { Fascia } from '../../+configurazione/fascia/fascia.model';
+import { TipoAttributoEntity } from '../model/tipoattributoentity.model';
+import { AttributoEntity } from '../model/attributoentity.model';
 
 export class JsonBaseBuilder {
 
@@ -118,7 +120,8 @@ export class JsonBaseBuilder {
       json.telefono,
       json.telefono2,
       json.telefono3,
-      json.fax
+      json.fax,
+      json.valoreAttributoWebDtos
     );
   }
 
@@ -487,6 +490,28 @@ export class JsonBaseBuilder {
     return new Fascia(json.id, 
       json.descr, 
       json.sigla);
+  }
+
+  public static jsonToTipoAttributo(json: any): TipoAttributoEntity {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new TipoAttributoEntity(
+      json.id, 
+      json.nome, 
+      json.descr,
+      json.tipodati
+    );
+  }
+
+  public static jsonToAttributo(json: any): AttributoEntity {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new AttributoEntity(
+      json.id, 
+      json.nome, 
+      JsonBaseBuilder.jsonToTipoAttributo(json.tipoAttributo),
+      json.entitaNome,
+      json.multiplo,
+      json.descr
+    );
   }
 
 }

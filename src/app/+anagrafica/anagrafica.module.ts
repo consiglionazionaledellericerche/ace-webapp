@@ -57,6 +57,8 @@ import { DelegaListComponent } from './delega/delega-list.component';
 import { DelegaShowComponent } from './delega/delega-show.component';
 import {SiperModule} from '../+siper/siper.module';
 import {SiperRecapitoService} from '../+siper/siperrecapito/siper-recapito.service';
+import { AttributoService } from '../+configurazione/attributo/attributo.service';
+
 
 @NgModule({
   declarations: [
@@ -134,7 +136,8 @@ import {SiperRecapitoService} from '../+siper/siperrecapito/siper-recapito.servi
     RuoloService,         // capire se sono usati
 
     DelegaService,
-    SiperRecapitoService
+    SiperRecapitoService,
+    AttributoService
   ],
   entryComponents: [
     EntitaLocaleEditFormComponent,
