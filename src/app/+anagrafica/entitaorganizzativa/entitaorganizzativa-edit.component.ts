@@ -127,19 +127,8 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
           <app-control-text [prepend]="'fax'" formControlName="fax"></app-control-text>
           <app-control-text 
             [prepend]="'phone'" 
-            [ttipAppend]="'Aggiungi un nuovo Telefono'" 
-            [append]="'plus text-primary btn btn-sm btn-link'" 
-            (onAppendClick)="addPhoneItem($event)"          
             formControlName="telefono">
-          </app-control-text>
-          <app-form-layout-valore-attributi #attributiTelefono 
-            [attributiForm]="form" 
-            [formAttributiName]="'phones'"
-            [prepend]="'phone'" 
-            [filter]="'telefono'" 
-            [valoreattributi]="entity.valoreAttributoWebDtos">
-          </app-form-layout-valore-attributi>
-   
+          </app-control-text>  
           <app-control-text formControlName="telefono2"></app-control-text>
           <app-control-text formControlName="telefono3"></app-control-text>
 
@@ -188,7 +177,6 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
   public validatorEmail = Validators.email;
 
   @ViewChild('attributiEMail', {static: false}) attributiEMail: FormTemplateValoreAttributiComponent;
-  @ViewChild('attributiTelefono', {static: false}) attributiTelefono: FormTemplateValoreAttributiComponent;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,
@@ -318,14 +306,6 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         )
       );
     });
-    this.form.value['phones'].forEach(value => {
-      valoreAttributos.push(new ValoreAttributo(
-          undefined,
-          this.attributoTelefono,
-          value
-        )
-      );
-    });
     instance['valoreAttributoWebDtos'] = valoreAttributos;
     return instance;
   }
@@ -347,11 +327,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     return this.attributoService.get('emailufficiale', 'entita_organizzativa').pipe(switchMap(
       (attributo) => {
         this.attributoEMail = attributo;
-        return this.attributoService.get('telefono', 'entita_organizzativa').pipe(switchMap(
-          (attributo) => {
-            this.attributoTelefono = attributo;
-            return observableOf(null);
-          }));    
+        return observableOf(null);
       }));
   }
 
@@ -367,18 +343,4 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     );
     this.attributiEMail.addItem(valoreAttributo);
   }
-
-  public addPhoneItem(event) {
-    let valoreAttributo = new ValoreAttributo(
-      undefined,
-      this.attributoTelefono,
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      undefined
-    );
-    this.attributiTelefono.addItem(valoreAttributo);
-  }
-
 }
