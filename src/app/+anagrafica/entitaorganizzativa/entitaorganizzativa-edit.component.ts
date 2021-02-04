@@ -119,7 +119,7 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
             [formAttributiName]="'emails'"
             [prepend]="'envelope-o'" 
             [filter]="'emailufficiale'" 
-            [valoreattributi]="entity.valoreAttributoWebDtos">
+            [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []">
           </app-form-layout-valore-attributi>
           
           <app-control-text [prepend]="'envelope'" formControlName="pec"></app-control-text>
