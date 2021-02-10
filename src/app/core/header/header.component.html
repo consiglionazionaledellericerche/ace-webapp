@@ -22,17 +22,31 @@
 
         <!--Left side-->
         <ul class="navbar-nav mr-auto">
-
           <div *ngIf="navbarMenu">
             <app-dropdown-navbar *ngFor="let menu of navbarMenu.menus" [active]="menu.isActive()"
                                  [dropdownTitle]="menu.name" [fa]="menu.icon">
-              <div *ngFor="let item of menu.items">
-                <a *ngIf="item.active" class="dropdown-item" [routerLink]="[item.path]" >
-                  <div class="menuitem_icon"><i class="fa fa-{{ item.icon }}" aria-hidden="true"></i></div>
-                  {{ item.label | translate}}
-                </a>
-              </div>
-
+                <li *ngFor="let children of menu.getChildren()" [ngClass]="{'dropdown-submenu': !children.isLeaf()}">
+                    <!-- Ramo di tipo children-->
+                    <a *ngIf="children.isActive() && children.isLeaf()" class="dropdown-item" [routerLink]="[children.path]" >
+                        <div class="menuitem_icon"><i class="fa fa-{{ children.icon }}" aria-hidden="true"></i></div>
+                        {{ children.label | translate}}
+                    </a>
+                    <!-- Ramo di tipo menu-->
+                    <a *ngIf="children.isActive() && !children.isLeaf()" class="dropdown-item" href="#">
+                        <div class="menuitem_icon"><i class="fa fa-{{ children.icon }}" aria-hidden="true"></i></div>
+                        {{ children.name | translate}}
+                    </a>
+                    <ul *ngIf="children.isActive() && !children.isLeaf()" class="dropdown-menu">
+                        <li *ngFor="let children2 of children.getChildren()">
+                            <a *ngIf="children2.isActive()" 
+                                class="dropdown-item"
+                                [routerLink]="[children2.path]" >
+                                <div class="menuitem_icon"><i class="fa fa-{{ children2.icon }}" aria-hidden="true"></i></div>
+                                {{ children2.label | translate}}
+                            </a>
+                        </li>
+                    </ul>
+                </li>
             </app-dropdown-navbar>
           </div>
 

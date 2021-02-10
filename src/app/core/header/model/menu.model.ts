@@ -1,10 +1,10 @@
-import {MenuItem} from './menuitem.model';
+import {MenuNodeModel} from './menu-node.model';
 
-export class Menu {
+export class Menu implements MenuNodeModel{
 
   constructor(public name: string,
               public icon: string,
-              public items: MenuItem[]) {}
+              public nodes: MenuNodeModel[]) {}
 
   /**
    * Il menu è attivo se almeno un item è attivo.
@@ -12,11 +12,19 @@ export class Menu {
    */
   public isActive(): boolean {
     let active = false;
-    this.items.forEach(item => {
-      if (item.active) {
+    this.nodes.forEach(node => {
+      if (node.isActive()) {
         active = true;
       }
     });
     return active;
+  }
+
+  public getChildren(): MenuNodeModel[] {
+    return this.nodes;
+  }
+
+  public isLeaf(): boolean {
+    return false;
   }
 }

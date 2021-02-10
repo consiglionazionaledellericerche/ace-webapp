@@ -40,12 +40,23 @@ export class MenuService {
 
     anagraficaItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Ruoli Assegnati'));
 
-    anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_ORGANIZZATIVA, 'cube', '/anagrafica/entitaorganizzativa', 'Entita Organizzative'));
+    
+    /**
+     * Albero di menu Entita Organizzativa 
+     */
+    const entitaorganizzativaItems = [];
 
+    entitaorganizzativaItems.push(new MenuItem(ServiceReg.ENTITA_ORGANIZZATIVA, 'cube', '/anagrafica/entitaorganizzativa', 'Entita Organizzative'));
+
+    entitaorganizzativaItems.push(new MenuItem(ServiceReg.FASCIA, 'credit-card', '/configurazione/fascia', 'Fasce'));
+
+    anagraficaItems.push(new Menu('entitaOrganizzative', 'cube', entitaorganizzativaItems));
+
+        
+    
     anagraficaItems.push(new MenuItem(ServiceReg.ENTITA_LOCALE, 'map-marker', '/anagrafica/entitalocale', 'Entita Locali'));
 
-    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA, 'users',
-      '/anagrafica/personaentitaorganizzativa', 'Appartenenza'));
+    anagraficaItems.push(new MenuItem(ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA, 'users', '/anagrafica/personaentitaorganizzativa', 'Appartenenza'));
 
     anagraficaItems.push(new MenuItem(ServiceReg.GERARCHIA_TREE, 'sitemap', '/anagrafica/gerarchia-tree', 'Gerarchia'));
 
@@ -54,6 +65,7 @@ export class MenuService {
     const confItems = [];
 
     const allConfItem = new MenuItem(null, 'th-list', '/configurazione', 'Tutte le configurazioni');
+
     allConfItem.dependent = true;
 
     confItems.push(allConfItem);
@@ -61,8 +73,6 @@ export class MenuService {
     confItems.push(new MenuItem(ServiceReg.RUOLO, 'graduation-cap', '/configurazione/ruolo', 'Ruoli', [allConfItem]));
 
     confItems.push(new MenuItem(ServiceReg.CONTESTO, 'object-group', '/configurazione/contesto', 'Contesti', [allConfItem]));
-
-    confItems.push(new MenuItem(ServiceReg.FASCIA, 'credit-card', '/configurazione/fascia', 'Fasce', [allConfItem]));
 
     confItems.push(new MenuItem(ServiceReg.TIPO_ENTITA_ORGANIZZATIVA, 'cubes',
       '/configurazione/tipoentitaorganizzativa', 'Tipi Entita Organizzative', [allConfItem]));

@@ -20,11 +20,11 @@ import {RouterLinkActive} from '@angular/router';
 
       </button>
 
-      <div class="dropdown-menu dropdown-menu-navbar-cnr"
+      <ul class="dropdown-menu dropdown-menu-navbar-cnr"
            [ngClass]="{'invisible': !opened, 'dropdown-menu-right': rightAlignment}"
            [ngStyle]="{'min-width': width}">
         <ng-content></ng-content>
-      </div>
+      </ul>
     </div>
 
   `

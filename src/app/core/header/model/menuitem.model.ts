@@ -1,8 +1,6 @@
-import {CommonService} from '../../../common/controller/common.service';
-import {Injector} from '@angular/core';
-import {Observable} from 'rxjs';
+import {MenuNodeModel} from './menu-node.model';
 
-export class MenuItem {
+export class MenuItem implements MenuNodeModel{
 
   public active = false;                    // l'item sarà visibile
   public dependent = false;                // l'item dipende da altri item
@@ -16,4 +14,15 @@ export class MenuItem {
               public depending?: MenuItem[]) {}
 
 
+  public getChildren(): MenuNodeModel[] {
+    return [];
+  }
+  
+  public isActive(): boolean {
+    return this.active;
+  }
+
+  public isLeaf(): boolean {
+    return true;
+  }
 }
