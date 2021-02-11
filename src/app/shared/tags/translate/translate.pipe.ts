@@ -177,7 +177,14 @@ export const translations = {
   'personaentitaorganizzativa.create.info': 'Creazione di una nuova assegnazione ',
   'personaentitaorganizzativa.edit.info': 'Modifica assegnazione ',
   'personaentitaorganizzativa.validita': 'Assegnazioni valide alla data',
-
+  'fasciaentitaorganizzativa': 'Assegnazione fasce a entità organizzativa',
+  'fasciaentitaorganizzativa.create': 'Nuova Assegnazione Fascia',
+  'fasciaentitaorganizzativa.edit': 'Modifica Assegnazione Fascia',
+  'fasciaentitaorganizzativa.show': 'Riepilogo Assegnazione Fascia',
+  'fasciaentitaorganizzativa.list': 'Assegnazioni Fasce a Entita Organizzative',
+  'fasciaentitaorganizzativa.create.info': 'Creazione di una nuova assegnazione fascia',
+  'fasciaentitaorganizzativa.edit.info': 'Modifica assegnazione fascia',
+  'fasciaentitaorganizzativa.validita': 'Assegnazioni fasce valide alla data',
 
   'delega': 'Delega',
   'deleghe': 'Deleghe',

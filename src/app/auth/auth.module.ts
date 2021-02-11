@@ -8,6 +8,7 @@ import {AuthGuard} from './auth-guard.service';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
 import {PersonaService} from '../+anagrafica/persona/persona.service';
 import {PersonaEntitaOrganizzativaService} from '../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {FasciaEntitaOrganizzativaService} from '../+anagrafica/fasciaentitaorganizzativa/fasciaentitaorganizzativa.service';
 import {RuoloPersonaService} from '../+anagrafica/ruolopersona/ruolopersona.service';
 import {GerarchiaService} from '../+anagrafica/gerarchia/gerarchia.service';
 import {EntitaLocaleService} from '../+anagrafica/entitalocale/entitalocale.service';
@@ -32,6 +33,7 @@ export enum ServiceReg {
   GERARCHIA = 'gerarchia',
   RUOLO_PERSONA = 'ruoloPersona',
   PERSONA_ENTITA_ORGANIZZATIVA = 'personaEntitaOrganizzativa',
+  FASCIA_ENTITA_ORGANIZZATIVA = 'fasciaEntitaOrganizzativa',
   RUOLO = 'ruolo',
   UTENTE = 'utente',
   RUOLO_UTENTE = 'ruoloUtente',
@@ -66,7 +68,9 @@ export enum ServiceReg {
     RuoloPersonaService, {provide: ServiceReg.RUOLO_PERSONA, useExisting: RuoloPersonaService},
     PersonaEntitaOrganizzativaService, {provide: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA,
       useExisting: PersonaEntitaOrganizzativaService},
-
+    FasciaEntitaOrganizzativaService, {provide: ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA,
+      useExisting: FasciaEntitaOrganizzativaService},
+  
     RuoloService, {provide: ServiceReg.RUOLO, useExisting: RuoloService},
     UtenteService, {provide: ServiceReg.UTENTE, useExisting: UtenteService},
     RuoloUtenteService, {provide: ServiceReg.RUOLO_UTENTE, useExisting: RuoloUtenteService},

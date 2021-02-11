@@ -1,0 +1,63 @@
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+    <!-- Title -->
+    <app-layout-title [title]="'fasciaentitaorganizzativa.list'"></app-layout-title>
+
+    <app-layout-wait [loaded]="initialized"></app-layout-wait>
+    <div *ngIf="initialized">
+      <!-- Header : filtro e tasto new -->
+      <app-list-header-layout>
+        <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline clearfix" [formGroup]="filterForm">
+          <app-control-select-model
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'object-group'"
+            [items]="fasce"
+            [showValidation]="false"
+            [allowClear]="true"
+            [placeholder]="'Tutte le fasce'"
+            [ttip]="'fascia'"
+            formControlName="fascia">
+          </app-control-select-model>
+
+          <app-control-select-model
+            [path]="entitaOrganizzativaService.getSelect2Mapping()"
+            [template]="entitaOrganizzativaSelect2"
+            [baseBuilder]="entitaOrganizzativaBuilder"
+            [inline]="true"
+            [noLabel]="true"
+            [prepend]="'cube'"
+            [showValidation]="false"
+            [allowClear]="true"
+            [placeholder]="'Tutte le entità organizzative'"
+            [ttip]="'entitaorganizzativa'"
+            formControlName="entitaorganizzativa"
+          >
+          </app-control-select-model>
+
+          <app-control-datepicker formControlName="data"
+                                  [inline]="true" [noLabel]="true" [showValidation]="false"
+                                  [ttip]="'fasciaentitaorganizzativa.validita'"></app-control-datepicker>
+
+          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+        </form>
+      </app-list-header-layout>
+
+      <!-- List -->
+      <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
+                       [count]="count" (onChangePage)="onChangePage($event)">
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
+
+            <div class="col-sm">
+              {{ item.getLabel() }}
+            </div>
+            <div class="col-sm-6">
+              <app-entitaorganizzativa-label [entity]="item.entitaOrganizzativa"></app-entitaorganizzativa-label>
+            </div>
+
+          </app-list-item>
+        </li>
+      </app-list-layout>
+    </div>

@@ -7,6 +7,7 @@ import {Genere} from '../../+anagrafica/persona/genere.enum';
 import {Persona} from '../../+anagrafica/persona/persona.model';
 import {RuoloUtente} from '../../+configurazione/ruoloutente/ruoloutente.model';
 import {PersonaEntitaOrganizzativa} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
+import {FasciaEntitaOrganizzativa} from '../../+anagrafica/fasciaentitaorganizzativa/fasciaentitaorganizzativa.model';
 import {TipoAppartenenza} from '../../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 import {EntitaLocale} from '../../+anagrafica/entitalocale/entitalocale.model';
@@ -512,6 +513,15 @@ export class JsonBaseBuilder {
       json.multiplo,
       json.descr
     );
+  }
+
+  public static jsonToFasciaEntitaOrganizzativa(json: any): FasciaEntitaOrganizzativa {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new FasciaEntitaOrganizzativa(json.id,
+      JsonBaseBuilder.jsonToFascia(json.fascia),
+      JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa),
+      json.inizioValidita,
+      json.fineValidita);
   }
 
 }

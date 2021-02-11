@@ -17,6 +17,10 @@ import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {FasciaEntitaOrganizzativaListComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-list.component';
+import {FasciaEntitaOrganizzativaEditComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-edit.component';
+import {FasciaEntitaOrganizzativaShowComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-show.component';
+import {FasciaEntitaOrganizzativaService} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
@@ -92,6 +96,13 @@ const adminRoutes: Routes = [
     { path: 'edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
     { path: 'show/:id', component: PersonaEntitaOrganizzativaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA} },
+
+  { path: FasciaEntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: FasciaEntitaOrganizzativaListComponent },
+    { path: 'create', component: FasciaEntitaOrganizzativaEditComponent },
+    { path: 'edit/:id', component: FasciaEntitaOrganizzativaEditComponent },
+    { path: 'show/:id', component: FasciaEntitaOrganizzativaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA} },
 
   { path: GerarchiaTreeService.INTERNAL_ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: GerarchiaTreeComponent },

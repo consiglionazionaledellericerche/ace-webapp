@@ -50,6 +50,8 @@ export class MenuService {
 
     entitaorganizzativaItems.push(new MenuItem(ServiceReg.FASCIA, 'credit-card', '/configurazione/fascia', 'Fasce'));
 
+    entitaorganizzativaItems.push(new MenuItem(ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA, 'link', '/anagrafica/fasciaentitaorganizzativa', 'Associa Fasce'));
+
     anagraficaItems.push(new Menu('entitaOrganizzative', 'cube', entitaorganizzativaItems));
 
         

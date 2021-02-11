@@ -24,6 +24,10 @@ import {PersonaEntitaOrganizzativaListComponent} from './personaentitaorganizzat
 import {PersonaEntitaOrganizzativaEditComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-edit.component';
 import {PersonaEntitaOrganizzativaShowComponent} from './personaentitaorganizzativa/personaentitaorganizzativa-show.component';
 import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa/personaentitaorganizzativa.service';
+import {FasciaEntitaOrganizzativaListComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-list.component';
+import {FasciaEntitaOrganizzativaEditComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-edit.component';
+import {FasciaEntitaOrganizzativaShowComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-show.component';
+import {FasciaEntitaOrganizzativaService} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
 import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
@@ -104,6 +108,10 @@ import { NativeScriptFormsModule } from "nativescript-angular/forms";
     PersonaEntitaOrganizzativaEditComponent,
     PersonaEntitaOrganizzativaShowComponent,
 
+    FasciaEntitaOrganizzativaListComponent,
+    FasciaEntitaOrganizzativaEditComponent,
+    FasciaEntitaOrganizzativaShowComponent,
+
     DelegaListComponent,
     DelegaEditComponent,
     DelegaShowComponent
@@ -130,6 +138,7 @@ import { NativeScriptFormsModule } from "nativescript-angular/forms";
     GerarchiaTreeWizardService,
     RuoloPersonaService,
     PersonaEntitaOrganizzativaService,
+    FasciaEntitaOrganizzativaService,
     EntitaLocaleService,
     TipoEntitaLocaleService,
     TipoGerarchiaService, // capire se sono usati
