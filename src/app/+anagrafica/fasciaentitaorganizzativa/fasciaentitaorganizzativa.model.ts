@@ -3,7 +3,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {Helpers} from '../../common/helpers/helpers';
-import { Fascia } from '@src/app/+configurazione/fascia/fascia.model';
+import { Fascia } from '../../+configurazione/fascia/fascia.model';
 
 export class FasciaEntitaOrganizzativa extends Period {
 
