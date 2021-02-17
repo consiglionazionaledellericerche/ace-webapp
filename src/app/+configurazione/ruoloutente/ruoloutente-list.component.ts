@@ -51,6 +51,7 @@ export class RuoloUtenteListComponent extends CommonListComponent<RuoloUtente> i
       ruolo: new FormControl(null),
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(null),
+      includiSottostrutture: new FormControl(false),
       data: new FormControl(new Date()),
     });
   }

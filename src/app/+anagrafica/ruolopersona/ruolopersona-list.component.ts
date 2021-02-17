@@ -68,6 +68,16 @@ import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment
           >
           </app-control-select-model>
 
+          <app-control-checkbox 
+                  formControlName="includiSottostrutture"
+                  [inline]="true"
+                  [prepend]="'sitemap'"
+                  [noLabel]="true"
+                  [ttip]="'Includi Sottostrutture'"
+                  [showValidation]="false"
+                  [disabled]="this.filterForm.value.entitaorganizzativa == null"
+          ></app-control-checkbox>
+
           <app-control-text formControlName="persona"
                             [inline]="true"
                             [showValidation]="false"
@@ -186,6 +196,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       ruolo: new FormControl(null),
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
+      includiSottostrutture: new FormControl(false),
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
     });
