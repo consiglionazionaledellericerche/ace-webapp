@@ -36,6 +36,16 @@
           >
           </app-control-select-model>
 
+          <app-control-checkbox 
+                  formControlName="includiSottostrutture"
+                  [inline]="true"
+                  [prepend]="'sitemap'"
+                  [noLabel]="true"
+                  [ttip]="'Includi Sottostrutture'"
+                  [showValidation]="false"
+                  [disabled]="this.filterForm.value.entitaorganizzativa == null"
+          ></app-control-checkbox>
+          
           <app-control-text formControlName="persona"
                             [inline]="true"
                             [showValidation]="false"
