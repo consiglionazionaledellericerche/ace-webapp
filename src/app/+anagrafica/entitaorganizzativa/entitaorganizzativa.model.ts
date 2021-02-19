@@ -32,7 +32,7 @@ export class EntitaOrganizzativa extends Period {
                 public fax: string,
                 public valoreAttributoWebDtos: ValoreAttributo[] = undefined,
                 public fasceAppartenenza: FasciaEntitaOrganizzativa[] = undefined,
-                public validDateForFascia: string
+                public validDateForFascia: string = undefined
   ) {
     super(id, inizioValidita, fineValidita);
   }
