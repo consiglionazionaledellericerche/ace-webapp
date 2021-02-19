@@ -47,6 +47,9 @@ export class Select2Template {
       if (entity.idnsip) {
         html = html + '<span><small>  ' + entity.idnsip + '</small> </span>';
       }
+      if (entity.getLabelCurrentFascia()) {
+        html = html + '<span><small>  ' + entity.getLabelCurrentFascia() + '</small> </span>';
+      }
       if (entity.indirizzoPrincipale) {
         html = html + '<br><span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
           entity.indirizzoPrincipale.siglaProvincia) + '</small></span>';

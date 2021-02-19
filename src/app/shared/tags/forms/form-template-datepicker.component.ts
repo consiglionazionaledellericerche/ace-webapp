@@ -1,5 +1,5 @@
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, Optional, Self
+  ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, OnInit, Optional, Output, Self
 } from '@angular/core';
 import {ControlValueAccessor, NgControl} from '@angular/forms';
 import {BsDatepickerConfig, BsLocaleService} from 'ngx-bootstrap/datepicker';
@@ -45,6 +45,8 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
   colorTheme = 'theme-dark-blue';
 
   bsValue: Date;
+
+  @Output() onChangeEvent = new EventEmitter<any>();
 
   bsConfig: Partial<BsDatepickerConfig> =
     Object.assign({}, { containerClass: this.colorTheme });
@@ -110,6 +112,7 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
 
   change(value: Date) {
     this.onChange(value);
+    this.onChangeEvent.emit(value);
   }
 
   classes() {

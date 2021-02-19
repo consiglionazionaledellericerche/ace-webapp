@@ -7,6 +7,7 @@ import {Select2Template} from '../../common/template/select2-template';
 import {Carattere} from './carattere.enum';
 import { EntitaLocale } from '../entitalocale/entitalocale.model';
 import { ValoreAttributo } from '../../common/model/valoreattributo.model';
+import { FasciaEntitaOrganizzativa } from '../fasciaentitaorganizzativa/fasciaentitaorganizzativa.model';
 
 export class EntitaOrganizzativa extends Period {
 
@@ -29,7 +30,9 @@ export class EntitaOrganizzativa extends Period {
                 public telefono2: string,
                 public telefono3: string,
                 public fax: string,
-                public valoreAttributoWebDtos: ValoreAttributo[] = undefined
+                public valoreAttributoWebDtos: ValoreAttributo[] = undefined,
+                public fasceAppartenenza: FasciaEntitaOrganizzativa[] = undefined,
+                public validDateForFascia: string
   ) {
     super(id, inizioValidita, fineValidita);
   }
@@ -95,6 +98,15 @@ export class EntitaOrganizzativa extends Period {
     if (this.indirizzoPrincipale!==null &&  this.indirizzoPrincipale!==undefined) 
       descIndirizzo = descIndirizzo.concat(this.indirizzoPrincipale.getLabel() );
     return descIndirizzo.join(" - ");
+  }
+
+  public getLabelCurrentFascia(): string {
+    if (this.validDateForFascia!==null && this.validDateForFascia!==undefined) {
+      const fasce = this.fasceAppartenenza.filter(fasciaEo=>fasciaEo.belongToPeriod(new Date(this.validDateForFascia)));
+      if (fasce.length>0)
+        return fasce[0].fascia.getLabel();
+    }
+    return undefined;
   }
 }
 

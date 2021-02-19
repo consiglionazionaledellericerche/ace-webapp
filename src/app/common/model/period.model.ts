@@ -13,14 +13,24 @@ export abstract class Period extends Base {
    * @returns {Date}
    */
   getInizio() {
-    return this.inizioValidita ? new Date(this.inizioValidita) : null;
+    if (this.inizioValidita) {
+      const date = new Date(this.inizioValidita);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    return null;
   }
 
   getFine() {
-    return this.fineValidita ? new Date(this.fineValidita) : null;
+    if (this.fineValidita) {
+      const date = new Date(this.fineValidita);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
   }
 
   belongToPeriod(date: Date): boolean {
+    date.setHours(0, 0, 0, 0);
     return this.fromIsActive(date) && this.toIsActive(date);
   }
 
@@ -33,6 +43,8 @@ export abstract class Period extends Base {
   }
 
   periodBelongToPeriod(from, to) {
+    from.setHours(0, 0, 0, 0);
+    to.setHours(0, 0, 0, 0);
     return this.belongToPeriod(from) && this.belongToPeriod(to);
   }
 

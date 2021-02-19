@@ -67,6 +67,8 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
           [pathParams]="{'data': getParamDataInizioValidita()}"
           formControlName="entitaorganizzativa"
           [showAsList]="true"
+          #selectEntitaOrganizzativa
+          (onChangeEvent)="onChangeEntitaOrganizzativa($event)"
         >
         </app-control-select-model>
 
@@ -78,7 +80,11 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
 
         <app-control-text formControlName="note"></app-control-text>
 
-        <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
+        <app-control-datepicker 
+          [label]="'inizioValidita'" 
+          formControlName="inizioValidita"
+          (onChangeEvent)="onChangeInizioValidita($event)"
+        ></app-control-datepicker>
 
         <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
@@ -96,6 +102,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
   public ruoloTemplate = Select2Template.ruoloWithDetail;
   @ViewChild('selectPersona', {static: false}) selectPersona: FormTemplateSelectModelComponent;
+  @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
 
   public entity: RuoloPersona;
 
@@ -225,6 +232,28 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           this.selectPersona.ref.detectChanges();
         }
       });
+    }
+  }
+
+  public onChangeInizioValidita(inizioValidita: String) {
+    if (this.form.value.entitaorganizzativa!==null && this.form.value.entitaorganizzativa!==undefined) {
+      this.form.value.entitaorganizzativa.validDateForFascia = inizioValidita;
+      if (this.selectEntitaOrganizzativa!==undefined) {
+        this.selectEntitaOrganizzativa.selected = this.form.value.entitaorganizzativa;
+        this.selectEntitaOrganizzativa.ref.detectChanges();
+      }
+    }
+  }
+
+  public onChangeEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa) {
+    if (entitaOrganizzativa!=null && entitaOrganizzativa!=undefined) {
+      if (this.form.value.inizioValidita!==null && this.form.value.inizioValidita!==undefined) {
+        entitaOrganizzativa.validDateForFascia = this.form.value.inizioValidita;
+        if (this.selectEntitaOrganizzativa!==undefined) {
+          this.selectEntitaOrganizzativa.selected = this.form.value.entitaorganizzativa;
+          this.selectEntitaOrganizzativa.ref.detectChanges();
+        }
+      }
     }
   }
 }

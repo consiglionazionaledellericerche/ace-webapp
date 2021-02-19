@@ -101,6 +101,12 @@ export class JsonBaseBuilder {
     if (json.indirizzoPrincipale) {
       indirizzoPrincipale = JsonBaseBuilder.jsonToIndirizzo(json.indirizzoPrincipale);
     }
+    let fasceAppartenenza = null;
+    if (json.fasceAppartenenza) {
+      fasceAppartenenza = json.fasceAppartenenza.map(item => {
+        return JsonBaseBuilder.jsonToFasciaEntitaOrganizzativa2(item);
+      });
+    }
 
     return new EntitaOrganizzativa(json.id,
       json.denominazione,
@@ -111,7 +117,6 @@ export class JsonBaseBuilder {
       json.inizioValidita,
       json.fineValidita,
       json.carattere ? new Carattere(json.carattere) : null,
-
       JsonBaseBuilder.jsonToTipoEntitaOrganizzativa(json.tipo),
       indirizzoPrincipale,
       json.entitaLocale,
@@ -122,7 +127,9 @@ export class JsonBaseBuilder {
       json.telefono2,
       json.telefono3,
       json.fax,
-      json.valoreAttributoWebDtos
+      json.valoreAttributoWebDtos,
+      fasceAppartenenza,
+      null
     );
   }
 
@@ -524,4 +531,12 @@ export class JsonBaseBuilder {
       json.fineValidita);
   }
 
+  public static jsonToFasciaEntitaOrganizzativa2(json: any): FasciaEntitaOrganizzativa {
+    JsonBaseBuilder.jsonRequirements(json);
+    return new FasciaEntitaOrganizzativa(json.id,
+      JsonBaseBuilder.jsonToFascia(json.fascia),
+      json.entitaOrganizzativa,
+      json.inizioValidita,
+      json.fineValidita);
+  }
 }
