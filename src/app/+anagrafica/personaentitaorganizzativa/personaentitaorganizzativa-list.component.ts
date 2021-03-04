@@ -12,6 +12,7 @@ import {NavigationService} from '../../core/navigation.service';
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
+import { TipoAppartenenza } from './tiporelazione.enum';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
@@ -26,6 +27,8 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public personaSelect2 = Select2Template.persona;
   public personaBuilder = JsonBaseBuilder.jsonToPersona;
+
+  public tipiAppartenenza = TipoAppartenenza.values();
 
   public constructor(public service: PersonaEntitaOrganizzativaService,
                      protected personaService: PersonaService,
@@ -56,6 +59,7 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
     return new FormGroup({
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(null),
+      tipoAppartenenza: new FormControl(null),
       data: new FormControl(new Date()),
     });
   }

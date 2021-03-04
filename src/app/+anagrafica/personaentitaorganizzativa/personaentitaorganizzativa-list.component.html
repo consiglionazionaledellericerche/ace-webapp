@@ -10,6 +10,18 @@
       <app-list-header-layout>
         <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline clearfix" [formGroup]="filterForm">
 
+
+          <app-control-select-model 
+            formControlName="tipoAppartenenza"
+            [allowClear]="true"
+            [showValidation]="false"
+            [noLabel]="true"
+            [inline]="true"
+            [prepend]="'sitemap'"
+            [placeholder]="'Seleziona tipo relazione'"
+            [enums]="tipiAppartenenza"
+          ></app-control-select-model>
+
           <app-control-text formControlName="persona"
                             [inline]="true"
                             [showValidation]="false"
