@@ -33,13 +33,14 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
   }
   public loadingCsv = false;
 
-  public getCsv() {
+  public getCsv(url? : string) {
+    let path = url || '/csv';
     let params = this.service.appendToImmutableHttpParams(this.filterFormValue(), new HttpParams());
     this.loadingCsv = true; 
     this.configService.getApiBase()
     .pipe(
       switchMap((apiBase) => {
-        return this.httpClient.get(apiBase + this.service.getRequestMapping() + '/csv', {params: params, responseType: 'blob'})
+        return this.httpClient.get(apiBase + this.service.getRequestMapping() + path, {params: params, responseType: 'blob'})
           .pipe(
             map((result) => {
               return result;
