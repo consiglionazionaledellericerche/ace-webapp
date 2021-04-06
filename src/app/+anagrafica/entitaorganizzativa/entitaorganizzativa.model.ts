@@ -101,6 +101,7 @@ export class EntitaOrganizzativa extends Period {
   }
 
   public getLabelCurrentFascia(): string {
+    console.log('Pippo '+this.validDateForFascia);
     if (this.validDateForFascia!==null && this.validDateForFascia!==undefined) {
       const fasce = this.fasceAppartenenza.filter(fasciaEo=>fasciaEo.belongToPeriod(new Date(this.validDateForFascia)));
       if (fasce.length>0)

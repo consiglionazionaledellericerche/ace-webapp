@@ -19,7 +19,6 @@ import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
-import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment-modal.component';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -51,33 +50,6 @@ import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment
           >
           </app-control-select-model>
 
-          <app-control-select-model
-            [path]="entitaOrganizzativaService.getSelect2Mapping()"
-            [pathParams]="{'data': getFilterFormValueData()}"
-            [template]="entitaOrganizzativaSelect2"
-            [baseBuilder]="entitaOrganizzativaBuilder"
-            [inline]="true"
-            [noLabel]="true"
-            [prepend]="'cube'"
-            [showValidation]="false"
-            [allowClear]="true"
-            [placeholder]="'Tutte le entità organizzative'"
-            [ttip]="'entitaorganizzativa'"
-            [disable]="entorgGerarchiaSearchId!=null"
-            formControlName="entitaorganizzativa"
-          >
-          </app-control-select-model>
-
-          <app-control-checkbox 
-                  formControlName="includiSottostrutture"
-                  [inline]="true"
-                  [prepend]="'sitemap'"
-                  [noLabel]="true"
-                  [ttip]="'Includi Sottostrutture'"
-                  [showValidation]="false"
-                  [disabled]="this.filterForm.value.entitaorganizzativa == null"
-          ></app-control-checkbox>
-
           <app-control-text formControlName="persona"
                             [inline]="true"
                             [showValidation]="false"
@@ -100,11 +72,36 @@ import {AttachmentModalComponent} from '../../shared/tags/attachments/attachment
           </app-control-select-model>
 
           <app-control-datepicker formControlName="data"
-                                  [inline]="true" [noLabel]="true" [showValidation]="false"
-                                  [ttip]="'ruolopersona'"></app-control-datepicker>
+              [inline]="true" [noLabel]="true" [showValidation]="false"
+              [ttip]="'ruolopersona'"></app-control-datepicker>
+
+          <app-control-select-model
+              [path]="entitaOrganizzativaService.getSelect2Mapping()"
+              [pathParams]="{'data': getFilterFormValueData()}"
+              [template]="entitaOrganizzativaSelect2"
+              [baseBuilder]="entitaOrganizzativaBuilder"
+              [inline]="true"
+              [noLabel]="true"
+              [prepend]="'cube'"
+              [showValidation]="false"
+              [allowClear]="true"
+              [placeholder]="'Tutte le entità organizzative'"
+              [ttip]="'entitaorganizzativa'"
+              [disable]="entorgGerarchiaSearchId!=null"
+              formControlName="entitaorganizzativa"
+          ></app-control-select-model>
+
+          <app-control-checkbox 
+              *ngIf="this.filterForm.value.entitaorganizzativa != null && entorgGerarchiaSearchId==null"
+              formControlName="includiSottostrutture"
+              [inline]="true"
+              [prepend]="'sitemap'"
+              [noLabel]="true"
+              [ttip]="'Includi Sottostrutture'"
+              [showValidation]="false"
+          ></app-control-checkbox>
 
           <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
-
         </form>
       </app-list-header-layout>
 
@@ -134,6 +131,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
+  public contestoSearchId: number;
   public contestoSearch: Contesto;
   public dataRif: Date;
 
@@ -153,6 +151,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public beforeOnInit(): Observable<any> {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.contestoSearchId = queryParams['contestoSearchId'];
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       this.back = queryParams['back'];
     }); 
@@ -161,16 +160,12 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       this.contesti = result;
 
       if (this.entorgGerarchiaSearchId) {
-        if (result.length==1) {
+        if (result.length==1)
           this.contestoSearch = result[0];
-        } else {
-          const contestoIstituzionale = result.filter(contesto=>{
-                                          return contesto.sigla==="istituzionale";
-                                        });
-          if (contestoIstituzionale.length>0) {
-            this.contestoSearch = contestoIstituzionale[0];
-          }
-        }
+        else if (this.contestoSearchId!== undefined) 
+          this.contestoSearch = result.filter(contesto=>contesto.getId()==this.contestoSearchId)[0];
+        else
+          this.contestoSearch = result.filter(contesto=>contesto.sigla==="istituzionale")[0];
 
         return this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).pipe(switchMap((entity) => {
           this.entorgGerarchiaSearch = entity;
@@ -226,10 +221,15 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
 
   private getQueryParamsCreateButton() {
-    if (this.entorgGerarchiaSearchId)
-      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
-               'back': 1};
+    if (this.entorgGerarchiaSearchId) {
+      if (this.filterForm !== undefined && this.filterForm.value.contesto!==undefined) 
+        return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+                 'contestoSearchId': this.filterForm.value.contesto.getId(),
+                 'back': 1};
+      else
+        return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+                 'back': 1};
+    }
     return {};
   }
-
 }

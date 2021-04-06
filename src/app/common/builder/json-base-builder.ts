@@ -497,7 +497,8 @@ export class JsonBaseBuilder {
     JsonBaseBuilder.jsonRequirements(json);
     return new Fascia(json.id, 
       json.descr, 
-      json.sigla);
+      json.sigla,
+      json.importoIndennita);
   }
 
   public static jsonToTipoAttributo(json: any): TipoAttributoEntity {

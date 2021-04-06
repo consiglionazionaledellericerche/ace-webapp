@@ -20,6 +20,8 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
+      <app-show-text [label]="'importoIndennita'" [value]="entity.importoIndennita"></app-show-text>
+
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>

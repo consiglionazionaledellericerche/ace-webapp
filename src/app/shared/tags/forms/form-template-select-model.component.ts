@@ -65,7 +65,7 @@ declare var $: any;   // not required
                   <div *ngIf="!template">
                     {{ s.getLabel() }}
                   </div>
-                  <div class="ml-auto">
+                  <div class="ml-auto" *ngIf="!disable">
                     <button *ngIf="!this.multiple && !editing" type="button" class="btn btn-outline-primary btn-sm pt-0 pb-0 pl-1 pr-1"
                             (click)="editing=true" title="Modifica">
                       <i class="fa fa-pencil-square-o"></i>

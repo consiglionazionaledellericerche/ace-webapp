@@ -139,32 +139,46 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public onDelete() {
-    this.service.delete(this.form.value.id).subscribe(
+    const crudFragment = this.crudBackFragment() ? this.crudBackFragment() : null;
+    const extras = { relativeTo: this.route};
+
+    if (crudFragment) 
+      extras['queryParams'] = crudFragment;
+
+      this.service.delete(this.form.value.id).subscribe(
       (response) => {
-        this.router.navigate(['../..'], {relativeTo: this.route});
+        this.router.navigate(['../..'], extras);
       },
     );
   }
 
   public onSuccess(value) {
-    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../../show/' + value.getId();
+    const crudRoute = this.crudBackRoute() ? this.crudBackRoute() : '../show/' + value.getId();
+    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../' + crudRoute;
+
+    const crudFragment = this.crudBackFragment() ? this.crudBackFragment() : null;
     const editFragment = this.editBackFragment() ? this.editBackFragment() : null;
     const extras = { relativeTo: this.route};
 
-    if (editFragment) {
+    if (crudFragment) 
+      extras['queryParams'] = crudFragment;
+    else if (editFragment)
       extras['queryParams'] = {'ref': editFragment};
-    }
 
     if (this.isEdit()) {
       return this.router.navigate([editRoute], extras);
     }
 
     if (this.isCreate()) {
-      return this.router.navigate(['../show/' + value.getId()], extras);
+      return this.router.navigate([crudRoute], extras);
     }
   }
 
+  public crudBackRoute(): string { return null; }
+
   public editBackRoute(): string { return null; }
+
+  public crudBackFragment(): {} { return null; }
 
   public editBackFragment(): string { return null; }
 

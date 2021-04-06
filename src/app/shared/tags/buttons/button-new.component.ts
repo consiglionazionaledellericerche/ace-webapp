@@ -1,4 +1,4 @@
-import {Component, Input } from '@angular/core';
+import {Component, Input} from '@angular/core';
 
 @Component({
   selector: 'app-button-new',
@@ -19,6 +19,5 @@ export class ButtonNewComponent {
   @Input() queryParams = {};
 
   @Input() active = false;
-
 }
 

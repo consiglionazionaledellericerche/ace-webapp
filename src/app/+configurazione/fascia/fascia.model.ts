@@ -7,7 +7,8 @@ export class Fascia extends Base {
 
   constructor(protected id: number,
               public descr: string,
-              public sigla: string) {
+              public sigla: string,
+              public importoIndennita: number) {
     super(id);
   }
 

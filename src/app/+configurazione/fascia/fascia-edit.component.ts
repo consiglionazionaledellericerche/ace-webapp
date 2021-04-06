@@ -33,6 +33,11 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
           [ttipAppend]="'required' | translate"
       ></app-control-text>
 
+      <app-control-text 
+          formControlName="importoIndennita" 
+          [type]="'number'" 
+      ></app-control-text>
+
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
     </form>
 
@@ -61,7 +66,8 @@ export class FasciaEditComponent extends CommonEditComponent<Fascia> implements 
     this.form = new FormGroup({
       id: new FormControl(id),
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
+      sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      importoIndennita: new FormControl(entity.importoIndennita)
     });
   }
 
@@ -72,14 +78,16 @@ export class FasciaEditComponent extends CommonEditComponent<Fascia> implements 
 
     this.form = new FormGroup({
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
-      sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)])
+      sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
+      importoIndennita: new FormControl('')
     });
   }
 
   public buildInstance(): Fascia {
     return new Fascia(this.form.value.id,
         this.form.value.descr,
-        this.form.value.sigla
+        this.form.value.sigla,
+        this.form.value.importoIndennita
     );
   }
 }

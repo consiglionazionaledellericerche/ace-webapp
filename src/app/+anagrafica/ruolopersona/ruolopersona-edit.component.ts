@@ -1,3 +1,6 @@
+import {of as observableOf, Observable} from 'rxjs';
+import {switchMap} from 'rxjs/operators';
+
 import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -10,6 +13,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {PersonaService} from '../persona/persona.service';
 import {RuoloService} from '../../+configurazione/ruolo/ruolo.service';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
+import {Contesto} from '../../+configurazione/contesto/contesto.model';
+import {ContestoService} from '../../+configurazione/contesto/contesto.service';
 import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Persona} from '../persona/persona.model';
@@ -46,6 +51,18 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
         </app-control-select-model>
 
         <app-control-select-model
+          [items]="contesti"
+          [template]="contestoTemplate"
+          formControlName="contesto"
+          [disable]="entorgGerarchiaSearchId!=null"
+          [allowClear]="true"
+          [placeholder]="'Seleziona il contesto di appartenenza'"
+          [appendText]="'*'"
+          [ttipAppend]="'required' | translate"
+          (onChangeEvent)="onChangeContesto($event)"
+        ></app-control-select-model>
+
+        <app-control-select-model
           [placeholder]="'Seleziona il ruolo'"
           [items]="ruoli"
           [template]="ruoloTemplate"
@@ -54,8 +71,17 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
           [ttipAppend]="'required' | translate"
           formControlName="ruolo"
           [showAsList]="true"
+          #selectRuolo
         >
         </app-control-select-model>
+
+        <app-control-datepicker 
+          [label]="'inizioValidita'" 
+          formControlName="inizioValidita"
+          (onChangeEvent)="onChangeInizioValidita($event)"
+        ></app-control-datepicker>
+
+        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
         <app-control-select-model
           [path]="entitaOrganizzativaService.getSelect2Mapping()"
@@ -72,23 +98,13 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
         >
         </app-control-select-model>
 
-        <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
-
-        <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+        <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.contesto.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
         
         <app-control-text formControlName="provvedimento"></app-control-text>
 
         <app-control-text formControlName="note"></app-control-text>
 
-        <app-control-datepicker 
-          [label]="'inizioValidita'" 
-          formControlName="inizioValidita"
-          (onChangeEvent)="onChangeInizioValidita($event)"
-        ></app-control-datepicker>
-
-        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
-
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="getQueryParamsBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
       </form>
     </div>
@@ -101,12 +117,18 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
   public ruoloTemplate = Select2Template.ruoloWithDetail;
+  public contestoTemplate = Select2Template.contesto;
+
   @ViewChild('selectPersona', {static: false}) selectPersona: FormTemplateSelectModelComponent;
   @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
+  @ViewChild('selectRuolo', {static: false}) selectRuolo: FormTemplateSelectModelComponent;
 
   public entity: RuoloPersona;
 
+  public allRuoli: Ruolo[];
   public ruoli: Ruolo[];
+  public contesti: Contesto[];
+
   public back;
 
   private today = new Date();
@@ -114,14 +136,17 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
 
+  public contestoSearch: Contesto;
+  public contestoSearchId: number;
+
   public constructor(protected service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
+                     protected contestoService: ContestoService,
                      protected personaService: PersonaService,
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected siperRecapitoService: SiperRecapitoService,
                      protected router: Router,
-                     protected route: ActivatedRoute,
-                     private changeDetector: ChangeDetectorRef) {
+                     protected route: ActivatedRoute) {
     super(service, router, route);
   }
 
@@ -133,22 +158,27 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public buildUpdateForm(id: number, entity: RuoloPersona) {
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
+      this.contestoSearchId = queryParams['contestoSearchId'];
       this.back = queryParams['back'];
     });
-    this.ruoloService.getAll().subscribe( (result2) => {
-      this.ruoli = result2;
-      this.form = new FormGroup({
-        id: new FormControl(id),
-        persona: new FormControl(entity.persona, [Validators.required]),
-        ruolo: new FormControl(entity.ruolo, [Validators.required]),
-        entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
-        note: new FormControl(entity.note),
-        provvedimento: new FormControl(entity.provvedimento),
-        indennita: new FormControl(entity.indennita),
-        importoIndennita: new FormControl(entity.importoIndennita),
-        inizioValidita: new FormControl(entity.getInizio()),
-        fineValidita: new FormControl(entity.getFine()),
-      });
+    if (this.contestoSearchId) {
+      this.contestoSearch = this.contesti.filter( contesto => contesto.getId() == this.contestoSearchId)[0];
+      this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == this.contestoSearchId);
+    } else
+      this.ruoli = this.allRuoli;
+      
+    this.form = new FormGroup({
+      id: new FormControl(id),
+      persona: new FormControl(entity.persona, [Validators.required]),
+      contesto: new FormControl(entity.ruolo.contesto,  [Validators.required]),
+      ruolo: new FormControl(entity.ruolo, [Validators.required]),
+      entitaorganizzativa: new FormControl(entity.entitaOrganizzativa),
+      note: new FormControl(entity.note),
+      provvedimento: new FormControl(entity.provvedimento),
+      indennita: new FormControl(entity.indennita),
+      importoIndennita: new FormControl(entity.importoIndennita),
+      inizioValidita: new FormControl(entity.getInizio()),
+      fineValidita: new FormControl(entity.getFine()),
     });
   }
 
@@ -156,30 +186,22 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     this.route.queryParams.subscribe((queryParams) => {
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
+      this.contestoSearchId = queryParams['contestoSearchId'];
     });
-    this.ruoloService.getRuoliDelegabili().subscribe( (result2) => {
-      this.ruoli = result2;
-      if (this.entorgGerarchiaSearchId) {
-        this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
-          this.form = new FormGroup({
-            id: new FormControl(''),
-            persona: new FormControl(null,  [Validators.required]),
-            ruolo: new FormControl(this.ruoli[0], [Validators.required]),
-            entitaorganizzativa: new FormControl(entity),
-            note: new FormControl(''),
-            provvedimento: new FormControl(''),
-            indennita: new FormControl(true),
-            importoIndennita: new FormControl(''),
-            inizioValidita: new FormControl(null),
-            fineValidita: new FormControl(null)
-          });
-        });
-      } else {
+    if (this.contestoSearchId) {
+      this.contestoSearch = this.contesti.filter( contesto => contesto.getId() == this.contestoSearchId)[0];
+      this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == this.contestoSearchId);
+    } else
+      this.ruoli = this.allRuoli;
+
+    if (this.entorgGerarchiaSearchId) {
+      this.entitaOrganizzativaService.getById(this.entorgGerarchiaSearchId).subscribe((entity) => {
         this.form = new FormGroup({
           id: new FormControl(''),
           persona: new FormControl(null,  [Validators.required]),
+          contesto: new FormControl(this.contestoSearch,  [Validators.required]),
           ruolo: new FormControl(null, [Validators.required]),
-          entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
+          entitaorganizzativa: new FormControl(entity),
           note: new FormControl(''),
           provvedimento: new FormControl(''),
           indennita: new FormControl(true),
@@ -187,8 +209,22 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           inizioValidita: new FormControl(null),
           fineValidita: new FormControl(null)
         });
-      }
-    });
+      });
+    } else {
+      this.form = new FormGroup({
+        id: new FormControl(''),
+        persona: new FormControl(null,  [Validators.required]),
+        contesto: new FormControl(null,  [Validators.required]),
+        ruolo: new FormControl(null, [Validators.required]),
+        entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
+        note: new FormControl(''),
+        provvedimento: new FormControl(''),
+        indennita: new FormControl(true),
+        importoIndennita: new FormControl(''),
+        inizioValidita: new FormControl(null),
+        fineValidita: new FormControl(null)
+      });
+    }
   }
 
   public buildInstance(): RuoloPersona {
@@ -207,13 +243,20 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     );
   }
 
-  private getQueryParamsBack() {
+  public crudBackFragment(): {} {
     if (this.entorgGerarchiaSearchId)
       return { 
-        'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+        'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId,
+        'contestoSearchId': this.contestoSearchId,
         'back': 1
       };
-    return {};
+    return super.crudBackFragment();
+  }
+
+  public crudBackRoute(): string {
+    if (this.entorgGerarchiaSearchId)
+      return '..'; 
+    return super.crudBackRoute();
   }
 
   getParamDataInizioValidita() {  
@@ -255,5 +298,27 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         }
       }
     }
+  }
+
+  public onChangeContesto(contesto: Contesto) {
+    if (contesto!=null && contesto!=undefined) {
+      this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == contesto.getId());
+      if (this.form.value.ruolo!==null && this.form.value.ruolo!==undefined && this.form.value.ruolo.contesto.getId() !== contesto.getId()) {
+        this.selectRuolo.selected = undefined;
+        this.selectRuolo.ref.detectChanges();
+      }
+    }
+  }
+
+  public beforeFormCreation(): Observable<any> {
+    return this.contestoService.getAll().pipe(switchMap(
+      (contesti) => {
+        this.contesti = contesti;
+        return this.ruoloService.getRuoliDelegabili().pipe(switchMap(
+          (ruoli) => {
+            this.allRuoli = ruoli;
+            return observableOf(null);
+        }));
+    }));
   }
 }

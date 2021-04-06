@@ -43,7 +43,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
       <app-attachment-list [entity]="entity" [serviceAttachment]="service"></app-attachment-list>
 
       <app-buttons-layout>
-        <app-button-back [route]="'../..'" [queryparams]="getQueryParamsBack()"></app-button-back>
+        <app-button-back [route]="'../..'" [queryparams]="crudBackFragment()"></app-button-back>
       </app-buttons-layout>
     </div>
   `
@@ -74,7 +74,7 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
     });
   }
 
-  private getQueryParamsBack() {
+  public crudBackFragment(): {} {
     if (this.entorgGerarchiaSearchId)
       return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
                'back': 1};
