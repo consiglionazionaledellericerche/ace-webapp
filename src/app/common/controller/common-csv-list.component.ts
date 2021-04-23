@@ -33,7 +33,7 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
   }
   public loadingCsv = false;
 
-  public getCsv(url? : string) {
+  public getCsv(url? : string, async?: boolean) {
     let path = url || '/csv';
     let params = this.service.appendToImmutableHttpParams(this.filterFormValue(), new HttpParams());
     this.loadingCsv = true; 
@@ -54,9 +54,13 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
       })
     ).subscribe(
       (result: any) => {
-        this.loadingCsv = false;
-        this.changeDetector.detectChanges();
-        saveAs(result, this.service.getRoute() + '.csv');   
+        if (async) {
+          this.apiMessageService.sendMessage(MessageType.SUCCESS,  'Estrazione accodata con successo, al completamento verrà inviata una mail con il file allegato.');
+        } else {
+          this.loadingCsv = false;
+          this.changeDetector.detectChanges();
+          saveAs(result, this.service.getRoute() + '.csv');     
+        }
       }
     );
   }
