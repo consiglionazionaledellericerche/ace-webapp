@@ -55,10 +55,10 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
     ).subscribe(
       (result: any) => {
         this.loadingCsv = false;
+        this.changeDetector.detectChanges();
         if (async) {
           this.apiMessageService.sendMessage(MessageType.SUCCESS,  'Estrazione accodata con successo, al completamento verrà inviata una mail con il file allegato.');
         } else {
-          this.changeDetector.detectChanges();
           saveAs(result, this.service.getRoute() + '.csv');     
         }
       }
