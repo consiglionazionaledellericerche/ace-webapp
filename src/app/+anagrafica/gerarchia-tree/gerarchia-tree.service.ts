@@ -202,11 +202,11 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     }));
   }
 
-  public getCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string) {
+  public getCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string): Observable<any> {
     let params =  new HttpParams().set('data', dataRif ? Helpers.formatDate(dataRif) : '')
       .set('tipo', tipoGerarchia.getId() + '')
       .set('term', term);
-    this.configService.getApiBase()
+    return this.configService.getApiBase()
     .pipe(
       switchMap((apiBase) => {
         return this.httpClient.get(apiBase + this.getApiService() + '/v' + this.getApiVersion() + '/' + 'gerarchia/csv', {params: params, responseType: 'blob'})
@@ -221,10 +221,6 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
             })
           );
       })
-    ).subscribe(
-      (result: any) => {
-        saveAs(result, 'gerarchia.csv');
-      }
     );
   }
 

@@ -46,6 +46,7 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
               return result;
             }),
             catchError( (error: HttpErrorResponse) => {
+              this.loadingCsv = false;
               const springError = new SpringError(error);
               this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
               return observableThrowError(error.error);
@@ -57,7 +58,7 @@ export abstract class CommonListCsvComponent<T extends Base> extends CommonListC
         this.loadingCsv = false;
         this.changeDetector.detectChanges();
         if (async) {
-          this.apiMessageService.sendMessage(MessageType.SUCCESS,  'Estrazione accodata con successo, al completamento verrà inviata una mail con il file allegato.');
+          this.apiMessageService.sendMessage(MessageType.SUCCESS,  'Estrazione accodata con successo, al completamento verrà inviata una email con il file allegato.');
         } else {
           saveAs(result, this.service.getRoute() + '.csv');     
         }

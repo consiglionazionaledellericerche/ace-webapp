@@ -47,7 +47,7 @@
                           class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
 
           <div class="btn-group ml-auto" dropdown placement="bottom right">
-            <button id="button-basic" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+            <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
               <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv

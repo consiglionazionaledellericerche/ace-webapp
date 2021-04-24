@@ -115,6 +115,7 @@ export class GerarchiaTreeComponent implements OnInit {
   vociMenuAttive: {} = {};
   fragment;
   filter;
+  loadingCsv: boolean = false;
 
   form: FormGroup;
 
@@ -203,7 +204,13 @@ export class GerarchiaTreeComponent implements OnInit {
   }
 
   public getCsv() {
-    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter ? this.filter.target.value : '');
+    this.loadingCsv = true;
+    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter ? this.filter.target.value : '').subscribe(
+      (result: any) => {
+        this.loadingCsv = false;
+        saveAs(result, 'gerarchia.csv');
+      }
+    );
   }
 
   private update() {
