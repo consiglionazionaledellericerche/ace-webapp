@@ -1,10 +1,10 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
-import {map} from 'rxjs/operators';
-import {ApiMessageService} from '../../core/api-message.service';
+import {map, switchMap} from 'rxjs/operators';
+import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Contesto} from './contesto.model';
-import {Observable} from 'rxjs';
+import {throwError as observableThrowError, Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
@@ -64,5 +64,11 @@ export class ContestoService extends CommonService<Contesto> {
 
   public getAllContesti(): Observable<Contesto[]> {
     return this.getArray('/all', new HttpParams());
+  }
+
+  public getContesti(fromGerarchia: boolean): Observable<Contesto[]> {
+    if (fromGerarchia)
+      return this.getArray('/all/gerarchia', new HttpParams());
+    return this.getAll();
   }
 }

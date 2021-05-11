@@ -393,11 +393,9 @@ export abstract class CommonService<T extends Base> {
    * @returns {Observable<any>}
    */
   public getAny(relativePath: string, params: HttpParams): Observable<any> {
-
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {
-
           return this.httpClient.get<any>(apiBase + this.getRequestMapping() + relativePath,{params: params})
             .pipe(
               map( (result) => {

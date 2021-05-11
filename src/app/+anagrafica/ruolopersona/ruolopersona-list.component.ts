@@ -156,7 +156,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       this.back = queryParams['back'];
     }); 
 
-    return this.contestoService.getAll().pipe(switchMap((result) => {
+    return this.contestoService.getContesti(this.entorgGerarchiaSearchId!==undefined).pipe(switchMap((result) => {
       this.contesti = result;
 
       if (this.entorgGerarchiaSearchId) {
@@ -194,6 +194,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       includiSottostrutture: new FormControl(false),
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
+      fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined)
     });
   }
 
