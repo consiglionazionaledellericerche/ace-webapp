@@ -17,11 +17,11 @@ export class Delega extends RuoloUtente {
               public fineValidita: string,
               public indennita: boolean,
               public importoIndennita: number,
-
+              public soal: boolean,
               public ruoloUtenteDelegante: number,
               public ruoloEntitaOrganizzativaDelegante: number
   ) {
-    super(id, utente, ruolo, entitaOrganizzativa, note, provvedimento, attivo, delega, inizioValidita, fineValidita, indennita, importoIndennita);
+    super(id, utente, ruolo, entitaOrganizzativa, note, provvedimento, attivo, delega, inizioValidita, fineValidita, indennita, importoIndennita, soal);
   }
 
   // public static getTableKeys() {
