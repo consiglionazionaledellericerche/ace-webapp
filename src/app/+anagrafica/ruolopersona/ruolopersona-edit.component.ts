@@ -100,6 +100,8 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
 
         <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.contesto.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
         
+        <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.soal" formControlName="soal" [label]="'soal'"></app-control-checkbox>
+
         <app-control-text formControlName="provvedimento"></app-control-text>
 
         <app-control-text formControlName="note"></app-control-text>
@@ -177,6 +179,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       provvedimento: new FormControl(entity.provvedimento),
       indennita: new FormControl(entity.indennita),
       importoIndennita: new FormControl(entity.importoIndennita),
+      soal: new FormControl(entity.soal),
       inizioValidita: new FormControl(entity.getInizio()),
       fineValidita: new FormControl(entity.getFine()),
     });
@@ -206,6 +209,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           provvedimento: new FormControl(''),
           indennita: new FormControl(true),
           importoIndennita: new FormControl(''),
+          soal: new FormControl(false),
           inizioValidita: new FormControl(null),
           fineValidita: new FormControl(null)
         });
@@ -221,6 +225,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         provvedimento: new FormControl(''),
         indennita: new FormControl(true),
         importoIndennita: new FormControl(''),
+        soal: new FormControl(false),
         inizioValidita: new FormControl(null),
         fineValidita: new FormControl(null)
       });
@@ -239,7 +244,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       null,
       false,
       this.form.value.indennita,
-      this.form.value.importoIndennita
+      this.form.value.importoIndennita,
+      this.form.value.soal
     );
   }
 

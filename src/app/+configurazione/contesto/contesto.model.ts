@@ -31,4 +31,8 @@ export class Contesto extends Base {
     return new TableRow(this, rowValues);
   }
 
+  public isIstituzionale(): boolean {
+    return this.sigla && this.sigla==="istituzionale";
+  }
+
 }

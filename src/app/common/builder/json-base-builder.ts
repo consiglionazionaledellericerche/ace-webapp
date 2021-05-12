@@ -184,6 +184,7 @@ export class JsonBaseBuilder {
       json.padre, 
       json.assegnabileGlobalmente, 
       json.indennita, 
+      json.soal, 
       JsonBaseBuilder.jsonToContesto(json.contesto),
       json.tipoRuolo ? new TipoRuolo(json.tipoRuolo) : null,
       contestiVisualizzatore, 
@@ -315,7 +316,8 @@ export class JsonBaseBuilder {
       json.inizioValidita,
       json.fineValidita,
       json.indennita,
-      json.importoIndennita);
+      json.importoIndennita,
+      json.soal);
   }
 
   public static jsonToRuoloPersona(json: any): RuoloPersona {
@@ -342,7 +344,8 @@ export class JsonBaseBuilder {
       personaDelegante,
       json.delega,
       json.indennita,
-      json.importoIndennita
+      json.importoIndennita, 
+      json.soal
       );
   }
 

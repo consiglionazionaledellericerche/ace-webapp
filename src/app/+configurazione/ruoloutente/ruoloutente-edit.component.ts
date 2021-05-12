@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloUtenteService} from './ruoloutente.service';
@@ -11,6 +11,8 @@ import {Ruolo} from '../ruolo/ruolo.model';
 import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {UtenteService} from '../utente/utente.service';
+import {FormTemplateSelectModelComponent} from '../../shared/tags/forms/form-template-select-model.component';
+import { EntitaOrganizzativa } from '@src/app/+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
   selector: 'app-ruoloutente-edit',
@@ -38,13 +40,21 @@ import {UtenteService} from '../utente/utente.service';
 
           <app-control-select-model
                   [items]="ruoli"
+                  [placeholder]="'Seleziona il ruolo'"
                   [template]="ruoloTemplate"
-                  [appendText]="'*'"
                   [detailedLabel]="true"
+                  [appendText]="'*'"
                   [ttipAppend]="'required' | translate"
                   formControlName="ruolo"
+                  [showAsList]="true"
+                  #selectRuolo
           >
           </app-control-select-model>
+
+          <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita" (onChangeEvent)="onChangeInizioValidita($event)"
+          ></app-control-datepicker>
+
+          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
           <app-control-select-model
                   [path]="entitaOrganizzativaService.getSelect2Mapping()"
@@ -55,20 +65,17 @@ import {UtenteService} from '../utente/utente.service';
                   [ttipAppend]="'required' | translate"
                   [allowClear]="true"
                   formControlName="entitaorganizzativa"
-          >
+                  #selectEntitaOrganizzativa
+                  (onChangeEvent)="onChangeEntitaOrganizzativa($event)" >
           </app-control-select-model>
 
-          <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
-
-          <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+          <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.contesto.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
   
+          <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.soal" formControlName="soal" [label]="'soal'"></app-control-checkbox>
+
           <app-control-text formControlName="provvedimento"></app-control-text>
 
           <app-control-text formControlName="note"></app-control-text>
-
-          <app-control-datepicker [label]="'inizioValidita'" formControlName="inizioValidita"></app-control-datepicker>
-
-          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
           <app-control-checkbox formControlName="delega" [label]="'delega'"></app-control-checkbox>
 
@@ -92,6 +99,9 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
   public entity: RuoloUtente;
 
   public ruoli: Ruolo[];
+
+  @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
+  @ViewChild('selectRuolo', {static: false}) selectRuolo: FormTemplateSelectModelComponent;
 
   public constructor(protected service: RuoloUtenteService,
                      protected ruoloService: RuoloService,
@@ -118,6 +128,7 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
         provvedimento: new FormControl(entity.provvedimento),
         indennita: new FormControl(entity.indennita),
         importoIndennita: new FormControl(entity.importoIndennita),
+        soal: new FormControl(entity.soal),
         attivo: new FormControl(entity.attivo),
         delega: new FormControl(entity.delega),
         inizioValidita: new FormControl(entity.getInizio()),
@@ -137,8 +148,9 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
         provvedimento: new FormControl(''),
         attivo: new FormControl(true),
         delega: new FormControl(false),
-        indennita: new FormControl(false),
+        indennita: new FormControl(true),
         importoIndennita: new FormControl(''),
+        soal: new FormControl(false),
         inizioValidita: new FormControl(''),
         fineValidita: new FormControl('')
       });
@@ -157,8 +169,30 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
       this.form.value.inizioValidita,
       this.form.value.fineValidita,
       this.form.value.indennita,
-      this.form.value.importoIndennita
+      this.form.value.importoIndennita,
+      this.form.value.soal
     );
   }
 
+  public onChangeInizioValidita(inizioValidita: String) {
+    if (this.form.value.entitaorganizzativa!==null && this.form.value.entitaorganizzativa!==undefined) {
+      this.form.value.entitaorganizzativa.validDateForFascia = inizioValidita;
+      if (this.selectEntitaOrganizzativa!==undefined) {
+        this.selectEntitaOrganizzativa.selected = this.form.value.entitaorganizzativa;
+        this.selectEntitaOrganizzativa.ref.detectChanges();
+      }
+    }
+  }
+
+  public onChangeEntitaOrganizzativa(entitaOrganizzativa: EntitaOrganizzativa) {
+    if (entitaOrganizzativa!=null && entitaOrganizzativa!=undefined) {
+      if (this.form.value.inizioValidita!==null && this.form.value.inizioValidita!==undefined) {
+        entitaOrganizzativa.validDateForFascia = this.form.value.inizioValidita;
+        if (this.selectEntitaOrganizzativa!==undefined) {
+          this.selectEntitaOrganizzativa.selected = this.form.value.entitaorganizzativa;
+          this.selectEntitaOrganizzativa.ref.detectChanges();
+        }
+      }
+    }
+  }
 }

@@ -14,6 +14,7 @@ export class Ruolo extends Base {
               public padre: number,
               public assegnabileGlobalmente: boolean,
               public indennita: boolean,
+              public soal: boolean,
               public contesto: Contesto,
               public tipoRuolo: TipoRuolo,
               public contestiVisualizzatore: Contesto[],

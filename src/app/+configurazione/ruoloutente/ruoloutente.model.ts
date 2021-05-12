@@ -19,7 +19,8 @@ export class RuoloUtente extends Period {
                 public inizioValidita: string,
                 public fineValidita: string,
                 public indennita: boolean,
-                public importoIndennita: number
+                public importoIndennita: number,
+                public soal: boolean
   ) {
     super(id, inizioValidita, fineValidita);
   }

@@ -90,6 +90,10 @@ import {Select2Template} from '../../common/template/select2-template';
 
       </div>
 
+      <app-control-checkbox *ngIf="this.form.value.contesto && this.form.value.contesto.isIstituzionale()"
+            formControlName="soal"
+            [label]="'gestioneSoal'"></app-control-checkbox>
+  
       <div *ngIf="this.form.value.tipoRuolo && !this.form.value.tipoRuolo.isTipoGruppo() && !this.form.value.tipoRuolo.isManagerContesto()">
           <app-control-select-model
               [multiple]="true"
@@ -165,6 +169,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(entity.descr, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(entity.sigla, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(entity.assegnabileGlobalmente),
+      soal: new FormControl(entity.soal),
       ruoloPadre: new FormControl(this.padre),
       contesto: new FormControl(entity.contesto, [Validators.required]),
       tipoRuolo: new FormControl(entity.tipoRuolo, [Validators.required]),
@@ -184,6 +189,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       descr: new FormControl(null, [Validators.required], [descrUnique.validator.bind(descrUnique)]),
       sigla: new FormControl(null, [Validators.required], [siglaUnique.validator.bind(siglaUnique)]),
       assegnabileGlobalmente: new FormControl(false),
+      soal: new FormControl(false),
       ruoloPadre: new FormControl(null),
       contesto: new FormControl(null),
       tipoRuolo: new FormControl(null),
@@ -201,6 +207,7 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.ruoloPadre ? this.form.value.ruoloPadre.getId() : null,
         this.form.value.assegnabileGlobalmente,
         null,
+        this.form.value.soal,
         this.form.value.contesto,
         this.form.value.tipoRuolo,
         this.form.value.contestiVisualizzatore,

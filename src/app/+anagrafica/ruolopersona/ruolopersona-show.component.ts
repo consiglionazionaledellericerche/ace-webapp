@@ -26,9 +26,9 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
       <app-show-text *ngIf="entity.entitaOrganizzativa"
                      [label]="'entitaorganizzativa'" [value]="entity.entitaOrganizzativa.getLabel()"></app-show-text>
 
-      <app-show-text [label]="'indennita'" [value]="entity.indennita"></app-show-text>
+      <app-show-text *ngIf="entity.ruolo && entity.ruolo.contesto.indennita" [label]="'importoIndennita'" [value]="entity.importoIndennita"></app-show-text>
 
-      <app-show-text [label]="'importoIndennita'" [value]="entity.importoIndennita"></app-show-text>
+      <app-show-boolean *ngIf="entity.ruolo && entity.ruolo.soal" [label]="'soal'" [value]="entity.soal"></app-show-boolean>
 
       <app-show-text [label]="'provvedimento'" [value]="entity.provvedimento"></app-show-text>
 
