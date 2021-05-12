@@ -252,6 +252,7 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
       null,
       null,
       null,
+      null,
       null
       );
     delega['utenteDelegante'] = this.utenteId;
