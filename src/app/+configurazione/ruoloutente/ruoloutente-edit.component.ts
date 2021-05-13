@@ -12,7 +12,7 @@ import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {UtenteService} from '../utente/utente.service';
 import {FormTemplateSelectModelComponent} from '../../shared/tags/forms/form-template-select-model.component';
-import { EntitaOrganizzativa } from '@src/app/+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
+import { EntitaOrganizzativa } from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
   selector: 'app-ruoloutente-edit',
