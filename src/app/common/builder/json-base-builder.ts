@@ -370,6 +370,7 @@ export class JsonBaseBuilder {
       json.fineValidita,
       json.indennita,
       json.importoIndennita,
+      json.soal,
       json.ruoloUtenteDelegante,
       json.ruoloEntitaOrganizzativaDelegante);
   }
