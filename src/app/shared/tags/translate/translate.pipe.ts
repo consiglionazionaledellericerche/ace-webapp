@@ -337,6 +337,8 @@ export const translations = {
   'false': 'No',
   'TRUE': 'Dipendenti',
   'FALSE': 'Non Dipendenti',
+  'P': 'Provvisorio',
+  'D': 'Definitivo',
 
   'cancel': 'Annulla',
   'save': 'Salva',

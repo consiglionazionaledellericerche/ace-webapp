@@ -19,6 +19,7 @@ import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
+import {StatoRuoloPersona} from './statoruolopersona.enum';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -76,6 +77,18 @@ import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
               [ttip]="'ruolopersona'"></app-control-datepicker>
 
           <app-control-select-model
+              [inline]="true"
+              [noLabel]="true"
+              [prepend]="'briefcase'"
+              [showValidation]="false"
+              [allowClear]="true"
+              [placeholder]="'Definitivi e Provvisori'"
+              [ttip]="'stato'"
+              [enums]="stato"
+              formControlName="stato">
+          </app-control-select-model>
+
+          <app-control-select-model
               [path]="entitaOrganizzativaService.getSelect2Mapping()"
               [pathParams]="{'data': getFilterFormValueData()}"
               [template]="entitaOrganizzativaSelect2"
@@ -120,6 +133,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
+  public stato = StatoRuoloPersona.values();
 
   public items: RuoloPersona[] = [];
   public ruoli: Ruolo[];
@@ -194,7 +208,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       includiSottostrutture: new FormControl(false),
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
-      fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined)
+      fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined),
+      stato: new FormControl('')
     });
   }
 
