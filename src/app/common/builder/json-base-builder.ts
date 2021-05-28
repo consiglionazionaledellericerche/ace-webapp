@@ -265,6 +265,7 @@ export class JsonBaseBuilder {
       json.dataNascita ? new Date(json.dataNascita) : null,
       json.codiceFiscale,
       json.username,
+      json.telefonoUfficio,
       json.utente,
       json.dataCessazione ? new Date(json.dataCessazione) : null,
       json.dataPrevistaCessazione ? new Date(json.dataPrevistaCessazione) : null,
@@ -274,7 +275,8 @@ export class JsonBaseBuilder {
       json.profilo,
       json.dipendente,
       sede,
-      null);
+      null,
+      json.valoreAttributoWebDtos);
   }
 
   public static jsonToUtente(json: any): Utente {

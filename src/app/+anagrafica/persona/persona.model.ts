@@ -6,8 +6,8 @@ import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {LivelloProfilo} from './livello-profilo.enum';
-import { Optional } from '@angular/core';
 import {SiperRecapito} from '../../+siper/siperrecapito/siper-recapito.model';
+import {ValoreAttributo} from '../../common/model/valoreattributo.model';
 
 export class Persona extends Base {
 
@@ -19,6 +19,7 @@ export class Persona extends Base {
               public dataNascita: Date,
               public codiceFiscale: string,
               public username: string,
+              public telefonoUfficio: string,
               public utente: number,
               public dataCessazione: Date,
               public dataPrevistaCessazione: Date,
@@ -28,7 +29,8 @@ export class Persona extends Base {
               public profilo: string,
               public dipendente: boolean,
               public sede: EntitaOrganizzativa,
-              public siperRecapito: SiperRecapito) {
+              public siperRecapito: SiperRecapito,
+              public valoreAttributoWebDtos: ValoreAttributo[] = undefined) {
     super(id);
   }
 

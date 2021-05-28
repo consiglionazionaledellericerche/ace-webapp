@@ -291,6 +291,7 @@ export const translations = {
   'telefono': 'Telefono',
   'telefono2': 'Telefono 2',
   'telefono3': 'Telefono 3',
+  'telefonoUfficio': 'Telefono',
   'fax': 'Fax',
   'fasciaRequired': 'Associa Fascia',
   

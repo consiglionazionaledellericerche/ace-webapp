@@ -47,11 +47,13 @@ export class FormTemplateValoreAttributiComponent implements OnInit {
   public ngOnInit() {
     this.minusCallback = this.removeItem.bind(this);
     this.attributiForm.addControl(this.formAttributiName, this._formBuilder.array([]));
-    this.valoreattributi.forEach((valoreAttributo: ValoreAttributo) => {
-      if (valoreAttributo.attributo.nome == this.filter) {
-        this.addItem(valoreAttributo);
-      }
-    });
+    if (this.valoreattributi!=undefined) {
+      this.valoreattributi.forEach((valoreAttributo: ValoreAttributo) => {
+        if (valoreAttributo.attributo.nome == this.filter) {
+          this.addItem(valoreAttributo);
+        }
+      });
+    }
   }
   
   get attributiArray() {
