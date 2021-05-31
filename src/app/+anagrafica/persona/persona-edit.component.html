@@ -43,7 +43,7 @@
     <app-control-text formControlName="username"></app-control-text>
 
     <app-control-text 
-        [prepend]="'envelope-o'" 
+        [prepend]="'phone'" 
         [ttipAppend]="'Aggiungi un nuovo numero di telefono ufficio'" 
         [append]="'plus text-primary btn btn-sm btn-link'" 
         (onAppendClick)="addTelefonoUfficioItem($event)" 
@@ -52,7 +52,7 @@
     <app-form-layout-valore-attributi #attributiTelefonoUfficio 
         [attributiForm]="form"
         [formAttributiName]="'telefonoUfficios'"
-        [prepend]="'envelope-o'" 
+        [prepend]="'phone'" 
         [filter]="'telefonoufficio'" 
         [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []">
     </app-form-layout-valore-attributi>
