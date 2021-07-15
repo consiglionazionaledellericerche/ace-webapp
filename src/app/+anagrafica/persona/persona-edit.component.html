@@ -54,7 +54,7 @@
         [formAttributiName]="'telefonoUfficios'"
         [prepend]="'phone'" 
         [filter]="'telefonoufficio'" 
-        [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []">
+        [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []" >
     </app-form-layout-valore-attributi>
 
     <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>

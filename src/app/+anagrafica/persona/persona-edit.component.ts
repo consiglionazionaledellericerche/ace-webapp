@@ -53,7 +53,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(entity.dataNascita),
             codiceFiscale: new FormControl(entity.codiceFiscale),
             username: new FormControl(entity.username),
-            telefonoUfficio: new FormControl(entity.telefonoUfficio),
+            telefonoUfficio: new FormControl(entity.valoreAttributoWebDtos),
             tipoContratto: new FormControl(entity.tipoContratto),
             contratto: new FormControl(entity.contratto),
             livello: new FormControl(entity.livello),

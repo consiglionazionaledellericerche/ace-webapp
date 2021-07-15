@@ -19,7 +19,6 @@ export class Persona extends Base {
               public dataNascita: Date,
               public codiceFiscale: string,
               public username: string,
-              public telefonoUfficio: string,
               public utente: number,
               public dataCessazione: Date,
               public dataPrevistaCessazione: Date,
