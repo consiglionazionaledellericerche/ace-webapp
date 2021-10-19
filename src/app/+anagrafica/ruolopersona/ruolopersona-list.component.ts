@@ -30,7 +30,7 @@ import {StatoRuoloPersona} from './statoruolopersona.enum';
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Title -->
-    <app-layout-title [title]="'ruolipersona'"></app-layout-title>
+    <app-layout-title [title]="getTitle()"></app-layout-title>
 
     <app-layout-wait [loaded]="initialized"></app-layout-wait>
     <div *ngIf="initialized">
@@ -85,6 +85,7 @@ import {StatoRuoloPersona} from './statoruolopersona.enum';
               [placeholder]="'Definitivi e Provvisori'"
               [ttip]="'stato'"
               [enums]="stato"
+              [disable]="isGestioneRuoliProvvisori"
               formControlName="stato">
           </app-control-select-model>
 
@@ -148,6 +149,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public contestoSearchId: number;
   public contestoSearch: Contesto;
   public dataRif: Date;
+  private isGestioneRuoliProvvisori: boolean;
 
   modalRef: BsModalRef;
 
@@ -169,6 +171,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       this.back = queryParams['back'];
     }); 
+
+    this.isGestioneRuoliProvvisori = this.route.routeConfig.path==='provv';
 
     return this.contestoService.getContesti(this.entorgGerarchiaSearchId!==undefined).pipe(switchMap((result) => {
       this.contesti = result;
@@ -209,7 +213,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
       fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined),
-      stato: new FormControl('')
+      stato: new FormControl(this.isGestioneRuoliProvvisori?new StatoRuoloPersona('P'):new StatoRuoloPersona('D'))
     });
   }
 
@@ -248,4 +252,11 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     }
     return {};
   }
+
+  public getTitle() {
+    if (this.isGestioneRuoliProvvisori)
+      return 'ruolipersona.provv';
+    return 'ruolipersona';
+  }
+
 }

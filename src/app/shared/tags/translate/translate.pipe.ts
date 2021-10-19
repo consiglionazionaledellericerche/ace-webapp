@@ -151,6 +151,8 @@ export const translations = {
   'persona.list': 'Elenco Persone',
   'persona.create.info': 'Creazione di una nuova persona ',
   'persona.edit.info': 'Modifica persona ',
+  
+  'ruoliAssegnatiMenu': 'Ruoli Assegnati',
   'ruoliutente': 'Assegnazioni ruolo a utente',
   'ruoloutente': 'Assegnazione ruolo a utente',
   'ruoloutente.create': 'Nuova Assegnazione',
@@ -162,6 +164,7 @@ export const translations = {
   'ruoloutente.validita': 'Assegnazioni valide alla data',
   'ruolipersona': 'Assegnazioni ruolo a persona',
   'ruolopersona': 'Assegnazione ruolo a persona',
+  'ruolipersona.provv': 'Assegnazioni ruolo a persona in stato provvisorio',
   'ruolopersona.create': 'Nuova Assegnazione',
   'ruolopersona.edit': 'Modifica Assegnazione',
   'ruolopersona.show': 'Riepilogo Assegnazione',
@@ -169,6 +172,7 @@ export const translations = {
   'ruolopersona.create.info': 'Creazione di una nuova assegnazione ',
   'ruolopersona.edit.info': 'Modifica assegnazione ',
   'ruolopersona.validita': 'Assegnazioni valide alla data',
+  
   'personaentitaorganizzativa': 'Assegnazione persona a entità organizzativa',
   'personaentitaorganizzativa.create': 'Nuova Assegnazione',
   'personaentitaorganizzativa.edit': 'Modifica Assegnazione',

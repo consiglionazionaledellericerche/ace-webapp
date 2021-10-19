@@ -85,6 +85,7 @@ const adminRoutes: Routes = [
 
   { path: RuoloPersonaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: RuoloPersonaListComponent },
+    { path: 'provv', component: RuoloPersonaListComponent },
     { path: 'create', component: RuoloPersonaEditComponent },
     { path: 'edit/:id', component: RuoloPersonaEditComponent },
     { path: 'show/:id', component: RuoloPersonaShowComponent },

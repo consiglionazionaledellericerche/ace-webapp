@@ -38,7 +38,18 @@ export class MenuService {
 
     anagraficaItems.push(new MenuItem(ServiceReg.PERSONA, 'users', '/anagrafica/persona', 'Persone'));
 
-    anagraficaItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Ruoli Assegnati'));
+    /**
+     * Albero di menu Ruoli Assegnati 
+     */
+    const ruoliAssegnatiItems = [];
+
+    ruoliAssegnatiItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Definitivi'));
+ 
+    ruoliAssegnatiItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona/provv', 'Provvisori'));
+ 
+    anagraficaItems.push(new Menu('ruoliAssegnatiMenu', 'cube', ruoliAssegnatiItems));
+
+    //anagraficaItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Ruoli Assegnati'));
 
     
     /**

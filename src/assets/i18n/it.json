@@ -132,6 +132,8 @@
   "persona.list": "Elenco Persone",
   "persona.create.info": "Creazione di una nuova persona ",
   "persona.edit.info": "Modifica persona ",
+
+  "ruoliAssegnatiMenu": "Ruoli Assegnati",
   "ruoliutente": "Assegnazioni ruolo a utente",
   "ruoloutente": "Assegnazione ruolo a utente",
   "ruoloutente.create": "Nuova Assegnazione",
@@ -142,6 +144,7 @@
   "ruoloutente.edit.info": "Modifica assegnazione ",
   "ruoloutente.validita": "Assegnazioni valide alla data",
   "ruolipersona": "Assegnazioni ruolo a persona",
+  "ruolipersona.provv": "Assegnazioni ruolo a persona in stato provvisorio",
   "ruolopersona": "Assegnazione ruolo a persona",
   "ruolopersona.create": "Nuova Assegnazione",
   "ruolopersona.edit": "Modifica Assegnazione",
