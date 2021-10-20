@@ -236,8 +236,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
                   }));
                 }
                 if (this.entity && this.entity.contesto) {
-                  return this.service.getAll(this.entity.contesto.getId()).pipe(map((ruoli) => {
-                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloGenerico());
+                  return this.service.getAll({'contestoId':this.entity.contesto.getId()}).pipe(map((ruoli) => {
+                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloApplicativo());
                     this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
                   }));
                 }
