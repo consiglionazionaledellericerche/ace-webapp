@@ -82,10 +82,10 @@ import {StatoRuoloPersona} from './statoruolopersona.enum';
               [prepend]="'briefcase'"
               [showValidation]="false"
               [allowClear]="true"
-              [placeholder]="'Definitivi e Provvisori'"
+              [placeholder]="'Tutti gli stati'"
               [ttip]="'stato'"
               [enums]="stato"
-              [disable]="isGestioneRuoliProvvisori"
+              [disable]="!isGestioneRuoliProvvisori"
               formControlName="stato">
           </app-control-select-model>
 
@@ -115,7 +115,7 @@ import {StatoRuoloPersona} from './statoruolopersona.enum';
               [showValidation]="false"
           ></app-control-checkbox>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
+          <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
         </form>
       </app-list-header-layout>
 
@@ -197,7 +197,15 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   }
   
   public setItems(items: RuoloPersona[]) {
-    this.items = items;
+    if (this.isGestioneRuoliProvvisori) {
+      items = items.filter(item=>item.stato.getEnumValue()=='P'||item.stato.getEnumValue()=='E'||item.dataConsolidamento!==null);
+      items.forEach( item=>{
+        if (item.stato.getEnumValue()!='P')
+          item.setPermissions(["SHOW"]);
+      });
+    }
+
+    return this.items = items;
   }
 
   public getItems(): RuoloPersona[] {
@@ -213,7 +221,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
       fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined),
-      stato: new FormControl(this.isGestioneRuoliProvvisori?new StatoRuoloPersona('P'):new StatoRuoloPersona('D'))
+      stato: new FormControl(this.isGestioneRuoliProvvisori?new StatoRuoloPersona('P'):new StatoRuoloPersona('D')),
+      fromGestioneRuoliProvvisori: new FormControl(this.isGestioneRuoliProvvisori)
     });
   }
 

@@ -106,7 +106,8 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
 
         <app-control-text formControlName="note"></app-control-text>
 
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" 
+         [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete()"></app-button-crud>
 
       </form>
     </div>
@@ -141,6 +142,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public contestoSearch: Contesto;
   public contestoSearchId: number;
 
+  private isGestioneRuoliProvvisori: boolean;
+
   public constructor(protected service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected contestoService: ContestoService,
@@ -169,6 +172,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     } else
       this.ruoli = this.allRuoli;
       
+    this.isGestioneRuoliProvvisori = this.route.routeConfig.path.startsWith('provv/edit');
+
     this.form = new FormGroup({
       id: new FormControl(id),
       persona: new FormControl(entity.persona, [Validators.required]),
@@ -245,7 +250,9 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       false,
       this.form.value.indennita,
       this.form.value.importoIndennita,
-      this.form.value.soal
+      this.form.value.soal,
+      null,
+      null
     );
   }
 
@@ -326,5 +333,17 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
             return observableOf(null);
         }));
     }));
+  }
+
+  getTitleButtonDelete() {
+    if (this.isGestioneRuoliProvvisori)
+      return 'noLavorabile'; 
+    return 'delete'
+  }
+
+  getTitleButtonSave() {
+    if (this.isGestioneRuoliProvvisori)
+      return 'consolida'; 
+    return 'save'
   }
 }

@@ -144,7 +144,7 @@
   "ruoloutente.edit.info": "Modifica assegnazione ",
   "ruoloutente.validita": "Assegnazioni valide alla data",
   "ruolipersona": "Assegnazioni ruolo a persona",
-  "ruolipersona.provv": "Assegnazioni ruolo a persona in stato provvisorio",
+  "ruolipersona.provv": "Gestione Assegnazione Ruolo Provvisorio",
   "ruolopersona": "Assegnazione ruolo a persona",
   "ruolopersona.create": "Nuova Assegnazione",
   "ruolopersona.edit": "Modifica Assegnazione",
@@ -349,5 +349,9 @@
   "MANAGER_CONTESTO": "Manager del Contesto",
   "ROLE_GROUP": "Gruppo di Ruoli",
   "helpdesk.create": "HelpDesk",
-  "helpdesk.create.info": "Apri una nuova segnalazione "
+  "helpdesk.create.info": "Apri una nuova segnalazione ",
+
+  "stato.ruolo.persona.P": "Provvisorio",
+  "stato.ruolo.persona.D": "Definitivo",
+  "stato.ruolo.persona.E": "Non lavorabile"
 }

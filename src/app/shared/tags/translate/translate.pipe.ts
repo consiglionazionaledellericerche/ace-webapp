@@ -164,7 +164,7 @@ export const translations = {
   'ruoloutente.validita': 'Assegnazioni valide alla data',
   'ruolipersona': 'Assegnazioni ruolo a persona',
   'ruolopersona': 'Assegnazione ruolo a persona',
-  'ruolipersona.provv': 'Assegnazioni ruolo a persona in stato provvisorio',
+  'ruolipersona.provv': 'Gestione Assegnazione Ruolo Provvisorio',
   'ruolopersona.create': 'Nuova Assegnazione',
   'ruolopersona.edit': 'Modifica Assegnazione',
   'ruolopersona.show': 'Riepilogo Assegnazione',
@@ -342,8 +342,11 @@ export const translations = {
   'false': 'No',
   'TRUE': 'Dipendenti',
   'FALSE': 'Non Dipendenti',
-  'P': 'Provvisorio',
-  'D': 'Definitivo',
+  'stato.ruolo.persona.P': 'Provvisorio',
+  'stato.ruolo.persona.D': 'Definitivo',
+  'stato.ruolo.persona.E': 'Non lavorabile',
+  'stato': 'Stato',
+  'dataConsolidamento': 'Data Consolidamento',
 
   'cancel': 'Annulla',
   'save': 'Salva',
@@ -355,6 +358,9 @@ export const translations = {
   'add': 'Aggiungi',
   'csv': 'Estrai dati in csv',
 
+  'noLavorabile': 'Non Lavorabile',
+  'consolida': 'Consolida',
+  
   'required': 'Obbligatorio',
   'UniqueValidator': 'Deve essere unico',
   'minlength': 'Lunghezza minima non raggiunta',

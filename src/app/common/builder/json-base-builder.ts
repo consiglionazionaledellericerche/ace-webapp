@@ -40,6 +40,7 @@ import { SiperRecapito } from '../../+siper/siperrecapito/siper-recapito.model';
 import { Fascia } from '../../+configurazione/fascia/fascia.model';
 import { TipoAttributoEntity } from '../model/tipoattributoentity.model';
 import { AttributoEntity } from '../model/attributoentity.model';
+import { StatoRuoloPersona } from '../../+anagrafica/ruolopersona/statoruolopersona.enum';
 
 export class JsonBaseBuilder {
 
@@ -346,7 +347,9 @@ export class JsonBaseBuilder {
       json.delega,
       json.indennita,
       json.importoIndennita, 
-      json.soal
+      json.soal,
+      new StatoRuoloPersona(json.stato),
+      json.dataConsolidamento
       );
   }
 

@@ -9,7 +9,8 @@ export class StatoRuoloPersona extends Enum {
   public static values(): StatoRuoloPersona[] {
     return [
         new StatoRuoloPersona('P'),
-        new StatoRuoloPersona('D')
+        new StatoRuoloPersona('D'),
+        new StatoRuoloPersona('E')
     ];
   }
 

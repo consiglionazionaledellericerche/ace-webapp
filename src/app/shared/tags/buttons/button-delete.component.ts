@@ -12,7 +12,7 @@ import {Permission} from '../../../common/model/permission.enum';
             (click)="openModal(template)"
             [ngStyle]="style"
     >
-      <i class="fa fa-trash"></i> <span *ngIf="showLabel"> {{ 'delete' | translate }}</span>
+      <i class="fa fa-trash"></i> <span *ngIf="showLabel"> {{ title | translate }}</span>
     </button>
 
     <ng-template #template>
@@ -48,8 +48,10 @@ export class ButtonDeleteComponent {
 
   @Input() showLabel = false;
 
+  @Input() title = 'delete';
+  
   @Output() confirm = new EventEmitter();
-
+  
   modalRef: BsModalRef;
 
   constructor(private modalService: BsModalService) {}

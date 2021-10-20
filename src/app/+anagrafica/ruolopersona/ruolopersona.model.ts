@@ -5,6 +5,7 @@ import {Persona} from '../persona/persona.model';
 import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {Helpers} from '../../common/helpers/helpers';
+import { StatoRuoloPersona } from './statoruolopersona.enum';
 
 export class RuoloPersona extends Period {
 
@@ -20,13 +21,15 @@ export class RuoloPersona extends Period {
                 public delega: boolean,
                 public indennita: boolean,
                 public importoIndennita: number,
-                public soal: boolean
+                public soal: boolean,
+                public stato: StatoRuoloPersona,
+                public dataConsolidamento: string
               ) {
     super(id, inizioValidita, fineValidita);
   }
 
   public static getTableKeys() {
-    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'Inizio', 'Fine'];
+    return ['persona', 'entitaorganizzativa', 'ruolo', 'contesti', 'stato', "dataConsolidamento", 'Inizio', 'Fine'];
   }
 
   public toTableRow(): TableRow {
@@ -35,6 +38,8 @@ export class RuoloPersona extends Period {
     rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa ? this.entitaOrganizzativa.getLabel() : null, null));
     rowValues.set('ruolo', new TableRowValue(this.ruolo.getLabel(), null));
     rowValues.set('contesti', new TableRowValue(this.ruolo.getContesti(), null));
+    rowValues.set('stato', new TableRowValue(this.stato.getLabelValue(), null, true));
+    rowValues.set('dataConsolidamento', new TableRowValue(Helpers.formatDateView(this.getDataConsolidamento()), null));
     rowValues.set('Inizio', new TableRowValue(Helpers.formatDateView(this.getInizio()), null));
     rowValues.set('Fine', new TableRowValue(Helpers.formatDateView(this.getFine()), null));
     rowValues.set('personaDelegante', new TableRowValue(this.personaDelegante ? this.personaDelegante.getLabel(): null, null));
@@ -49,5 +54,13 @@ export class RuoloPersona extends Period {
     return label;
   }
 
+  getDataConsolidamento() {
+    if (this.dataConsolidamento) {
+      const date = new Date(this.dataConsolidamento);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+    return null;
+  }
 }
 
