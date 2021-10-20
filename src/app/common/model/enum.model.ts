@@ -6,4 +6,8 @@ export abstract class Enum {
     return this.value;
   }
 
+  public getLabelValue() {
+    return this.value;
+  }
+
 }

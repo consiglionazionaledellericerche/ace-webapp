@@ -43,7 +43,7 @@ declare var $: any;   // not required
               </option>
 
               <option *ngFor="let item of enums" [value]=item.getEnumValue() [selected]="isEnumSelected(item.getEnumValue())">
-                {{ item.getEnumValue() | translate }}
+                {{ item.getLabelValue() | translate }}
               </option>
 
               <!--<option *ngIf="isSingleAsync() && selected" [value]="selected"> {{ selected.getLabel() }}</option>-->

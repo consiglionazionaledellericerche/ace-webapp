@@ -13,4 +13,9 @@ export class StatoRuoloPersona extends Enum {
     ];
   }
 
+  public getLabelValue() {
+    return 'stato.ruolo.persona.' + this.value;
+  }
+
+
 }
