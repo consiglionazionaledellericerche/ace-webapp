@@ -92,6 +92,10 @@ export class TableItemComponent {
 
   @Input() serviceAttachment: CommonService<any>;
 
+  @Input() uploadEnabledAttachment: boolean = true;
+
+  @Input() deleteEnabledAttachment: boolean = true;
+
   @Output() delete = new EventEmitter();
 
   @Input() filterForm;
@@ -178,7 +182,9 @@ export class TableItemComponent {
     };
     const initialState = {
       entity: entity,
-      serviceAttachment: this.serviceAttachment
+      serviceAttachment: this.serviceAttachment,
+      uploadEnabled: this.uploadEnabledAttachment, 
+      deleteEnabled: this.deleteEnabledAttachment
     };
     this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
   }

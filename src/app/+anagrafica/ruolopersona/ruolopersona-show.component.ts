@@ -5,6 +5,7 @@ import {RuoloPersonaService} from './ruolopersona.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 import {Select2Template} from '../../common/template/select2-template';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
+import {ServiceReg} from '../../auth/auth.module';
 
 @Component({
   selector: 'app-ruolopersona-show',
@@ -40,7 +41,7 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 
       <app-show-text [label]="'admin'" [value]="entity.admin"></app-show-text>
 
-      <app-attachment-list [entity]="entity" [serviceAttachment]="service"></app-attachment-list>
+      <app-attachment-list [entity]="entity" [serviceAttachment]="service" [uploadEnabled]="!isGestioneRuoliProvvisori" [deleteEnabled]="!isGestioneRuoliProvvisori"></app-attachment-list>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'" [queryparams]="crudBackFragment()"></app-button-back>
@@ -55,6 +56,8 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
   public back;
+
+  private isGestioneRuoliProvvisori: boolean;
 
   public ruoloTemplate = Select2Template.ruolo;
 
@@ -72,6 +75,8 @@ export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona>
       this.entorgGerarchiaSearchId = queryParams['entorgGerarchiaSearchId'];
       this.back = queryParams['back'];
     });
+
+    this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
   }
 
   public crudBackFragment(): {} {

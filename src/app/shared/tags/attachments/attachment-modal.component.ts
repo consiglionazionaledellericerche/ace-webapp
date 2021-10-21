@@ -29,7 +29,7 @@ import {Permission} from '../../../common/model/permission.enum';
           <tr class="">
             <th scope="col">Nome</th>
             <th scope="col">Descrizione</th>
-            <th scope="col">Elimina</th>
+            <th *ngIf="deleteEnabled" scope="col">Elimina</th>
           </tr>
           </thead>
           <tbody>
@@ -40,7 +40,7 @@ import {Permission} from '../../../common/model/permission.enum';
                 </button>
               </td>
               <td>{{ attachment.description }}</td>
-              <td class="text-center">
+              <td class="text-center" *ngIf="deleteEnabled">
                 <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)" [disabled]="disabled">
                   <i class="fa fa-trash" aria-hidden="true"></i>
                 </button>
@@ -77,7 +77,9 @@ export class AttachmentModalComponent implements OnInit {
 
   serviceAttachment: CommonService<any>;
   
-  uploadEnabled: boolean = false;
+  uploadEnabled: boolean = true;
+
+  deleteEnabled: boolean = true;
 
   disabled: boolean = false;
 
@@ -97,7 +99,7 @@ export class AttachmentModalComponent implements OnInit {
         descr: new FormControl(null)
       }
     );
-    this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
+    this.uploadEnabled = this.uploadEnabled && this.entity.hasPermission(Permission.UPDATE);
   }
 
   onSubmit() {

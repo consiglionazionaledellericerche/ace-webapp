@@ -25,6 +25,7 @@ import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoen
 import {CategoriaTipiEoService} from '../+configurazione/categoriatipieo/categoriatipieo.service';
 import { DelegaService } from '../+anagrafica/delega/delega.service';
 import { FasciaService } from '../+configurazione/fascia/fascia.service';
+import { RuoloPersonaProvvService } from '../+anagrafica/ruolopersona/ruolopersona-provv.service';
 
 export enum ServiceReg {
   PERSONA = 'persona',
@@ -32,6 +33,7 @@ export enum ServiceReg {
   ENTITA_LOCALE = 'entitaLocale',
   GERARCHIA = 'gerarchia',
   RUOLO_PERSONA = 'ruoloPersona',
+  RUOLO_PERSONA_PROVV = 'ruoloPersonaProvv',
   PERSONA_ENTITA_ORGANIZZATIVA = 'personaEntitaOrganizzativa',
   FASCIA_ENTITA_ORGANIZZATIVA = 'fasciaEntitaOrganizzativa',
   RUOLO = 'ruolo',
@@ -66,6 +68,7 @@ export enum ServiceReg {
     EntitaLocaleService, {provide: ServiceReg.ENTITA_LOCALE, useExisting: EntitaLocaleService},
     GerarchiaService, {provide: ServiceReg.GERARCHIA, useExisting: GerarchiaService},
     RuoloPersonaService, {provide: ServiceReg.RUOLO_PERSONA, useExisting: RuoloPersonaService},
+    RuoloPersonaProvvService, {provide: ServiceReg.RUOLO_PERSONA_PROVV, useExisting: RuoloPersonaProvvService},
     PersonaEntitaOrganizzativaService, {provide: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA,
       useExisting: PersonaEntitaOrganizzativaService},
     FasciaEntitaOrganizzativaService, {provide: ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA,

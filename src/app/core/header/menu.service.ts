@@ -45,7 +45,7 @@ export class MenuService {
 
     ruoliAssegnatiItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona', 'Definitivi'));
  
-    ruoliAssegnatiItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA, 'graduation-cap', '/anagrafica/ruolopersona/provv', 'Gestione Provvisori'));
+    ruoliAssegnatiItems.push(new MenuItem(ServiceReg.RUOLO_PERSONA_PROVV, 'graduation-cap', '/anagrafica/ruolopersona/provv', 'Gestione Provvisori'));
  
     anagraficaItems.push(new Menu('ruoliAssegnatiMenu', 'cube', ruoliAssegnatiItems));
 

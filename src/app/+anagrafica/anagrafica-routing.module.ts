@@ -50,6 +50,7 @@ import { DelegaEditComponent } from './delega/delega-edit.component';
 import { DelegaService } from './delega/delega.service';
 import { DelegaListComponent } from './delega/delega-list.component';
 import { DelegaShowComponent } from './delega/delega-show.component';
+import { RuoloPersonaProvvService } from './ruolopersona/ruolopersona-provv.service';
 
 const adminRoutes: Routes = [
 
@@ -90,11 +91,11 @@ const adminRoutes: Routes = [
     { path: 'show/:id', component: RuoloPersonaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA} },
 
-  { path: RuoloPersonaService.ROUTE, component: AnagraficaSectionComponent, children: [
-    { path: 'provv', component: RuoloPersonaListComponent },
-    { path: 'provv/edit/:id', component: RuoloPersonaEditComponent },
-    { path: 'provv/show/:id', component: RuoloPersonaShowComponent },
-  ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA} },
+  { path: RuoloPersonaProvvService.ROUTE, component: AnagraficaSectionComponent, children: [
+    { path: '', component: RuoloPersonaListComponent },
+    { path: 'edit/:id', component: RuoloPersonaEditComponent },
+    { path: 'show/:id', component: RuoloPersonaShowComponent },
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA_PROVV} },
 
   { path: PersonaEntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: PersonaEntitaOrganizzativaListComponent },

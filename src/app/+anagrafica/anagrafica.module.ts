@@ -63,7 +63,6 @@ import {SiperModule} from '../+siper/siper.module';
 import {SiperRecapitoService} from '../+siper/siperrecapito/siper-recapito.service';
 import { AttributoService } from '../+configurazione/attributo/attributo.service';
 
-
 @NgModule({
   declarations: [
 

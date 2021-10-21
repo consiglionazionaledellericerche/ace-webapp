@@ -29,7 +29,8 @@ import {CommonService} from '../../../common/controller/common.service';
               <tbody>
               <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
                   [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita"
-                  [serviceAttachment]="serviceAttachment">
+                  [serviceAttachment]="serviceAttachment" [uploadEnabledAttachment]="uploadEnabledAttachment" 
+                  [deleteEnabledAttachment]="deleteEnabledAttachment">
               </tr>
               </tbody>
             </table>
@@ -88,6 +89,10 @@ export class ListLayoutComponent {
   @Input() hasEditValidita = false;
 
   @Input() serviceAttachment: CommonService<any>;
+
+  @Input() uploadEnabledAttachment: boolean = true;
+
+  @Input() deleteEnabledAttachment: boolean = true;
 
   @Input() noEdit = false;
 

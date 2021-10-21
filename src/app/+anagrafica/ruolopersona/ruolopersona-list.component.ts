@@ -20,6 +20,7 @@ import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {StatoRuoloPersona} from './statoruolopersona.enum';
+import {ServiceReg} from '../../auth/auth.module';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -122,7 +123,7 @@ import {StatoRuoloPersona} from './statoruolopersona.enum';
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
                        [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()"
-                       [serviceAttachment]="service">
+                       [serviceAttachment]="service" [uploadEnabledAttachment]="!isGestioneRuoliProvvisori" [deleteEnabledAttachment]="!isGestioneRuoliProvvisori">
       </app-list-layout>
     </div>
     <app-buttons-layout>
@@ -172,7 +173,7 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
       this.back = queryParams['back'];
     }); 
 
-    this.isGestioneRuoliProvvisori = this.route.routeConfig.path==='provv';
+    this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
 
     return this.contestoService.getContesti(this.entorgGerarchiaSearchId!==undefined).pipe(switchMap((result) => {
       this.contesti = result;

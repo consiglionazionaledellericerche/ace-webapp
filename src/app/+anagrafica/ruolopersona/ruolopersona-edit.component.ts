@@ -20,6 +20,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Persona} from '../persona/persona.model';
 import {SiperRecapitoService} from '../../+siper/siperrecapito/siper-recapito.service';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
+import {ServiceReg} from '../../auth/auth.module';
 
 @Component({
   selector: 'app-ruolopersona-edit',
@@ -33,6 +34,8 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
 
       <!-- Header -->
       <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
+      
+      <app-attachment-list *ngIf="entity && entity.id" [entity]="entity" [serviceAttachment]="service" [uploadEnabled]="!isGestioneRuoliProvvisori" [deleteEnabled]="!isGestioneRuoliProvvisori"></app-attachment-list>
 
       <!-- Form -->
       <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
@@ -110,7 +113,7 @@ import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-t
          [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete()"></app-button-crud>
 
       </form>
-    </div>
+      </div>
   `
 })
 export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona> implements OnInit {
@@ -172,7 +175,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     } else
       this.ruoli = this.allRuoli;
       
-    this.isGestioneRuoliProvvisori = this.route.routeConfig.path.startsWith('provv/edit');
+    this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
 
     this.form = new FormGroup({
       id: new FormControl(id),

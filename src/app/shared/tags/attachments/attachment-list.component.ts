@@ -36,13 +36,15 @@ export class AttachmentListComponent implements OnInit {
 
   @Input() serviceAttachment: CommonService<any>;
 
+  @Input() uploadEnabled: boolean = true;
+
+  @Input() deleteEnabled: boolean = true;
+
   attachments: Attachment[];
 
   subscriptions: Subscription[] = [];
 
   modalRef: BsModalRef;
-
-  uploadEnabled: boolean = true;
 
   constructor(private modalService: BsModalService,
               protected apiMessageService: ApiMessageService) {}
@@ -51,7 +53,7 @@ export class AttachmentListComponent implements OnInit {
     this.serviceAttachment.getFiles(this.entity).subscribe(files => {
       this.attachments = files;
     });
-    this.uploadEnabled = this.entity.hasPermission(Permission.UPDATE);
+    this.uploadEnabled = this.uploadEnabled && this.entity.hasPermission(Permission.UPDATE);
   }
 
   public attachmentText() {
@@ -71,7 +73,9 @@ export class AttachmentListComponent implements OnInit {
     const initialState = {
       entity: this.entity,
       attachments: this.attachments,
-      serviceAttachment: this.serviceAttachment
+      serviceAttachment: this.serviceAttachment,
+      uploadEnabled: this.uploadEnabled,
+      deleteEnabled: this.deleteEnabled
     };
     this.subscriptions.push(
       this.modalService.onHide.subscribe((reason: string) => {
