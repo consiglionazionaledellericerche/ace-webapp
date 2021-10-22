@@ -140,7 +140,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
   /**
    * Implementazione callback necessarie alla select2.
    */
-  protected select(e) {
+   public select(e) {
 
     const data = e.params.data;
 
@@ -172,7 +172,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     }
   }
 
-  protected unselect(e) {
+  public unselect(e) {
 
     if (this.multiple) {
       const index = this.selected.indexOf(e, 0);
@@ -299,7 +299,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     this.completeOnChange();
   }
 
-  private completeOnChange() {
+  public completeOnChange() {
     this.onChange(this.selected);
     this.ref.detectChanges();
     this.onChangeEvent.emit(this.selected);

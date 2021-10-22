@@ -54,19 +54,23 @@ import {ServiceReg} from '../../auth/auth.module';
         </app-control-select-model>
 
         <app-control-select-model
+          [placeholder]="'Seleziona il contesto di appartenenza'"
+          [allowClear]="true"
           [items]="contesti"
           [template]="contestoTemplate"
-          formControlName="contesto"
-          [disable]="entorgGerarchiaSearchId!=null"
-          [allowClear]="true"
-          [placeholder]="'Seleziona il contesto di appartenenza'"
+          [detailedLabel]="true"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
+          formControlName="contesto"
+          [showAsList]="true"
+          [disable]="entorgGerarchiaSearchId!=null"
+          #selectContesto
           (onChangeEvent)="onChangeContesto($event)"
         ></app-control-select-model>
 
         <app-control-select-model
           [placeholder]="'Seleziona il ruolo'"
+          [allowClear]="true"
           [items]="ruoli"
           [template]="ruoloTemplate"
           [detailedLabel]="true"
@@ -75,8 +79,9 @@ import {ServiceReg} from '../../auth/auth.module';
           formControlName="ruolo"
           [showAsList]="true"
           #selectRuolo
-        >
-        </app-control-select-model>
+          (onChangeEvent)="onChangeRuolo($event)"
+        ></app-control-select-model>
+
 
         <app-control-datepicker 
           [label]="'inizioValidita'" 
@@ -127,6 +132,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
 
   @ViewChild('selectPersona', {static: false}) selectPersona: FormTemplateSelectModelComponent;
   @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
+  @ViewChild('selectContesto', {static: false}) selectContesto: FormTemplateSelectModelComponent;
   @ViewChild('selectRuolo', {static: false}) selectRuolo: FormTemplateSelectModelComponent;
 
   public entity: RuoloPersona;
@@ -169,7 +175,9 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.contestoSearchId = queryParams['contestoSearchId'];
       this.back = queryParams['back'];
     });
-    if (this.contestoSearchId) {
+    if (entity.ruolo) {
+      this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == entity.ruolo.contesto.getId());
+    } else if (this.contestoSearchId) {
       this.contestoSearch = this.contesti.filter( contesto => contesto.getId() == this.contestoSearchId)[0];
       this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == this.contestoSearchId);
     } else
@@ -319,10 +327,19 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public onChangeContesto(contesto: Contesto) {
     if (contesto!=null && contesto!=undefined) {
       this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == contesto.getId());
-      if (this.form.value.ruolo!==null && this.form.value.ruolo!==undefined && this.form.value.ruolo.contesto.getId() !== contesto.getId()) {
-        this.selectRuolo.selected = undefined;
-        this.selectRuolo.ref.detectChanges();
-      }
+      if (this.form.value.ruolo!==null && this.form.value.ruolo!==undefined && this.form.value.ruolo.contesto.getId() !== contesto.getId())
+        this.selectRuolo.unselect(this.selectRuolo.selected);
+      this.selectRuolo.ngOnInit();
+    } else {
+      this.selectRuolo.unselect(this.selectRuolo.selected);
+      this.ruoli = this.allRuoli;
+    }
+  }
+
+  public onChangeRuolo(ruolo: Ruolo) {
+    if (ruolo!=null && ruolo!=undefined) {
+      this.selectContesto.selected = ruolo.contesto;
+      this.selectContesto.completeOnChange();
     }
   }
 
