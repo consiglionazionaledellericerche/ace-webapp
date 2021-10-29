@@ -40,8 +40,7 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
 
            <button *ngIf="hasUpdate()" class="btn btn-primary btn-sm"
                    [disabled]="!hasUpdate()"
-                   [routerLink]="[editRoute + getItem().getId()]"
-                   [queryParams]="queryparams">
+                   (click)="navigateEdit()">
              <i class="fa fa-edit"></i></button>
 
            <button *ngIf="hasUpdateValidity()"
@@ -104,14 +103,36 @@ export class TableItemComponent {
 
   @Input() queryparams = {};
 
+  @Input() openModal: boolean = false;
+
+  @Output() openEditModal = new EventEmitter();
+
+  @Output() openShowModal = new EventEmitter();
+
   modalRef: BsModalRef;
 
   public navigateShow(key) {
-    this.router.navigate([this.showRoute + this.getItem().getId()],
-      {
-        relativeTo: this.route,
-        queryParams: this.queryparams
-      });
+    if (this.openModal) {
+      this.openShowModal.emit(this.getItem());
+    } else {
+      this.router.navigate([this.showRoute + this.getItem().getId()],
+        {
+          relativeTo: this.route,
+          queryParams: this.queryparams
+        });
+    }
+  }
+
+  public navigateEdit(key) {
+    if (this.openModal) {
+      this.openEditModal.emit(this.getItem());
+    } else {
+      this.router.navigate([this.editRoute + this.getItem().getId()],
+        {
+          relativeTo: this.route,
+          queryParams: this.queryparams
+        });
+    }
   }
 
   buttonStyle() {
@@ -184,7 +205,7 @@ export class TableItemComponent {
       entity: entity,
       serviceAttachment: this.serviceAttachment,
       uploadEnabled: this.uploadEnabledAttachment, 
-      deleteEnabled: this.deleteEnabledAttachment
+      deleteEnabled: this.deleteEnabledAttachment,
     };
     this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
   }

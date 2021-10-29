@@ -23,6 +23,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   public attributiMap: Map<string, Attributo>;
   public valoriAttributiMap: Map<string, AttributoValore>;
 
+  public isModal: boolean=false;
+  private modalRef;
+
   public form: FormGroup;
 
   public breadcrumbs;
@@ -34,26 +37,37 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     this.route.params.subscribe((params) => {
       this.route.queryParams.subscribe( (queryParams) => {
         this.parseQueryParams(queryParams);
-        const id = params['id'];
-        if (id) {
-          this.service.getById(id).subscribe(
-            (entity: T) => {
-              this.setEntity(entity);
-              this.completeEntityFetch().subscribe( () => {
-                this.beforeFormCreation().subscribe(() => {
-                  this.initAttributi().subscribe(() => {
-                    this.buildUpdateForm(id, entity);
-                  });
-                });
+        if (this.entity && this.isModal) {
+          //se viene chiamata come modale e l'entità è impostata
+          this.completeEntityFetch().subscribe( () => {
+            this.beforeFormCreation().subscribe(() => {
+              this.initAttributi().subscribe(() => {
+                this.buildUpdateForm(this.entity.getId(), this.entity);
               });
-            }
-          );
-        } else {
-          this.beforeFormCreation().subscribe(() => {
-            this.initAttributi().subscribe(() => {
-              this.buildCreateForm();
             });
           });
+        } else {
+          const id = params['id'];
+          if (id) {
+            this.service.getById(id).subscribe(
+              (entity: T) => {
+                this.setEntity(entity);
+                this.completeEntityFetch().subscribe( () => {
+                  this.beforeFormCreation().subscribe(() => {
+                    this.initAttributi().subscribe(() => {
+                      this.buildUpdateForm(id, entity);
+                    });
+                  });
+                });
+              }
+            );
+          } else {
+            this.beforeFormCreation().subscribe(() => {
+              this.initAttributi().subscribe(() => {
+                this.buildCreateForm();
+              });
+            });
+          }
         }
       });
     });
@@ -130,6 +144,11 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     }
   }
 
+  public onSave(modalRef) {
+    this.modalRef = modalRef
+    this.onSubmit();
+  }
+
   /**
    * Utile quando voglio chiamare un metodo particolare per effettuare save.
    * @returns {Observable<any>}
@@ -153,24 +172,29 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
   }
 
   public onSuccess(value) {
-    const crudRoute = this.crudBackRoute() ? this.crudBackRoute() : '../show/' + value.getId();
-    const editRoute = this.editBackRoute() ? this.editBackRoute() : '../' + crudRoute;
+    if (!this.isModal) {
+      const crudRoute = this.crudBackRoute() ? this.crudBackRoute() : '../show/' + value.getId();
+      const editRoute = this.editBackRoute() ? this.editBackRoute() : '../' + crudRoute;
 
-    const crudFragment = this.crudBackFragment() ? this.crudBackFragment() : null;
-    const editFragment = this.editBackFragment() ? this.editBackFragment() : null;
-    const extras = { relativeTo: this.route};
+      const crudFragment = this.crudBackFragment() ? this.crudBackFragment() : null;
+      const editFragment = this.editBackFragment() ? this.editBackFragment() : null;
+      const extras = { relativeTo: this.route};
 
-    if (crudFragment) 
-      extras['queryParams'] = crudFragment;
-    else if (editFragment)
-      extras['queryParams'] = {'ref': editFragment};
+      if (crudFragment) 
+        extras['queryParams'] = crudFragment;
+      else if (editFragment)
+        extras['queryParams'] = {'ref': editFragment};
 
-    if (this.isEdit()) {
-      return this.router.navigate([editRoute], extras);
-    }
+      if (this.isEdit()) {
+        return this.router.navigate([editRoute], extras);
+      }
 
-    if (this.isCreate()) {
-      return this.router.navigate([crudRoute], extras);
+      if (this.isCreate()) {
+        return this.router.navigate([crudRoute], extras);
+      }
+    } else if (this.modalRef) {
+      this.entity = value;
+      this.modalRef.hide();
     }
   }
 

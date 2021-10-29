@@ -1,7 +1,7 @@
 import {of as observableOf, Observable} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 
-import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit, Optional, ViewChild} from '@angular/core';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {RuoloPersonaService} from './ruolopersona.service';
@@ -21,104 +21,108 @@ import {Persona} from '../persona/persona.model';
 import {SiperRecapitoService} from '../../+siper/siperrecapito/siper-recapito.service';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 import {ServiceReg} from '../../auth/auth.module';
+import { BsModalRef } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'app-ruolopersona-edit',
   template: `
 
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
     <div *ngIf="isLoaded()">
 
       <!-- Header -->
-      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolopersona'"></app-edit-header-layout>
+      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'ruolopersona'" [isModal]="isModal"></app-edit-header-layout>
       
-      <app-attachment-list *ngIf="entity && entity.id" [entity]="entity" [serviceAttachment]="service" [uploadEnabled]="!isGestioneRuoliProvvisori" [deleteEnabled]="!isGestioneRuoliProvvisori"></app-attachment-list>
+      <app-body-layout [isModal]="isModal">
+        <app-attachment-list *ngIf="entity && entity.id" [entity]="entity" [serviceAttachment]="service" [uploadEnabled]="!isGestioneRuoliProvvisori" [deleteEnabled]="!isGestioneRuoliProvvisori"></app-attachment-list>
 
-      <!-- Form -->
-      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
-        <app-control-select-model
-          [path]="personaService.getSelect2Mapping()"
-          [baseBuilder]="personaBuilder"
-          [template]="personaSelect2"
-          [appendText]="'*'"
-          [placeholder]="'Seleziona persona'"
-          [ttipAppend]="'required' | translate"
-          formControlName="persona"
-          [showAsList]="true"
-          #selectPersona
-          (onChangeEvent)="onChangePersona($event)"
-        >
-        </app-control-select-model>
+        <!-- Form -->
+        <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <app-control-select-model
+            [path]="personaService.getSelect2Mapping()"
+            [baseBuilder]="personaBuilder"
+            [template]="personaSelect2"
+            [appendText]="'*'"
+            [placeholder]="'Seleziona persona'"
+            [ttipAppend]="'required' | translate"
+            formControlName="persona"
+            [showAsList]="true"
+            #selectPersona
+            (onChangeEvent)="onChangePersona($event)"
+          >
+          </app-control-select-model>
 
-        <app-control-select-model
-          [placeholder]="'Seleziona il contesto di appartenenza'"
-          [allowClear]="true"
-          [items]="contesti"
-          [template]="contestoTemplate"
-          [detailedLabel]="true"
-          [appendText]="'*'"
-          [ttipAppend]="'required' | translate"
-          formControlName="contesto"
-          [showAsList]="true"
-          [disable]="entorgGerarchiaSearchId!=null"
-          #selectContesto
-          (onChangeEvent)="onChangeContesto($event)"
-        ></app-control-select-model>
+          <app-control-select-model
+            [placeholder]="'Seleziona il contesto di appartenenza'"
+            [allowClear]="true"
+            [items]="contesti"
+            [template]="contestoTemplate"
+            [detailedLabel]="true"
+            [appendText]="'*'"
+            [ttipAppend]="'required' | translate"
+            formControlName="contesto"
+            [showAsList]="true"
+            [disable]="entorgGerarchiaSearchId!=null"
+            #selectContesto
+            (onChangeEvent)="onChangeContesto($event)"
+          ></app-control-select-model>
 
-        <app-control-select-model
-          [placeholder]="'Seleziona il ruolo'"
-          [allowClear]="true"
-          [items]="ruoli"
-          [template]="ruoloTemplate"
-          [detailedLabel]="true"
-          [appendText]="'*'"
-          [ttipAppend]="'required' | translate"
-          formControlName="ruolo"
-          [showAsList]="true"
-          #selectRuolo
-          (onChangeEvent)="onChangeRuolo($event)"
-        ></app-control-select-model>
+          <app-control-select-model
+            [placeholder]="'Seleziona il ruolo'"
+            [allowClear]="true"
+            [items]="ruoli"
+            [template]="ruoloTemplate"
+            [detailedLabel]="true"
+            [appendText]="'*'"
+            [ttipAppend]="'required' | translate"
+            formControlName="ruolo"
+            [showAsList]="true"
+            #selectRuolo
+            (onChangeEvent)="onChangeRuolo($event)"
+          ></app-control-select-model>
 
 
-        <app-control-datepicker 
-          [label]="'inizioValidita'" 
-          formControlName="inizioValidita"
-          (onChangeEvent)="onChangeInizioValidita($event)"
-        ></app-control-datepicker>
+          <app-control-datepicker 
+            [label]="'inizioValidita'" 
+            formControlName="inizioValidita"
+            (onChangeEvent)="onChangeInizioValidita($event)"
+          ></app-control-datepicker>
 
-        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-        <app-control-select-model
-          [path]="entitaOrganizzativaService.getSelect2Mapping()"
-          [template]="entitaOrganizzativaSelect2"
-          [baseBuilder]="entitaOrganizzativaBuilder"
-          [placeholder]="'Seleziona entita organizzativa'"
-          [allowClear]="true"
-          [disable]="entorgGerarchiaSearchId!=null"
-          [pathParams]="{'data': getParamDataInizioValidita()}"
-          formControlName="entitaorganizzativa"
-          [showAsList]="true"
-          #selectEntitaOrganizzativa
-          (onChangeEvent)="onChangeEntitaOrganizzativa($event)"
-        >
-        </app-control-select-model>
+          <app-control-select-model
+            [path]="entitaOrganizzativaService.getSelect2Mapping()"
+            [template]="entitaOrganizzativaSelect2"
+            [baseBuilder]="entitaOrganizzativaBuilder"
+            [placeholder]="'Seleziona entita organizzativa'"
+            [allowClear]="true"
+            [disable]="entorgGerarchiaSearchId!=null"
+            [pathParams]="{'data': getParamDataInizioValidita()}"
+            formControlName="entitaorganizzativa"
+            [showAsList]="true"
+            #selectEntitaOrganizzativa
+            (onChangeEvent)="onChangeEntitaOrganizzativa($event)"
+          >
+          </app-control-select-model>
 
-        <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.contesto.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
-        
-        <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.soal" formControlName="soal" [label]="'soal'"></app-control-checkbox>
+          <app-control-text *ngIf="this.form.value.ruolo && this.form.value.ruolo.contesto.indennita" formControlName="importoIndennita" [type]="'number'" ></app-control-text>
+          
+          <app-control-checkbox *ngIf="this.form.value.ruolo && this.form.value.ruolo.soal" formControlName="soal" [label]="'soal'"></app-control-checkbox>
 
-        <app-control-text formControlName="provvedimento"></app-control-text>
+          <app-control-text formControlName="provvedimento"></app-control-text>
 
-        <app-control-text formControlName="note"></app-control-text>
+          <app-control-text formControlName="note"></app-control-text>
+        </form>
+      </app-body-layout>
 
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" 
-         [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete()"></app-button-crud>
-
-      </form>
-      </div>
+      <app-footer-layout [isModal]="isModal">
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" [isModal]="isModal" 
+        [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete()" (save)="onSave($event)"></app-button-crud>
+      </app-footer-layout>
+    </div>
   `
 })
 export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona> implements OnInit {
@@ -183,7 +187,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     } else
       this.ruoli = this.allRuoli;
       
-    this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
+    if (!this.isModal)
+      this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
 
     this.form = new FormGroup({
       id: new FormControl(id),

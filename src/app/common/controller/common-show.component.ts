@@ -11,6 +11,8 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
   public entity: T;
 
+  public isModal: boolean=false;
+
   public constructor(protected service: CommonService<T>, protected route: ActivatedRoute) {}
 
   public abstract setEntity(entity: T);
@@ -21,12 +23,17 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
       this.route.queryParams.subscribe( (queryParams) => {
         this.parseQueryParams(queryParams);
         console.log(params);
-        this.fetchEntity(params['id']).subscribe(
-          (entity) => {
-            this.setEntity(entity);
-            this.onEntityFetch();
-          }
-        );
+        if (this.entity && this.isModal) {
+          //se viene chiamata come modale e l'entità è impostata
+          this.onEntityFetch();
+        } else {
+          this.fetchEntity(params['id']).subscribe(
+            (entity) => {
+              this.setEntity(entity);
+              this.onEntityFetch();
+            }
+          );
+        }
       });
     });
 

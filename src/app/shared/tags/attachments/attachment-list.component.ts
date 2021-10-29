@@ -47,7 +47,8 @@ export class AttachmentListComponent implements OnInit {
   modalRef: BsModalRef;
 
   constructor(private modalService: BsModalService,
-              protected apiMessageService: ApiMessageService) {}
+              protected apiMessageService: ApiMessageService,
+              protected bsModalRef: BsModalRef) {}
 
   ngOnInit() {
     this.serviceAttachment.getFiles(this.entity).subscribe(files => {
@@ -68,7 +69,8 @@ export class AttachmentListComponent implements OnInit {
 
   openAttachmentModal() {
     const config = {
-      class: 'modal-dialog-centered modal-lg'
+      class: 'modal-dialog-centered modal-xl',
+      backdrop: false
     };
     const initialState = {
       entity: this.entity,
@@ -84,7 +86,6 @@ export class AttachmentListComponent implements OnInit {
         });
       })
     );
-    
     this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
   }
 }

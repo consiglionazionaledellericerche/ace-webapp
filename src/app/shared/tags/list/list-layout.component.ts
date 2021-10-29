@@ -30,7 +30,8 @@ import {CommonService} from '../../../common/controller/common.service';
               <tr *ngFor="let row of table.rows" app-table-item (delete)="onDelete($event)" [noEdit]="noEdit"
                   [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita"
                   [serviceAttachment]="serviceAttachment" [uploadEnabledAttachment]="uploadEnabledAttachment" 
-                  [deleteEnabledAttachment]="deleteEnabledAttachment">
+                  [deleteEnabledAttachment]="deleteEnabledAttachment" [openModal]="openModal"
+                  (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)">
               </tr>
               </tbody>
             </table>
@@ -100,6 +101,12 @@ export class ListLayoutComponent {
 
   @Output() delete = new EventEmitter();
 
+  @Input() openModal: boolean = false;
+
+  @Output() openEditModal = new EventEmitter();
+
+  @Output() openShowModal = new EventEmitter();
+
   @Input() showPage: boolean = true;
 
   @Input() page_offset = CommonService.PAGE_OFFSET;
@@ -141,5 +148,12 @@ export class ListLayoutComponent {
     return to > this.count ? this.count : to - 1;
   }
 
+  innerOpenEditModal(entity): void {
+    this.openEditModal.emit(entity);
+  }
+
+  innerOpenShowModal(entity): void {
+    this.openShowModal.emit(entity);
+  }
 }
 

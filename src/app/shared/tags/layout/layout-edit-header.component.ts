@@ -1,34 +1,34 @@
-import {Component, Input} from '@angular/core';
+import {Component, Input, OnInit, Optional} from '@angular/core';
+import { BsModalRef } from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 
 @Component({
   selector: 'app-edit-header-layout',
   template: `
 
-    <div *ngIf="!entity">
+      <div *ngIf="!entity">
 
-      <app-layout-title [title]="translationPrefix + '.create'">
-      </app-layout-title>
+        <app-layout-title [title]="translationPrefix + '.create'" [isModal]="isModal">
+        </app-layout-title>
 
-      <alert type="info" *ngIf="showAlert"> {{ translationPrefix + '.create.info' | translate }}
-        <strong>{{ translationPrefix | translate }}</strong>.
-      </alert>
+        <alert type="info" *ngIf="showAlert && !isModal"> {{ translationPrefix + '.create.info' | translate }}
+          <strong>{{ translationPrefix | translate }}</strong>.
+        </alert>
 
-    </div>
+      </div>
 
-    <div *ngIf="entity">
+      <div *ngIf="entity">
 
-      <app-layout-title [title]="translationPrefix + '.edit'">
-      </app-layout-title>
+        <app-layout-title [title]="translationPrefix + '.edit'" [isModal]="isModal">
+        </app-layout-title>
 
-      <alert type="info" *ngIf="showAlert"> {{ translationPrefix + '.edit.info' | translate }}
-        <strong>{{ entity.getLabel() }}</strong>.
-      </alert>
+        <alert type="info" *ngIf="showAlert && !isModal"> {{ translationPrefix + '.edit.info' | translate }}
+          <strong>{{ entity.getLabel() }}</strong>.
+        </alert>
 
-    </div>
+      </div>
 
-    <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
-
+      <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
   `
 })
 export class EditHeaderLayoutComponent {
@@ -41,6 +41,7 @@ export class EditHeaderLayoutComponent {
 
   @Input() showAlert = true;
 
+  @Input() isModal = false;
 
 }
 

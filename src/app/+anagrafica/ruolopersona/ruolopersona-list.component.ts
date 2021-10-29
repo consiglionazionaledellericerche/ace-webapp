@@ -1,7 +1,6 @@
 
 import {map} from 'rxjs/operators';
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {CommonListComponent} from '../../common/controller/common-list.component';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {RuoloPersona} from './ruolopersona.model';
@@ -18,9 +17,12 @@ import {Observable, of} from 'rxjs';
 import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {switchMap} from 'rxjs/operators';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
-import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
+import {BsModalService} from 'ngx-bootstrap/modal';
 import {StatoRuoloPersona} from './statoruolopersona.enum';
 import {ServiceReg} from '../../auth/auth.module';
+import { RuoloPersonaEditComponent } from './ruolopersona-edit.component';
+import { RuoloPersonaShowComponent } from './ruolopersona-show.component';
+import { CommonModalListComponent } from '../../common/controller/common-modal-list.component';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -123,15 +125,16 @@ import {ServiceReg} from '../../auth/auth.module';
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
                        [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()"
-                       [serviceAttachment]="service" [uploadEnabledAttachment]="!isGestioneRuoliProvvisori" [deleteEnabledAttachment]="!isGestioneRuoliProvvisori">
+                       [serviceAttachment]="service" [uploadEnabledAttachment]="!isGestioneRuoliProvvisori" [deleteEnabledAttachment]="!isGestioneRuoliProvvisori"
+                       [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)" >
       </app-list-layout>
     </div>
     <app-buttons-layout>
       <app-button-back *ngIf="back" [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
     </app-buttons-layout>
-  `
+    `
 })
-export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona> implements OnInit {
+export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPersona> implements OnInit {
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
@@ -152,8 +155,6 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
   public dataRif: Date;
   private isGestioneRuoliProvvisori: boolean;
 
-  modalRef: BsModalRef;
-
   public constructor(public service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
                      protected contestoService: ContestoService,
@@ -161,8 +162,8 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
-                     private modalService: BsModalService) {
-    super(service, route, changeDetector, navigationService);
+                     protected modalService: BsModalService) {
+    super(service, route, changeDetector, navigationService, modalService);
   }
 
   public beforeOnInit(): Observable<any> {
@@ -269,4 +270,29 @@ export class RuoloPersonaListComponent extends CommonListComponent<RuoloPersona>
     return 'ruolipersona';
   }
 
+  public getEditComponent() {
+    return RuoloPersonaEditComponent;
+  };
+
+  public getShowComponent() {
+    return RuoloPersonaShowComponent;
+  };
+
+  public openEditModal(entity) {
+    super.openEditModal(entity);
+    this.modalRef.content.isGestioneRuoliProvvisori = this.isGestioneRuoliProvvisori;
+  }
+
+  public openShowModal(entity) {
+    super.openShowModal(entity);
+    this.modalRef.content.isGestioneRuoliProvvisori = this.isGestioneRuoliProvvisori;
+  }
+
+  public initializeItem(item) {
+    if (this.isGestioneRuoliProvvisori) {
+      if (item.stato.getEnumValue()!='P')
+          item.setPermissions(["SHOW"]);
+    }
+    return item;
+  }
 }

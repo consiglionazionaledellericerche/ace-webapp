@@ -4,7 +4,7 @@ import {Component, Input} from '@angular/core';
   selector: 'app-buttons-layout',
   template:
       `
-    <div class="form-group row pt-2 pb-2">
+    <div [ngClass]="{'row':true, 'form-group pt-2 pb-2':!isModal}"> 
       <div class="col-sm-2"></div>
       <div class="col-sm-10">
         <ng-content></ng-content>
@@ -12,6 +12,6 @@ import {Component, Input} from '@angular/core';
     </div>
   `})
 export class ButtonsLayoutComponent {
-
+  @Input() isModal = false;
 }
 

@@ -16,7 +16,7 @@ import {Permission} from '../../../common/model/permission.enum';
   selector: 'app-attachment-modal',
   template:
     `
-      <div class="modal-header">
+      <div class="modal-header alert-info">
         <h4 *ngIf="entity" class="modal-title pull-left">Gestione allegati per {{ entity.getLabel() }}</h4>
         <h4 *ngIf="!entity" class="modal-title pull-left">Gestione allegati</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
@@ -84,9 +84,7 @@ export class AttachmentModalComponent implements OnInit {
   disabled: boolean = false;
 
   constructor(public modalRef: BsModalRef,
-              private configService: ConfigService,
-              protected apiMessageService: ApiMessageService,
-              private httpClient: HttpClient) {}
+              protected apiMessageService: ApiMessageService) {}
 
   ngOnInit() {
     if (!this.attachments) {
