@@ -7,7 +7,7 @@ import {Permission} from '../../../common/model/permission.enum';
   selector: 'app-button-delete',
   template: `
     <button type="button"
-            class="btn btn-danger btn-sm" [ngClass]="classes"
+            class="btn btn-danger" [ngClass]="classes"
             [disabled]="!canDelete()"
             (click)="openModal(template)"
             [ngStyle]="style"

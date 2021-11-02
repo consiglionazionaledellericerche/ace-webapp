@@ -10,10 +10,9 @@ import {Permission} from '../../../common/model/permission.enum';
 
         <app-button-save [disable]="!valid" [title]="titleSave" (confirm)="onSave($event)"></app-button-save>
 
-        <app-button-delete *ngIf="showDelete()"
+        <app-button-delete class="ml-auto" *ngIf="showDelete()"
           [entity]="entity"
           [showLabel]="true"
-          [classes]="{ 'float-right': true}"
           [title]="titleDelete"
           (confirm)="onDelete()"
         ></app-button-delete>

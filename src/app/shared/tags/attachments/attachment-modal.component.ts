@@ -55,7 +55,7 @@ import {Permission} from '../../../common/model/permission.enum';
           <form [formGroup]="attachmentForm" (ngSubmit)="onSubmit()">
             <app-control-attachment formControlName="file" [disabled]="disabled"></app-control-attachment>
             <app-control-text formControlName="descr" [disabled]="disabled"></app-control-text>
-            <app-buttons-layout>
+            <app-buttons-layout class="d-flex justify-content-end pb-2">
               <app-button-save [disable]="disabled"></app-button-save>
             </app-buttons-layout>
           </form>
