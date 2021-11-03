@@ -61,7 +61,7 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
         <app-button-back [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
       </app-buttons-layout>
 
-      <div class="card" *ngIf="trees">
+      <div class="card mt-2" *ngIf="trees">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
 

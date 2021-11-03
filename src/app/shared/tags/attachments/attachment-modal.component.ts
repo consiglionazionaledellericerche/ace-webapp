@@ -17,8 +17,8 @@ import {Permission} from '../../../common/model/permission.enum';
   template:
     `
       <div class="modal-header alert-info">
-        <h4 *ngIf="entity" class="modal-title pull-left">Gestione allegati per {{ entity.getLabel() }}</h4>
-        <h4 *ngIf="!entity" class="modal-title pull-left">Gestione allegati</h4>
+        <h4 *ngIf="entity" class="modal-title pull-left text-truncate">Gestione allegati per {{ entity.getLabel() }}</h4>
+        <h4 *ngIf="!entity" class="modal-title pull-left text-truncate">Gestione allegati</h4>
         <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
           <span aria-hidden="true">&times;</span>
         </button>

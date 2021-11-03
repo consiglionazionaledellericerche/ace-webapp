@@ -11,7 +11,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 })
 export class ButtonBackComponent {
 
-  constructor(@Optional() public modalRef: BsModalRef){};
+  constructor(@Optional() public modalRef?: BsModalRef){};
 
   @Input() route = '..';
 

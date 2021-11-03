@@ -61,7 +61,7 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 
       </form>
 
-      <div class="card">
+      <div class="card mt-2">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
 

@@ -35,7 +35,7 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
         <app-button-back [route]="'../..'"></app-button-back>
       </app-buttons-layout>
 
-      <div class="card">
+      <div class="card mt-2">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <p>

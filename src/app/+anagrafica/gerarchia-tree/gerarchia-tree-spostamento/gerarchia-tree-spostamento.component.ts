@@ -76,7 +76,7 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
 
       </form>
 
-      <div class="card">
+      <div class="card mt-2">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-question-circle" aria-hidden="true"></i> Aiuto</h5>
           <p>

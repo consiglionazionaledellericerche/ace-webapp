@@ -84,7 +84,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
       </form>
 
-      <div *ngIf="tree" class="card">
+      <div *ngIf="tree" class="card mt-2">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <p>

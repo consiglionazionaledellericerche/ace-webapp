@@ -23,7 +23,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {AlertModule} from 'ngx-bootstrap/alert';
 import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
 import {CollapseModule} from 'ngx-bootstrap/collapse';
-import {BsModalService, ModalModule} from 'ngx-bootstrap/modal';
+import {BsModalRef, BsModalService, ModalModule} from 'ngx-bootstrap/modal';
 import {PaginationModule} from 'ngx-bootstrap/pagination';
 import {PopoverModule} from 'ngx-bootstrap/popover';
 import {TooltipModule} from 'ngx-bootstrap/tooltip';
@@ -220,6 +220,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
   ],
   providers: [
     BsModalService,
+    BsModalRef,
   //   I18n
   //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
   //   // {provide: NgbDateParserFormatter, useClass: NgbDateItParserFormatter}

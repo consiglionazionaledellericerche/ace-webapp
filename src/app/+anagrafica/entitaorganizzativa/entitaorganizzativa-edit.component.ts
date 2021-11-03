@@ -139,7 +139,7 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
       </form>
 
-      <div class="card" *ngIf="trees">
+      <div class="card mt-2" *ngIf="trees">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
           <app-entitaorganizzativa-show-trees [trees]="trees"></app-entitaorganizzativa-show-trees>
