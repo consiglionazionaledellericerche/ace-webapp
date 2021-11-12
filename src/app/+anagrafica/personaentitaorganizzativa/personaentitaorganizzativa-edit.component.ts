@@ -16,60 +16,70 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
   template: `
 
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
     <div *ngIf="isLoaded()">
 
       <!-- Header -->
-      <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
+      <app-edit-header-layout [isModal]="isModal" [form]="form" [entity]="entity" [translationPrefix]="'personaentitaorganizzativa'"></app-edit-header-layout>
+      <app-body-layout [isModal]="isModal">
 
-      <!-- Form -->
-      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <!-- Form -->
+        <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-        <app-control-select-model
-          [path]="personaService.getSelect2Mapping()"
-          [baseBuilder]="personaBuilder"
-          [template]="personaTemplate"
-          [placeholder]="'Seleziona persona'"
-          [appendText]="'*'"
-          [ttipAppend]="'required' | translate"
-          formControlName="persona"
-        >
-        </app-control-select-model>
+          <app-control-select-model
+            [path]="personaService.getSelect2Mapping()"
+            [baseBuilder]="personaBuilder"
+            [template]="personaTemplate"
+            [placeholder]="'Seleziona persona'"
+            [appendText]="'*'"
+            [ttipAppend]="'required' | translate"
+            formControlName="persona"
+          >
+          </app-control-select-model>
 
-        <app-control-select-model
-          [path]="entitaOrganizzativaService.getSelect2Mapping()"
-          [template]="entitaOrganizzativaTemplate"
-          [baseBuilder]="entitaOrganizzativaBuilder"
-          [appendText]="'*'"
-          [ttipAppend]="'required' | translate"
-          [placeholder]="'Seleziona entita organizzativa'"
-          formControlName="entitaorganizzativa"
-        >
-        </app-control-select-model>
+          <app-control-select-model
+            [path]="entitaOrganizzativaService.getSelect2Mapping()"
+            [template]="entitaOrganizzativaTemplate"
+            [baseBuilder]="entitaOrganizzativaBuilder"
+            [appendText]="'*'"
+            [ttipAppend]="'required' | translate"
+            [placeholder]="'Seleziona entita organizzativa'"
+            formControlName="entitaorganizzativa"
+          >
+          </app-control-select-model>
 
-        <app-control-select-model formControlName="tipoAppartenenza"
-                                  [allowClear]="true"
-                                  [placeholder]="'Seleziona tipo relazione'"
-                                  [enums]="tipiAppartenenza"
-        ></app-control-select-model>
+          <app-control-select-model formControlName="tipoAppartenenza"
+                                    [allowClear]="true"
+                                    [placeholder]="'Seleziona tipo relazione'"
+                                    [enums]="tipiAppartenenza"
+          ></app-control-select-model>
 
-        <app-control-text formControlName="provvedimento"></app-control-text>
+          <app-control-text formControlName="provvedimento"></app-control-text>
 
-        <app-control-text formControlName="note"></app-control-text>
+          <app-control-text formControlName="note"></app-control-text>
 
-        <app-control-datepicker formControlName="inizioValidita"
-                                [appendText]="'*'"
-                                [ttipAppend]="'required' | translate"
-        ></app-control-datepicker>
+          <app-control-datepicker formControlName="inizioValidita"
+                                  [appendText]="'*'"
+                                  [ttipAppend]="'required' | translate"
+          ></app-control-datepicker>
 
-        <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
+          <app-control-datepicker formControlName="fineValidita"></app-control-datepicker>
 
-        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
-
-      </form>
-
+        </form>
+      </app-body-layout>
+      <app-footer-layout [isModal]="isModal">
+        <app-button-crud 
+          [valid]="form.valid" 
+          [backRoute]="getBack()" 
+          [queryParams]="crudBackFragment()" 
+          [entity]="entity" 
+          [isModal]="isModal" 
+          (delete)="onDelete()" 
+          (save)="onSave($event)">
+        </app-button-crud>
+      </app-footer-layout>
     </div>
 
   `

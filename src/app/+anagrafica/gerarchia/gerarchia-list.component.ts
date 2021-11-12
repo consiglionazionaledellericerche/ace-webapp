@@ -3,7 +3,6 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Gerarchia} from './gerarchia.model';
 import {GerarchiaService} from './gerarchia.service';
-import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.model';
@@ -14,6 +13,8 @@ import {Observable} from 'rxjs';
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
+import { CommonListComponent } from '../../common/controller/common-list.component';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
   selector: 'app-gerarchia',
@@ -92,7 +93,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 
   `
 })
-export class GerarchiaListComponent extends CommonListCsvComponent<Gerarchia> implements OnInit {
+export class GerarchiaListComponent extends CommonListComponent<Gerarchia> implements OnInit, CommonListCsvInterface<Gerarchia> {
 
   public items: Gerarchia[] = [];
 
@@ -106,7 +107,7 @@ export class GerarchiaListComponent extends CommonListCsvComponent<Gerarchia> im
                      protected configService: ConfigService,
                      protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: Gerarchia[]) {

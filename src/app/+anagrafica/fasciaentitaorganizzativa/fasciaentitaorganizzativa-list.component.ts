@@ -12,6 +12,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {Fascia} from '../../+configurazione/fascia/fascia.model';
 import {switchMap} from 'rxjs/operators';
 import {Observable, of} from 'rxjs';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-fasciaentitaorganizzativa',
@@ -34,8 +35,9 @@ export class FasciaEntitaOrganizzativaListComponent extends CommonListComponent<
                      protected fasciaService: FasciaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: FasciaEntitaOrganizzativa[]) {

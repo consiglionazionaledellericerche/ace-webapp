@@ -9,6 +9,7 @@ import { AuthService } from '../../auth/auth.service';
 import { Observable } from 'rxjs';
 import { UtenteService } from '../../+configurazione/utente/utente.service';
 import { map } from 'rxjs/operators';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-deleghe',
@@ -104,8 +105,9 @@ export class DelegaListComponent extends CommonListComponent<Delega> implements 
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
                      protected utenteService: UtenteService,
-                     protected authService: AuthService) {
-    super(service, route, changeDetector, navigationService);
+                     protected authService: AuthService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: Delega[]) {

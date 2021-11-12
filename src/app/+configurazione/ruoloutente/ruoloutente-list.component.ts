@@ -12,6 +12,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
 import { map } from 'rxjs/operators';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-ruoloutente',
@@ -31,8 +32,9 @@ export class RuoloUtenteListComponent extends CommonListComponent<RuoloUtente> i
                      protected entitaOrganizzativaService: EntitaOrganizzativaService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
     this.ruoloService.getAll().subscribe((items) => {
       this.ruoli = items;
     });

@@ -5,7 +5,6 @@ import {TipoContratto} from './tipocontratto.enum';
 import {TipoDipendente} from './tipodipendente.enum';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
-import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {NavigationService} from '../../core/navigation.service';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
@@ -17,13 +16,15 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
+import { CommonListComponent } from '../../common/controller/common-list.component';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
   selector: 'app-persona',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './persona-list.component.html'
 })
-export class PersonaListComponent extends CommonListCsvComponent<Persona> implements OnInit { 
+export class PersonaListComponent extends CommonListComponent<Persona> implements OnInit, CommonListCsvInterface<Persona> { 
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
@@ -46,7 +47,7 @@ export class PersonaListComponent extends CommonListCsvComponent<Persona> implem
                      protected configService: ConfigService,
                      protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public beforeOnInit(): Observable<any> {

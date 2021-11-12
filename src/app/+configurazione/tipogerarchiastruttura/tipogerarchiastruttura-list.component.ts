@@ -11,6 +11,7 @@ import {TipoGerarchia} from '../tipogerarchia/tipogerarchia.model';
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
 import { map } from 'rxjs/operators';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-tipogerarchiastruttura',
@@ -98,8 +99,9 @@ export class TipoGerarchiaStrutturaListComponent extends CommonListComponent<Tip
                      public tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
                      protected navigationService: NavigationService,
                      protected changeDetector: ChangeDetectorRef,
-                     protected route: ActivatedRoute) {
-    super(service, route, changeDetector, navigationService);
+                     protected route: ActivatedRoute,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
 
   }
 

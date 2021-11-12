@@ -5,6 +5,7 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {NavigationService} from '../../core/navigation.service';
 import {CategoriaTipiEo} from './categoriatipieo.model';
 import {CategoriaTipiEoService} from './categoriatipieo.service';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-categoriatipieo',
@@ -46,8 +47,9 @@ export class CategoriaTipiEoListComponent extends CommonListComponent<CategoriaT
   public constructor(public service: CategoriaTipiEoService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: CategoriaTipiEo[]) {

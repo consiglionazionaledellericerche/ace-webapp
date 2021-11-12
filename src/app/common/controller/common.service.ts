@@ -639,6 +639,27 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
+  public getCsv(filterFormValue: any, url? : string, async?: boolean) : Observable<any>{
+    let path = url || '/csv';
+    let params = this.appendToImmutableHttpParams(filterFormValue, new HttpParams());
+    return this.configService.getApiBase()
+    .pipe(
+      switchMap((apiBase) => {
+        return this.httpClient.get(apiBase + this.getRequestMapping() + path, {params: params, responseType: 'blob'})
+          .pipe(
+            map((result) => {
+              return result;
+            }),
+            catchError( (error: HttpErrorResponse) => {
+              const springError = new SpringError(error);
+              this.apiMessageService.sendMessage(MessageType.ERROR,  springError.getRestErrorMessage());
+              return observableThrowError(error.error);
+            })
+          );
+      })
+    );
+  }
+
   public turnIdsIntoEntities(ids: number[], list: T[]): T[] {
     return list.filter(entity => ids.includes(entity.getId()));
   }

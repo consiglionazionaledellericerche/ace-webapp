@@ -18,6 +18,7 @@ import {Base} from '../../common/model/base.model';
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 import {RuoloPersonaService} from '../ruolopersona/ruolopersona.service';
 import {PersonaService} from '../persona/persona.service';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-gerarchia-tree',
@@ -205,7 +206,7 @@ export class GerarchiaTreeComponent implements OnInit {
 
   public getCsv() {
     this.loadingCsv = true;
-    this.gerarchiaTreeService.getCsv(this.form.value.data, this.tipoGerarchia, this.filter ? this.filter.target.value : '').subscribe(
+    this.gerarchiaTreeService.loadCsv(this.form.value.data, this.tipoGerarchia, this.filter ? this.filter.target.value : '').subscribe(
       (result: any) => {
         this.loadingCsv = false;
         saveAs(result, 'gerarchia.csv');

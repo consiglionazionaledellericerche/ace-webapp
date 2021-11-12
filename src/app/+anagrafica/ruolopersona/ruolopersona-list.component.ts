@@ -23,6 +23,7 @@ import {ServiceReg} from '../../auth/auth.module';
 import { RuoloPersonaEditComponent } from './ruolopersona-edit.component';
 import { RuoloPersonaShowComponent } from './ruolopersona-show.component';
 import { CommonModalListComponent } from '../../common/controller/common-modal-list.component';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -162,8 +163,9 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
-                     protected modalService: BsModalService) {
-    super(service, route, changeDetector, navigationService, modalService);
+                     protected modalService: BsModalService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, modalService, apiMessageService);
   }
 
   public beforeOnInit(): Observable<any> {

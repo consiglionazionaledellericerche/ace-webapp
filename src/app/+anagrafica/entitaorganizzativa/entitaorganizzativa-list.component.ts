@@ -3,7 +3,6 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 import {EntitaOrganizzativaService} from './entitaorganizzativa.service';
-import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
@@ -16,13 +15,15 @@ import {TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipoger
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
+import { CommonListComponent } from '../../common/controller/common-list.component';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
   selector: 'app-entitaorganizzativa',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './entitaorganizzativa-list.component.html'
 })
-export class EntitaOrganizzativaListComponent extends CommonListCsvComponent<EntitaOrganizzativa> implements OnInit {
+export class EntitaOrganizzativaListComponent extends CommonListComponent<EntitaOrganizzativa> implements OnInit, CommonListCsvInterface<EntitaOrganizzativa> {
 
   public items: EntitaOrganizzativa[] = [];
 
@@ -41,7 +42,7 @@ export class EntitaOrganizzativaListComponent extends CommonListCsvComponent<Ent
                      protected configService: ConfigService,
                      protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: EntitaOrganizzativa[]) {

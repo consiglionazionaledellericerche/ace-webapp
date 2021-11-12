@@ -202,7 +202,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
     }));
   }
 
-  public getCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string): Observable<any> {
+  public loadCsv(dataRif: Date, tipoGerarchia: TipoGerarchia, term: string): Observable<any> {
     let params =  new HttpParams().set('data', dataRif ? Helpers.formatDate(dataRif) : '')
       .set('tipo', tipoGerarchia.getId() + '')
       .set('term', term);

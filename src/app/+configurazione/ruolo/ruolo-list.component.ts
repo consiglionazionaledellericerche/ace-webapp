@@ -12,6 +12,7 @@ import {Contesto} from '../../+configurazione/contesto/contesto.model';
 import {TipoEntitaOrganizzativa} from '../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
 import {switchMap} from 'rxjs/operators';
 import {TipoRuolo} from './tipo-ruolo.enum';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-ruolo',
@@ -95,8 +96,9 @@ export class RuoloListComponent extends CommonListComponent<Ruolo> implements On
                      protected changeDetector: ChangeDetectorRef,
                      protected contestoService: ContestoService,
                      private tipoEntitaOrganizzativaService: TipoEntitaOrganizzativaService,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public beforeOnInit(): Observable<any> {

@@ -1,5 +1,4 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
@@ -11,15 +10,20 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
-import {ApiMessageService} from '../../core/api-message.service';
+import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import { TipoAppartenenza } from './tiporelazione.enum';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
+import { CommonModalListComponent } from '../../common/controller/common-modal-list.component';
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { PersonaEntitaOrganizzativaEditComponent } from './personaentitaorganizzativa-edit.component';
+import { PersonaEntitaOrganizzativaShowComponent } from './personaentitaorganizzativa-show.component';
 
 @Component({
   selector: 'app-personaentitaorganizzativa',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './personaentitaorganizzativa-list.component.html'
 })
-export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvComponent<PersonaEntitaOrganizzativa> implements OnInit {
+export class PersonaEntitaOrganizzativaListComponent extends CommonModalListComponent<PersonaEntitaOrganizzativa> implements OnInit, CommonListCsvInterface<PersonaEntitaOrganizzativa> {
 
   public items: PersonaEntitaOrganizzativa[] = [];
 
@@ -38,8 +42,9 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
                      protected navigationService: NavigationService,
                      protected configService: ConfigService,
                      protected httpClient: HttpClient,
+                     protected modalService: BsModalService,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
+    super(service, route, changeDetector, navigationService, modalService, apiMessageService);
   }
 
   public setItems(items: PersonaEntitaOrganizzativa[]) {
@@ -63,5 +68,13 @@ export class PersonaEntitaOrganizzativaListComponent extends CommonListCsvCompon
       data: new FormControl(new Date()),
     });
   }
+
+  public getEditComponent() {
+    return PersonaEntitaOrganizzativaEditComponent;
+  };
+
+  public getShowComponent() {
+    return PersonaEntitaOrganizzativaShowComponent;
+  };
 
 }

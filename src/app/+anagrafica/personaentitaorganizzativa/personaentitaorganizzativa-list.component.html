@@ -50,14 +50,15 @@
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'personaentitaorganizzativa.validita'"></app-control-datepicker>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ml-auto" (click)="openEditModal()"></app-button-new>
           <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
 
       <!-- List -->
       <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                       [count]="count" (onChangePage)="onChangePage($event)">
+                       [count]="count" (onChangePage)="onChangePage($event)" 
+                       [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)">
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
 

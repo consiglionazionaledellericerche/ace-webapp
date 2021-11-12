@@ -5,6 +5,7 @@ import {CommonListComponent} from '../../common/controller/common-list.component
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {NavigationService} from '../../core/navigation.service';
+import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
   selector: 'app-utente',
@@ -46,8 +47,9 @@ export class UtenteListComponent extends CommonListComponent<Utente> implements 
   public constructor(public service: UtenteService,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {
-    super(service, route, changeDetector, navigationService);
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: Utente[]) {

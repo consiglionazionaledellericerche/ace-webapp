@@ -22,7 +22,6 @@ export abstract class CommonShowComponent<T extends Base> implements OnInit {
     this.route.params.subscribe((params) => {
       this.route.queryParams.subscribe( (queryParams) => {
         this.parseQueryParams(queryParams);
-        console.log(params);
         if (this.entity && this.isModal) {
           //se viene chiamata come modale e l'entità è impostata
           this.onEntityFetch();

@@ -3,7 +3,6 @@ import {map} from 'rxjs/operators';
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {EntitaLocale} from './entitalocale.model';
 import {EntitaLocaleService} from './entitalocale.service';
-import {CommonListCsvComponent} from '../../common/controller/common-csv-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
@@ -13,6 +12,8 @@ import {Observable} from 'rxjs';
 import {ConfigService} from '../../core/config.service';
 import {HttpClient} from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
+import { CommonListComponent } from '../../common/controller/common-list.component';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
   selector: 'app-entitalocale',
@@ -80,7 +81,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 
   `
 })
-export class EntitaLocaleListComponent extends CommonListCsvComponent<EntitaLocale> implements OnInit {
+export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale> implements OnInit, CommonListCsvInterface<EntitaLocale> {
 
   public items: EntitaLocale[] = [];
 
@@ -94,7 +95,7 @@ export class EntitaLocaleListComponent extends CommonListCsvComponent<EntitaLoca
                      protected configService: ConfigService,
                      protected httpClient: HttpClient,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, configService, httpClient, apiMessageService);
+    super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public setItems(items: EntitaLocale[]) {

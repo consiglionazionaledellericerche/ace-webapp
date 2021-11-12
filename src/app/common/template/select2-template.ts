@@ -45,7 +45,7 @@ export class Select2Template {
         html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
       }
       if (entity.idnsip) {
-        html = html + '<span><small>  ' + entity.idnsip + '</small> </span>';
+        html = html + '<span><small>  <b>IdNsip:</b>' + entity.idnsip + '</small> </span>';
       }
       if (entity.getLabelCurrentFascia()) {
         html = html + '<span><small>  ' + entity.getLabelCurrentFascia() + '</small> </span>';
@@ -227,10 +227,13 @@ export class Select2Template {
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"mr-1\">'
-        +    Select2Template.personaIcon(entity, 'info') + '</div><div>';
+        +    Select2Template.personaIcon(entity, 'info') + '</div><div class="w-100">';
       html = html + '<span><small> ' + entity.getLabel() + '</small>';
       if (entity.dataNascita)
         html = html + '<i><small> (' + Helpers.showDate(entity.dataNascita) + ')</small></i></span>';
+      if (entity.dipendente) {
+        html = html + '<span class="pull-right"><span class="badge badge-info"><small>dipendente</small></span></span>';
+      }
       if (entity.sede)
         html = html + '<br><span><small>' + entity.sede.getSigla() + '</small> </span>';
       if (entity.matricola)

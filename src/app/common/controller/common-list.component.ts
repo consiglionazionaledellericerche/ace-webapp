@@ -11,6 +11,8 @@ import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 
 import {NavigationService} from '../../core/navigation.service';
+import { ApiMessageService, MessageType } from '../../core/api-message.service';
+import { saveAs } from 'file-saver';
 
 export abstract class CommonListComponent<T extends Base> implements OnInit, OnDestroy {
 
@@ -30,6 +32,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
 
   public searching = false;
 
+  protected loadingCsv = false;
+
   // -------------------------------
   // Costruttore
   // -------------------------------
@@ -37,7 +41,8 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   public constructor(protected service: CommonService<T>,
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
-                     protected navigationService: NavigationService) {}
+                     protected navigationService: NavigationService,
+                     protected apiMessageService: ApiMessageService) {}
 
   // -------------------------------
   // Metodi Abstract.
@@ -300,6 +305,22 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   public onItemTap(item: T) {
     this.service.navigate(['show/' + item.getId()], this.route);
   }
+
+  getCsv(url?: string, async?: boolean): void {
+    this.loadingCsv = true;
+    this.changeDetector.detectChanges();
+    this.service.getCsv(this.filterFormValue(), url, async).subscribe((result: any) => {
+        this.loadingCsv = false;
+        this.changeDetector.detectChanges();
+        if (async) {
+          this.apiMessageService.sendMessage(MessageType.SUCCESS,  'Estrazione accodata con successo, al completamento verrà inviata una email con il file allegato.');
+        } else {
+          saveAs(result, this.service.getRoute() + '.csv');     
+        }
+      }
+    );
+  }
+
   // -------------------------------
   // On Destroy.
   // -------------------------------

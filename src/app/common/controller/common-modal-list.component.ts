@@ -7,6 +7,7 @@ import {ChangeDetectorRef, OnInit} from '@angular/core';
 import {NavigationService} from '../../core/navigation.service';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { CommonListComponent } from './common-list.component';
+import { ApiMessageService } from '../../core/api-message.service';
 
 export abstract class CommonModalListComponent<T extends Base> extends CommonListComponent<T> implements OnInit {
 
@@ -20,8 +21,9 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
     protected route: ActivatedRoute,
     protected changeDetector: ChangeDetectorRef,
     protected navigationService: NavigationService,
-    protected modalService: BsModalService) {
-      super(service, route, changeDetector, navigationService);
+    protected modalService: BsModalService,
+    protected apiMessageService: ApiMessageService) {
+      super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
   public abstract getEditComponent();
@@ -35,7 +37,7 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
       initialState: {
         entity: entity,
         isModal: true,
-        id: entity.getId()
+        id: entity ? entity.getId() : undefined
       }
     } 
     this.modalRef = this.modalService.show(this.getEditComponent(), config);
