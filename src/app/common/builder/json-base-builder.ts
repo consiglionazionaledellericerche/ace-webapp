@@ -276,7 +276,8 @@ export class JsonBaseBuilder {
       json.dipendente,
       sede,
       null,
-      json.valoreAttributoWebDtos);
+      json.valoreAttributoWebDtos,
+      json.telefonoUfficio);
   }
 
   public static jsonToUtente(json: any): Utente {

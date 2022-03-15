@@ -29,7 +29,8 @@ export class Persona extends Base {
               public dipendente: boolean,
               public sede: EntitaOrganizzativa,
               public siperRecapito: SiperRecapito,
-              public valoreAttributoWebDtos: ValoreAttributo[] = undefined) {
+              public valoreAttributoWebDtos: ValoreAttributo[] = undefined,
+              public telefonoUfficio: string = undefined) {
     super(id);
   }
 

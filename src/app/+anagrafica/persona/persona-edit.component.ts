@@ -53,7 +53,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(entity.dataNascita),
             codiceFiscale: new FormControl(entity.codiceFiscale),
             username: new FormControl(entity.username),
-            telefonoUfficio: new FormControl(entity.valoreAttributoWebDtos),
+            telefonoUfficio: new FormControl(entity.telefonoUfficio),
             tipoContratto: new FormControl(entity.tipoContratto),
             contratto: new FormControl(entity.contratto),
             livello: new FormControl(entity.livello),
@@ -91,7 +91,6 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.dataNascita,
       this.form.value.codiceFiscale,
       this.form.value.username,
-      this.form.value.telefonoUfficio,
       null,
       null,
       null,
@@ -101,7 +100,9 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.profilo,
       this.form.value.dipendente,
       null,
-      null
+      null,
+      null,
+      this.form.value.telefonoUfficio
     );
     const valoreAttributos: ValoreAttributo[] = [];
     this.form.value['telefonoUfficios'].forEach(value => {

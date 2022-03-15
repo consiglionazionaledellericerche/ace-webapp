@@ -25,6 +25,6 @@ export class PersonaShowComponent extends CommonShowComponent<Persona> implement
     let telefonoufficio = this.entity.valoreAttributoWebDtos
       .filter(x => x.attributo.nome === 'telefonoufficio')
       .map(x => x.valoreText);
-    return telefonoufficio.join(" - ");
+    return this.entity.telefonoUfficio+" - "+telefonoufficio.join(" - ");
   }
 }
