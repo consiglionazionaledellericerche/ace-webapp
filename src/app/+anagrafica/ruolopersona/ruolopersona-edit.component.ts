@@ -120,7 +120,7 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 
       <app-footer-layout [isModal]="isModal">
         <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [queryParams]="crudBackFragment()" [entity]="entity" [isModal]="isModal" 
-        [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete()" (save)="onSave($event)"></app-button-crud>
+        [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete($event)" (save)="onSave($event)"></app-button-crud>
       </app-footer-layout>
     </div>
   `

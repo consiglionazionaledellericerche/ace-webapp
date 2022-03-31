@@ -14,7 +14,7 @@ import {Permission} from '../../../common/model/permission.enum';
           [entity]="entity"
           [showLabel]="true"
           [title]="titleDelete"
-          (confirm)="onDelete()"
+          (confirm)="onDelete($event)"
         ></app-button-delete>
 
       </app-buttons-layout>
@@ -48,8 +48,8 @@ export class ButtonCrudComponent {
     this.save.emit(modalRef);
   }
 
-  public onDelete() {
-    this.delete.emit();
+  public onDelete(modalRef) {
+    this.delete.emit(modalRef);
   }
 
   public showDelete() {

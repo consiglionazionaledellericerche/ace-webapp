@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Optional, Output, TemplateRef} from '@angular/core';
+import {Component, EventEmitter, Input, Output, Optional} from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
 @Component({

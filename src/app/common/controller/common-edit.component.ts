@@ -28,6 +28,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public form: FormGroup;
 
+  //variabili per conoscere l'operazione eseguita
+  public operazioneSuccess: String;
+
   public breadcrumbs;
 
   public constructor(protected service: CommonService<T>, protected router: Router, protected route: ActivatedRoute) {}
@@ -130,6 +133,7 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
       this.saveCall(entity).subscribe((saveValue) => {
           entity = saveValue;
+          this.operazioneSuccess = "EDIT";
           this.submitAttributiForm(entity.getId()).subscribe(
             // success
             (attributeValue) => {
@@ -157,16 +161,22 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     return this.service.save(entity);
   }
 
-  public onDelete() {
+  public onDelete(modalRef) {
+    this.modalRef = modalRef;
+
     const crudFragment = this.crudBackFragment() ? this.crudBackFragment() : null;
     const extras = { relativeTo: this.route};
 
     if (crudFragment) 
       extras['queryParams'] = crudFragment;
 
-      this.service.delete(this.form.value.id).subscribe(
-      (response) => {
-        this.router.navigate(['../..'], extras);
+      this.service.delete(this.form.value.id).subscribe(() => {
+        this.operazioneSuccess = "DELETE";
+        if (!this.isModal) {
+          this.router.navigate(['../..'], extras);
+        } else if (this.modalRef) {
+          this.modalRef.hide();
+        }
       },
     );
   }

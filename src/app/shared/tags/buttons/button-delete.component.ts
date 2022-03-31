@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output, TemplateRef} from '@angular/core';
+import {Component, EventEmitter, Input, Output, Optional, TemplateRef} from '@angular/core';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 import {Permission} from '../../../common/model/permission.enum';
@@ -54,15 +54,16 @@ export class ButtonDeleteComponent {
   
   modalRef: BsModalRef;
 
-  constructor(private modalService: BsModalService) {}
+  constructor(private modalService: BsModalService,
+    @Optional() public modalRefPrinc: BsModalRef) {}
 
   openModal(template: TemplateRef<any>) {
     this.modalRef = this.modalService.show(template, {'class': 'modal-dialog-centered'});
   }
 
   onConfirm() {
-    this.confirm.emit();
     this.modalRef.hide();
+    this.confirm.emit(this.modalRefPrinc);
   }
 
   canDelete() {

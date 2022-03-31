@@ -43,7 +43,7 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
     this.modalRef = this.modalService.show(this.getEditComponent(), config);
     let newSubscriber = this.modalService.onHide.subscribe(r=>{
       newSubscriber.unsubscribe();
-      this.onCloseEditModal(this.modalRef.content.entity);
+      this.onCloseEditModal(this.modalRef.content.entity, this.modalRef.content.operazioneSuccess);
     });
   }
 
@@ -60,9 +60,12 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
     this.modalRef = this.modalService.show(this.getShowComponent(), config);
   }
 
-  public onCloseEditModal(entity) {
+  public onCloseEditModal(entity, operazioneSuccess) {
     let index = this.getItems().indexOf(this.getItems().filter( item => item.getId() == entity.id)[0]);
-    this.getItems().splice(index, 1, this.initializeItem(entity));
+    if (operazioneSuccess=="EDIT")
+      this.getItems().splice(index, 1, this.initializeItem(entity));
+    else if (operazioneSuccess=="DELETE")
+      this.getItems().splice(index, 1);
     this.changeDetector.detectChanges();
   };
 
