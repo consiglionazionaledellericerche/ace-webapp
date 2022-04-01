@@ -1,6 +1,6 @@
 
 import {map} from 'rxjs/operators';
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {RuoloPersona} from './ruolopersona.model';
@@ -119,7 +119,9 @@ import { ApiMessageService } from '../../core/api-message.service';
               [showValidation]="false"
           ></app-control-checkbox>
 
-          <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
+          <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" [openModal]="true" 
+                                 (openCreateModal)="openCreateModal($event)"
+                                 class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
         </form>
       </app-list-header-layout>
 
@@ -272,6 +274,10 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
     return 'ruolipersona';
   }
 
+  public getCreateComponent() {
+    return RuoloPersonaEditComponent;
+  };
+
   public getEditComponent() {
     return RuoloPersonaEditComponent;
   };
@@ -279,6 +285,11 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   public getShowComponent() {
     return RuoloPersonaShowComponent;
   };
+
+  public openCreateModal(entity) {
+    super.openCreateModal(entity);
+    this.modalRef.content.isGestioneRuoliProvvisori = this.isGestioneRuoliProvvisori;
+  }
 
   public openEditModal(entity) {
     super.openEditModal(entity);

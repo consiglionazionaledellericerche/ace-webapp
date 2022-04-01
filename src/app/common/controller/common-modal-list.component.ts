@@ -30,6 +30,23 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
 
   public abstract getShowComponent();
 
+  public openCreateModal(entity) {
+    const config: ModalOptions = {
+      class: 'modal-dialog-centered modal-lg',
+      backdrop: 'static',
+      initialState: {
+        entity: entity,
+        isModal: true,
+        id: entity ? entity.getId() : undefined
+      }
+    } 
+    this.modalRef = this.modalService.show(this.getEditComponent(), config);
+    let newSubscriber = this.modalService.onHide.subscribe(r=>{
+      newSubscriber.unsubscribe();
+      this.onCloseCreateModal(this.modalRef.content.entity);
+    });
+  }
+
   public openEditModal(entity) {
     const config: ModalOptions = {
       class: 'modal-dialog-centered modal-lg',
@@ -60,13 +77,22 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
     this.modalRef = this.modalService.show(this.getShowComponent(), config);
   }
 
+  public onCloseCreateModal(entity) {
+    if (entity!=undefined && entity!=null) {
+      this.getItems().splice(this.getItems().length, 0, this.initializeItem(entity));
+      this.changeDetector.detectChanges();
+    }
+  };
+
   public onCloseEditModal(entity, operazioneSuccess) {
-    let index = this.getItems().indexOf(this.getItems().filter( item => item.getId() == entity.id)[0]);
-    if (operazioneSuccess=="EDIT")
-      this.getItems().splice(index, 1, this.initializeItem(entity));
-    else if (operazioneSuccess=="DELETE")
-      this.getItems().splice(index, 1);
-    this.changeDetector.detectChanges();
+    if (operazioneSuccess=="EDIT" || operazioneSuccess=="DELETE") {
+      let index = this.getItems().indexOf(this.getItems().filter( item => item.getId() == entity.id)[0]);
+      if (operazioneSuccess=="EDIT")
+        this.getItems().splice(index, 1, this.initializeItem(entity));
+      else if (operazioneSuccess=="DELETE")
+        this.getItems().splice(index, 1);
+      this.changeDetector.detectChanges();
+    }
   };
 
   public initializeItem(entity) {
