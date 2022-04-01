@@ -2,6 +2,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import {TreeViewNodeAce} from '../../tree-view-node-ace.model';
 import {WizardMode} from '../../gerarchia-tree-wizard/wizard-mode.enum';
 import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.model';
+import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
+import { RuoloPersonaShowComponent } from '../../../../+anagrafica/ruolopersona/ruolopersona-show.component';
+import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolopersona.service';
+import { RuoloPersona } from '@src/app/+anagrafica/ruolopersona/ruolopersona.model';
 
 @Component({
   selector: 'app-ng-tree-view-node',
@@ -156,6 +160,14 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
                           <i class="fa fa-eye"></i> Visualizza persone entità organizzativa
                         </a>
                       </li>
+
+                      <!-- VISUALIZZA BOSS -->
+
+                      <li *ngIf="!node.gerarchiaTo && showVoceMenuPersona()" role="menuitem">
+                        <a (click)="openBossModal(node.entity)" class="dropdown-item" href="javascript:void(0)">
+                          <i class="fa fa-user-circle"></i> Visualizza Responsabile Struttura
+                        </a>
+                      </li>                      
                     </ul>
                   </div>
 
@@ -348,7 +360,8 @@ export class TreeViewNodeComponent {
 
   hover = false;
 
-  constructor() {}
+  constructor(protected ruoloPersonaService: RuoloPersonaService,
+    protected modalService: BsModalService) {}
 
   // ---------------------------
   // Utils
@@ -423,4 +436,20 @@ export class TreeViewNodeComponent {
     return false;
   }
 
+  modalRef: BsModalRef;
+
+  public openBossModal(entity) {
+    this.ruoloPersonaService.getRuoloResponsabileStrutturaByIdEntita(entity.id, this.node.dataRif).subscribe((entity) => {
+      const config: ModalOptions = {
+        class: 'modal-dialog-centered modal-lg',
+        backdrop: 'static',
+        initialState: {
+          entity: entity,
+          isModal: true,
+          id: entity ? entity.getId() : undefined
+        }
+      } 
+      this.modalRef = this.modalService.show(RuoloPersonaShowComponent, config);
+    });
+  }
 }

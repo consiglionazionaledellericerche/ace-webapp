@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 
 
@@ -12,6 +12,9 @@ import {RuoloPersona} from './ruolopersona.model';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {Observable} from 'rxjs';
+import {map} from 'rxjs/operators';
+import {Helpers} from '../../common/helpers/helpers';
 
 @Injectable()
 export class RuoloPersonaService extends CommonService<RuoloPersona> {
@@ -45,4 +48,12 @@ export class RuoloPersonaService extends CommonService<RuoloPersona> {
     return RuoloPersonaService.ROUTE;
   }
 
+  public getRuoloResponsabileStrutturaByIdEntita(id: string, dateRif: Date): Observable<RuoloPersona> {
+    return this.getAny('/struttura/responsabile/byIdEntita', 
+        new HttpParams().set('idEntitaorganizzativa', id)
+                        .set('dateRif', Helpers.formatDate(dateRif))).pipe(map((item) => {
+      const instance: RuoloPersona = this._buildInstance(item);
+      return instance;
+    }));
+  }
 }

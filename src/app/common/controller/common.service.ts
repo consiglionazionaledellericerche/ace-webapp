@@ -401,8 +401,10 @@ export abstract class CommonService<T extends Base> {
               map( (result) => {
                   return result;
               }),
-              catchError((responseError: HttpErrorResponse) => {
-                return observableThrowError(responseError);
+              catchError((httpErrorResponse: HttpErrorResponse) => {
+                const springError = new SpringError(httpErrorResponse);
+                this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
+                return observableThrowError(springError);
               })
             );
         })
