@@ -94,6 +94,13 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
 
 
                 <div *ngIf="hover && showAction" class="btn-group float-right" [ngClass]="hoverClass()">
+                  <!-- VISUALIZZA BOSS -->
+                  <div placement="bottom right" *ngIf="!node.gerarchiaTo && showVoceMenuPersona()">
+                    <button type="button" class="btn btn-light" (click)="openBossModal(node.entity)">
+                      <i class="fa fa-user-circle"></i>
+                    </button>                  
+                  </div>
+
                   <div dropdown placement="bottom right">
                     <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
                       <i class="fa fa-cube"></i>
@@ -159,14 +166,6 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
                           <i class="fa fa-eye"></i> Visualizza persone entità organizzativa
                         </a>
                       </li>
-
-                      <!-- VISUALIZZA BOSS -->
-
-                      <li *ngIf="!node.gerarchiaTo && showVoceMenuPersona()" role="menuitem">
-                        <a (click)="openBossModal(node.entity)" class="dropdown-item" href="javascript:void(0)">
-                          <i class="fa fa-user-circle"></i> Visualizza Responsabile Struttura
-                        </a>
-                      </li>                      
                     </ul>
                   </div>
 
