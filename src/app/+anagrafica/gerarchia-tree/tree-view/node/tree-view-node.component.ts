@@ -5,7 +5,6 @@ import {TipoEntitaOrganizzativa} from '../../../../+configurazione/tipoentitaorg
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { RuoloPersonaShowComponent } from '../../../../+anagrafica/ruolopersona/ruolopersona-show.component';
 import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolopersona.service';
-import { RuoloPersona } from '@src/app/+anagrafica/ruolopersona/ruolopersona.model';
 
 @Component({
   selector: 'app-ng-tree-view-node',
