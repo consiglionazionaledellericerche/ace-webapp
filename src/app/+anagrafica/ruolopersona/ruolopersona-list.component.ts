@@ -257,7 +257,8 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
 
   private getQueryParamsCreateButton() {
     if (this.entorgGerarchiaSearchId) {
-      if (this.filterForm !== undefined && this.filterForm.value.contesto!==undefined) 
+      if (this.filterForm !== undefined && this.filterForm.value.contesto!==undefined 
+        && this.filterForm.value.contesto!==null) 
         return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
                  'contestoSearchId': this.filterForm.value.contesto.getId(),
                  'back': 1};
