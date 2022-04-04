@@ -33,6 +33,11 @@ import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {RuoloUtenteListComponent} from './ruoloutente/ruoloutente-list.component';
 import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component';
 import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
+import {Cruscotto} from './cruscotto/cruscotto.model';
+import {CruscottoService} from './cruscotto/cruscotto.service';
+import {CruscottoListComponent} from './cruscotto/cruscotto-list.component';
+import {CruscottoShowComponent} from './cruscotto/cruscotto-show.component';
+import {CruscottoEditComponent} from './cruscotto/cruscotto-edit.component';
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
 import {AuthGuard} from '../auth/auth-guard.service';
 import {ServiceReg} from '../auth/auth.module';
@@ -76,6 +81,12 @@ const configurazioneRoutes: Routes = [
     { path: 'show/:id', component: RuoloUtenteShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.RUOLO_UTENTE} },
 
+  { path: CruscottoService.ROUTE, component: ConfigurazioneSectionComponent, children: [
+    { path: '', component: CruscottoListComponent },
+    { path: 'create', component: CruscottoEditComponent },
+    { path: 'show/:id', component: CruscottoShowComponent }
+  ], canActivate: [AuthGuard], data: {service: ServiceReg.CRUSCOTTO} },
+  
   { path: ContestoService.ROUTE, component: ConfigurazioneSectionComponent, children: [
     { path: '', component: ContestoListComponent },
     { path: 'create', component: ContestoEditComponent },

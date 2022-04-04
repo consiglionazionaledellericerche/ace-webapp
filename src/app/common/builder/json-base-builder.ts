@@ -6,6 +6,7 @@ import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
 import {Genere} from '../../+anagrafica/persona/genere.enum';
 import {Persona} from '../../+anagrafica/persona/persona.model';
 import {RuoloUtente} from '../../+configurazione/ruoloutente/ruoloutente.model';
+import {Cruscotto} from '../../+configurazione/cruscotto/cruscotto.model';
 import {PersonaEntitaOrganizzativa} from '../../+anagrafica/personaentitaorganizzativa/personaentitaorganizzativa.model';
 import {FasciaEntitaOrganizzativa} from '../../+anagrafica/fasciaentitaorganizzativa/fasciaentitaorganizzativa.model';
 import {TipoAppartenenza} from '../../+anagrafica/personaentitaorganizzativa/tiporelazione.enum';
@@ -321,6 +322,29 @@ export class JsonBaseBuilder {
       json.indennita,
       json.importoIndennita,
       json.soal);
+  }
+  
+    public static jsonToCruscotto(json: any): Cruscotto {
+
+    JsonBaseBuilder.jsonRequirements(json);
+
+    let entitaOrganizzativa = null;
+    if (json.entitaOrganizzativa) {
+      entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
+    }
+
+    return new Cruscotto(json.id,
+      JsonBaseBuilder.jsonToUtente(json.utente),
+      JsonBaseBuilder.jsonToRuolo(json.ruolo),
+      entitaOrganizzativa,
+      json.note,
+      json.provvedimento,
+      json.attivo,
+      json.delega,
+      json.inizioValidita,
+      json.fineValidita,
+      json.indennita,
+      json.importoIndennita);
   }
 
   public static jsonToRuoloPersona(json: any): RuoloPersona {

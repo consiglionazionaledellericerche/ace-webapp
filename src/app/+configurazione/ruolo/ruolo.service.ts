@@ -76,4 +76,8 @@ export class RuoloService extends CommonService<Ruolo> {
   public getRuoliDelegabili(): Observable<Ruolo[]> {
     return this.getArray('/ruolidelegabili', new HttpParams());
   }
+
+  public isSuperUtente(): Observable<boolean> {
+    return this.getBoolean('/isSuperUtente', new HttpParams());
+  }
 }
