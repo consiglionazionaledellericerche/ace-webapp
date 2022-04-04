@@ -106,6 +106,8 @@ export class MenuService {
 
     usersItems.push(new MenuItem(ServiceReg.RUOLO_UTENTE, 'graduation-cap', '/configurazione/ruoloutente', 'Ruoli Utente'));
 
+    usersItems.push(new MenuItem(ServiceReg.CRUSCOTTO, 'th-list', '/configurazione/cruscotto', 'Cruscotto'));
+
     const anagrafica = new Menu('anagrafica', 'table', anagraficaItems);
 
     const configurazione = new Menu('configurazione', 'cogs', confItems);

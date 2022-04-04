@@ -19,6 +19,7 @@ import {TipoEntitaOrganizzativaService} from '../+configurazione/tipoentitaorgan
 import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
 import {ContestoService} from '../+configurazione/contesto/contesto.service';
 import {RuoloUtenteService} from '../+configurazione/ruoloutente/ruoloutente.service';
+import {CruscottoService} from '../+configurazione/cruscotto/cruscotto.service';
 import {UtenteService} from '../+configurazione/utente/utente.service';
 import {GerarchiaTreeService} from '../+anagrafica/gerarchia-tree/gerarchia-tree.service';
 import {TipoEntitaOrganizzativaAttributoService} from '../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativaattributo/tipoentitaorganizzativaattributo.service';
@@ -39,6 +40,7 @@ export enum ServiceReg {
   RUOLO = 'ruolo',
   UTENTE = 'utente',
   RUOLO_UTENTE = 'ruoloUtente',
+  CRUSCOTTO = 'cruscotto',
   CONTESTO = 'contesto',
   FASCIA = 'fascia',
   TIPO_GERARCHIA = 'tipoGerarchia',
@@ -77,6 +79,7 @@ export enum ServiceReg {
     RuoloService, {provide: ServiceReg.RUOLO, useExisting: RuoloService},
     UtenteService, {provide: ServiceReg.UTENTE, useExisting: UtenteService},
     RuoloUtenteService, {provide: ServiceReg.RUOLO_UTENTE, useExisting: RuoloUtenteService},
+    CruscottoService, {provide: ServiceReg.CRUSCOTTO, useExisting: CruscottoService},
     ContestoService, {provide: ServiceReg.CONTESTO, useExisting: ContestoService},
     FasciaService, {provide: ServiceReg.FASCIA, useExisting: FasciaService},
     TipoGerarchiaService, {provide: ServiceReg.TIPO_GERARCHIA, useExisting: TipoGerarchiaService},

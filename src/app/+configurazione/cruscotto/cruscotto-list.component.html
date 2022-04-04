@@ -1,0 +1,75 @@
+    <!-- Breadcrumbs -->
+    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+    <!-- Title -->
+    <app-layout-title [title]="'ruoliutente'"></app-layout-title>
+
+    <app-list-header-layout>
+      <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
+
+        <app-control-text *ngIf="isSuperUtente"
+        formControlName="persona"
+        [inline]="true"
+        [showValidation]="false"
+        [noLabel]="true"
+        [prepend]="'users'"
+        [ttip]="'utenti'"
+        [placeholder]="'Visualizza come utente'">
+        </app-control-text>
+
+        <app-control-checkbox *ngIf="isSuperUtente"
+        formControlName="includiSottostrutture"
+        [inline]="true"
+        [prepend]="'sitemap'"
+        [noLabel]="true"
+        [ttip]="'Includi Sottostrutture'"
+        [showValidation]="false"
+        ></app-control-checkbox>
+
+        <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+
+      </form>
+    </app-list-header-layout>
+    
+    <div class="row">
+      <div class="col-12">
+        <div class="card mb-3" *ngFor="let contesto of itemMap | keyvalue : returnZero">
+          <div class="card-body">
+              <h4 class="card-title">{{contesto.key}}</h4>
+              <div class="card-text">
+                <div class="card mb-3"  *ngFor="let ruoli of contesto.value| keyvalue : returnZero">
+                  <div class="card-body">
+                    <h4 class="card-title">{{ruoli.key}}</h4>
+                    <div class="card-text">
+                      <div class="row" *ngIf="ruoli.value.length === 0">
+                        <div class="col-md-3">
+                          Nessun ruolo trovato
+                        </div>
+                      </div>
+                      <div class="row" *ngFor="let ruoloutente of ruoli.value">
+
+                        <div class="col-md-3">{{ruoloutente.utente.username}}</div>
+                        <div class="col-md-3">{{ruoloutente.ruolo.descr}}</div>
+                        <div class="col-md-5">{{ruoloutente.entitaOrganizzativa.cdsuo}} - {{ruoloutente.entitaOrganizzativa.idnsip}} -
+                          {{ruoloutente.entitaOrganizzativa.denominazioneBreve}}
+                        </div>
+                        <div class="magic-menu">
+                          <div class="btn-group">
+                            <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"
+                                    [routerLink]="['/configurazione/cruscotto/show/' + ruoloutente.getId()]">
+                              <i class="fa fa-eye"></i></button>
+                
+                            <button *ngIf="hasUpdate(ruoloutente)" class="btn btn-primary btn-sm"
+                                    [routerLink]="['/configurazione/cruscotto/edit/' + ruoloutente.getId()]"
+                                    [queryParams]="queryparams">
+                              <i class="fa fa-edit"></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+        </div>
+    </div>
+  </div>
