@@ -35,7 +35,7 @@ import {RuoloService} from '../ruolo/ruolo.service';
     </app-body-layout>
 
     <app-footer-layout [isModal]="isModal">
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" [isModal]="isModal" (delete)="onDelete()" (save)="onSave($event)"></app-button-crud>
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" [isModal]="isModal" (delete)="onDelete($event)" (save)="onSave($event)"></app-button-crud>
     </app-footer-layout>
   `
 })
