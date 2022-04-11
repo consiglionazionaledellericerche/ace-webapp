@@ -57,9 +57,6 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
             
       return this.contestoService.getAll().pipe(switchMap((result) => {
         this.contestiFilter = result;
-        this.loadItems().subscribe(() => {
-          return of(null);
-        });
         return of(null);
       }));
 
