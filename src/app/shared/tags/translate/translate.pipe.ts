@@ -208,6 +208,7 @@ export const translations = {
   'validita.entitaorganizzativa': 'Modifica validità entita organizzativa',
   'nuovaassociazione': 'Associa entità organizzativa esistente',
   "copia-associa": "Associa copiando da...",
+  "cruscotto-ruoli-utente": "Cruscotto ruoli utente",
 
   'id': 'Id',
   'descr' : 'Descrizione',

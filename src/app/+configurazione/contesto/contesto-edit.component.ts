@@ -17,24 +17,26 @@ import {RuoloService} from '../ruolo/ruolo.service';
   template: `
 
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+    <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Header -->
-    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'contesto'"></app-edit-header-layout>
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'contesto'" [isModal]="isModal"></app-edit-header-layout>
 
-    <!-- Form -->
-    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <app-body-layout [isModal]="isModal">
+        <!-- Form -->
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
 
-      <app-control-text formControlName="descr" [focus]="true"></app-control-text>
+        <app-control-text formControlName="descr" [focus]="true"></app-control-text>
 
-      <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
-      
-      <app-control-checkbox formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+        <app-control-text formControlName="sigla" [focus]="true"></app-control-text>
+        
+        <app-control-checkbox formControlName="indennita" [label]="'indennita'"></app-control-checkbox>
+      </form>
+    </app-body-layout>
 
-      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
-
-    </form>
-
+    <app-footer-layout [isModal]="isModal">
+      <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" [isModal]="isModal" (delete)="onDelete()" (save)="onSave($event)"></app-button-crud>
+    </app-footer-layout>
   `
 })
 export class ContestoEditComponent extends CommonEditComponent<Contesto> implements OnInit {

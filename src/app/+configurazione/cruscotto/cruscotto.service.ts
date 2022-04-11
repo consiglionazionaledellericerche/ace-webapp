@@ -1,16 +1,17 @@
+import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {CommonService} from '../../common/controller/common.service';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Cruscotto} from './cruscotto.model';
 import {ConfigService} from '../../core/config.service';
-import {Table} from '../../common/model/table.model';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {HttpParams} from '../../../../node_modules/@angular/common/http';
+import { PrincipalService } from '../../common/controller/principal.service';
 
 @Injectable()
-export class CruscottoService extends CommonService<Cruscotto> {
+export class CruscottoService extends PrincipalService<Cruscotto> {
 
   public static ROUTE = 'cruscotto';
 
@@ -33,12 +34,11 @@ export class CruscottoService extends CommonService<Cruscotto> {
     return ConfigService.ACE;
   }
 
-//  public getTable(items: RuoloUtente[]): Table {
-//    return Table.buildBaseTable(RuoloUtente.getTableKeys(), items);
-//  }
-
   public getRoute(): string {
     return CruscottoService.ROUTE;
   }
 
+  public getAllRuoliAttivi(utenteId: number): Observable<Cruscotto[]> {
+    return this.getArray( '/ruoliAttivi', new HttpParams().set('idUtente', utenteId + ''));
+  }
 }

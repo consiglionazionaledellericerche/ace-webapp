@@ -16,28 +16,32 @@ import {Select2Template} from '../../common/template/select2-template';
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
-      <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+      <app-layout-breadcrumbs *ngIf="!isModal"  [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
-      <app-layout-title [title]="'contesto.show'" [subTitle]="entity.getLabel()"></app-layout-title>
+      <app-layout-title [title]="'contesto.show'" [isModal]="isModal" [subTitle]="entity.getLabel()"></app-layout-title>
 
-      <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
+      <app-body-layout [isModal]="isModal">
+        <app-show-text [label]="'descr'" [value]="entity.descr"></app-show-text>
 
-      <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
+        <app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>
 
-      <app-show-text [label]="'indennita'" [value]="entity.indennita"></app-show-text>
+        <app-show-text [label]="'indennita'" [value]="entity.indennita"></app-show-text>
 
-      <app-show-multi [label]="'ruoliGenerici'" [template]="ruoloTemplate" [values]="ruoliGenerici"></app-show-multi>
+        <app-show-multi [label]="'ruoliGenerici'" [template]="ruoloTemplate" [values]="ruoliGenerici"></app-show-multi>
 
-      <app-show-multi [label]="'ruoliGestore'" [template]="ruoloTemplate" [values]="ruoliGestore"></app-show-multi>
+        <app-show-multi [label]="'ruoliGestore'" [template]="ruoloTemplate" [values]="ruoliGestore"></app-show-multi>
 
-      <app-show-multi [label]="'ruoliManager'" [template]="ruoloTemplate" [values]="ruoliManager"></app-show-multi>
+        <app-show-multi [label]="'ruoliManager'" [template]="ruoloTemplate" [values]="ruoliManager"></app-show-multi>
 
-      <app-show-multi [label]="'ruoliVisualizzati'" [template]="ruoloWithDetailTemplate" [values]="ruoliVisualizzati"></app-show-multi>
+        <app-show-multi [label]="'ruoliVisualizzati'" [template]="ruoloWithDetailTemplate" [values]="ruoliVisualizzati"></app-show-multi>
 
-      <app-buttons-layout>
-        <app-button-back [route]="'../..'"></app-button-back>
-      </app-buttons-layout>
+      </app-body-layout>
 
+      <app-footer-layout [isModal]="isModal">
+        <app-buttons-layout [isModal]="isModal">
+          <app-button-back [route]="'../..'" [isModal]="isModal"></app-button-back>
+        </app-buttons-layout>
+      </app-footer-layout>
     </div>
   `
 })

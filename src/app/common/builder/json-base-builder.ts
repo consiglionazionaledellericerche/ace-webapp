@@ -324,7 +324,7 @@ export class JsonBaseBuilder {
       json.soal);
   }
   
-    public static jsonToCruscotto(json: any): Cruscotto {
+  public static jsonToCruscotto(json: any): Cruscotto {
 
     JsonBaseBuilder.jsonRequirements(json);
 
@@ -337,14 +337,8 @@ export class JsonBaseBuilder {
       JsonBaseBuilder.jsonToUtente(json.utente),
       JsonBaseBuilder.jsonToRuolo(json.ruolo),
       entitaOrganizzativa,
-      json.note,
-      json.provvedimento,
-      json.attivo,
-      json.delega,
       json.inizioValidita,
-      json.fineValidita,
-      json.indennita,
-      json.importoIndennita);
+      json.fineValidita);
   }
 
   public static jsonToRuoloPersona(json: any): RuoloPersona {

@@ -1,75 +1,72 @@
     <!-- Breadcrumbs -->
-    <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
     <!-- Title -->
-    <app-layout-title [title]="'ruoliutente'"></app-layout-title>
-
+    <app-layout-title [title]="'cruscotto-ruoli-utente'"></app-layout-title>
     <app-list-header-layout>
       <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
-
-        <app-control-text *ngIf="isSuperUtente"
-        formControlName="persona"
-        [inline]="true"
-        [showValidation]="false"
-        [noLabel]="true"
-        [prepend]="'users'"
-        [ttip]="'utenti'"
-        [placeholder]="'Visualizza come utente'">
-        </app-control-text>
-
-        <app-control-checkbox *ngIf="isSuperUtente"
-        formControlName="includiSottostrutture"
-        [inline]="true"
-        [prepend]="'sitemap'"
-        [noLabel]="true"
-        [ttip]="'Includi Sottostrutture'"
-        [showValidation]="false"
-        ></app-control-checkbox>
-
+        <app-control-select-model
+              [path]="utenteService.getSelect2Mapping()"
+              [baseBuilder]="utenteBuilder"
+              [template]="utenteSelect2"
+              [appendText]="'*'"
+              [inline]="true"
+              [noLabel]="true"
+              [prepend]="'users'"
+              [showValidation]="false"
+              [placeholder]="'Seleziona un utente'"
+              [ttipAppend]="'required' | translate"
+              formControlName="utente"
+              [placeholder]="'Seleziona un utente'"
+              [ttip]="'utente'"
+              #selectUtente
+            >
+        </app-control-select-model>
+        <app-control-select-model
+              [inline]="true"
+              [noLabel]="true"
+              [prepend]="'object-group'"
+              [items]="contestiFilter"
+              [showValidation]="false"
+              [allowClear]="true"
+              [placeholder]="'Tutti i contesti'"
+              [ttip]="'contesto'"
+              formControlName="contestoFilter">
+        </app-control-select-model>
         <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-
       </form>
     </app-list-header-layout>
     
-    <div class="row">
-      <div class="col-12">
-        <div class="card mb-3" *ngFor="let contesto of itemMap | keyvalue : returnZero">
+    <div class="row" *ngFor="let contesto of getContesti()">
+      <div class="col-md-12">
+        <div class="card mb-3">
+          <h5 class="card-header text-white bg-info">{{contesto.descr}}</h5>
           <div class="card-body">
-              <h4 class="card-title">{{contesto.key}}</h4>
-              <div class="card-text">
-                <div class="card mb-3"  *ngFor="let ruoli of contesto.value| keyvalue : returnZero">
-                  <div class="card-body">
-                    <h4 class="card-title">{{ruoli.key}}</h4>
-                    <div class="card-text">
-                      <div class="row" *ngIf="ruoli.value.length === 0">
-                        <div class="col-md-3">
-                          Nessun ruolo trovato
-                        </div>
-                      </div>
-                      <div class="row" *ngFor="let ruoloutente of ruoli.value">
+            <div class="card mb-3" *ngFor="let ruolo of getRuoli(contesto)">
+              <h5 class="card-header">{{ruolo.descr}}</h5>
+              <div class="card-body">
+                <div class="card-text">
 
-                        <div class="col-md-3">{{ruoloutente.utente.username}}</div>
-                        <div class="col-md-3">{{ruoloutente.ruolo.descr}}</div>
-                        <div class="col-md-5">{{ruoloutente.entitaOrganizzativa.cdsuo}} - {{ruoloutente.entitaOrganizzativa.idnsip}} -
-                          {{ruoloutente.entitaOrganizzativa.denominazioneBreve}}
-                        </div>
-                        <div class="magic-menu">
-                          <div class="btn-group">
-                            <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"
-                                    [routerLink]="['/configurazione/cruscotto/show/' + ruoloutente.getId()]">
-                              <i class="fa fa-eye"></i></button>
-                
-                            <button *ngIf="hasUpdate(ruoloutente)" class="btn btn-primary btn-sm"
-                                    [routerLink]="['/configurazione/cruscotto/edit/' + ruoloutente.getId()]"
-                                    [queryParams]="queryparams">
-                              <i class="fa fa-edit"></i></button>
-                        </div>
-                      </div>
+                  <div class="row" *ngFor="let ruoloutente of getRuoliUtente(ruolo)">
+                    <div class="col-md-3">{{ruoloutente.utente.username}}</div>
+                    <div class="col-md-3" *ngIf="ruoloutente.entitaOrganizzativa">{{ruoloutente.entitaOrganizzativa.idnsip}} - {{ruoloutente.entitaOrganizzativa.denominazione}}</div>
+                    <div class="col-md-3" *ngIf="!ruoloutente.entitaOrganizzativa">RUOLO GLOBALE</div>
+                    <div class="magic-menu">
+                      <div class="btn-group">
+                        <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"
+                                [routerLink]="['/configurazione/cruscotto/show/' + ruoloutente.getId()]">
+                          <i class="fa fa-eye"></i></button>
+            
+                        <button *ngIf="hasUpdate(ruoloutente)" class="btn btn-primary btn-sm"
+                                [routerLink]="['/configurazione/cruscotto/edit/' + ruoloutente.getId()]"
+                                [queryParams]="queryparams">
+                          <i class="fa fa-edit"></i></button>
                     </div>
                   </div>
+
                 </div>
               </div>
+            </div>
           </div>
         </div>
+      </div>
     </div>
-  </div>

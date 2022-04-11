@@ -12,14 +12,8 @@ export class Cruscotto extends Period {
                 public utente: Utente,
                 public ruolo: Ruolo,
                 public entitaOrganizzativa: EntitaOrganizzativa,
-                public note: string,
-                public provvedimento: string,
-                public attivo: boolean,
-                public delega: boolean,
                 public inizioValidita: string,
                 public fineValidita: string,
-                public indennita: boolean,
-                public importoIndennita: number
   ) {
     super(id, inizioValidita, fineValidita);
   }

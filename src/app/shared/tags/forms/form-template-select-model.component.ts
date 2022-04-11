@@ -303,6 +303,7 @@ export class FormTemplateSelectModelComponent extends Select2AngularComponent im
     this.onChange(this.selected);
     this.ref.detectChanges();
     this.onChangeEvent.emit(this.selected);
+    this.initializeSelect2();
   }
 
   /*

@@ -1,11 +1,14 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {Contesto} from './contesto.model';
 import {ContestoService} from './contesto.service';
-import {CommonListComponent} from '../../common/controller/common-list.component';
 import {ActivatedRoute} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {NavigationService} from '../../core/navigation.service';
 import { ApiMessageService } from '../../core/api-message.service';
+import { ContestoEditComponent } from './contesto-edit.component';
+import { ContestoShowComponent } from './contesto-show.component';
+import { CommonModalListComponent } from '../../common/controller/common-modal-list.component';
+import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
   selector: 'app-contesto',
@@ -31,16 +34,12 @@ import { ApiMessageService } from '../../core/api-message.service';
 
     <!-- List -->
     <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
-                     [count]="count" (onChangePage)="onChangePage($event)">
-      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
-        <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
-          <div class="col">{{ item.getLabel() }}</div>
-        </app-list-item>
-      </li>
+                     [count]="count" (onChangePage)="onChangePage($event)"
+                     [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)">
     </app-list-layout>
   `
 })
-export class ContestoListComponent extends CommonListComponent<Contesto> implements OnInit {
+export class ContestoListComponent extends CommonModalListComponent<Contesto> implements OnInit {
 
   public items: Contesto[] = [];
 
@@ -48,8 +47,9 @@ export class ContestoListComponent extends CommonListComponent<Contesto> impleme
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
+                     protected modalService: BsModalService,
                      protected apiMessageService: ApiMessageService) {
-    super(service, route, changeDetector, navigationService, apiMessageService);
+    super(service, route, changeDetector, navigationService, modalService, apiMessageService);
   }
 
   public setItems(items: Contesto[]) {
@@ -66,4 +66,11 @@ export class ContestoListComponent extends CommonListComponent<Contesto> impleme
     });
   }
 
+  public getEditComponent() {
+    return ContestoEditComponent;
+  };
+
+  public getShowComponent() {
+    return ContestoShowComponent;
+  };
 }

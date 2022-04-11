@@ -38,8 +38,6 @@ import {RuoloUtenteEditComponent} from './ruoloutente/ruoloutente-edit.component
 import {RuoloUtenteShowComponent} from './ruoloutente/ruoloutente-show.component';
 import {RuoloUtenteService} from './ruoloutente/ruoloutente.service';
 import {CruscottoListComponent} from './cruscotto/cruscotto-list.component';
-import {CruscottoEditComponent} from './cruscotto/cruscotto-edit.component';
-import {CruscottoShowComponent} from './cruscotto/cruscotto-show.component';
 import {CruscottoService} from './cruscotto/cruscotto.service';
 import {EntitaOrganizzativaService} from '../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import {ConfigurazioneSectionComponent} from './configurazione-section.component';
@@ -84,8 +82,6 @@ import { AttributoService } from './attributo/attributo.service';
     RuoloUtenteShowComponent,
     
     CruscottoListComponent,
-    CruscottoEditComponent,
-    CruscottoShowComponent,
 
     ContestoListComponent,
     ContestoEditComponent,
