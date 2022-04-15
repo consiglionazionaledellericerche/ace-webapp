@@ -47,9 +47,10 @@
                 <div class="card-text">
 
                   <div class="row" *ngFor="let ruoloutente of getRuoliUtente(ruolo)">
-                    <div class="col-md-3">{{ruoloutente.utente.username}}</div>
-                    <div class="col-md-3" *ngIf="ruoloutente.entitaOrganizzativa">{{ruoloutente.entitaOrganizzativa.idnsip}} - {{ruoloutente.entitaOrganizzativa.denominazione}}</div>
-                    <div class="col-md-3" *ngIf="!ruoloutente.entitaOrganizzativa">RUOLO GLOBALE</div>
+                    <div class="col-md-5" *ngIf="ruoloutente.entitaOrganizzativa">Sede {{ruoloutente.entitaOrganizzativa.idnsip}} - {{ruoloutente.entitaOrganizzativa.denominazione}}</div>
+                    <div class="col-md-5" *ngIf="!ruoloutente.entitaOrganizzativa">RUOLO GLOBALE</div>
+                    <div class="col-md-3" *ngIf="ruoloutente.fineValidita">valido fino al {{ruoloutente.fineValidita | date: 'dd/MM/yyyy'}}</div>
+                    <div class="col-md-3" *ngIf="!ruoloutente.fineValidita">senza fine validità</div>
                     <div class="magic-menu">
                       <div class="btn-group">
                         <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"

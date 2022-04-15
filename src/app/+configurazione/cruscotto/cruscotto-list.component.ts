@@ -134,8 +134,8 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
     return this.items.filter(item=>{
       return item.ruolo.sigla===ruolo.sigla;
     }).sort(function(a, b) {
-      const nameA = a.entitaOrganizzativa.idnsip.toUpperCase(); // ignore upper and lowercase
-      const nameB = b.entitaOrganizzativa.idnsip.toUpperCase(); // ignore upper and lowercase
+      const nameA = a.entitaOrganizzativa&&a.entitaOrganizzativa.idnsip?a.entitaOrganizzativa.idnsip.toUpperCase():"0"; // ignore upper and lowercase
+      const nameB = b.entitaOrganizzativa&&b.entitaOrganizzativa.idnsip?b.entitaOrganizzativa.idnsip.toUpperCase():"0"; // ignore upper and lowercase
       if (nameA < nameB) {
         return -1;
       }
