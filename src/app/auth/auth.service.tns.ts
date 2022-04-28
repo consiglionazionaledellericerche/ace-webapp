@@ -64,7 +64,7 @@ export class AuthService {
    * @param password
    */
   public signinUser(username: string, password: string): Observable<any> {
-    const post = 'grant_type=password&scope=webclient&username=' + username + '&password=' + password;
+    const post = 'grant_type=password&scope=webclient&username=' + username + '&password=' + encodeURIComponent(password);
 
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
