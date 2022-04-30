@@ -34,10 +34,13 @@ import {Permission} from '../../../common/model/permission.enum';
           </thead>
           <tbody>
             <tr *ngFor="let attachment of attachments">
-              <td> {{ attachment.filename }}
-                <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename)" [disabled]="disabled">
-                  <i class="fa fa-download" aria-hidden="true"></i>
-                </button>
+              <td>
+                <div class="d-flex">
+                  <a class="btn btn-link mr-auto" (click)="getBlob(attachment.key, attachment.filename, false)">{{ attachment.filename }}</a>
+                  <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename, true)" [disabled]="disabled">
+                    <i class="fa fa-download" aria-hidden="true"></i>
+                  </button>
+                </div>
               </td>
               <td>{{ attachment.description }}</td>
               <td class="text-center" *ngIf="deleteEnabled">
@@ -125,8 +128,8 @@ export class AttachmentModalComponent implements OnInit {
     });
   }
 
-  getBlob(key: string, filename: string) {
-    return this.serviceAttachment.getBlob(this.entity, key, filename);
+  getBlob(key: string, filename: string, download: boolean) {
+    return this.serviceAttachment.getBlob(this.entity, key, filename, download);
   }
 
 }

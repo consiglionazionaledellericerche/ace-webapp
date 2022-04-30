@@ -515,7 +515,7 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
-  public getBlob(entity: T, key: string, filename: string) {
+  public getBlob(entity: T, key: string, filename: string, download: boolean) {
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {
       const endpoint = '/' + entity.getId() + '/docs/download?key=' + key;
 
@@ -526,7 +526,11 @@ export abstract class CommonService<T extends Base> {
         document.body.appendChild(a);
         a.setAttribute('style', 'display: none');
         a.href = url;
-        a.download = filename;
+        if (download) {
+          a.download = filename;
+        } else {
+          a.target = '_blank';
+        }
         a.click();
         window.URL.revokeObjectURL(url);
         a.remove(); // remove the element
