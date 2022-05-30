@@ -274,6 +274,7 @@ export class JsonBaseBuilder {
       json.contratto,
       json.livello,
       json.profilo,
+      json.livelloProfilo,
       json.dipendente,
       sede,
       null,

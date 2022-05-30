@@ -5,7 +5,6 @@ import {TableRow} from '../../common/model/table-row.model';
 import {TableRowValue} from '../../common/model/table-row-value.model';
 import {TipoContratto} from './tipocontratto.enum';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
-import {LivelloProfilo} from './livello-profilo.enum';
 import {SiperRecapito} from '../../+siper/siperrecapito/siper-recapito.model';
 import {ValoreAttributo} from '../../common/model/valoreattributo.model';
 
@@ -26,6 +25,7 @@ export class Persona extends Base {
               public contratto: string,
               public livello: string,
               public profilo: string,
+              public livelloProfilo: string,
               public dipendente: boolean,
               public sede: EntitaOrganizzativa,
               public siperRecapito: SiperRecapito,
@@ -35,7 +35,7 @@ export class Persona extends Base {
   }
 
   public static getTableKeys() {
-    return ['id', 'matricola', 'nome', 'cognome', 'codiceFiscale', 'sede', 'dataCessazione', 'tipoContratto', 'descLivelloProfilo', 'dipendente'];
+    return ['id', 'matricola', 'nome', 'cognome', 'codiceFiscale', 'sede', 'dataCessazione', 'tipoContratto', 'livelloProfilo', 'dipendente'];
   }
 
   public getDataCessazione() {
@@ -56,27 +56,12 @@ export class Persona extends Base {
     rowValues.set('sede', new TableRowValue(this.sede ? this.sede.getSigla() : null, null));
     rowValues.set('tipoContratto', new TableRowValue(this.tipoContratto ? this.tipoContratto.getEnumValue() : null, null, true));
     rowValues.set('dataCessazione', new TableRowValue(Helpers.formatDateView(this.getDataCessazione()), null));
-    rowValues.set('descLivelloProfilo', new TableRowValue(this.getLabelLivelloProfilo(), null));
+    rowValues.set('livelloProfilo', new TableRowValue(this.livelloProfilo, null));
     rowValues.set('contratto', new TableRowValue(this.contratto, null));
     rowValues.set('livello', new TableRowValue(this.livello, null));
     rowValues.set('profilo', new TableRowValue(this.profilo, null));
     rowValues.set('dipendente', new TableRowValue(this.dipendente, null));
     return new TableRow(this, rowValues);
-  }
-
-  getLabelLivelloProfilo() {
-    var desclivello = LivelloProfilo[this.contratto + 'LIV' + this.livello + 'PROF' + this.profilo];
-    if (desclivello===undefined && (this.contratto!=null||this.livello!=null||this.profilo!=null)) {
-      var arr = new Array();
-      if (this.contratto!=null) 
-        arr = arr.concat('Contratto: '+this.contratto);
-      if (this.livello!=null) 
-        arr = arr.concat('Livello: '+this.livello);
-      if (this.profilo!=null) 
-        arr = arr.concat('Profilo: '+this.profilo);
-      desclivello = arr.join(" - ");
-    }
-    return desclivello;
   }
 
   public getLabel() {

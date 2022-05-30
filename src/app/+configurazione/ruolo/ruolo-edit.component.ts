@@ -66,7 +66,7 @@ import {Select2Template} from '../../common/template/select2-template';
       this.form.value.tipoRuolo.isGestoreContesto() || this.form.value.tipoRuolo.isRuoloApplicativo())">
         <app-control-select-model
           [multiple]="true"
-          [items]="contestiVisualizzatoreItems"
+          [items]="contesti"
           [template]="contestoTemplate"
           formControlName="contestiVisualizzatore"
           [label]="'Visualizzato dai Contesti'"
@@ -132,15 +132,11 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
 
   public contesti: Contesto[];
 
-  public contestiVisualizzatoreItems: Contesto[];
-
   public tipiEntitaOrganizzativaItems: TipoEntitaOrganizzativa[];
   
   public ruoliAssociabiliItems: Ruolo[];
 
   public gruppoRuoliAssegnabiliItems: Ruolo[];
-
-  public ruoliPadre: Ruolo[];
 
   public padre: Ruolo;
 
@@ -222,28 +218,25 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     return this.contestoService.getAll().pipe(switchMap(
       (contesti) => {
         this.contesti = contesti;
-      return this.contestoService.getAllContesti().pipe(switchMap(
-          (allContesti) => {
-            this.contestiVisualizzatoreItems = allContesti;
-        return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
-            (tipiEntitaOrganizzativa) => {
-              this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;
-              return this.service.getAll().pipe(switchMap((ruoli) => {
-                this.ruoliPadre = ruoli;
-                if (this.entity && this.entity.padre) {
-                  return this.service.getById(this.entity.padre).pipe(map((ruolo) => {
-                    this.padre = ruolo;
+      return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
+          (tipiEntitaOrganizzativa) => {
+            this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;
+            return this.service.getAll().pipe(switchMap((ruoli) => {
+              if (this.entity && this.entity.padre) {
+                this.padre = ruoli.filter(ruolo=>ruolo.getId()==this.entity.padre)[0];
+              }
+              if (this.entity && this.entity.contesto) {
+                return this.service.getAll({'contestoId':this.entity.contesto.getId()}).pipe(map((ruoli) => {
+                  this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloApplicativo()||p.tipoRuolo.isRuoloGenerico());
+                  this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
+                  var pippo = ruoli.filter(ruolo=>ruolo.tipoRuolo.isTipoGruppo &&
+                    this.entity.contesto.ruoliVisualizzati.filter(p=>p==ruolo.getId())[0]!==undefined);
+                  this.gruppoRuoliAssegnabiliItems.push(...ruoli.filter(ruolo=>ruolo.tipoRuolo.isTipoGruppo &&
+                    this.entity.contesto.ruoliVisualizzati.filter(p=>p==ruolo.getId())[0]!==undefined));
                   }));
-                }
-                if (this.entity && this.entity.contesto) {
-                  return this.service.getAll({'contestoId':this.entity.contesto.getId()}).pipe(map((ruoli) => {
-                    this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloApplicativo()||p.tipoRuolo.isRuoloGenerico());
-                    this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
-                  }));
-                }
-                return observableOf(null);
-              }));
-        }));
+              }
+              return observableOf(null);
+            }));
       }));
     }));
   }

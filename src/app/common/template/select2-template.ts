@@ -238,10 +238,10 @@ export class Select2Template {
         html = html + '<br><span><small>' + entity.sede.getSigla() + '</small> </span>';
       if (entity.matricola)
         html = html + '<br><span><small><b>Matr:</b> ' + entity.matricola + '</small> </span>';
-      if (entity.getLabelLivelloProfilo()) {
+      if (entity.livelloProfilo) {
         if (entity.matricola)
           html = html + ' - ';
-        html = html + '<span><small>[' + entity.getLabelLivelloProfilo() + ']</small> </span>';
+        html = html + '<span><small>[' + entity.livelloProfilo + ']</small> </span>';
       }
       if (entity.siperRecapito) {
         if (entity.siperRecapito.getLabel())

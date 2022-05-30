@@ -223,7 +223,7 @@ export const translations = {
   'contratto': 'Contratto',
   'livello': 'Livello',
   'profilo': 'Profilo',
-  'descLivelloProfilo': 'Livello/Profilo',
+  'livelloProfilo': 'Livello/Profilo',
   'scadAccount': 'Scadenza Account',
   'ultimoAccesso': 'Ultimo Accesso',
   'indirizzoUltimoAccesso': 'Indirizzo Ultimo Accesso',
