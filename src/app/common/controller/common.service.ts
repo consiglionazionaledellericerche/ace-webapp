@@ -632,7 +632,7 @@ export abstract class CommonService<T extends Base> {
       .pipe(
         switchMap((apiBase) => {
 
-          return this.httpClient.get<boolean>(apiBase + '/ace/v1/pcheck', {params: params})
+          return this.httpClient.get<boolean>(apiBase + ConfigService.ACE + '/v1/pcheck', {params: params})
             .pipe(
               map((result) => {
                 return result;

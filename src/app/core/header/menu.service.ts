@@ -138,7 +138,7 @@ export class MenuService {
 
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {
 
-      return this.httpClient.post<string[]>(apiBase + '/ace/v1/pcheck', { 'paths': paths}).pipe(
+      return this.httpClient.post<string[]>(apiBase + ConfigService.ACE + '/v1/pcheck', { 'paths': paths}).pipe(
         map((result) => {
           return result;
         }),catchError((httpErrorResponse: HttpErrorResponse) => {
