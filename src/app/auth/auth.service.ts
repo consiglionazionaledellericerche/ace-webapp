@@ -112,7 +112,15 @@ export class AuthService {
             token.valid_until = new Date().getTime() + (token.expires_in * 1000);
             this.setToken(token);
             return this.getToken();
-          }));
+          }),
+          catchError((error: HttpErrorResponse) => {
+            if (error.status == 401) {
+              this.logout();
+            } else {
+              return observableThrowError(error);              
+            }
+          })
+          );
     }));
     pipe();
 
