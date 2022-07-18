@@ -98,6 +98,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
       this.form.value.contratto,
       this.form.value.livello,
       this.form.value.profilo,
+      null,
       this.form.value.dipendente,
       null,
       null,

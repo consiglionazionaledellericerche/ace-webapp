@@ -5,7 +5,7 @@ import {Component, Input} from '@angular/core';
   template: `
     <app-show-layout [strong]='strong' [label]="label">
         <span>
-          {{ value.toString() | translate }}
+          {{ value ? value.toString() : false | translate }}
         </span>
     </app-show-layout>
   `
