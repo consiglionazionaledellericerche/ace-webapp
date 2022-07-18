@@ -24,6 +24,7 @@ import { RuoloPersonaEditComponent } from './ruolopersona-edit.component';
 import { RuoloPersonaShowComponent } from './ruolopersona-show.component';
 import { CommonModalListComponent } from '../../common/controller/common-modal-list.component';
 import { ApiMessageService } from '../../core/api-message.service';
+import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
   selector: 'app-ruolopersona',
@@ -122,6 +123,8 @@ import { ApiMessageService } from '../../core/api-message.service';
           <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" [openModal]="true" 
                                  (openCreateModal)="openCreateModal($event)"
                                  class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
+          <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
+
         </form>
       </app-list-header-layout>
 
@@ -137,7 +140,7 @@ import { ApiMessageService } from '../../core/api-message.service';
     </app-buttons-layout>
     `
 })
-export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPersona> implements OnInit {
+export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPersona> implements OnInit, CommonListCsvInterface<RuoloPersona> {
 
   public entitaOrganizzativaBuilder = JsonBaseBuilder.jsonToEntitaOrganizzativa;
   public entitaOrganizzativaSelect2 = Select2Template.entitaOrganizzativa;
