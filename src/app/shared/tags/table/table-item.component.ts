@@ -50,6 +50,13 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
              <i class="fa fa-calendar"></i>
            </button>
 
+           <button *ngIf="hasUpdateValoreAttributo()"
+                  class="btn btn-info btn-sm"
+                  [disabled]="!hasUpdateValoreAttributo()"
+                  [routerLink]="[editValoreAttributoRoute + getItem().getId()]">
+              <i class="fa fa-phone"></i>
+            </button>
+
            <button *ngIf="hasEnableAttachments()" 
                    class="btn btn-sm btn-success"
                    data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
@@ -81,11 +88,15 @@ export class TableItemComponent {
 
   @Input() editRoute = 'edit/';
 
+  @Input() editValoreAttributoRoute = 'edit-valoreattributo/';
+
   @Input() deleteRoute = 'delete/';
 
   @Input() editValiditaRoute = 'editvalidita/';
 
   @Input() hasEditValidita = false;
+
+  @Input() hasEditValoreAttributo = false;
 
   @Input() noEdit = false;
 
@@ -191,6 +202,10 @@ export class TableItemComponent {
 
   public hasUpdateValidity() {
     return this.hasEditValidita && !this.noEdit && this.getItem().hasPermission(Permission.UPDATE_VALIDITY);
+  }
+
+  public hasUpdateValoreAttributo() {
+    return this.hasEditValoreAttributo && !this.noEdit && this.getItem().hasPermission(Permission.UPDATE_VALORE_ATTRIBUTO);
   }
 
   public hasEnableAttachments() {

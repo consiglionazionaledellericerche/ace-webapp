@@ -8,6 +8,7 @@ import {SharedModule} from '../shared/shared.module';
 import {RuoloService} from '../+configurazione/ruolo/ruolo.service';
 import {TipoGerarchiaService} from '../+configurazione/tipogerarchia/tipogerarchia.service';
 import {PersonaService} from './persona/persona.service';
+import { PersonaValoreAttributoService } from './persona/persona-valoreattributo.service';
 import {PersonaListComponent} from './persona/persona-list.component';
 import {PersonaShowComponent} from './persona/persona-show.component';
 import {EntitaOrganizzativaListComponent} from './entitaorganizzativa/entitaorganizzativa-list.component';
@@ -29,6 +30,7 @@ import {FasciaEntitaOrganizzativaEditComponent} from './fasciaentitaorganizzativ
 import {FasciaEntitaOrganizzativaShowComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-show.component';
 import {FasciaEntitaOrganizzativaService} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
+import {PersonaEditValoreAttributoComponent} from './persona/persona-edit-valoreattributo.component';
 import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
 import {EntitaLocaleShowComponent} from './entitalocale/entitalocale-show.component';
@@ -71,6 +73,7 @@ import { AttributoService } from '../+configurazione/attributo/attributo.service
     PersonaListComponent,
     PersonaEditComponent,
     PersonaShowComponent,
+    PersonaEditValoreAttributoComponent,
 
     GerarchiaTreeComponent,
     GerarchiaTreeWizardComponent,
@@ -131,6 +134,7 @@ import { AttributoService } from '../+configurazione/attributo/attributo.service
     // Servizi necessari solo al AdminModule.
     GerarchiaTreeService,
     PersonaService,
+    PersonaValoreAttributoService,
     EntitaOrganizzativaService,
     TipoEntitaOrganizzativaService,
     GerarchiaService,

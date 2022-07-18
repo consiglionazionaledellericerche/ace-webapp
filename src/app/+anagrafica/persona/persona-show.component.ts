@@ -22,9 +22,14 @@ export class PersonaShowComponent extends CommonShowComponent<Persona> implement
   }
 
   get telefonoufficios(): string {
-    let telefonoufficio = this.entity.valoreAttributoWebDtos
+    let telefonoufficio = [];
+    if (this.entity.telefonoUfficio) {
+      telefonoufficio.push(this.entity.telefonoUfficio);
+    }
+    let values = this.entity.valoreAttributoWebDtos
       .filter(x => x.attributo.nome === 'telefonoufficio')
       .map(x => x.valoreText);
-    return this.entity.telefonoUfficio+" - "+telefonoufficio.join(" - ");
+
+    return [ ...telefonoufficio, ...values].join(" - ");
   }
 }

@@ -3,6 +3,7 @@ import {Routes, RouterModule} from '@angular/router';
 
 import {GerarchiaTreeComponent} from './gerarchia-tree/gerarchia-tree.component';
 import {PersonaService} from './persona/persona.service';
+import {PersonaValoreAttributoService} from './persona/persona-valoreattributo.service';
 import {PersonaListComponent} from './persona/persona-list.component';
 import {PersonaShowComponent} from './persona/persona-show.component';
 import {EntitaOrganizzativaService} from './entitaorganizzativa/entitaorganizzativa.service';
@@ -22,6 +23,7 @@ import {FasciaEntitaOrganizzativaEditComponent} from './fasciaentitaorganizzativ
 import {FasciaEntitaOrganizzativaShowComponent} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa-show.component';
 import {FasciaEntitaOrganizzativaService} from './fasciaentitaorganizzativa/fasciaentitaorganizzativa.service';
 import {PersonaEditComponent} from './persona/persona-edit.component';
+import {PersonaEditValoreAttributoComponent} from './persona/persona-edit-valoreattributo.component';
 import {EntitaLocaleService} from './entitalocale/entitalocale.service';
 import {EntitaLocaleListComponent} from './entitalocale/entitalocale-list.component';
 import {EntitaLocaleEditComponent} from './entitalocale/entitalocale-edit.component';
@@ -58,6 +60,7 @@ const adminRoutes: Routes = [
     { path: '', component: PersonaListComponent },
     { path: 'create', component: PersonaEditComponent },
     { path: 'edit/:id', component: PersonaEditComponent },
+    { path: 'edit-valoreattributo/:id', component: PersonaEditValoreAttributoComponent },
     { path: 'show/:id', component: PersonaShowComponent },
   ], canActivate: [AuthGuard], data: {service: ServiceReg.PERSONA} },
 

@@ -256,7 +256,7 @@ export abstract class CommonService<T extends Base> {
       .pipe(
         switchMap((apiBase) => {
 
-          return this.httpClient.put<T>(apiBase + this.getRequestMapping() + '/update', Helpers.objToJsonObj(entity))
+          return this.httpClient.put<T>(apiBase + this.getRequestMapping() + this.getUpdate(), Helpers.objToJsonObj(entity))
             .pipe(
               map((result) => {
                this.apiMessageService.sendMessage(MessageType.SUCCESS, this.saveMessage());
@@ -272,6 +272,9 @@ export abstract class CommonService<T extends Base> {
       );
   }
 
+  protected getUpdate(): string {
+    return '/update';
+  }
   /**
    * Delete entity.
    * @param {number} id
