@@ -1,0 +1,48 @@
+<!-- Breadcrumbs -->
+<app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
+
+<app-layout-wait [loaded]="isLoaded()"></app-layout-wait>
+<div *ngIf="isLoaded()">
+    <!-- Header -->
+    <app-edit-header-layout [form]="form" [entity]="entity" [translationPrefix]="'persona'"></app-edit-header-layout>
+
+    <!-- Form -->
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <app-show-text [label]="'cognome'" [value]="entity.cognome | capitalizeFirst"></app-show-text>
+        <app-show-text [label]="'nome'" [value]="entity.nome | capitalizeFirst"></app-show-text>
+
+        <app-show-enum [label]="'sesso'" [enumerate]="entity.sesso"></app-show-enum>
+
+        <app-show-text [label]="'matricola'" [value]="entity.matricola"></app-show-text>
+
+        <app-show-text [label]="'codiceFiscale'" [value]="entity.codiceFiscale"></app-show-text>
+
+        <app-show-enum [label]="'tipoContratto'" [enumerate]="entity.tipoContratto"></app-show-enum>
+
+        <app-show-text [label]="'livelloProfilo'" [value]="entity.livelloProfilo"></app-show-text>
+
+        <app-show-boolean [label]="'dipendente'" [value]="entity.dipendente"></app-show-boolean>
+
+        <app-show-text [label]="'dataNascita'" [value]="entity.dataNascita | date: 'dd/MM/yyyy'"></app-show-text>
+
+        <app-control-text 
+            [prepend]="'phone'" 
+            [ttipAppend]="'Aggiungi un nuovo numero di telefono ufficio'" 
+            [append]="'plus text-white btn btn-sm btn-link bg-primary'" 
+            [disabled]="'true'"
+            (onAppendClick)="addTelefonoUfficioItem($event)" 
+            formControlName="telefonoUfficio">
+        </app-control-text>
+        
+        <app-form-layout-valore-attributi #attributiTelefonoUfficio 
+            [attributiForm]="form"
+            [formAttributiName]="'telefonoUfficios'"
+            [prepend]="'phone'" 
+            [filter]="'telefonoufficio'" 
+            [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []" >
+        </app-form-layout-valore-attributi>
+
+        <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" [noDelete]="true"></app-button-crud>
+    </form>
+
+</div>
