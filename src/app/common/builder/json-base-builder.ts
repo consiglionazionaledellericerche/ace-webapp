@@ -167,6 +167,12 @@ export class JsonBaseBuilder {
         return JsonBaseBuilder.jsonToRuolo(item);
       });
     }
+    let ruoliGruppoAssociati = null;
+    if (json.ruoliGruppoAssociati) {
+      ruoliGruppoAssociati = json.ruoliGruppoAssociati.map(item => {
+        return JsonBaseBuilder.jsonToRuolo(item);
+      });
+    }
     let ruoliAssegnati = null;
     if (json.ruoliAssegnati) {
       ruoliAssegnati = json.ruoliAssegnati.map(item => {
@@ -192,6 +198,7 @@ export class JsonBaseBuilder {
       contestiVisualizzatore, 
       tipiEntitaOrganizzativa,
       ruoliAssociati,
+      ruoliGruppoAssociati,
       ruoliAssegnati,
       ruoliGruppoAssegnati);
   }

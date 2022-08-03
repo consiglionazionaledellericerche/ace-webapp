@@ -116,7 +116,10 @@ import {Select2Template} from '../../common/template/select2-template';
               [template]="ruoloTemplate"
               formControlName="ruoliAssociati"
           ></app-control-select-model>
+
+          <app-show-multi [label]="'ruoliAssegnati'" [template]="ruoloTemplate" [values]="entity.ruoliAssegnati"></app-show-multi>
       </div>
+      
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
     </form>
 
@@ -172,6 +175,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       contestiVisualizzatore: new FormControl(entity.contestiVisualizzatore),
       tipiEntitaOrganizzativa: new FormControl(entity.tipiEntitaOrganizzativa),
       ruoliAssociati: new FormControl(entity.ruoliAssociati),
+      ruoliGruppoAssociati: new FormControl(entity.ruoliGruppoAssociati),
+      ruoliAssegnati: new FormControl(entity.ruoliAssegnati),
       ruoliGruppoAssegnati: new FormControl(entity.ruoliGruppoAssegnati)
     });
   }
@@ -192,6 +197,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
       contestiVisualizzatore: new FormControl([]),
       tipiEntitaOrganizzativa: new FormControl([]),
       ruoliAssociati: new FormControl([]),
+      ruoliGruppoAssociati: new FormControl([]),
+      ruoliAssegnati: new FormControl([]),
       ruoliGruppoAssegnati: new FormControl([])
     });
   }
@@ -209,7 +216,8 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
         this.form.value.contestiVisualizzatore,
         this.form.value.tipiEntitaOrganizzativa,
         this.form.value.ruoliAssociati,
-        null,
+        this.form.value.ruoliGruppoAssociati,
+        this.form.value.ruoliAssegnati,
         this.form.value.ruoliGruppoAssegnati
     );
   }
@@ -218,25 +226,25 @@ export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements On
     return this.contestoService.getAll().pipe(switchMap(
       (contesti) => {
         this.contesti = contesti;
-      return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap(
-          (tipiEntitaOrganizzativa) => {
-            this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;
-            return this.service.getAll().pipe(switchMap((ruoli) => {
-              if (this.entity && this.entity.padre) {
-                this.padre = ruoli.filter(ruolo=>ruolo.getId()==this.entity.padre)[0];
-              }
-              if (this.entity && this.entity.contesto) {
-                return this.service.getAll({'contestoId':this.entity.contesto.getId()}).pipe(map((ruoli) => {
-                  this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloApplicativo()||p.tipoRuolo.isRuoloGenerico());
-                  this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
-                  var pippo = ruoli.filter(ruolo=>ruolo.tipoRuolo.isTipoGruppo &&
-                    this.entity.contesto.ruoliVisualizzati.filter(p=>p==ruolo.getId())[0]!==undefined);
-                  this.gruppoRuoliAssegnabiliItems.push(...ruoli.filter(ruolo=>ruolo.tipoRuolo.isTipoGruppo &&
-                    this.entity.contesto.ruoliVisualizzati.filter(p=>p==ruolo.getId())[0]!==undefined));
-                  }));
-              }
-              return observableOf(null);
-            }));
+      return this.tipoEntitaOrganizzativaService.getAll().pipe(switchMap((tipiEntitaOrganizzativa) => {
+        this.tipiEntitaOrganizzativaItems = tipiEntitaOrganizzativa;
+        return this.service.getRuoliAssegnati(this.entity.sigla).pipe(switchMap((ruoliAssegnati) => {
+          this.entity.ruoliAssegnati = ruoliAssegnati;
+          return this.service.getAll().pipe(switchMap((ruoli) => {
+            if (this.entity && this.entity.padre) {
+              this.padre = ruoli.filter(ruolo=>ruolo.getId()==this.entity.padre)[0];
+            }
+            if (this.entity && this.entity.contesto) {
+              return this.service.getAll({'contestoId':this.entity.contesto.getId()}).pipe(map((ruoli) => {
+                this.ruoliAssociabiliItems = ruoli.filter(p=>p.tipoRuolo.isRuoloApplicativo()||p.tipoRuolo.isRuoloGenerico());
+                this.gruppoRuoliAssegnabiliItems = ruoli.filter(p=>p.tipoRuolo.isTipoGruppo());
+                this.gruppoRuoliAssegnabiliItems.push(...ruoli.filter(ruolo=>ruolo.tipoRuolo.isTipoGruppo &&
+                  this.entity.contesto.ruoliVisualizzati.filter(p=>p==ruolo.getId())[0]!==undefined));
+                }));
+            }
+            return observableOf(null);
+          }));
+        }));
       }));
     }));
   }

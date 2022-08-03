@@ -44,6 +44,7 @@ import {Select2Template} from '../../common/template/select2-template';
 
       <div *ngIf="entity.tipoRuolo && entity.tipoRuolo.isTipoGruppo()">
         <app-show-multi [label]="'ruoliAssociati'" [template]="ruoloTemplate" [values]="entity.ruoliAssociati"></app-show-multi>
+        <app-show-multi [label]="'ruoliAssegnati'" [template]="ruoloTemplate" [values]="entity.ruoliAssegnati"></app-show-multi>
       </div>
 
       <app-buttons-layout>
@@ -78,7 +79,9 @@ export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements On
         this.padre = ruolo;
       });
     }
-
+    this.service.getRuoliAssegnati(this.entity.sigla).subscribe((ruoliAssegnati) => {
+      this.entity.ruoliAssegnati = ruoliAssegnati;
+    });
   }
 
 }

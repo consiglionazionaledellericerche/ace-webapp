@@ -80,4 +80,9 @@ export class RuoloService extends CommonService<Ruolo> {
   public isSuperUtente(): Observable<boolean> {
     return this.getBoolean('/isSuperUtente', new HttpParams());
   }
+
+  public getRuoliAssegnati(sigla: string): Observable<Ruolo[]> {
+    return this.getArray('/ruoliassegnati', new HttpParams()
+      .set('siglaRuolo', sigla));
+  }
 }
