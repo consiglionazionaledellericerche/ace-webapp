@@ -100,8 +100,8 @@ export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> i
 
   public ruoli: Ruolo[];
 
-  @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
-  @ViewChild('selectRuolo', {static: false}) selectRuolo: FormTemplateSelectModelComponent;
+  @ViewChild('selectEntitaOrganizzativa') selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
+  @ViewChild('selectRuolo') selectRuolo: FormTemplateSelectModelComponent;
 
   public constructor(protected service: RuoloUtenteService,
                      protected ruoloService: RuoloService,

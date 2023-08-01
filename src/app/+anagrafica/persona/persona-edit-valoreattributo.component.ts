@@ -30,7 +30,7 @@ export class PersonaEditValoreAttributoComponent extends CommonEditComponent<Per
 
   public attributoTelefonoUfficio: AttributoEntity;
 
-  @ViewChild('attributiTelefonoUfficio', {static: false}) attributiTelefonoUfficio: FormTemplateValoreAttributiComponent;
+  @ViewChild('attributiTelefonoUfficio') attributiTelefonoUfficio: FormTemplateValoreAttributiComponent;
 
   public constructor(protected service: PersonaValoreAttributoService,
                      protected attributoService: AttributoService,

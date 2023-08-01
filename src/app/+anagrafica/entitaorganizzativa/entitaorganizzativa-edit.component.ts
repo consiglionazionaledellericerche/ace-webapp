@@ -176,7 +176,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public validatorEmail = Validators.email;
 
-  @ViewChild('attributiEMail', {static: false}) attributiEMail: FormTemplateValoreAttributiComponent;
+  @ViewChild('attributiEMail') attributiEMail: FormTemplateValoreAttributiComponent;
 
   public constructor(protected service: EntitaOrganizzativaService,
                      protected tipoService: TipoEntitaOrganizzativaService,

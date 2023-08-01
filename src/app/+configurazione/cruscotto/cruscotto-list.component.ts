@@ -30,7 +30,7 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
   public utenteSelect2 = Select2Template.utente;
   public contestiFilter: Contesto[];
 
-  @ViewChild('selectUtente', {static: false}) selectUtente: FormTemplateSelectModelComponent;
+  @ViewChild('selectUtente') selectUtente: FormTemplateSelectModelComponent;
 
   public utenteSearch: Utente;
   public items: Cruscotto[] = [];

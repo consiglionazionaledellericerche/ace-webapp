@@ -134,10 +134,10 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public ruoloTemplate = Select2Template.ruoloWithDetail;
   public contestoTemplate = Select2Template.contesto;
 
-  @ViewChild('selectPersona', {static: false}) selectPersona: FormTemplateSelectModelComponent;
-  @ViewChild('selectEntitaOrganizzativa', {static: false}) selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
-  @ViewChild('selectContesto', {static: false}) selectContesto: FormTemplateSelectModelComponent;
-  @ViewChild('selectRuolo', {static: false}) selectRuolo: FormTemplateSelectModelComponent;
+  @ViewChild('selectPersona') selectPersona: FormTemplateSelectModelComponent;
+  @ViewChild('selectEntitaOrganizzativa') selectEntitaOrganizzativa: FormTemplateSelectModelComponent;
+  @ViewChild('selectContesto') selectContesto: FormTemplateSelectModelComponent;
+  @ViewChild('selectRuolo') selectRuolo: FormTemplateSelectModelComponent;
 
   public entity: RuoloPersona;
 
