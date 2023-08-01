@@ -32,6 +32,8 @@ https://stackoverflow.com/questions/40366212/angular-cli-ng-serve-livereload-not
 sudo sysctl fs.inotify.max_user_watches=524288
 sudo sysctl -p --system
 
+export NODE_OPTIONS=--openssl-legacy-provider
+
 #### Aggiornamento container in produzione
 ```
 docker-compose rm -f -s -v webapp  
