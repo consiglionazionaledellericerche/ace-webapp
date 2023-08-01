@@ -7,7 +7,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Cruscotto} from './cruscotto.model';
 import {ConfigService} from '../../core/config.service';
 import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
-import {HttpParams} from '../../../../node_modules/@angular/common/http';
+import {HttpParams} from '@angular/common/http';
 import { PrincipalService } from '../../common/controller/principal.service';
 
 @Injectable()

@@ -135,7 +135,6 @@
       }
     }
   },
-  "defaultProject": "ace-webapp",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
@@ -146,6 +145,8 @@
     }
   },
   "cli": {
-    "defaultCollection": "@nativescript/schematics"
+    "schematicCollections": [
+      "@nativescript/schematics"
+    ]
   }
 }
