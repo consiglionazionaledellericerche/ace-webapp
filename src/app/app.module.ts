@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {ErrorHandler, NgModule} from '@angular/core';
+import {ErrorHandler, Injector, NgModule} from '@angular/core';
 
 import {AppComponent} from './app.component';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
@@ -15,6 +15,8 @@ import {GlobalErrorHandler} from './core/global-error-handler.service';
 import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {HttpClient} from '@angular/common/http';
+import { AuthModule, LogLevel, OidcSecurityService } from 'angular-auth-oidc-client';
+import { environment } from '../environments/environment';
 
 @NgModule({
 
@@ -26,6 +28,22 @@ import {HttpClient} from '@angular/common/http';
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
+    AuthModule.forRoot({
+      config: {
+        authority: environment.oidc.authority || window.location.origin,
+        redirectUrl: environment.oidc.redirectUrl || window.location.origin,
+        postLogoutRedirectUri: environment.oidc.postLogoutRedirectUri || window.location.origin,
+        clientId: environment.oidc.clientId || 'clientId',
+        scope: 'openid profile email offline_access',
+        responseType: 'code',
+        silentRenew: true,
+        useRefreshToken: true,
+        ignoreNonceAfterRefresh: true,
+        autoUserInfo: false,
+        maxIdTokenIatOffsetAllowedInSeconds: 300,
+        logLevel: LogLevel.Debug,
+      },
+    }),
     TranslateModule.forRoot({
       loader: {
           provide: TranslateLoader,
@@ -40,8 +58,15 @@ import {HttpClient} from '@angular/common/http';
   ],
 
   providers: [
-    {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
-    {provide: ErrorHandler, useClass: GlobalErrorHandler}
+    {
+      provide: ErrorHandler, 
+      useClass: GlobalErrorHandler
+    },{
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true,
+      deps: [Injector, OidcSecurityService]
+    }
   ],
 
   bootstrap: [AppComponent]

@@ -22,7 +22,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   public user: User = null;
   public spinner = false;
-
+  public authenticated = false;
 
   public services = ServiceReg;
 
@@ -41,13 +41,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit() {
-    if (this.authService.isAuthenticated()) {
-      this.user = this.authService.getUser();
-    }
+    this.authService.isAuthenticated().subscribe((authenticated) => {
+      this.authenticated = authenticated;   
+      if (authenticated) {
+        this.authService.getUser().subscribe((user: User) => {
+          this.user = user;
+        });
+      }      
+    })
     this.onUserActivated = this.authService.userActivated.subscribe((user: User) => {
       if (user != null) {
+        this.authenticated = true;
         this.user = user;
-        this.showNotification(MessageType.SUCCESS, 'Bentornato ' + this.user.username);
         this.menuService.evaluateNavbar();
       } else {
         this.user = null;
@@ -77,15 +82,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.menuService.destroyNavbar();
   }
 
-    public isAuthenticated() {
-        return this.authService.isAuthenticated();
-    }
+  public isAuthenticated() {
+      return this.authenticated;
+  }
 
-    public ngOnDestroy() {
-        this.onUserActivated.unsubscribe();
-        this.onLoad.unsubscribe();
-        this.onNavbarEvaluated.unsubscribe();
-    }
+  public ngOnDestroy() {
+      this.onUserActivated.unsubscribe();
+      this.onLoad.unsubscribe();
+      this.onNavbarEvaluated.unsubscribe();
+  }
 
   private showNotification(messageType: MessageType, message: string) {
     if (messageType === MessageType.SUCCESS) {

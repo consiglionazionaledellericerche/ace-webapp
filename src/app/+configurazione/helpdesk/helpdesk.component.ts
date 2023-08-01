@@ -10,7 +10,7 @@ import { UtenteService } from '../utente/utente.service';
 import { Utente } from '../utente/utente.model';
 import { CommonEditComponent } from '../../common/controller/common-edit.component';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { switchMap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { Category } from './category.model';
 import { ApiMessageService, MessageType } from '../../core/api-message.service';
 
@@ -40,17 +40,19 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     }
 
     public beforeFormCreation(): Observable<any> {
-        return this.utenteService.byUsername(this.authService.getUser().username).pipe(switchMap(
-            (utente: Utente) => {
-            this.utente = utente;
-            return this.helpdeskService.getAllCategories().pipe(switchMap((allCategories) => {
-                const items: Category[] = allCategories.map((item) => {
-                    const instance: Category = new Category(item.id, item.idPadre, item.nome, item.descrizione);
-                    return instance;
-                });
-                this.categories = items;
-                return observableOf(null);
-            }));
+        return this.authService.getUsername().pipe(map((username:string) => {
+            return this.utenteService.byUsername(username).pipe(switchMap(
+                (utente: Utente) => {
+                this.utente = utente;
+                return this.helpdeskService.getAllCategories().pipe(switchMap((allCategories) => {
+                    const items: Category[] = allCategories.map((item) => {
+                        const instance: Category = new Category(item.id, item.idPadre, item.nome, item.descrizione);
+                        return instance;
+                    });
+                    this.categories = items;
+                    return observableOf(null);
+                }));
+            }));    
         }));
     }
     

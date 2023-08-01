@@ -15,9 +15,6 @@ export class HomeComponent implements OnInit{
   }
   
   public ngOnInit() {
-    if (this.authService.isAuthenticated()) {
-      this.user = this.authService.getUser();
-    }
   }
   
   public onLogout() {

@@ -137,11 +137,12 @@ export class MenuService {
    private getPermittedPaths(paths: string[]): Observable<string[]> {
 
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {
-
       return this.httpClient.post<string[]>(apiBase + ConfigService.ACE + '/v1/pcheck', { 'paths': paths}).pipe(
         map((result) => {
           return result;
         }),catchError((httpErrorResponse: HttpErrorResponse) => {
+          console.log('11');
+          console.log(httpErrorResponse);
           this.apiMessageService.sendMessage(MessageType.ERROR, 'Il servizio è momentaneamente non disponibile.' +
             ' Riprovare fra alcuni secondi.');
           return observableThrowError(null);

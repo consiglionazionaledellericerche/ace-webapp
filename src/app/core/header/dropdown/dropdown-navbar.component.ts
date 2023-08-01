@@ -73,7 +73,6 @@ export class DropdownNavbarComponent implements AfterContentInit {
   }
 
   ngAfterContentInit() {
-    console.log(this.rla);
   }
 
   onDropdownClick() {

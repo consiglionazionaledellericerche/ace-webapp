@@ -14,7 +14,7 @@ import { AuthService } from '../../auth/auth.service';
 import { Utente } from '../utente/utente.model';
 import { PrincipalListComponent } from '../../common/controller/principal-list-component';
 import {Observable, of} from 'rxjs';
-import {switchMap} from 'rxjs/operators';
+import {map, switchMap} from 'rxjs/operators';
 import { Contesto } from '../contesto/contesto.model';
 import { Ruolo } from '../ruolo/ruolo.model';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
@@ -52,14 +52,15 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
   }
 
   public beforeOnInit(): Observable<any> {
-    return this.utenteService.byUsername(this.authService.getUser().username).pipe(switchMap(utente => {
-      this.utenteSearch = utente;
-            
-      return this.contestoService.getAll().pipe(switchMap((result) => {
-        this.contestiFilter = result;
-        return of(null);
-      }));
-
+    return this.authService.getUsername().pipe(map((username:string) => {
+      return this.utenteService.byUsername(username).pipe(switchMap(utente => {
+        this.utenteSearch = utente;
+              
+        return this.contestoService.getAll().pipe(switchMap((result) => {
+          this.contestiFilter = result;
+          return of(null);
+        }));
+      }));  
     }));
   }
 

@@ -630,7 +630,6 @@ export abstract class CommonService<T extends Base> {
     path = path ? path : '';
 
     const params = new HttpParams().set('path', this.getApiPath() + path);
-
     return this.configService.getApiBase()
       .pipe(
         switchMap((apiBase) => {

@@ -1,19 +1,16 @@
 
 import {of as observableOf, throwError as observableThrowError, Subject, Observable, pipe} from 'rxjs';
-
 import {catchError, map, switchMap} from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { Token } from './model/token.model';
 import { User } from './model/user.model';
 import { Authority } from './model/authority.model';
-
-
-
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {Injectable} from '@angular/core';
 import {ConfigService} from '../core/config.service';
-import {CommonService} from '../common/controller/common.service';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { environment } from '../../environments/environment';
 
 
 @Injectable()
@@ -25,7 +22,7 @@ export class AuthService {
 
   // Emesso quando l'utente effettua login
   public userActivated = new Subject<User>();
-
+  private oidcEnable = false;
 
   // Stored Token
   private token: Token;
@@ -33,7 +30,10 @@ export class AuthService {
   constructor(private router: Router,
               private httpClient: HttpClient,
               private apiMessageService: ApiMessageService,
-              private configService: ConfigService) {}
+              private configService: ConfigService,
+              private oidcSecurityService: OidcSecurityService) {
+    this.oidcEnable = (environment.oidc.enable === 'true') ? true : false;
+  }
 
   private setToken(token: Token) {
     this.token = token;
@@ -130,9 +130,16 @@ export class AuthService {
    * Logout.
    */
   public logout() {
-    this.setToken(null);
-    this.userActivated.next(null);
-    this.router.navigate(['']);
+    if (this.oidcEnable) {
+      this.oidcSecurityService.logoffAndRevokeTokens().subscribe(() => {
+        this.userActivated.next(null);
+        this.router.navigate(['']);  
+      });
+    } else {
+      this.setToken(null);
+      this.userActivated.next(null);
+      this.router.navigate(['']);  
+    } 
   }
 
   /**
@@ -140,29 +147,75 @@ export class AuthService {
    * @returns {Observable<Token>}
    */
   public getRefreshedToken(): Observable<Token> {
-    if (this.getToken() == null) {
-      return observableOf(null);
+    if (this.oidcEnable) {
+      return this.oidcSecurityService.getAccessToken().pipe(
+        map((access_token) => {
+          return new Token(
+            access_token,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined
+          );
+        })
+      );
+    } else {
+      if (this.getToken() == null) {
+        return observableOf(null);
+      }
+      if (!this.isTokenExpired()) {
+        return observableOf(this.getToken());
+      }
+      return this.refreshToken();  
     }
-    if (!this.isTokenExpired()) {
-      return observableOf(this.getToken());
-    }
-    return this.refreshToken();
   }
 
   /**
    * If User is autenticated.
    * @returns {boolean}
    */
-  public isAuthenticated() {
-    return this.getToken() != null;
+  public isAuthenticated(): Observable<boolean>{
+    if (this.oidcEnable) {
+      return this.oidcSecurityService.isAuthenticated();
+    } else {
+      return observableOf(this.getToken() != null);
+    }
+  }
+
+  public checkAuth() {
+    if (this.oidcEnable) {
+      return this.oidcSecurityService.checkAuth().pipe(map(({isAuthenticated}) => {
+        return isAuthenticated;
+      }));
+    } else {
+      return observableOf(this.getToken() != null);
+    }
   }
 
   /**
    * Authenticated User
    * @returns {any}
    */
-  public getUser(): User {
-    return this.getToken() ? this.getToken().user : null;
+  public getUser(): Observable<User> {
+    if (this.oidcEnable) {
+      return this.oidcSecurityService.getUserData().pipe(map((userData) => {
+        return new User(
+          userData.auth_time,
+          userData.username_cnr,
+          true,
+          true,
+          true,
+          true
+        );
+      }));
+    } else {
+      return observableOf(this.getToken() ? this.getToken().user : null);
+    }
   }
 
   /**
@@ -177,25 +230,9 @@ export class AuthService {
    * Authenticate username.
    * @returns {string}
    */
-  public getUsername(): string {
-    return this.getUser() ? null : this.getUser().username;
+  public getUsername(): Observable<string> {
+      return this.getUser().pipe(map((user: User) => {
+        return user.username;
+      }));
   }
-
-  // public fetchRoles() {
-  //
-  //   if (!this.getToken()) {
-  //     return Observable.of([]);
-  //   }
-  //
-  //   return this.configService.getApiBase().subscribe((apiBase) => {
-  //
-  //     return this.httpClient.get<any>(apiBase + ConfigService.ACE + ConfigService.USER_ROLES_URL
-  //       + this.getToken().user.username + '/username').subscribe(
-  //       (result: any[]) => {
-  //         this.roleChanges.next(result.map(ruolo => ruolo.sigla));
-  //       });
-  //   });
-  // }
-
-
 }

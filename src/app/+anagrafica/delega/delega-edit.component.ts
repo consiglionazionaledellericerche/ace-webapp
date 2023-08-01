@@ -192,48 +192,38 @@ export class DelegaEditComponent extends CommonEditComponent<Delega> implements 
   }
 
   public buildCreateForm() {
-    const username = this.authService.getUser().username;
-    this.service.ruoliDelegabili(username).subscribe((items) => {
-      this.utenteService.byUsername(this.authService.getToken().user.username).subscribe(utente => {
-        this.utenteId = utente.getId();
-        this.ruoli = items;
-        this.ruolo = this.ruoli[0];
-        this.form = new FormGroup({
-          persona: new FormControl(null,  [Validators.required]),
-          ruolo: new FormControl(this.ruolo),
-          assegnatoGlobalmente: new FormControl(false),
-          entitaorganizzativa: new FormControl(null),
-          note: new FormControl(''),
-          provvedimento: new FormControl(''),
-          attivo: new FormControl(true),
-          delega: new FormControl(false),
-          inizioValidita: new FormControl(''),
-          fineValidita: new FormControl('')
+    this.authService.getUsername().subscribe((username: string) => {
+      this.service.ruoliDelegabili(username).subscribe((items) => {
+        this.utenteService.byUsername(username).subscribe(utente => {
+          this.utenteId = utente.getId();
+          this.ruoli = items;
+          this.ruolo = this.ruoli[0];
+          this.form = new FormGroup({
+            persona: new FormControl(null,  [Validators.required]),
+            ruolo: new FormControl(this.ruolo),
+            assegnatoGlobalmente: new FormControl(false),
+            entitaorganizzativa: new FormControl(null),
+            note: new FormControl(''),
+            provvedimento: new FormControl(''),
+            attivo: new FormControl(true),
+            delega: new FormControl(false),
+            inizioValidita: new FormControl(''),
+            fineValidita: new FormControl('')
+          });
+  
+          this.form.valueChanges.subscribe(val => {
+            // quando cambia il ruolo si deve rivalutare l'albero
+            if (val.ruolo.id !== this.ruolo.getId()) {
+              this.ruolo = val.ruolo;
+              this.entitaOrganizzativa = null;
+              this.updateTree();
+              return;
+            }
+          });  
+          this.updateTree();
         });
-
-        this.form.valueChanges.subscribe(val => {
-          // quando cambia il ruolo si deve rivalutare l'albero
-          if (val.ruolo.id !== this.ruolo.getId()) {
-            this.ruolo = val.ruolo;
-            this.entitaOrganizzativa = null;
-            this.updateTree();
-            return;
-          }
-          // // quando cambia la persona si deve fetchare il suo utente
-          // if ((!this.utenteDelegato && val.persona && val.persona.username)
-          //   || (val.persona && val.persona.username && val.persona.username !== this.utenteDelegato.username) ) {
-          //   // update utente delegato
-          //   this.utenteService.byUsername(val.persona.username).subscribe(u => {
-          //     this.utenteDelegato = u;
-          //   });
-          //   return;
-          // }
-
-        });
-
-        this.updateTree();
+  
       });
-
     });
   }
 
