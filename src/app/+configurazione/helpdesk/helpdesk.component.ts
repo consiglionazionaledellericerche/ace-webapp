@@ -176,7 +176,8 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
 
 
     openFile(contentType, data) {
-        if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        let newVariable: any = window.navigator;
+        if (window.navigator && newVariable.msSaveOrOpenBlob) {
             // To support IE and Edge
             var byteCharacters = atob(data);
             var byteNumbers = new Array(byteCharacters.length);
@@ -187,7 +188,7 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
             var blob = new Blob([byteArray], {
                 type: contentType
             });
-            window.navigator.msSaveOrOpenBlob(blob);
+            newVariable.msSaveOrOpenBlob(blob);
         } else {
             // Other browsers
             var fileURL = "data:" + contentType + ";base64," + data;
