@@ -56,7 +56,6 @@
     "@angular/language-service": "~9.1.1",
     "@nativescript/schematics": "~1.0.0",
     "@nativescript/tslint-rules": "~0.0.5",
-    "@ngtools/webpack": "~8.2.0",
     "@types/file-saver": "^2.0.1",
     "@types/html2canvas": "0.0.35",
     "@types/jasmine": "~2.5.53",
