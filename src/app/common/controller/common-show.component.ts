@@ -1,10 +1,11 @@
 import {ActivatedRoute} from '@angular/router';
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
-import {OnInit} from '@angular/core';
+import { OnInit, Directive } from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 import { Observable } from 'rxjs';
 
+@Directive()
 export abstract class CommonShowComponent<T extends Base> implements OnInit {
 
   public breadcrumbs;

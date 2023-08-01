@@ -26,7 +26,6 @@ import {HttpClient} from '@angular/common/http';
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
-
     TranslateModule.forRoot({
       loader: {
           provide: TranslateLoader,

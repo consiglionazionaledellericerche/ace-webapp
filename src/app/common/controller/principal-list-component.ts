@@ -3,7 +3,7 @@ import { Observable, of } from 'rxjs';
 import {debounceTime, switchMap, map} from 'rxjs/operators';
 
 import {ActivatedRoute} from '@angular/router';
-import {ChangeDetectorRef, OnDestroy, OnInit, ViewRef} from '@angular/core';
+import { ChangeDetectorRef, OnDestroy, OnInit, ViewRef, Directive } from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 
@@ -15,6 +15,7 @@ import { PrincipalService } from './principal.service';
  * Component utilizzato per gestire una mappa che ha come model una lista di oggetti generici
  * Differente da common-list-component che ha come model una lista di oggetti di tipo Base
  */
+@Directive()
 export abstract class PrincipalListComponent<T extends any> implements OnInit {
 
   public breadcrumbs;

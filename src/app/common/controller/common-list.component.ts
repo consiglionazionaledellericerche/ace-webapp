@@ -6,7 +6,7 @@ import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {Page} from '../model/page.model';
 import {ActivatedRoute} from '@angular/router';
-import {ChangeDetectorRef, OnDestroy, OnInit, ViewRef} from '@angular/core';
+import { ChangeDetectorRef, OnDestroy, OnInit, ViewRef, Directive } from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 
@@ -14,6 +14,7 @@ import {NavigationService} from '../../core/navigation.service';
 import { ApiMessageService, MessageType } from '../../core/api-message.service';
 import { saveAs } from 'file-saver';
 
+@Directive()
 export abstract class CommonListComponent<T extends Base> implements OnInit, OnDestroy {
 
   public count = 0;

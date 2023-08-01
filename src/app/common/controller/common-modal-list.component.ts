@@ -2,13 +2,14 @@
 import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {ActivatedRoute} from '@angular/router';
-import {ChangeDetectorRef, OnInit} from '@angular/core';
+import { ChangeDetectorRef, OnInit, Directive } from '@angular/core';
 
 import {NavigationService} from '../../core/navigation.service';
 import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
 import { CommonListComponent } from './common-list.component';
 import { ApiMessageService } from '../../core/api-message.service';
 
+@Directive()
 export abstract class CommonModalListComponent<T extends Base> extends CommonListComponent<T> implements OnInit {
 
   modalRef: BsModalRef;

@@ -8,12 +8,13 @@ import {CommonService} from './common.service';
 import {Base} from '../model/base.model';
 import {SpringError} from '../model/spring-error.model';
 import {ValidationHelper} from '../validation/validation-helper';
-import {OnInit} from '@angular/core';
+import { OnInit, Directive } from '@angular/core';
 import {Breadcrumbs} from '../model/breadcrumbs.model';
 import {CommonAttributoValoreService} from './common-attributo-valore.service';
 import {Attributo} from '../model/attributo.model';
 import {AttributoValore} from '../model/attributovalore.model';
 
+@Directive()
 export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
   public entity: T;
