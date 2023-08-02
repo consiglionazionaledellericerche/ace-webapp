@@ -204,14 +204,18 @@ export class AuthService {
   public getUser(): Observable<User> {
     if (this.oidcEnable) {
       return this.oidcSecurityService.getUserData().pipe(map((userData) => {
-        return new User(
+        var user = new User(
           userData.auth_time,
           userData.username_cnr,
+          userData.given_name,
+          userData.family_name,
+          userData.email,
           true,
           true,
           true,
           true
         );
+        return user;
       }));
     } else {
       return observableOf(this.getToken() ? this.getToken().user : null);

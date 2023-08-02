@@ -7,6 +7,7 @@ import {NotificationsService} from 'angular2-notifications';
 import {ServiceReg} from '../../auth/auth.module';
 import {MenuService} from './menu.service';
 import {NavbarMenu} from './model/navbar-menu.model';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-header1',
@@ -26,6 +27,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   public services = ServiceReg;
 
+  public oidcEnable = false;
+
   public notificationOptions = {
     timeOut: 5000,
     pauseOnHover: true,
@@ -41,6 +44,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit() {
+    this.oidcEnable = (environment.oidc.enable === 'true') ? true : false;
+
     this.authService.isAuthenticated().subscribe((authenticated) => {
       this.authenticated = authenticated;   
       if (authenticated) {

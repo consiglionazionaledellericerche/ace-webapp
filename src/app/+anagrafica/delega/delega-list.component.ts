@@ -8,7 +8,7 @@ import { DelegaService } from './delega.service';
 import { AuthService } from '../../auth/auth.service';
 import { Observable } from 'rxjs';
 import { UtenteService } from '../../+configurazione/utente/utente.service';
-import { map } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs/operators';
 import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
@@ -119,7 +119,7 @@ export class DelegaListComponent extends CommonListComponent<Delega> implements 
   }
 
   public beforeOnInit(): Observable<any> {
-    return this.authService.getUsername().pipe(map((username:string) => {
+    return this.authService.getUsername().pipe(switchMap((username:string) => {
       return this.utenteService.byUsername(username).pipe(map(utente => {
         this.utenteId = utente.getId();
       }));

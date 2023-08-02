@@ -74,7 +74,7 @@
                 </div>
             </app-dropdown-navbar>
 
-            <app-dropdown-navbar dropdownTitle="Account" rightAlignment="true" [user]="user" [fa]="'user'">
+            <app-dropdown-navbar *ngIf="!oidcEnable" dropdownTitle="Account" rightAlignment="true" [user]="user" [fa]="'user'">
                 <div *ngSwitchCase="false">
                     <a class="dropdown-item dropdown-item-navbar"
                        #rla="routerLinkActive"
@@ -92,6 +92,24 @@
                        (click)="onLogout()">Logout</a>
                 </div>
             </app-dropdown-navbar>
+            <div *ngIf="oidcEnable" class="d-flex flex-row">
+                <ngx-cnr-uict-sso-apps-menu 
+                    *ngIf="isAuthenticated()" 
+                    class="mt-1"
+                    [account]="user" 
+                    [buttonSize]="'32px'" 
+                    [iconSize]="'20px'">
+                </ngx-cnr-uict-sso-apps-menu>
+                <ngx-cnr-uict-sso-user-menu 
+                    *ngIf="isAuthenticated()"
+                    [account]="user"
+                    (logoutCallback)="onLogout()">
+                    <div class="dropdown-divider"></div>
+                    <div class="list-group">
+                        <a class="dropdown-item dropdown-item-navbar" [routerLink]="['/anagrafica/delega']">Deleghe</a>
+                    </div>
+                </ngx-cnr-uict-sso-user-menu>
+            </div>
         </ul>
     </div>
 

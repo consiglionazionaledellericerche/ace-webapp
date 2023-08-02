@@ -19,6 +19,7 @@ import {HttpClient} from '@angular/common/http';
 import { AuthModule, LogLevel, OidcSecurityService } from 'angular-auth-oidc-client';
 import { environment } from '../environments/environment';
 import { ApiMessageService } from './core/api-message.service';
+import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 
 @NgModule({
 
@@ -30,6 +31,7 @@ import { ApiMessageService } from './core/api-message.service';
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
+    NgxCnrUictSsoModule,
     AuthModule.forRoot({
       config: {
         authority: environment.oidc.authority || window.location.origin,
