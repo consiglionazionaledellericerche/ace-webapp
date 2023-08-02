@@ -52,10 +52,10 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
   }
 
   public beforeOnInit(): Observable<any> {
-    return this.authService.getUsername().pipe(map((username:string) => {
+    return this.authService.getUsername().pipe(switchMap((username:string) => {
       return this.utenteService.byUsername(username).pipe(switchMap(utente => {
         this.utenteSearch = utente;
-              
+             
         return this.contestoService.getAll().pipe(switchMap((result) => {
           this.contestiFilter = result;
           return of(null);
@@ -67,13 +67,15 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
   public loadItems(): Observable<any> {
     if (this.filterForm)
       this.utenteSearch = this.filterForm.controls.utente.value;
-
-    return this.service.getAllRuoliAttivi(this.utenteSearch.getId()).pipe(switchMap(allRuoli => {
-      this.setItems(allRuoli.filter( cruscotto => {
-        return this.filterForm.controls.contestoFilter.value==undefined || cruscotto.ruolo.contesto.sigla===this.filterForm.controls.contestoFilter.value.sigla;
-      }));
-      return of(null);
-    }));
+    if (this.utenteSearch) {
+      return this.service.getAllRuoliAttivi(this.utenteSearch.getId()).pipe(switchMap(allRuoli => {
+        this.setItems(allRuoli.filter( cruscotto => {
+          return this.filterForm.controls.contestoFilter.value==undefined || cruscotto.ruolo.contesto.sigla===this.filterForm.controls.contestoFilter.value.sigla;
+        }));
+        return of(null);
+      }));  
+    }
+    return of(null);
   }
 
   public setItems(items: Cruscotto[]) {

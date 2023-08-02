@@ -80,6 +80,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.authService.logout();
     this.notificationService.success('Success', 'Logout effettuato');
     this.menuService.destroyNavbar();
+    this.authenticated = false;
   }
 
   public isAuthenticated() {

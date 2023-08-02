@@ -19,7 +19,7 @@ export class AuthInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (((environment.oidc.enable  === 'true') ? true : false)) {
       if (req.url.indexOf(environment.zuul_uri) != -1) {
-        return this.oidcSecurityService.isAuthenticated().pipe(
+        return this.oidcSecurityService.isAuthenticated().pipe(          
           switchMap((isAuthenticated) => {
             if(!isAuthenticated) {
               return this.oidcSecurityService.forceRefreshSession().pipe(
@@ -61,18 +61,17 @@ export class AuthInterceptor implements HttpInterceptor {
 
       const authService = this.inj.get(AuthService);
 
-      if (!authService.isAuthenticated()) {
-        return next.handle(req);
-      }
-
       return authService.getRefreshedToken().pipe(
         take(1),
         switchMap( (token) => {
-          const copiedReq = req.clone({
-            headers: req.headers
-              .set('Authorization', 'Bearer ' + token.access_token)
-          });
-          return next.handle(copiedReq);
+          if (token) {
+            const copiedReq = req.clone({
+              headers: req.headers
+                .set('Authorization', 'Bearer ' + token.access_token)
+            });
+            return next.handle(copiedReq);  
+          }
+          return next.handle(req);
         }));
       }
     }

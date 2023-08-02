@@ -64,7 +64,7 @@ const adminRoutes: Routes = [
     { path: 'edit/:id', component: PersonaEditComponent },
     { path: 'edit-valoreattributo/:id', component: PersonaEditValoreAttributoComponent },
     { path: 'show/:id', component: PersonaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.PERSONA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.PERSONA} },
 
   { path: EntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: EntitaOrganizzativaListComponent },
@@ -72,14 +72,14 @@ const adminRoutes: Routes = [
     { path: 'edit/:id', component: EntitaOrganizzativaEditComponent },
     { path: 'editvalidita/:id', component: EntitaOrganizzativaEditValiditaComponent },
     { path: 'show/:id', component: EntitaOrganizzativaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.ENTITA_ORGANIZZATIVA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.ENTITA_ORGANIZZATIVA} },
 
   { path: EntitaLocaleService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: EntitaLocaleListComponent },
     { path: 'create', component: EntitaLocaleEditComponent },
     { path: 'edit/:id', component: EntitaLocaleEditComponent },
     { path: 'show/:id', component: EntitaLocaleShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.ENTITA_LOCALE} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.ENTITA_LOCALE} },
 
   { path: GerarchiaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: GerarchiaListComponent },
@@ -87,34 +87,34 @@ const adminRoutes: Routes = [
     { path: 'edit/:id', component: GerarchiaEditComponent },
     { path: 'editvalidita/:id', component: GerarchiaEditValiditaComponent },
     { path: 'show/:id', component: GerarchiaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.GERARCHIA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.GERARCHIA} },
 
   { path: RuoloPersonaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: RuoloPersonaListComponent },
     { path: 'create', component: RuoloPersonaEditComponent },
     { path: 'edit/:id', component: RuoloPersonaEditComponent },
     { path: 'show/:id', component: RuoloPersonaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA} },
 
   { path: RuoloPersonaProvvService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: RuoloPersonaListComponent },
     { path: 'edit/:id', component: RuoloPersonaEditComponent },
     { path: 'show/:id', component: RuoloPersonaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA_PROVV} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.RUOLO_PERSONA_PROVV} },
 
   { path: PersonaEntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: PersonaEntitaOrganizzativaListComponent },
     { path: 'create', component: PersonaEntitaOrganizzativaEditComponent },
     { path: 'edit/:id', component: PersonaEntitaOrganizzativaEditComponent },
     { path: 'show/:id', component: PersonaEntitaOrganizzativaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.PERSONA_ENTITA_ORGANIZZATIVA} },
 
   { path: FasciaEntitaOrganizzativaService.ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: FasciaEntitaOrganizzativaListComponent },
     { path: 'create', component: FasciaEntitaOrganizzativaEditComponent },
     { path: 'edit/:id', component: FasciaEntitaOrganizzativaEditComponent },
     { path: 'show/:id', component: FasciaEntitaOrganizzativaShowComponent },
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.FASCIA_ENTITA_ORGANIZZATIVA} },
 
   { path: GerarchiaTreeService.INTERNAL_ROUTE, component: AnagraficaSectionComponent, children: [
     { path: '', component: GerarchiaTreeComponent },
@@ -123,14 +123,14 @@ const adminRoutes: Routes = [
     { path: GerarchiaTreeWizardService.RUOTE_COPIA_ASSOCIA, component: GerarchiaTreeCopiaAssociaComponent},
     { path: 'disassociazione', component: GerarchiaTreeDisassociazioneComponent},
     { path: 'spostamento', component: GerarchiaTreeSpostamentoComponent}
-  ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.GERARCHIA_TREE} },
+  ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.GERARCHIA_TREE} },
 
   { path: DelegaService.ROUTE, component: AnagraficaSectionComponent, children: [
       { path: '', component: DelegaListComponent },
       { path: 'create', component: DelegaEditComponent },
       { path: 'edit/:id', component: DelegaEditComponent },
       { path: 'show/:id', component: DelegaShowComponent },
-    ], canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.DELEGA} },
+    ], canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard,AuthGuard]:[AuthGuard], data: {service: ServiceReg.DELEGA} },
 
 ];
 

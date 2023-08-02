@@ -4,6 +4,7 @@ import {ErrorHandler, Injector, NgModule} from '@angular/core';
 import {AppComponent} from './app.component';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
 import {AuthInterceptor} from './auth/auth.interceptor';
+import {ErrorHandlerInterceptor} from './auth/errorhandler.interceptor';
 
 import {CoreModule} from './core/core.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -17,6 +18,7 @@ import {TranslateHttpLoader} from '@ngx-translate/http-loader';
 import {HttpClient} from '@angular/common/http';
 import { AuthModule, LogLevel, OidcSecurityService } from 'angular-auth-oidc-client';
 import { environment } from '../environments/environment';
+import { ApiMessageService } from './core/api-message.service';
 
 @NgModule({
 
@@ -66,6 +68,11 @@ import { environment } from '../environments/environment';
       useClass: AuthInterceptor,
       multi: true,
       deps: [Injector, OidcSecurityService]
+    },{
+      provide: HTTP_INTERCEPTORS,
+      useClass: ErrorHandlerInterceptor,
+      multi: true,
+      deps: [OidcSecurityService, ApiMessageService]
     }
   ],
 

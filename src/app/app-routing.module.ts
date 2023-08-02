@@ -16,7 +16,7 @@ const appRoutes: Routes = [
   { 
     path: '', 
     component: HomeComponent,
-    canActivate: (environment.oidc.enable)?[AutoLoginAllRoutesGuard]:[] 
+    canActivate: (environment.oidc.enable === 'true')?[AutoLoginAllRoutesGuard]:[] 
   },
   { path: MODULE_ANAGRAFICA, loadChildren: () => import('./+anagrafica/anagrafica.module').then(m => m.AnagraficaModule)},
   { path: MODULE_CONFIGURAZIONE, loadChildren: () => import('./+configurazione/configurazione.module').then(m => m.ConfigurazioneModule)}

@@ -40,9 +40,10 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     }
 
     public beforeFormCreation(): Observable<any> {
-        return this.authService.getUsername().pipe(map((username:string) => {
+        return this.authService.getUsername().pipe(switchMap((username:string) => {
             return this.utenteService.byUsername(username).pipe(switchMap(
                 (utente: Utente) => {
+                    console.log('1');
                 this.utente = utente;
                 return this.helpdeskService.getAllCategories().pipe(switchMap((allCategories) => {
                     const items: Category[] = allCategories.map((item) => {

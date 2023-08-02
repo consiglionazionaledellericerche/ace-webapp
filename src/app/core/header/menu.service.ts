@@ -141,8 +141,6 @@ export class MenuService {
         map((result) => {
           return result;
         }),catchError((httpErrorResponse: HttpErrorResponse) => {
-          console.log('11');
-          console.log(httpErrorResponse);
           this.apiMessageService.sendMessage(MessageType.ERROR, 'Il servizio è momentaneamente non disponibile.' +
             ' Riprovare fra alcuni secondi.');
           return observableThrowError(null);
