@@ -5,8 +5,7 @@
 
 export const environment = {
   production: true,
-  //zuul_uri: 'http://zuul-server.test.si.cnr.it',
-  zuul_uri: 'http://localhost:5555',
+  zuul_uri: window['env']['api.url'] || 'http://localhost:5555',
   oidc: {
     enable: window['env']['oidc.enable'] || 'false',
     authority: window['env']['oidc.authority'],

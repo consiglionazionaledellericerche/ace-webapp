@@ -49,11 +49,6 @@ export class AuthInterceptor implements HttpInterceptor {
       }
     } else {
 
-      // Le richieste di config non devono essere intercettate
-      if (req.url.indexOf(ConfigService.CONFIG_URL) >= 0) {
-        return next.handle(req);
-      }
-
       // Le richieste di token / refresh token non devono essere intercettate
       if (req.url.indexOf(ConfigService.URL_OAUTH) >= 0) {
         return next.handle(req);

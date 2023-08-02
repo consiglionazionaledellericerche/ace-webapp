@@ -10,8 +10,6 @@ import {environment} from '../../environments/environment';
 @Injectable()
 export class ConfigService {
 
-  public static CONFIG_URL = '/assets/config/config.json';
-
   public static URL_OAUTH = '/authentication/auth/oauth/token';
 
   public static USER_ROLES_URL = '/v1/ruolo/ruoliattivi/'
@@ -27,20 +25,7 @@ export class ConfigService {
   constructor(private httpClient: HttpClient) {}
 
   public initializeConfiguration(): Observable<Config> {
-    return this.httpClient.get<Config>(ConfigService.CONFIG_URL, {responseType: 'json'}).pipe(
-      map(
-        (config) => {
-          this.config = config;
-          console.log(config);
-          if (this.config.gateway.indexOf('{') >= 0) {
-            console.log('Run non dockerizzato, il gateway è prelevato dall\'environment');
-            this.config.gateway = environment.zuul_uri;
-          }
-          console.log('Configurazione inizializzata correttamente');
-          console.log('Il gateway è ' + this.config.gateway);
-          return config;
-        }
-      ));
+    return observableOf(new Config(environment.zuul_uri));
   }
 
   getGateway(): Observable<string> {
