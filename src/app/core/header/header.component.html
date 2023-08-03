@@ -1,8 +1,9 @@
 <nav class="navbar navbar-expand fixed-top navbar-light bg-light bg-faded mb-0">
 
     <!-- Brand -->
-    <a class="navbar-brand" [routerLink]="['/']">
-        <img src="/assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">
+    <a class="navbar-brand py-0" [routerLink]="['/']">
+        <img class="d-md-none" src="/assets/images/logo-cnr.png" [ngStyle]="{'height': '30px'}">
+        <img class="d-none d-md-block" src="/assets/images/logo-cnr-large.png">
         <!--<span class="d-sm-none">xs</span>-->
         <!--<span class="d-md-none">sm</span>-->
         <!--<span class="d-lg-none">md</span>-->
