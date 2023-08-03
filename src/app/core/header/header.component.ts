@@ -8,6 +8,7 @@ import {ServiceReg} from '../../auth/auth.module';
 import {MenuService} from './menu.service';
 import {NavbarMenu} from './model/navbar-menu.model';
 import { environment } from '../../../environments/environment';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
 
 @Component({
   selector: 'app-header1',
@@ -39,6 +40,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   constructor(private menuService: MenuService,
               private authService: AuthService,
+              private oidcSecurityService: OidcSecurityService,
               private apiMessageService: ApiMessageService,
               private notificationService: NotificationsService) {
   }
@@ -46,10 +48,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
   public ngOnInit() {
     this.oidcEnable = (environment.oidc.enable === 'true') ? true : false;
 
-    this.authService.isAuthenticated().subscribe((authenticated) => {
-      this.authenticated = authenticated;   
-      if (authenticated) {
+    this.oidcSecurityService.checkAuth().subscribe(({isAuthenticated, userData}) => {
+      this.authenticated = isAuthenticated;
+      console.log('header ' + isAuthenticated);
+      if (isAuthenticated) {
         this.authService.getUser().subscribe((user: User) => {
+          this.authService.userActivated.next(user);
           this.user = user;
         });
       }      

@@ -12,24 +12,5 @@ export class HomeComponent implements OnInit{
   constructor(private authService: AuthService, private oidcSecurityService: OidcSecurityService) {}
 
   ngOnInit(): void {
-    if (((environment.oidc.enable  === 'true') ? true : false)) {
-      this.oidcSecurityService.checkAuth().subscribe(({isAuthenticated, userData}) => {
-        if (isAuthenticated) {
-          this.authService.userActivated.next(
-            new User(
-              userData.auth_time,
-              userData.username_cnr,
-              userData.given_name,
-              userData.family_name,
-              userData.email,
-              true,
-              true,
-              true,
-              true,              
-            )
-          );
-        }   
-      });
-    }
   }
 }

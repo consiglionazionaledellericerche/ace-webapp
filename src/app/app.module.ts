@@ -45,7 +45,7 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
         ignoreNonceAfterRefresh: true,
         autoUserInfo: false,
         maxIdTokenIatOffsetAllowedInSeconds: 300,
-        logLevel: LogLevel.Debug,
+        logLevel: LogLevel.None,
       },
     }),
     TranslateModule.forRoot({
