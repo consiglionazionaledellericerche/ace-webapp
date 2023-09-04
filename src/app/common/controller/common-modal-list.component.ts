@@ -49,6 +49,7 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
   }
 
   public openEditModal(entity) {
+    console.log('sss');
     const config: ModalOptions = {
       class: 'modal-dialog-centered modal-lg',
       backdrop: 'static',
