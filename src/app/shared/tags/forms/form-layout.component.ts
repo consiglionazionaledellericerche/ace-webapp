@@ -121,8 +121,11 @@ export class FormLayoutComponent {
     if (this.label) {
       return this.label;
     }
-    if (this.controlDir && this.controlDir.control) {
-      return Helpers.getLabelFromControl(this.label, this.controlDir);
+    if (this.controlDir) {
+      if (this.controlDir.control) {
+        return Helpers.getLabelFromControl(this.label, this.controlDir);
+      }
+      return this.controlDir.name;
     }
   }
 
