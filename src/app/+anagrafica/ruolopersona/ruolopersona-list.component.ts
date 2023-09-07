@@ -157,6 +157,7 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   public entorgGerarchiaSearch: EntitaOrganizzativa;
   public entorgGerarchiaSearchId: number;
   public contestoSearchId: number;
+  public contestoSearchSigla: string;
   public contestoSearch: Contesto;
   public dataRif: Date;
   private isGestioneRuoliProvvisori: boolean;
@@ -179,13 +180,16 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
       this.contestoSearchId = queryParams['contestoSearchId'];
       this.dataRif = queryParams['dataRif'] ? new Date(queryParams['dataRif']) : new Date();
       this.back = queryParams['back'];
+      this.contestoSearchSigla = queryParams['contestoSearchSigla'];
     }); 
 
     this.route.parent.data.subscribe(value=>this.isGestioneRuoliProvvisori=(value["service"]===ServiceReg.RUOLO_PERSONA_PROVV));
 
     return this.contestoService.getContesti(this.entorgGerarchiaSearchId!==undefined).pipe(switchMap((result) => {
       this.contesti = result;
-
+      if (this.contestoSearchSigla) {
+        this.contestoSearch = result.filter(contesto=>contesto.sigla==this.contestoSearchSigla)[0];
+      }
       if (this.entorgGerarchiaSearchId) {
         if (result.length==1)
           this.contestoSearch = result[0];
