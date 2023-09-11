@@ -84,10 +84,12 @@
                         Login
                     </a>
                 </div>
+                <!--
                 <div *ngSwitchCase="true">
                     <a class="dropdown-item dropdown-item-navbar"
                        [routerLink]="['/anagrafica/delega']">Deleghe</a>
                 </div>
+                -->
                 <div *ngSwitchCase="true">
                     <a class="dropdown-item dropdown-item-navbar"
                        (click)="onLogout()">Logout</a>
@@ -105,10 +107,12 @@
                     *ngIf="isAuthenticated()"
                     [account]="user"
                     (logoutCallback)="onLogout()">
+                    <!--
                     <div class="dropdown-divider"></div>
                     <div class="list-group">
                         <a class="dropdown-item dropdown-item-navbar" [routerLink]="['/anagrafica/delega']">Deleghe</a>
                     </div>
+                    -->
                 </ngx-cnr-uict-sso-user-menu>
             </div>
         </ul>
