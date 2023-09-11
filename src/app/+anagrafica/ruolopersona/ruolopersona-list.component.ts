@@ -251,7 +251,7 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   }
   
   public showBackRoute() {
-    return '../../gerarchia-tree';
+    return '/anagrafica/gerarchia-tree';
   }
 
   public showBackFragment() {

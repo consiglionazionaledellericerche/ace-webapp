@@ -91,7 +91,7 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
   }
   
   public showBackRoute() {
-    return '../../gerarchia-tree';
+    return '/anagrafica/gerarchia-tree';
   }
 
   public showBackFragment() {

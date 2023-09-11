@@ -136,7 +136,7 @@ export class GerarchiaTreeComponent implements OnInit {
   public static handleBackRoute(back: number) {
     if (+back === 1) {
       // in caso di back1 voglio andare in /anagrafica/gerarchia-tree
-      return '../../../gerarchia-tree';
+      return '/anagrafica/gerarchia-tree';
     }
     return null;
   }
