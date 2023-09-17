@@ -27,6 +27,8 @@ export class AuthService {
   // Stored Token
   private token: Token;
 
+  public redirectUrl: string;
+
   constructor(private router: Router,
               private httpClient: HttpClient,
               private apiMessageService: ApiMessageService,

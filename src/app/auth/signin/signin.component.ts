@@ -17,11 +17,13 @@ export class SigninComponent {
         const password = form.value.password;
         this.authService.signinUser(username, password).subscribe(
             (response) => {
-
-                // TODO: indagare su come implementare la navigazione post login (dove vado?).
-                // Su jhipster la navigazione avviene nel servizio di autenticazione, ma credo sia
-                // una scelta non ottimale.
-                this.router.navigate(['/']);
+                console.log(this.authService.redirectUrl);
+                if (this.authService.redirectUrl) {
+                    this.router.navigateByUrl(this.authService.redirectUrl);
+                    this.authService.redirectUrl = null;
+                } else {
+                    this.router.navigate(['/']);
+                }
             }
         );
 
