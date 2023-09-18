@@ -17,7 +17,6 @@ export class SigninComponent {
         const password = form.value.password;
         this.authService.signinUser(username, password).subscribe(
             (response) => {
-                console.log(this.authService.redirectUrl);
                 if (this.authService.redirectUrl) {
                     this.router.navigateByUrl(this.authService.redirectUrl);
                     this.authService.redirectUrl = null;

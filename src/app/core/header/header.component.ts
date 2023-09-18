@@ -47,17 +47,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   public ngOnInit() {
     this.oidcEnable = (environment.oidc.enable === 'true') ? true : false;
-
-    this.oidcSecurityService.checkAuth().subscribe(({isAuthenticated, userData}) => {
-      this.authenticated = isAuthenticated;
-      console.log('header ' + isAuthenticated);
-      if (isAuthenticated) {
-        this.authService.getUser().subscribe((user: User) => {
-          this.authService.userActivated.next(user);
-          this.user = user;
-        });
-      }      
-    })
+    if(this.oidcEnable) {
+      this.oidcSecurityService.checkAuth().subscribe(({isAuthenticated, userData}) => {
+        this.authenticated = isAuthenticated;
+        if (isAuthenticated) {
+          this.authService.getUser().subscribe((user: User) => {
+            this.authService.userActivated.next(user);
+            this.user = user;
+          });
+        }      
+      });  
+    } else {
+      this.authService.getUser().subscribe((user: User) => {
+        this.authService.userActivated.next(user);
+        this.user = user;
+      });
+    }
     this.onUserActivated = this.authService.userActivated.subscribe((user: User) => {
       if (user != null) {
         this.authenticated = true;
