@@ -144,6 +144,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public allRuoli: Ruolo[];
   public ruoli: Ruolo[];
   public contesti: Contesto[];
+  public ruoloSingleton: Ruolo;
 
   public back;
 
@@ -156,6 +157,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   public contestoSearchId: number;
 
   private isGestioneRuoliProvvisori: boolean;
+  public queryParams: any;
+
 
   public constructor(protected service: RuoloPersonaService,
                      protected ruoloService: RuoloService,
@@ -212,9 +215,17 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.back = queryParams['back'];
       this.contestoSearchId = queryParams['contestoSearchId'];
     });
+    if (this.queryParams) {
+      this.entorgGerarchiaSearchId = this.queryParams['entorgGerarchiaSearchId'];
+      this.contestoSearchId = this.queryParams['contestoSearchId'];
+      this.back = this.queryParams['back'];
+    }
     if (this.contestoSearchId) {
       this.contestoSearch = this.contesti.filter( contesto => contesto.getId() == this.contestoSearchId)[0];
       this.ruoli = this.allRuoli.filter( ruolo => ruolo.contesto.getId() == this.contestoSearchId);
+      if (this.ruoli.length == 1) {
+        this.ruoloSingleton = this.ruoli[0];   
+      }
     } else
       this.ruoli = this.allRuoli;
 
@@ -224,7 +235,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           id: new FormControl(''),
           persona: new FormControl(null,  [Validators.required]),
           contesto: new FormControl(this.contestoSearch,  [Validators.required]),
-          ruolo: new FormControl(null, [Validators.required]),
+          ruolo: new FormControl(this.ruoloSingleton, [Validators.required]),
           entitaorganizzativa: new FormControl(entity),
           note: new FormControl(''),
           provvedimento: new FormControl(''),
@@ -239,8 +250,8 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
       this.form = new FormGroup({
         id: new FormControl(''),
         persona: new FormControl(null,  [Validators.required]),
-        contesto: new FormControl(null,  [Validators.required]),
-        ruolo: new FormControl(null, [Validators.required]),
+        contesto: new FormControl(this.contestoSearch, [Validators.required]),
+        ruolo: new FormControl(this.ruoloSingleton, [Validators.required]),
         entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
         note: new FormControl(''),
         provvedimento: new FormControl(''),

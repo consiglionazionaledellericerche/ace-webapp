@@ -263,17 +263,14 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   }
 
   private getQueryParamsCreateButton() {
-    if (this.entorgGerarchiaSearchId) {
-      if (this.filterForm !== undefined && this.filterForm.value.contesto!==undefined 
-        && this.filterForm.value.contesto!==null) 
-        return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
-                 'contestoSearchId': this.filterForm.value.contesto.getId(),
-                 'back': 1};
-      else
-        return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
-                 'back': 1};
-    }
-    return {};
+    if (this.filterForm !== undefined && this.filterForm.value.contesto!==undefined 
+      && this.filterForm.value.contesto!==null) 
+      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+                'contestoSearchId': this.filterForm.value.contesto.getId(),
+                'back': 1};
+    else
+      return { 'entorgGerarchiaSearchId': this.entorgGerarchiaSearchId, 
+                'back': 1};
   }
 
   public getTitle() {
@@ -297,6 +294,7 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   public openCreateModal(entity) {
     super.openCreateModal(entity);
     this.modalRef.content.isGestioneRuoliProvvisori = this.isGestioneRuoliProvvisori;
+    this.modalRef.content.queryParams = this.getQueryParamsCreateButton();
   }
 
   public openEditModal(entity) {
