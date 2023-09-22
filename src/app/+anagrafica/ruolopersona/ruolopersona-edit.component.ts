@@ -307,7 +307,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
   }
 
   public onChangePersona(persona: Persona) {
-    if (!persona.siperRecapito) {
+    if (!persona.siperRecapito && persona.matricola) {
       this.siperRecapitoService.byMatricola(String(persona.matricola)).subscribe((result2) => {
         persona.siperRecapito = result2;
         if (this.selectPersona!==undefined) {

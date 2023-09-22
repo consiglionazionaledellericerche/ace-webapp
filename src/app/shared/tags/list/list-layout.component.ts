@@ -36,11 +36,8 @@ import {CommonService} from '../../../common/controller/common.service';
               </tr>
               </tbody>
             </table>
-
           </div>
-
-          
-          </ng-template>
+        </ng-template>
 
         <!-- Paging -->
         <div class="row pt-1">

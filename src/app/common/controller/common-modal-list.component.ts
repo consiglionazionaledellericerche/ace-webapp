@@ -81,6 +81,7 @@ export abstract class CommonModalListComponent<T extends Base> extends CommonLis
   public onCloseCreateModal(entity) {
     if (entity!=undefined && entity!=null) {
       this.getItems().splice(this.getItems().length, 0, this.initializeItem(entity));
+      this.count = this.count + 1;
       this.changeDetector.detectChanges();
     }
   };
