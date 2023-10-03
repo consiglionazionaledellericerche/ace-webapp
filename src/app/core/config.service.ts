@@ -17,8 +17,8 @@ export class ConfigService {
   public static API_BASE = '/api';
 
   public static ACE = '/ace-webapp';
-  public static GEO = '/geo';
-  public static SIPER = '/siper';
+  public static GEO = '/geo-webapp';
+  public static SIPER = '/siper-webapp';
 
   private config: Config = null;
 
