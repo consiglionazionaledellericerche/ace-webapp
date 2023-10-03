@@ -42,7 +42,7 @@ declare var $: any;   // not required
 
           <app-control-select-model
             [label]="'Cerca'"
-            [path]="'/geo/v1/indirizzo/select2'"
+            [path]="'/geo-webapp/v1/indirizzo/select2'"
             [baseBuilder]="stradarioBuilder"
             formControlName="stradario"
             [placeholder]="'Consulta lo stradario'"
@@ -125,7 +125,7 @@ declare var $: any;   // not required
 
           <app-control-select-model
             [label]="'Cerca'"
-            [path]="'/geo/v1/indirizzo/select2'"
+            [path]="'/geo-webapp/v1/indirizzo/select2'"
             [baseBuilder]="stradarioBuilder"
             formControlName="stradario"
             [pathParams]="esteroSelect2PathParams"

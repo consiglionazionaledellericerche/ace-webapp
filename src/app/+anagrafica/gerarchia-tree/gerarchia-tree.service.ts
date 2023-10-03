@@ -237,7 +237,7 @@ export class GerarchiaTreeService extends CommonService<TreeView> {
 
     return this.configService.getApiBase().pipe(switchMap( apiBase => {
 
-      const path = '/ace/v1/delega/gerarchietarget';
+      const path = '/ace-webapp/v1/delega/gerarchietarget';
 
       return this.httpClient.get<Node[]>(apiBase + path, { params: params }).pipe(map( (rootsDto) => {
 

@@ -96,7 +96,7 @@ export abstract class PrincipalService<T extends any> {
     const params = new HttpParams().set('path', this.getApiPath() + path);
 
     return this.configService.getApiBase().pipe(switchMap(apiBase => {
-      return this.httpClient.get<boolean>(apiBase + '/ace/v1/pcheck',{params: params})
+      return this.httpClient.get<boolean>(apiBase + '/ace-webapp/v1/pcheck',{params: params})
           .pipe(map(result => {
               return result;
            }),
