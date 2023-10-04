@@ -38,7 +38,7 @@ export class Select2Template {
         +   '<div class=\"mr-1\">'
         +    Select2Template.entitaOrganizzativaIcon(entity) + '</div><div>';
       html = html + '<span><small> ' + entity.denominazione + '</small></span>';
-      if (entity.sigla || entity.idnsip) {
+      if (entity.sigla || entity.idnsip || entity.cdsuo) {
         html = html + '<br>';
       }
       if (entity.sigla) {
@@ -46,6 +46,9 @@ export class Select2Template {
       }
       if (entity.idnsip) {
         html = html + '<span><small>  <b>IdNsip:</b>' + entity.idnsip + '</small> </span>';
+      }
+      if (entity.cdsuo) {
+        html = html + '<span><small>  <b>CDSUO:</b>' + entity.cdsuo + '</small> </span>';
       }
       if (entity.getLabelCurrentFascia()) {
         html = html + '<span><small>  ' + entity.getLabelCurrentFascia() + '</small> </span>';
