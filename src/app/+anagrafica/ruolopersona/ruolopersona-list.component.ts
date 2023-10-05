@@ -133,6 +133,18 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
                        [count]="count" (onChangePage)="onChangePage($event)" [queryparams]="getQueryParamsCreateButton()"
                        [serviceAttachment]="service" [uploadEnabledAttachment]="!isGestioneRuoliProvvisori" [deleteEnabledAttachment]="!isGestioneRuoliProvvisori"
                        [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)" >
+        <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+          <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
+              <div class="col-sm font-weight-bold">
+                  <em tooltip="{{ 'ruolo' | translate }}"
+                      placement="right"
+                      triggers="mouseenter:mouseleave">{{ item.ruolo.getLabel() }}</em>
+              </div>
+              <div class="col-sm-6">
+                  {{ item.persona.getLabel() }}
+              </div>
+          </app-list-item>
+        </li>                       
       </app-list-layout>
     </div>
     <app-buttons-layout>
