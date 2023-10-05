@@ -40,7 +40,7 @@
     "jquery": "^3.5.0",
     "nativescript-angular": "~8.21.0",
     "ngx-bootstrap": "^9.0.0",
-    "ngx-color-picker": "^6.5.0",
+    "ngx-color-picker": "^13.0.0",
     "popper.js": "^1.14.3",
     "postcss": "^8.4.27",
     "reflect-metadata": "~0.1.12",
