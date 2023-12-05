@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../auth/auth.service';
 import { User } from '../../auth/model/user.model';
-import { Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import {ApiMessage, ApiMessageService, MessageType} from '../api-message.service';
 import {NotificationsService} from 'angular2-notifications';
 import {ServiceReg} from '../../auth/auth.module';
@@ -9,6 +9,7 @@ import {MenuService} from './menu.service';
 import {NavbarMenu} from './model/navbar-menu.model';
 import { environment } from '../../../environments/environment';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { ConfigService } from '../config.service';
 
 @Component({
   selector: 'app-header1',
@@ -40,6 +41,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   constructor(private menuService: MenuService,
               private authService: AuthService,
+              private configService: ConfigService,
               private oidcSecurityService: OidcSecurityService,
               private apiMessageService: ApiMessageService,
               private notificationService: NotificationsService) {
@@ -115,6 +117,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
     } else if (messageType === MessageType.WARNING) {
       this.notificationService.alert('Alert', message, this.notificationOptions);
     }
+  }
+
+  public isACEUser(): Observable<boolean> {
+    return this.configService.performPCheckAbsolute('/api/oil/problem');
   }
 
   OnClickHelp() {

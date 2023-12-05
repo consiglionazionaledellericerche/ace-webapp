@@ -44,7 +44,7 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
         useRefreshToken: true,
         ignoreNonceAfterRefresh: true,
         autoUserInfo: false,
-        maxIdTokenIatOffsetAllowedInSeconds: 300,
+        disableIatOffsetValidation: true,
         logLevel: LogLevel.None,
       },
     }),

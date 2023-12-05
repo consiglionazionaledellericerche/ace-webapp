@@ -1,9 +1,9 @@
 
 import {of as observableOf, Observable} from 'rxjs';
 
-import {map, catchError} from 'rxjs/operators';
+import {map, catchError, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {Config} from './config.model';
 import {environment} from '../../environments/environment';
 
@@ -48,5 +48,28 @@ export class ConfigService {
       return gateway + ConfigService.API_BASE;
     }));
   }
+
+  public performPCheckAbsolute(path: string): Observable<boolean> {
+
+    path = path ? path : '';
+
+    const params = new HttpParams().set('path', path);
+    return this.getApiBase()
+      .pipe(
+        switchMap((apiBase) => {
+
+          return this.httpClient.get<boolean>(apiBase + ConfigService.ACE + '/v1/pcheck', {params: params})
+            .pipe(
+              map((result) => {
+                return result;
+              }),
+              catchError((error) => {
+                return observableOf(null);
+              })
+            );
+        })
+      );
+  }
+
 
 }

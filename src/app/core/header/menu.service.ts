@@ -134,7 +134,7 @@ export class MenuService {
     });
   }
 
-   private getPermittedPaths(paths: string[]): Observable<string[]> {
+  private getPermittedPaths(paths: string[]): Observable<string[]> {
 
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {
       return this.httpClient.post<string[]>(apiBase + ConfigService.ACE + '/v1/pcheck', { 'paths': paths}).pipe(
