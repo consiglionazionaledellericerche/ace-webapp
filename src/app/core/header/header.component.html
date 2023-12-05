@@ -69,7 +69,7 @@
                         <span jhiTranslate="global.menu.help">Help</span>
                     </a>    
                 </div>
-                <div *ngIf="isACEUser()">
+                <div *ngIf="aceUser">
                     <a class="dropdown-item dropdown-item-navbar"
                        [routerLink]="['/configurazione/helpdesk/new']">Apri Segnalazione</a>
                 </div>
