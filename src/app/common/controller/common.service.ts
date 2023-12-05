@@ -49,6 +49,11 @@ export abstract class CommonService<T extends Base> {
     if (responseError.status === 204) {  // No Content
       return observableOf(null);
     }
+    if (responseError.status === 404) {  // Not Found
+      this.apiMessageService.sendMessage(MessageType.ERROR, 'Risorsa non trovata!');
+      console.log('not found');
+      return observableThrowError('not found');
+    }
     const springError = new SpringError(responseError);
     this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
     return observableThrowError(responseError);
