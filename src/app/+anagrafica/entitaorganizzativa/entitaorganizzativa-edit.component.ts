@@ -62,7 +62,10 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
                           [ttipAppend]="'required' | translate"
         ></app-control-text>
 
-        <app-control-text formControlName="denominazioneBreve"></app-control-text>
+        <app-control-text 
+          [validator]="validatorMax35" 
+          formControlName="denominazioneBreve">
+        </app-control-text>
 
         <app-control-select-model
           [label]="'Tipo'"
@@ -176,6 +179,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
 
   public validatorEmail = Validators.email;
 
+  public validatorMax35 = Validators.maxLength(35);
+
   @ViewChild('attributiEMail') attributiEMail: FormTemplateValoreAttributiComponent;
 
   public constructor(protected service: EntitaOrganizzativaService,
@@ -222,7 +227,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form = new FormGroup({
         id: new FormControl(id),
         denominazione: new FormControl(entity.denominazione, [Validators.required]),
-        denominazioneBreve: new FormControl(entity.denominazioneBreve),
+        denominazioneBreve: new FormControl(entity.denominazioneBreve, [Validators.maxLength(35)]),
         sigla: new FormControl(entity.sigla),
         idnsip: new FormControl(entity.idnsip, [Validators.minLength(6), Validators.maxLength(6)],
           [idnsipUnique.validator.bind(idnsipUnique)]),
@@ -249,7 +254,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.tipi = result;
       this.form = new FormGroup({
         denominazione: new FormControl(null, [Validators.required]),
-        denominazioneBreve: new FormControl(null),
+        denominazioneBreve: new FormControl(null, [Validators.maxLength(35)]),
         sigla: new FormControl(null),
         idnsip: new FormControl(null, [Validators.minLength(6), Validators.maxLength(6)],
           [idnsipUnique.validator.bind(idnsipUnique)]),
