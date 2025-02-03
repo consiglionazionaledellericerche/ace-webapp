@@ -42,31 +42,30 @@
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
-
-          <app-button-new [active]="canCreate"
-                          class="ml-auto" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
-
-          <div class="btn-group ml-auto" dropdown placement="bottom right">
-            <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+          <div class="ml-auto">
+            <app-button-new [active]="canCreate" class="mr-2" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
+            <div class="btn-group" dropdown placement="bottom right">
+              <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
               <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv
-            </button>
-            <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+              </button>
+              <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
                 role="menu" aria-labelledby="button-basic">
-              <li role="menuitem">
-                <a class="dropdown-item" href="javascript:" (click)="getCsv()">
-                  <i class="fa fa-file-excel-o"></i> Estrazione con numero dei dipendenti
-                </a>
-              </li>
-              <li class="divider dropdown-divider"></li>
-              <li role="menuitem">
-                <a class="dropdown-item" href="javascript:" (click)="getCsv('/csvistat', true)">
-                  <i class="fa fa-file-excel-o"></i> Estrazione con responsabile
-                </a>
-              </li>
-            </ul>
-          </div>                
+                <li role="menuitem">
+                  <a class="dropdown-item" href="javascript:" (click)="getCsv()">
+                    <i class="fa fa-file-excel-o"></i> Estrazione con numero dei dipendenti
+                  </a>
+                </li>
+                <li class="divider dropdown-divider"></li>
+                <li role="menuitem">
+                  <a class="dropdown-item" href="javascript:" (click)="getCsv('/csvistat', true)">
+                    <i class="fa fa-file-excel-o"></i> Estrazione con responsabile
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </form>
       </app-list-header-layout>
 

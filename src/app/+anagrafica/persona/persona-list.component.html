@@ -56,9 +56,35 @@
             <app-control-text formControlName="term" [inline]="true"
                                     [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
             </app-control-text>
-
-            <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-            <app-button-csv [loading]="loadingCsv" (click)="getCsv('/csv', true)"></app-button-csv>
+            <div class="ml-auto">
+                <app-button-new [active]="canCreate" class="mr-2" [route]="'create'"></app-button-new>
+                <div class="btn-group" dropdown placement="bottom right">
+                    <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+                            aria-controls="dropdown-basic">
+                        <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
+                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv
+                    </button>
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+                        role="menu" aria-labelledby="button-basic">
+                        <li role="menuitem">
+                            <a class="dropdown-item" href="javascript:" (click)="getCsv()">
+                            <i class="fa fa-file-excel-o"></i> Estrazione 
+                            </a>
+                        </li>
+                        <li class="divider dropdown-divider"></li>
+                        <li role="menuitem">
+                            <a class="dropdown-item" href="javascript:" (click)="getCsv('/csv-width-boss', false)">
+                            <i class="fa fa-file-excel-o"></i> Estrazione con responsabile SINCRONA
+                            </a>
+                        </li>
+                        <li role="menuitem">
+                            <a class="dropdown-item" href="javascript:" (click)="getCsv('/csv-width-boss', true)">
+                            <i class="fa fa-file-excel-o"></i> Estrazione con responsabile ASINCRONA
+                            </a>
+                        </li>
+                    </ul>
+                </div>    
+            </div>
         </form>
     </app-list-header-layout>
 

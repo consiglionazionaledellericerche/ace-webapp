@@ -310,7 +310,9 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
   getCsv(url?: string, async?: boolean): void {
     this.loadingCsv = true;
     this.changeDetector.detectChanges();
-    this.service.getCsv(this.filterFormValue(), url, async).subscribe((result: any) => {
+    let filter = this.filterFormValue();
+    filter.async = async;
+    this.service.getCsv(filter, url, async).subscribe((result: any) => {
         this.loadingCsv = false;
         this.changeDetector.detectChanges();
         if (async) {
