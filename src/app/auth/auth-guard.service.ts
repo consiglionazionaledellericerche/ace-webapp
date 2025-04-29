@@ -1,4 +1,4 @@
-import {CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlSegment} from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, Router, UrlSegment } from '@angular/router';
 import {Injectable, Injector} from '@angular/core';
 import {ApiMessageService, MessageType} from '../core/api-message.service';
 import {CommonService} from '../common/controller/common.service';
@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 
 
 @Injectable()
-export class AuthGuard implements CanActivate {
+export class AuthGuard  {
 
   constructor(private router: Router,
               private authService: AuthService,

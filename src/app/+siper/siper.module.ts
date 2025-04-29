@@ -18,9 +18,6 @@ import {SiperRecapitoService} from './siperrecapito/siper-recapito.service';
   ],
   exports: [
     SiperRecapitoShowComponent
-  ],
-  entryComponents: [
-    SiperRecapitoShowComponent
   ]
 })
 export class SiperModule {}

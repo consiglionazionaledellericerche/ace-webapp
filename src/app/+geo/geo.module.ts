@@ -26,9 +26,6 @@ import {GeoNazioneService} from './geonazione/geo-nazione.service';
   ],
   exports: [
     GeoIndirizzoCreateComponent
-  ],
-  entryComponents: [
-    GeoIndirizzoCreateComponent
   ]
 })
 export class GeoModule {}

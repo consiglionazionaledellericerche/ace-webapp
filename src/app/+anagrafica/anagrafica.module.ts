@@ -150,11 +150,6 @@ import { AttributoService } from '../+configurazione/attributo/attributo.service
     DelegaService,
     SiperRecapitoService,
     AttributoService
-  ],
-  entryComponents: [
-    EntitaLocaleEditFormComponent,
-    GeoIndirizzoCreateComponent
   ]
-
 })
 export class AnagraficaModule {}
