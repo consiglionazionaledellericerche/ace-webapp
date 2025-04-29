@@ -8,7 +8,7 @@ import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
 import {MODULE_ANAGRAFICA} from '../../app-routing.module';
 import {Observable} from 'rxjs';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable()
 export class EntitaOrganizzativaService extends CommonService<EntitaOrganizzativa> {

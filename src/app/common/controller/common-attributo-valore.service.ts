@@ -8,7 +8,7 @@ import {catchError, map, switchMap} from 'rxjs/operators';
 
 import {AttributoValore} from '../model/attributovalore.model';
 import {CommonService} from './common.service';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {ConfigService} from '../../core/config.service';

@@ -4,7 +4,7 @@ import {throwError as observableThrowError,  Observable } from 'rxjs';
 import {switchMap, take, catchError} from 'rxjs/operators';
 import { Injectable, Injector } from '@angular/core';
 import { AuthService } from './auth.service';
-import {HttpEvent, HttpHandler, HttpInterceptor, HttpRequest} from '@angular/common/http';
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import {ConfigService} from '../core/config.service';
 import { environment } from '../../environments/environment';
 import { OidcSecurityService } from 'angular-auth-oidc-client';

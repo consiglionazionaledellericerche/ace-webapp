@@ -9,7 +9,7 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {NavigationService} from '../../core/navigation.service';
 import {ConfigService} from '../../core/config.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import { TipoAppartenenza } from './tiporelazione.enum';
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';

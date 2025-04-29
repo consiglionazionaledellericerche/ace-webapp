@@ -8,7 +8,7 @@ import {Menu} from './model/menu.model';
 import {MenuItem} from './model/menuitem.model';
 import {ServiceReg} from '../../auth/auth.module';
 import {NavbarMenu} from './model/navbar-menu.model';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {ConfigService} from '../config.service';
 import {ApiMessageService, MessageType} from '../api-message.service';
 

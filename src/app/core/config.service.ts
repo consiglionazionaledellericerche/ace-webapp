@@ -3,7 +3,7 @@ import {of as observableOf, Observable} from 'rxjs';
 
 import {map, catchError} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {Config} from './config.model';
 import {environment} from '../../environments/environment';
 

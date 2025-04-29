@@ -2,7 +2,7 @@
 import {throwError as observableThrowError, of as observableOf, Observable, empty} from 'rxjs';
 
 import {catchError, map, switchMap} from 'rxjs/operators';
-import {HttpClient, HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 
 
 

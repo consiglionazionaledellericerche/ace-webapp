@@ -13,7 +13,7 @@ import {Observable} from 'rxjs';
 import {TipoGerarchia } from '../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService } from '../../+configurazione/tipogerarchia/tipogerarchia.service';
 import {ConfigService} from '../../core/config.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
 import { CommonListComponent } from '../../common/controller/common-list.component';
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';

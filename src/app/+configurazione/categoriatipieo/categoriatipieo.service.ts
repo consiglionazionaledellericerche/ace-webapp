@@ -1,7 +1,7 @@
 
 import {Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';

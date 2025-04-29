@@ -2,7 +2,7 @@ import {BrowserModule} from '@angular/platform-browser';
 import {ErrorHandler, Injector, NgModule} from '@angular/core';
 
 import {AppComponent} from './app.component';
-import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {AuthInterceptor} from './auth/auth.interceptor';
 import {ErrorHandlerInterceptor} from './auth/errorhandler.interceptor';
 
@@ -21,65 +21,54 @@ import { environment } from '../environments/environment';
 import { ApiMessageService } from './core/api-message.service';
 import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 
-@NgModule({
-
-  declarations: [
-    AppComponent
-  ],
-
-  imports: [
-    BrowserModule,
-    BrowserAnimationsModule,
-    HttpClientModule,
-    NgxCnrUictSsoModule,
-    AuthModule.forRoot({
-      config: {
-        authority: environment.oidc.authority || window.location.origin,
-        redirectUrl: environment.oidc.redirectUrl || window.location.origin,
-        postLogoutRedirectUri: environment.oidc.postLogoutRedirectUri || window.location.origin,
-        clientId: environment.oidc.clientId || 'clientId',
-        scope: 'openid profile email offline_access',
-        responseType: 'code',
-        silentRenew: true,
-        useRefreshToken: true,
-        ignoreNonceAfterRefresh: true,
-        autoUserInfo: false,
-        disableIatOffsetValidation: true,
-        logLevel: LogLevel.None,
-      },
-    }),
-    TranslateModule.forRoot({
-      loader: {
-          provide: TranslateLoader,
-          useFactory: CustomHttpLoaderFactory,
-          deps: [HttpClient]
-      }
-  }),
-
-    AppRoutingModule, // Routing
-
-    CoreModule        // Componenti moduli e servizi non Lazy
-  ],
-
-  providers: [
-    {
-      provide: ErrorHandler, 
-      useClass: GlobalErrorHandler
-    },{
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true,
-      deps: [Injector, OidcSecurityService]
-    },{
-      provide: HTTP_INTERCEPTORS,
-      useClass: ErrorHandlerInterceptor,
-      multi: true,
-      deps: [OidcSecurityService, ApiMessageService]
-    }
-  ],
-
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        BrowserAnimationsModule,
+        NgxCnrUictSsoModule,
+        AuthModule.forRoot({
+            config: {
+                authority: environment.oidc.authority || window.location.origin,
+                redirectUrl: environment.oidc.redirectUrl || window.location.origin,
+                postLogoutRedirectUri: environment.oidc.postLogoutRedirectUri || window.location.origin,
+                clientId: environment.oidc.clientId || 'clientId',
+                scope: 'openid profile email offline_access',
+                responseType: 'code',
+                silentRenew: true,
+                useRefreshToken: true,
+                ignoreNonceAfterRefresh: true,
+                autoUserInfo: false,
+                disableIatOffsetValidation: true,
+                logLevel: LogLevel.None,
+            },
+        }),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: CustomHttpLoaderFactory,
+                deps: [HttpClient]
+            }
+        }),
+        AppRoutingModule, // Routing
+        CoreModule // Componenti moduli e servizi non Lazy
+    ], providers: [
+        {
+            provide: ErrorHandler,
+            useClass: GlobalErrorHandler
+        }, {
+            provide: HTTP_INTERCEPTORS,
+            useClass: AuthInterceptor,
+            multi: true,
+            deps: [Injector, OidcSecurityService]
+        }, {
+            provide: HTTP_INTERCEPTORS,
+            useClass: ErrorHandlerInterceptor,
+            multi: true,
+            deps: [OidcSecurityService, ApiMessageService]
+        },
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class AppModule { }
 
 // required for AOT compilation

@@ -10,7 +10,7 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
 import {NavigationService} from '../../core/navigation.service';
 import {Observable} from 'rxjs';
 import {ConfigService} from '../../core/config.service';
-import {HttpClient} from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import {ApiMessageService} from '../../core/api-message.service';
 import { CommonListComponent } from '../../common/controller/common-list.component';
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';

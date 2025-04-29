@@ -6,7 +6,7 @@ import {Attachment} from '../../../common/model/attachment.model';
 import {BsModalRef} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 import {ConfigService} from '../../../core/config.service';
-import {HttpClient, HttpErrorResponse} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 import {ApiMessageService} from '../../../core/api-message.service';
 import {CommonService} from '../../../common/controller/common.service';
