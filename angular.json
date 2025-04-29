@@ -60,18 +60,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "ace-webapp:build"
+            "buildTarget": "ace-webapp:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "ace-webapp:build:production"
+              "buildTarget": "ace-webapp:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ace-webapp:build"
+            "buildTarget": "ace-webapp:build"
           }
         },
         "test": {
