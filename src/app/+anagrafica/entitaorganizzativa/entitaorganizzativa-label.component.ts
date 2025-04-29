@@ -2,9 +2,8 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 
 @Component({
-  selector: 'app-entitaorganizzativa-label',
-  template:
-    `
+    selector: 'app-entitaorganizzativa-label',
+    template: `
     <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
 
       <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoPathBottom">
@@ -46,7 +45,8 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaOrganizzativaLabelComponent {
 

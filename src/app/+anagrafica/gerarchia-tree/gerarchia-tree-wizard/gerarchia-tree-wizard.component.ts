@@ -27,8 +27,8 @@ import {Carattere} from '../../entitaorganizzativa/carattere.enum';
 import {UniqueFieldValidator} from '../../../common/validation/uniquefield-validator.model';
 
 @Component({
-  selector: 'app-gerarchia-tree-wizard',
-  template: `
+    selector: 'app-gerarchia-tree-wizard',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -177,7 +177,8 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeWizardComponent implements OnInit {
 

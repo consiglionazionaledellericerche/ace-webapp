@@ -20,8 +20,8 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-  selector: 'app-gerarchia-edit',
-  template: `
+    selector: 'app-gerarchia-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -113,7 +113,8 @@ import { HttpErrorResponse } from '@angular/common/http';
         </div>
       </div>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaEditComponent extends CommonEditComponent<Gerarchia> implements OnInit {
 

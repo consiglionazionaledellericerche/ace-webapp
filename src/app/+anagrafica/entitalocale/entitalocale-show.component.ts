@@ -5,9 +5,8 @@ import {EntitaLocaleService} from './entitalocale.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-entitalocale-show',
-  template:
-    `
+    selector: 'app-entitalocale-show',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -43,7 +42,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaLocaleShowComponent extends CommonShowComponent<EntitaLocale> implements OnInit {
 

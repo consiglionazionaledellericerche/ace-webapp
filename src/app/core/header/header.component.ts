@@ -12,8 +12,9 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { UtenteService } from '../../+configurazione/utente/utente.service';
 
 @Component({
-  selector: 'app-header1',
-  templateUrl: './header.component.html'
+    selector: 'app-header1',
+    templateUrl: './header.component.html',
+    standalone: false
 })
 export class HeaderComponent implements OnInit, OnDestroy {
 

@@ -12,8 +12,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
-  selector: 'app-personaentitaorganizzativa-edit',
-  template: `
+    selector: 'app-personaentitaorganizzativa-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -82,7 +82,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
       </app-footer-layout>
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class PersonaEntitaOrganizzativaEditComponent extends CommonEditComponent<PersonaEntitaOrganizzativa> implements OnInit {
 

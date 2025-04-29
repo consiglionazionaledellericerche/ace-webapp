@@ -2,9 +2,8 @@ import {Component, Input, ViewEncapsulation} from '@angular/core';
 import {Wizard} from '../../../common/model/wizard.model';
 
 @Component({
-  selector: 'app-wizard',
-  template:
-     `
+    selector: 'app-wizard',
+    template: `
     <!--<div class="card">-->
       <!--<div class="card-body p-4">-->
         <ul class="nav nav-pills nav-fill mb-3">
@@ -18,9 +17,9 @@ import {Wizard} from '../../../common/model/wizard.model';
       <!--</div>-->
     <!--</div>-->
     `,
-  styles:
-      [],
-  encapsulation: ViewEncapsulation.None
+    styles: [],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class WizardComponent {
 

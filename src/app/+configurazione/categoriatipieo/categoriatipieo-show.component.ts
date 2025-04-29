@@ -7,9 +7,8 @@ import {Observable, of as observableOf} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 
 @Component({
-  selector: 'app-categoriatipieo-show',
-  template:
-        `
+    selector: 'app-categoriatipieo-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -28,7 +27,8 @@ import {switchMap} from 'rxjs/operators';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class CategoriaTipiEoShowComponent extends CommonShowComponent<CategoriaTipiEo> implements OnInit {
 

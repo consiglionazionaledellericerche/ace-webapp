@@ -4,8 +4,8 @@ import {Base} from '../../../common/model/base.model';
 import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
-  selector: 'app-button-delete',
-  template: `
+    selector: 'app-button-delete',
+    template: `
     <button type="button"
             class="btn btn-danger" [ngClass]="classes"
             [disabled]="!canDelete()"
@@ -34,7 +34,8 @@ import {Permission} from '../../../common/model/permission.enum';
         </div>
      </div>
     </ng-template>
-  `
+  `,
+    standalone: false
 })
 export class ButtonDeleteComponent {
 

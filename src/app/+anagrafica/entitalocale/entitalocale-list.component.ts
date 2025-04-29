@@ -16,10 +16,9 @@ import { CommonListComponent } from '../../common/controller/common-list.compone
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
-  selector: 'app-entitalocale',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-entitalocale',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -79,7 +78,8 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
     </div>
 
 
-  `
+  `,
+    standalone: false
 })
 export class EntitaLocaleListComponent extends CommonListComponent<EntitaLocale> implements OnInit, CommonListCsvInterface<EntitaLocale> {
 

@@ -5,8 +5,9 @@ import {PersonaService} from './persona.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-persona-show',
-  templateUrl: './persona-show.component.html'
+    selector: 'app-persona-show',
+    templateUrl: './persona-show.component.html',
+    standalone: false
 })
 export class PersonaShowComponent extends CommonShowComponent<Persona> implements OnInit {
 

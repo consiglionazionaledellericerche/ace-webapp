@@ -1,9 +1,8 @@
 import {Component, Input} from '@angular/core';
 
 @Component({
-  selector: 'app-form-validation-error-layout',
-  template:
-     `
+    selector: 'app-form-validation-error-layout',
+    template: `
     <div *ngIf="form">
       <alert *ngIf="form.errors" type="danger">
         <strong class="d-inline-block mb-1">Occorre correggere i seguenti errori</strong>
@@ -14,6 +13,7 @@ import {Component, Input} from '@angular/core';
     </div>
 
     `,
+    standalone: false
 })
 export class FormValidationErrorLayoutComponent {
 

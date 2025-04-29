@@ -5,9 +5,8 @@ import {TipoGerarchia} from './tipogerarchia.model';
 import {TipoGerarchiaService} from './tipogerarchia.service';
 
 @Component({
-  selector: 'app-tipogerarchia-show',
-  template:
-    `
+    selector: 'app-tipogerarchia-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -26,7 +25,8 @@ import {TipoGerarchiaService} from './tipogerarchia.service';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class TipoGerarchiaShowComponent extends CommonShowComponent<TipoGerarchia> implements OnInit {
 

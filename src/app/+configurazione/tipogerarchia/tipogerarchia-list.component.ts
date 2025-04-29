@@ -8,10 +8,9 @@ import {NavigationService} from '../../core/navigation.service';
 import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
-  selector: 'app-tipogerarchia',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-tipogerarchia',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -39,7 +38,8 @@ import { ApiMessageService } from '../../core/api-message.service';
         </app-list-item>
       </li>
     </app-list-layout>
-  `
+  `,
+    standalone: false
 })
 export class TipoGerarchiaListComponent extends CommonListComponent<TipoGerarchia> implements OnInit {
 

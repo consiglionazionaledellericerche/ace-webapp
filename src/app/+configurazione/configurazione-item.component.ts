@@ -1,9 +1,8 @@
 import {Component, Input} from '@angular/core';
 
 @Component({
-  selector: 'app-configurazione-item',
-  template:
-      `
+    selector: 'app-configurazione-item',
+    template: `
               <div class="card">
                   <div class="card-body">
                       <div class="float-left">
@@ -15,7 +14,8 @@ import {Component, Input} from '@angular/core';
                       </div>
                   </div>
               </div>
-  `
+  `,
+    standalone: false
 })
 export class ConfigurazioneItemComponent {
 

@@ -13,12 +13,13 @@ import {TipoEntitaLocaleService} from '../../+configurazione/tipoentitalocale/ti
 import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentitalocale.model';
 
 @Component({
-  selector: 'app-entitalocale-create-modal',
-  template: `
+    selector: 'app-entitalocale-create-modal',
+    template: `
     <!-- Form -->
       <div class="btn btn-sm btn-light float-right mb-2 mr-4"
               (click)="creaEntitaLocale()">Nuova entita locale</div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaLocaleCreateModalComponent {
 

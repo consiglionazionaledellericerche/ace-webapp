@@ -10,8 +10,8 @@ import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentit
 import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizzativa.service';
 
 @Component({
-  selector: 'app-entitalocale-edit',
-  template: `
+    selector: 'app-entitalocale-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -32,7 +32,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
     </div>
 
 
-  `
+  `,
+    standalone: false
 })
 export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale> implements OnInit {
 

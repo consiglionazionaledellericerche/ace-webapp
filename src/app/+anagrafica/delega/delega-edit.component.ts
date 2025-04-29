@@ -18,10 +18,9 @@ import { Observable } from 'rxjs';
 import { Delega } from './delega.model';
 
 @Component({
-  selector: 'app-createdelega',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-      `
+    selector: 'app-createdelega',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
       <!-- Breadcrumbs -->
       <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -128,7 +127,8 @@ import { Delega } from './delega.model';
 
 
 
-  `
+  `,
+    standalone: false
 })
 export class DelegaEditComponent extends CommonEditComponent<Delega> implements OnInit {
 

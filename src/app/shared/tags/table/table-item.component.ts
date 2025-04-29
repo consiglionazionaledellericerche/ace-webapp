@@ -15,10 +15,9 @@ import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {AttachmentModalComponent} from '../attachments/attachment-modal.component';
 
 @Component({
-  selector: '[app-table-item]',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-     `
+    selector: '[app-table-item]',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
      <td class="pl-2" *ngFor="let key of keys">
 
        <!-- print value -->
@@ -67,13 +66,13 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
        </div>
      </td>
     `,
-  styles:
-      [
+    styles: [
         'td { position: relative; z-index: initial; }',
         'div.magic-menu { display: none; position: absolute; z-index: 10 }',
         'tr:hover div.magic-menu, tr.hovered div.magic-menu{ display: block; right: -3px; top: -7px; }'
-      ],
-  encapsulation: ViewEncapsulation.None
+    ],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TableItemComponent {
 

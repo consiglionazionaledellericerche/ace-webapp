@@ -3,8 +3,8 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 
 @Component({
-  selector: 'app-edit-header-layout',
-  template: `
+    selector: 'app-edit-header-layout',
+    template: `
 
       <div *ngIf="!entity">
 
@@ -29,7 +29,8 @@ import {Base} from '../../../common/model/base.model';
       </div>
 
       <app-form-validation-error-layout [form]="form"></app-form-validation-error-layout>
-  `
+  `,
+    standalone: false
 })
 export class EditHeaderLayoutComponent {
 

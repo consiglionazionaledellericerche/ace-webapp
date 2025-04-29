@@ -13,8 +13,8 @@ import {map} from 'rxjs/operators';
 import {RuoloService} from '../ruolo/ruolo.service';
 
 @Component({
-  selector: 'app-contesto-edit',
-  template: `
+    selector: 'app-contesto-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -37,7 +37,8 @@ import {RuoloService} from '../ruolo/ruolo.service';
     <app-footer-layout [isModal]="isModal">
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" [isModal]="isModal" (delete)="onDelete($event)" (save)="onSave($event)"></app-button-crud>
     </app-footer-layout>
-  `
+  `,
+    standalone: false
 })
 export class ContestoEditComponent extends CommonEditComponent<Contesto> implements OnInit {
 

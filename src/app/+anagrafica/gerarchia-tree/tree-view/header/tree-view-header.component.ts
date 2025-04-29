@@ -2,8 +2,8 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {TreeViewModel} from '../model/tree-view.model';
 
 @Component({
-  selector: 'app-ng-tree-view-header',
-  template: `
+    selector: 'app-ng-tree-view-header',
+    template: `
     <div class="row">
       <div class="container col" *ngIf="tree.getSize()">
         <em><small> Mostrate {{ tree.getSize()}} occorrenze. </small></em>
@@ -31,11 +31,11 @@ import {TreeViewModel} from '../model/tree-view.model';
       </div>
     </div>
   `,
-  styles:
-    [
-      'row { position: relative; }',
-      'em { position: absolute; bottom: 2px; left: 20px; }',
+    styles: [
+        'row { position: relative; }',
+        'em { position: absolute; bottom: 2px; left: 20px; }',
     ],
+    standalone: false
 })
 export class TreeViewHeaderComponent {
 

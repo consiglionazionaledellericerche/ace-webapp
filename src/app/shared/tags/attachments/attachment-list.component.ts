@@ -9,9 +9,8 @@ import {CommonService} from '../../../common/controller/common.service';
 import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
-  selector: 'app-attachment-list',
-  template:
-     `
+    selector: 'app-attachment-list',
+    template: `
     <app-show-layout [strong]='true' [label]="'attachments'">
       <div *ngIf="attachments" [ngStyle]="{'position': 'relative', 'top': '-4px'}">
         <span>
@@ -26,9 +25,8 @@ import {Permission} from '../../../common/model/permission.enum';
       </div>
     </app-show-layout>
     `,
-  styles:
-    [
-    ]
+    styles: [],
+    standalone: false
 })
 export class AttachmentListComponent implements OnInit {
 

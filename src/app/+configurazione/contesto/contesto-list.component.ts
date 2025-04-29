@@ -11,10 +11,9 @@ import { CommonModalListComponent } from '../../common/controller/common-modal-l
 import { BsModalService } from 'ngx-bootstrap/modal';
 
 @Component({
-  selector: 'app-contesto',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-contesto',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -37,7 +36,8 @@ import { BsModalService } from 'ngx-bootstrap/modal';
                      [count]="count" (onChangePage)="onChangePage($event)"
                      [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)">
     </app-list-layout>
-  `
+  `,
+    standalone: false
 })
 export class ContestoListComponent extends CommonModalListComponent<Contesto> implements OnInit {
 

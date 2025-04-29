@@ -3,9 +3,8 @@ import {Attributo} from '../../../common/model/attributo.model';
 import {FormGroup} from '@angular/forms';
 
 @Component({
-  selector: 'app-form-layout-attributi',
-  template:
-     `
+    selector: 'app-form-layout-attributi',
+    template: `
     <div [formGroup]="attributiForm">
       <div *ngFor="let attributo of attributi">
 
@@ -22,7 +21,8 @@ import {FormGroup} from '@angular/forms';
       </div>
     </div>
      `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class FormTemplateAttributiComponent implements OnInit {
 

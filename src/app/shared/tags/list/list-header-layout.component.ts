@@ -1,9 +1,8 @@
 import {Component} from '@angular/core';
 
 @Component({
-  selector: 'app-list-header-layout',
-  template:
-     `
+    selector: 'app-list-header-layout',
+    template: `
     <div class="container">
       <div class="row">
         <div class="pl-0 pr-0 mb-2 col-12">
@@ -12,6 +11,7 @@ import {Component} from '@angular/core';
       </div>
     </div>
     `,
+    standalone: false
 })
 export class ListHeaderLayoutComponent {
 

@@ -20,9 +20,10 @@ import { CommonListComponent } from '../../common/controller/common-list.compone
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
-  selector: 'app-persona',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './persona-list.component.html'
+    selector: 'app-persona',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './persona-list.component.html',
+    standalone: false
 })
 export class PersonaListComponent extends CommonListComponent<Persona> implements OnInit, CommonListCsvInterface<Persona> { 
 

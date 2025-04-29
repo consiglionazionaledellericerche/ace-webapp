@@ -6,9 +6,8 @@ import {CheckboxModel} from '../../../common/model/checkbox.model';
 import {FormCommonTag} from './form-common-tag';
 
 @Component({
-  selector: 'app-control-checkbox',
-  template:
-     `
+    selector: 'app-control-checkbox',
+    template: `
       <app-form-layout
               [controlDir]="controlDir"
               [inline]="inline"
@@ -56,6 +55,7 @@ import {FormCommonTag} from './form-common-tag';
 
       </app-form-layout>
     `,
+    standalone: false
 })
 export class FormTemplateCheckboxComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 

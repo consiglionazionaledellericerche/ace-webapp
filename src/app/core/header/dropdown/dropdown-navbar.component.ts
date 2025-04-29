@@ -2,8 +2,8 @@ import {AfterContentInit, Component, ContentChild, ElementRef, HostListener, Inp
 import {RouterLinkActive} from '@angular/router';
 
 @Component({
-  selector: 'app-dropdown-navbar',
-  template: `
+    selector: 'app-dropdown-navbar',
+    template: `
     <div *ngIf="active" class="dropdown my-0 pt-0 pb-0 d-inline">
       <button
         class="btn btn-navbar py-0"
@@ -27,7 +27,8 @@ import {RouterLinkActive} from '@angular/router';
       </ul>
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class DropdownNavbarComponent implements AfterContentInit {
 

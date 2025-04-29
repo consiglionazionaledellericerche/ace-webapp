@@ -3,9 +3,8 @@ import { FormArray, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ValoreAttributo } from '../../../common/model/valoreattributo.model';
 
 @Component({
-  selector: 'app-form-layout-valore-attributi',
-  template:
-     `
+    selector: 'app-form-layout-valore-attributi',
+    template: `
 
     <div [formGroup]="attributiForm">
       <div formArrayName="{{formAttributiName}}" *ngFor="let valoreattributo of result; let i=index">
@@ -21,7 +20,8 @@ import { ValoreAttributo } from '../../../common/model/valoreattributo.model';
       </div>
     </div>
      `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class FormTemplateValoreAttributiComponent implements OnInit {
   

@@ -18,8 +18,8 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
-  selector: 'app-gerarchia-tree-spostamento',
-  template: `
+    selector: 'app-gerarchia-tree-spostamento',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -93,7 +93,8 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
 
     <br>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeSpostamentoComponent implements OnInit {
 

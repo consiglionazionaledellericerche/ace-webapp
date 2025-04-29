@@ -3,10 +3,9 @@ import {Table} from '../../../common/model/table.model';
 import {CommonService} from '../../../common/controller/common.service';
 
 @Component({
-  selector: 'app-list-layout',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-     `
+    selector: 'app-list-layout',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <div class="row">
       <div class="container">
 
@@ -69,7 +68,8 @@ import {CommonService} from '../../../common/controller/common.service';
       </div>
     </div>
     `,
-styles: [`.loadingmask tr { color: lightgray ; }`]
+    styles: [`.loadingmask tr { color: lightgray ; }`],
+    standalone: false
 })
 export class ListLayoutComponent {
 

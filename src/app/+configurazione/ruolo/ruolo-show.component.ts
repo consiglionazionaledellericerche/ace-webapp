@@ -6,9 +6,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
-  selector: 'app-ruolo-show',
-  template:
-        `
+    selector: 'app-ruolo-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -52,7 +51,8 @@ import {Select2Template} from '../../common/template/select2-template';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class RuoloShowComponent extends CommonShowComponent<Ruolo> implements OnInit {
 

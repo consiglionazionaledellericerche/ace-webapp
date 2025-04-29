@@ -15,8 +15,8 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
-  selector: 'app-entitaorganizzativa-editvalidita',
-  template: `
+    selector: 'app-entitaorganizzativa-editvalidita',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -94,7 +94,8 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
       <br>
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class EntitaOrganizzativaEditValiditaComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
 

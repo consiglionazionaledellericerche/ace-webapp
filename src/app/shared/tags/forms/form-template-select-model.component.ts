@@ -15,10 +15,9 @@ import {Select2AngularComponent} from './select2-angular.component';
 declare var $: any;   // not required
 
 @Component({
-  selector: 'app-control-select-model',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-     `
+    selector: 'app-control-select-model',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
       <app-form-layout [controlDir]="controlDir"
                        [inline]="inline"
                        [label]="label"
@@ -84,7 +83,8 @@ declare var $: any;   // not required
             </ul>
           </div>
       </app-form-layout>
-    `
+    `,
+    standalone: false
 })
 export class FormTemplateSelectModelComponent extends Select2AngularComponent implements ControlValueAccessor, OnInit, OnChanges {
 

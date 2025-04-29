@@ -24,8 +24,8 @@ import {ServiceReg} from '../../auth/auth.module';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 
 @Component({
-  selector: 'app-ruolopersona-edit',
-  template: `
+    selector: 'app-ruolopersona-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -123,7 +123,8 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
         [titleDelete]="getTitleButtonDelete()" [titleSave]="getTitleButtonSave()" (delete)="onDelete($event)" (save)="onSave($event)"></app-button-crud>
       </app-footer-layout>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona> implements OnInit {
 

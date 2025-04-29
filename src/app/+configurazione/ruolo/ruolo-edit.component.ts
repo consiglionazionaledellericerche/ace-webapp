@@ -18,8 +18,8 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
-  selector: 'app-ruolo-edit',
-  template: `
+    selector: 'app-ruolo-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -123,7 +123,8 @@ import {Select2Template} from '../../common/template/select2-template';
       <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class RuoloEditComponent extends CommonEditComponent<Ruolo> implements OnInit {
 

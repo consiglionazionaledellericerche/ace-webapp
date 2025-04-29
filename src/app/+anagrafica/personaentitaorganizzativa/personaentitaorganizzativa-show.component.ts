@@ -5,9 +5,8 @@ import {PersonaEntitaOrganizzativaService} from './personaentitaorganizzativa.se
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-personaentitaorganizzativa-show',
-  template:
-    `
+    selector: 'app-personaentitaorganizzativa-show',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -38,7 +37,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
       </app-footer-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class PersonaEntitaOrganizzativaShowComponent extends CommonShowComponent<PersonaEntitaOrganizzativa> implements OnInit {
 

@@ -8,10 +8,9 @@ import { NavigationService } from '../../../core/navigation.service';
 import { ApiMessageService } from '../../../core/api-message.service';
 
 @Component({
-  selector: 'app-tipoentitaorganizzativaattributo',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-tipoentitaorganizzativaattributo',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -35,7 +34,8 @@ import { ApiMessageService } from '../../../core/api-message.service';
         </app-list-item>
       </li>
     </app-list-layout>
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaOrganizzativaAttributoListComponent extends CommonListComponent<TipoEntitaOrganizzativaAttributo> implements OnInit {
 

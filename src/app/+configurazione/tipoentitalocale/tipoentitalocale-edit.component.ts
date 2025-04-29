@@ -8,8 +8,8 @@ import {CommonEditComponent} from '../../common/controller/common-edit.component
 import {UniqueFieldValidator} from '../../common/validation/uniquefield-validator.model';
 
 @Component({
-  selector: 'app-tipoentitalocale-edit',
-  template: `
+    selector: 'app-tipoentitalocale-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -29,7 +29,8 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaLocaleEditComponent extends CommonEditComponent<TipoEntitaLocale> implements OnInit {
 

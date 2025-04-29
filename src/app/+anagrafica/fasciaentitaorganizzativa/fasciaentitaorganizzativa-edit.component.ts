@@ -12,8 +12,8 @@ import {EntitaOrganizzativaService} from '../entitaorganizzativa/entitaorganizza
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
-  selector: 'app-fasciaentitaorganizzativa-edit',
-  template: `
+    selector: 'app-fasciaentitaorganizzativa-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -62,7 +62,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class FasciaEntitaOrganizzativaEditComponent extends CommonEditComponent<FasciaEntitaOrganizzativa> implements OnInit {
 

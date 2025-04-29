@@ -23,8 +23,8 @@ import {SpringError} from '../../../common/model/spring-error.model';
 import {ValidationHelper} from '../../../common/validation/validation-helper';
 
 @Component({
-  selector: 'app-gerarchia-tree-copia-associa',
-  template: `
+    selector: 'app-gerarchia-tree-copia-associa',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -97,7 +97,8 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeCopiaAssociaComponent implements OnInit, AfterViewChecked {
 

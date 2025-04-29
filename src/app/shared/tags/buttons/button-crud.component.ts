@@ -2,8 +2,8 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
-  selector: 'app-button-crud',
-  template: `
+    selector: 'app-button-crud',
+    template: `
     <app-buttons-layout [isModal]="isModal">
 
         <app-button-cancel [queryParams]="queryParams" [route]="backRoute" [fragment]="fragment" [isModal]="isModal"></app-button-cancel>
@@ -18,7 +18,8 @@ import {Permission} from '../../../common/model/permission.enum';
         ></app-button-delete>
 
       </app-buttons-layout>
-  `
+  `,
+    standalone: false
 })
 export class ButtonCrudComponent {
 

@@ -4,9 +4,8 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {Helpers} from '../../../common/helpers/helpers';
 
 @Component({
-  selector: 'app-form-layout',
-  template:
-     `
+    selector: 'app-form-layout',
+    template: `
     <div class="mb-1 my-form-layout-row" [ngClass]="{ 'row': !inline}" >
 
       <label *ngIf="!noLabel" for="descrizione" [ngClass]="labelClasses()">
@@ -47,10 +46,11 @@ import {Helpers} from '../../../common/helpers/helpers';
         &nbsp; </div>
     </div>
     `,
-  styles: [
-     '.input-group-append { height: 100%; }',
-     '.input-group-prepend { height: 100%;  }'
-    ]
+    styles: [
+        '.input-group-append { height: 100%; }',
+        '.input-group-prepend { height: 100%;  }'
+    ],
+    standalone: false
 })
 export class FormLayoutComponent {
 

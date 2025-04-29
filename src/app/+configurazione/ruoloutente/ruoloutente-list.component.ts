@@ -15,9 +15,10 @@ import { map } from 'rxjs/operators';
 import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
-  selector: 'app-ruoloutente',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './ruoloutente-list.component.html'
+    selector: 'app-ruoloutente',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './ruoloutente-list.component.html',
+    standalone: false
 })
 export class RuoloUtenteListComponent extends CommonListComponent<RuoloUtente> implements OnInit {
 

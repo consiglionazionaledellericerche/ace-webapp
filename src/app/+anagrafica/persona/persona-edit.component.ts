@@ -17,8 +17,9 @@ import { FormTemplateValoreAttributiComponent } from '../../shared/tags/forms/fo
 import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
 @Component({
-  selector: 'app-persona-edit',
-  templateUrl: './persona-edit.component.html'
+    selector: 'app-persona-edit',
+    templateUrl: './persona-edit.component.html',
+    standalone: false
 })
 export class PersonaEditComponent extends CommonEditComponent<Persona> implements OnInit {
 

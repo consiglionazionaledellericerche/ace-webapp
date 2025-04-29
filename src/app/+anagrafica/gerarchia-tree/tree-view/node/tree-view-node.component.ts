@@ -7,8 +7,8 @@ import { RuoloPersonaShowComponent } from '../../../../+anagrafica/ruolopersona/
 import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolopersona.service';
 
 @Component({
-  selector: 'app-ng-tree-view-node',
-  template: `
+    selector: 'app-ng-tree-view-node',
+    template: `
     <div *ngIf="node.isFiltered()"
          class="list-group-item alessandro-row"
          id="n{{ node.getId() }}"
@@ -334,7 +334,8 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
         ></app-ng-tree-view-node>
       </div>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class TreeViewNodeComponent {
 

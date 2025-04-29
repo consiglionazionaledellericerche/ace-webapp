@@ -7,9 +7,8 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
 import {FormCommonTag} from './form-common-tag';
 
 @Component({
-  selector: 'app-control-button-event',
-  template:
-     `
+    selector: 'app-control-button-event',
+    template: `
       <app-form-layout
               [controlDir]="controlDir"
               [inline]="inline"
@@ -82,6 +81,7 @@ import {FormCommonTag} from './form-common-tag';
 
       </app-form-layout>
     `,
+    standalone: false
 })
 export class FormTemplateButtonEventComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 

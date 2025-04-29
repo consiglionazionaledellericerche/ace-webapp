@@ -1,9 +1,8 @@
 import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
 
 @Component({
-  selector: 'app-wizard-item-content',
-  template:
-     `
+    selector: 'app-wizard-item-content',
+    template: `
     <!-- FORM -->
       <ng-content></ng-content>
       <div class="row">
@@ -28,9 +27,9 @@ import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angula
 
       </div>
     `,
-  styles:
-      [],
-  encapsulation: ViewEncapsulation.None
+    styles: [],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class WizardItemContentComponent {
 

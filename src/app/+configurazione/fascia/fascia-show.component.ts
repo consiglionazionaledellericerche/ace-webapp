@@ -6,9 +6,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
-  selector: 'app-fascia-show',
-  template:
-        `
+    selector: 'app-fascia-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -27,7 +26,8 @@ import {Select2Template} from '../../common/template/select2-template';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class FasciaShowComponent extends CommonShowComponent<Fascia> implements OnInit {
 

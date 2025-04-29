@@ -15,9 +15,10 @@ import {Observable, of} from 'rxjs';
 import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
-  selector: 'app-fasciaentitaorganizzativa',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './fasciaentitaorganizzativa-list.component.html'
+    selector: 'app-fasciaentitaorganizzativa',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './fasciaentitaorganizzativa-list.component.html',
+    standalone: false
 })
 export class FasciaEntitaOrganizzativaListComponent extends CommonListComponent<FasciaEntitaOrganizzativa> implements OnInit {
 

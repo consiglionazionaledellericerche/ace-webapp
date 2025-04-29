@@ -4,9 +4,9 @@ import * as html2canvas from 'html2canvas';
 declare var $: any;   // not required
 
 @Component({
-  selector: 'app-feedback',
-  encapsulation: ViewEncapsulation.None,
-  template: `
+    selector: 'app-feedback',
+    encapsulation: ViewEncapsulation.None,
+    template: `
   <div id="feedback-button" [ngClass]="feedbackClasses()" data-html2canvas-ignore>
     <i class="fa fa-camera"></i> Segnalazione
   </div>
@@ -26,7 +26,8 @@ declare var $: any;   // not required
   </div>
   <div id="shot"></div>
   `,
-  styleUrls: ['./feedback.component.scss']
+    styleUrls: ['./feedback.component.scss'],
+    standalone: false
 })
 export class FeedbackComponent implements OnInit {
 

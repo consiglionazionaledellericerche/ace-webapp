@@ -21,8 +21,8 @@ import {PersonaService} from '../persona/persona.service';
 import { saveAs } from 'file-saver';
 
 @Component({
-  selector: 'app-gerarchia-tree',
-  template: `
+    selector: 'app-gerarchia-tree',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -103,7 +103,8 @@ import { saveAs } from 'file-saver';
     </div>
     <br>
     <br>
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeComponent implements OnInit {
 

@@ -19,9 +19,10 @@ import { PersonaEntitaOrganizzativaEditComponent } from './personaentitaorganizz
 import { PersonaEntitaOrganizzativaShowComponent } from './personaentitaorganizzativa-show.component';
 
 @Component({
-  selector: 'app-personaentitaorganizzativa',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './personaentitaorganizzativa-list.component.html'
+    selector: 'app-personaentitaorganizzativa',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './personaentitaorganizzativa-list.component.html',
+    standalone: false
 })
 export class PersonaEntitaOrganizzativaListComponent extends CommonModalListComponent<PersonaEntitaOrganizzativa> implements OnInit, CommonListCsvInterface<PersonaEntitaOrganizzativa> {
 

@@ -1,9 +1,8 @@
 import {Component, Input, ViewEncapsulation} from '@angular/core';
 
 @Component({
-  selector: '[app-wizard-item]',
-  template:
-     `
+    selector: '[app-wizard-item]',
+    template: `
     <!--<li class="nav-item">-->
       <div *ngIf="active" class="card">
         <div class="card-body p-0 bg-light">
@@ -22,9 +21,9 @@ import {Component, Input, ViewEncapsulation} from '@angular/core';
       </a>
     <!--</li>-->
     `,
-  styles:
-      [],
-  encapsulation: ViewEncapsulation.None
+    styles: [],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class WizardItemComponent {
 

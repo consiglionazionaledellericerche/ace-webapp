@@ -5,9 +5,8 @@ import {UtenteService} from './utente.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-utente-show',
-  template:
-    `
+    selector: 'app-utente-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -34,7 +33,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class UtenteShowComponent extends CommonShowComponent<Utente> implements OnInit {
 

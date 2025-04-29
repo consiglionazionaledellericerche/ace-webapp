@@ -12,8 +12,8 @@ import {UniqueFieldValidator} from '../../common/validation/uniquefield-validato
 import {CategoriaGerarchia} from './categoria-gerarchia.enum';
 
 @Component({
-  selector: 'app-tipogerarchia-edit',
-  template: `
+    selector: 'app-tipogerarchia-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -44,7 +44,8 @@ import {CategoriaGerarchia} from './categoria-gerarchia.enum';
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class TipoGerarchiaEditComponent extends CommonEditComponent<TipoGerarchia> implements OnInit {
 

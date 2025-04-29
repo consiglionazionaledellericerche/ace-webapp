@@ -11,8 +11,8 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura.service';
 import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoentitaorganizzativa.service';
 
 @Component({
-  selector: 'app-tipogerarchiastruttura-edit',
-  template: `
+    selector: 'app-tipogerarchiastruttura-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -61,7 +61,8 @@ import {TipoEntitaOrganizzativaService} from '../tipoentitaorganizzativa/tipoent
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class TipoGerarchiaStrutturaEditComponent extends CommonEditComponent<TipoGerarchiaStruttura> implements OnInit {
 

@@ -14,9 +14,8 @@ import {TipoGerarchiaStrutturaService} from './tipogerarchiastruttura/tipogerarc
 import {TipoGerarchiaStruttura} from './tipogerarchiastruttura/tipogerarchiastruttura.model';
 
 @Component({
-  selector: 'app-configurazione',
-  template:
-      `
+    selector: 'app-configurazione',
+    template: `
       <app-layout-title [title]="'configurazione'"></app-layout-title>
 
       <div class="row">
@@ -45,7 +44,8 @@ import {TipoGerarchiaStruttura} from './tipogerarchiastruttura/tipogerarchiastru
                                    [route]="'tipogerarchiastruttura'" [icon]="'sitemap'"></app-configurazione-item>
         </div>
       </div>
-  `
+  `,
+    standalone: false
 })
 export class ConfigurazioneComponent implements OnInit {
 

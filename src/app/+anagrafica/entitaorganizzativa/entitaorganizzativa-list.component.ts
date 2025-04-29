@@ -19,9 +19,10 @@ import { CommonListComponent } from '../../common/controller/common-list.compone
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
-  selector: 'app-entitaorganizzativa',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './entitaorganizzativa-list.component.html'
+    selector: 'app-entitaorganizzativa',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './entitaorganizzativa-list.component.html',
+    standalone: false
 })
 export class EntitaOrganizzativaListComponent extends CommonListComponent<EntitaOrganizzativa> implements OnInit, CommonListCsvInterface<EntitaOrganizzativa> {
 

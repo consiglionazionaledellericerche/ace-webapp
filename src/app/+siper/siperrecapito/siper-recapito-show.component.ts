@@ -5,8 +5,9 @@ import {SiperRecapitoService} from './siper-recapito.service';
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-siper-recapito-show',
-  templateUrl: './siper-recapito-show.component.html'
+    selector: 'app-siper-recapito-show',
+    templateUrl: './siper-recapito-show.component.html',
+    standalone: false
 })
 export class SiperRecapitoShowComponent extends CommonShowComponent<SiperRecapito> implements OnInit {
 

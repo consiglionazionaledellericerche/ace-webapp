@@ -18,8 +18,8 @@ import {Observable, of as observableOf} from 'rxjs';
 import {switchMap} from 'rxjs/operators';
 
 @Component({
-  selector: 'app-tipoentitaorganizzativa-edit',
-  template: `
+    selector: 'app-tipoentitaorganizzativa-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -70,7 +70,8 @@ import {switchMap} from 'rxjs/operators';
 
 
 
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaOrganizzativaEditComponent extends CommonEditComponent<TipoEntitaOrganizzativa> implements OnInit {
 

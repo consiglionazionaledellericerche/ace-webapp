@@ -2,8 +2,8 @@ import {Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation} from 
 import {TreeViewModel} from './model/tree-view.model';
 
 @Component({
-  selector: 'app-ng-tree-view',
-  template: `
+    selector: 'app-ng-tree-view',
+    template: `
     <!-- HEADER -->
     <div *ngIf="tree && showHeader">
       <app-ng-tree-view-header
@@ -32,8 +32,9 @@ import {TreeViewModel} from './model/tree-view.model';
       </div>
     </div>
   `,
-  styleUrls: ['./tree-view.component.scss'],
-  encapsulation: ViewEncapsulation.None
+    styleUrls: ['./tree-view.component.scss'],
+    encapsulation: ViewEncapsulation.None,
+    standalone: false
 })
 export class TreeViewComponent implements OnInit {
 

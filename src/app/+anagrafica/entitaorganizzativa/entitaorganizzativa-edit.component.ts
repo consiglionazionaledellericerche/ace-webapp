@@ -26,8 +26,8 @@ import { FormTemplateValoreAttributiComponent } from '../../shared/tags/forms/fo
 import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
 @Component({
-  selector: 'app-entitaorganizzativa-edit',
-  template: `
+    selector: 'app-entitaorganizzativa-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!fromCopia" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -151,7 +151,8 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class EntitaOrganizzativaEditComponent extends CommonEditComponent<EntitaOrganizzativa> implements OnInit {
 

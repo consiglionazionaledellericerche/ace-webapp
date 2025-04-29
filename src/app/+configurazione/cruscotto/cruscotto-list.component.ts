@@ -20,9 +20,10 @@ import { Ruolo } from '../ruolo/ruolo.model';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 
 @Component({
-  selector: 'app-cruscotto',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './cruscotto-list.component.html'
+    selector: 'app-cruscotto',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './cruscotto-list.component.html',
+    standalone: false
 })
 export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> implements OnInit {
 

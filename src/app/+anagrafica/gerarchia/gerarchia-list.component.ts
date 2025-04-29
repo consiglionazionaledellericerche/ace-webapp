@@ -17,10 +17,9 @@ import { CommonListComponent } from '../../common/controller/common-list.compone
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
-  selector: 'app-gerarchia',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-gerarchia',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -91,7 +90,8 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
       </app-list-layout>
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaListComponent extends CommonListComponent<Gerarchia> implements OnInit, CommonListCsvInterface<Gerarchia> {
 

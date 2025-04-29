@@ -10,9 +10,8 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
 import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component';
 
 @Component({
-  selector: 'app-entitaorganizzativa-show',
-  template:
-      `
+    selector: 'app-entitaorganizzativa-show',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -70,7 +69,8 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
       </div>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaOrganizzativaShowComponent extends CommonShowComponent<EntitaOrganizzativa> implements OnInit {
 

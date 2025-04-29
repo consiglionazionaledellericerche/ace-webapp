@@ -15,9 +15,8 @@ import {CategoriaTipiEoService} from '../categoriatipieo/categoriatipieo.service
 import {CategoriaTipiEo} from '../categoriatipieo/categoriatipieo.model';
 
 @Component({
-  selector: 'app-tipoentitaorganizzativa-show',
-  template:
-    `
+    selector: 'app-tipoentitaorganizzativa-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -52,7 +51,8 @@ import {CategoriaTipiEo} from '../categoriatipieo/categoriatipieo.model';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaOrganizzativaShowComponent extends CommonShowComponent<TipoEntitaOrganizzativa> implements OnInit {
 

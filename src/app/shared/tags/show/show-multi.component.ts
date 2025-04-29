@@ -2,8 +2,8 @@ import {Component, Input} from '@angular/core';
 import {Base} from '../../../common/model/base.model';
 
 @Component({
-  selector: 'app-show-multi',
-  template: `
+    selector: 'app-show-multi',
+    template: `
       <app-show-layout [label]="label">
         <div *ngIf="!values || values.length == 0"><em class="text-secondary">Nessun elemento associato</em></div>
         <ul class="list-group">
@@ -15,7 +15,8 @@ import {Base} from '../../../common/model/base.model';
           </li>
         </ul>
       </app-show-layout>
-  `
+  `,
+    standalone: false
 })
 export class ShowMultiComponent {
 

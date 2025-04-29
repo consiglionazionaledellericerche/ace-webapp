@@ -11,10 +11,9 @@ import {FormCommonTag} from './form-common-tag';
 
 
 @Component({
-  selector: 'app-control-datepicker',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-     `
+    selector: 'app-control-datepicker',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
       <app-form-layout [controlDir]="controlDir"
                        [inline]="inline"
                        [noLabel]="noLabel"
@@ -38,7 +37,8 @@ import {FormCommonTag} from './form-common-tag';
                [ngClass]="classes()"
           >
       </app-form-layout>
-  `
+  `,
+    standalone: false
 })
 export class FormTemplateDatepickerComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 

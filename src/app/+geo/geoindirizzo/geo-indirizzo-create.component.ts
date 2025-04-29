@@ -18,8 +18,8 @@ import {GeoNazioneService} from '../geonazione/geo-nazione.service';
 declare var $: any;   // not required
 
 @Component({
-  selector: 'app-geo-indirizzo-create',
-  template: `
+    selector: 'app-geo-indirizzo-create',
+    template: `
 
     <div class="modal-body">
 
@@ -182,7 +182,8 @@ declare var $: any;   // not required
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizzo> implements OnInit {
 

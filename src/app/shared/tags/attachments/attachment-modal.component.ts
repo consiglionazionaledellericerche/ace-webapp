@@ -13,9 +13,8 @@ import {CommonService} from '../../../common/controller/common.service';
 import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
-  selector: 'app-attachment-modal',
-  template:
-    `
+    selector: 'app-attachment-modal',
+    template: `
       <div class="modal-header alert-info">
         <h4 *ngIf="entity" class="modal-title pull-left text-truncate">Gestione allegati per {{ entity.getLabel() }}</h4>
         <h4 *ngIf="!entity" class="modal-title pull-left text-truncate">Gestione allegati</h4>
@@ -66,9 +65,8 @@ import {Permission} from '../../../common/model/permission.enum';
 
       </div>
     `,
-  styles:
-    [
-    ]
+    styles: [],
+    standalone: false
 })
 export class AttachmentModalComponent implements OnInit {
 

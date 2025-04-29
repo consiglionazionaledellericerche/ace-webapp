@@ -7,9 +7,8 @@ import { ControlValueAccessor, NgControl
 import {ValidationHelper} from '../../../common/validation/validation-helper';
 
 @Component({
-  selector: 'app-control-attachment',
-  template:
-     `
+    selector: 'app-control-attachment',
+    template: `
       <app-form-layout
               [controlDir]="controlDir"
               [inline]="inline"
@@ -39,11 +38,11 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
 
       </app-form-layout>
     `,
-  styles:
-    [
-      'input { max-height: 35px; padding-top: 3px; padding-left: 3px; }',
-      'div.btn { position: absolute; max-height: 28px; z-index: 10; left: 18px; display: none; }',
-    ]
+    styles: [
+        'input { max-height: 35px; padding-top: 3px; padding-left: 3px; }',
+        'div.btn { position: absolute; max-height: 28px; z-index: 10; left: 18px; display: none; }',
+    ],
+    standalone: false
 })
 export class AttachmentComponent implements ControlValueAccessor, OnInit {
 

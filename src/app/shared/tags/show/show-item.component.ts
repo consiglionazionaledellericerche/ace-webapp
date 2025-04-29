@@ -1,8 +1,8 @@
 import {Component, Input} from '@angular/core';
 
 @Component({
-  selector: 'app-show-item',
-  template: `
+    selector: 'app-show-item',
+    template: `
       <app-show-layout [strong]='strong' [label]="label">
         <span *ngIf="item">
           <div *ngIf="template" [innerHtml]=template(item)></div>
@@ -14,7 +14,8 @@ import {Component, Input} from '@angular/core';
           <em class="text-secondary">Non presente</em>
         </span>
       </app-show-layout>
-  `
+  `,
+    standalone: false
 })
 export class ShowItemComponent {
 

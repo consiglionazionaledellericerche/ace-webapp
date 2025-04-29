@@ -15,8 +15,8 @@ import {FormTemplateSelectModelComponent} from '../../shared/tags/forms/form-tem
 import { EntitaOrganizzativa } from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.model';
 
 @Component({
-  selector: 'app-ruoloutente-edit',
-  template: `
+    selector: 'app-ruoloutente-edit',
+    template: `
 
       <!-- Breadcrumbs -->
       <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -84,7 +84,8 @@ import { EntitaOrganizzativa } from '../../+anagrafica/entitaorganizzativa/entit
           <app-button-crud [valid]="form.valid" [backRoute]="getBack()" [entity]="entity" (delete)="onDelete()"></app-button-crud>
 
       </form>
-  `
+  `,
+    standalone: false
 })
 export class RuoloUtenteEditComponent extends CommonEditComponent<RuoloUtente> implements OnInit {
 

@@ -11,8 +11,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {PersonaService} from '../../+anagrafica/persona/persona.service';
 
 @Component({
-  selector: 'app-utente-edit',
-  template: `
+    selector: 'app-utente-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -47,7 +47,8 @@ import {PersonaService} from '../../+anagrafica/persona/persona.service';
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class UtenteEditComponent extends CommonEditComponent<Utente> implements OnInit {
 

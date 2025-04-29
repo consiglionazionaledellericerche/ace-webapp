@@ -10,9 +10,8 @@ import {take} from 'rxjs/operators';
 import {Select2Template} from '../../common/template/select2-template';
 
 @Component({
-  selector: 'app-contesto-show',
-  template:
-    `
+    selector: 'app-contesto-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -43,7 +42,8 @@ import {Select2Template} from '../../common/template/select2-template';
         </app-buttons-layout>
       </app-footer-layout>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class ContestoShowComponent extends CommonShowComponent<Contesto> implements OnInit {
 

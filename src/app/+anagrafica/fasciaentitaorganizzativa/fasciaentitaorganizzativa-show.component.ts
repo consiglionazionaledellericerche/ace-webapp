@@ -5,9 +5,8 @@ import {FasciaEntitaOrganizzativaService} from './fasciaentitaorganizzativa.serv
 import {CommonShowComponent} from '../../common/controller/common-show.component';
 
 @Component({
-  selector: 'app-fasciaentitaorganizzativa-show',
-  template:
-    `
+    selector: 'app-fasciaentitaorganizzativa-show',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -29,7 +28,8 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class FasciaEntitaOrganizzativaShowComponent extends CommonShowComponent<FasciaEntitaOrganizzativa> implements OnInit {
 

@@ -9,9 +9,8 @@ import {FormControl, FormGroup} from '@angular/forms';
 import {Attachment} from '../../common/model/attachment.model';
 
 @Component({
-  selector: 'app-entitaorganizzativa-show-trees',
-  template:
-      `
+    selector: 'app-entitaorganizzativa-show-trees',
+    template: `
           <p *ngIf="trees.length === 0">
             L'entità organizzativa non è attualmente associata ad alcuna gerarchia.
           </p>
@@ -24,7 +23,8 @@ import {Attachment} from '../../common/model/attachment.model';
                                 [showHeader]="false" [showAction]="false"></app-ng-tree-view>
             <br>
           </div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaOrganizzativaShowTreesComponent {
 

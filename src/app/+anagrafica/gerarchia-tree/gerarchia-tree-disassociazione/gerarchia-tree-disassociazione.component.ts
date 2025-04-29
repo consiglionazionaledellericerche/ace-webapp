@@ -16,8 +16,8 @@ import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tre
 import {TreeView} from '../tree-view/model/tree-view-default.model';
 
 @Component({
-  selector: 'app-gerarchia-tree-disassociazione',
-  template: `
+    selector: 'app-gerarchia-tree-disassociazione',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -82,7 +82,8 @@ import {TreeView} from '../tree-view/model/tree-view-default.model';
 
     <br>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeDisassociazioneComponent implements OnInit {
 

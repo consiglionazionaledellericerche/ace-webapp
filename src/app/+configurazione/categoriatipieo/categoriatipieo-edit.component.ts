@@ -13,8 +13,8 @@ import {CategoriaTipiEo} from './categoriatipieo.model';
 import {CategoriaTipiEoService} from './categoriatipieo.service';
 
 @Component({
-  selector: 'app-categoriatipieo-edit',
-  template: `
+    selector: 'app-categoriatipieo-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -43,7 +43,8 @@ import {CategoriaTipiEoService} from './categoriatipieo.service';
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class CategoriaTipiEoEditComponent extends CommonEditComponent<CategoriaTipiEo> implements OnInit {
 

@@ -17,8 +17,9 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 import { PersonaValoreAttributoService } from './persona-valoreattributo.service';
 
 @Component({
-  selector: 'app-persona-edit-valoreattributo',
-  templateUrl: './persona-edit-valoreattributo.component.html'
+    selector: 'app-persona-edit-valoreattributo',
+    templateUrl: './persona-edit-valoreattributo.component.html',
+    standalone: false
 })
 export class PersonaEditValoreAttributoComponent extends CommonEditComponent<Persona> implements OnInit {
 

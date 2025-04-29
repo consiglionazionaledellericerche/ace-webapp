@@ -9,8 +9,8 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
 import {TipoAttributo} from '../../../common/model/tipoattributo.enum';
 
 @Component({
-  selector: 'app-tipoentitaorganizzativaattributo-edit',
-  template: `
+    selector: 'app-tipoentitaorganizzativaattributo-edit',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -39,7 +39,8 @@ import {TipoAttributo} from '../../../common/model/tipoattributo.enum';
 
     </form>
 
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaOrganizzativaAttributoEditComponent extends CommonEditComponent<TipoEntitaOrganizzativaAttributo> implements OnInit {
 

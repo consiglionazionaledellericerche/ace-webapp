@@ -8,9 +8,8 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-delega-show',
-  template:
-    `
+    selector: 'app-delega-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -43,7 +42,8 @@ import { map } from 'rxjs/operators';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class DelegaShowComponent extends CommonShowComponent<Delega> implements OnInit {
 

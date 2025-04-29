@@ -22,8 +22,8 @@ import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchi
 import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
 
 @Component({
-  selector: 'app-gerarchia-tree-entita-organizzativa',
-  template: `
+    selector: 'app-gerarchia-tree-entita-organizzativa',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -97,7 +97,8 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
 
     </div>
 
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaTreeEntitaOrganizzativaComponent implements OnInit {
 

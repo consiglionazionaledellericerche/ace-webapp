@@ -11,8 +11,8 @@ import {Select2Template} from '../../common/template/select2-template';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
 @Component({
-  selector: 'app-entitalocale-edit-form',
-  template: `
+    selector: 'app-entitalocale-edit-form',
+    template: `
 
     <div class="container" [ngClass]="displayClasses()">
 
@@ -81,7 +81,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 
       </form>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class EntitaLocaleEditFormComponent implements OnDestroy {
 

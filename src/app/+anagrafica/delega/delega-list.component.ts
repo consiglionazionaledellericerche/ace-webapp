@@ -12,10 +12,9 @@ import { map, switchMap } from 'rxjs/operators';
 import { ApiMessageService } from '../../core/api-message.service';
 
 @Component({
-  selector: 'app-deleghe',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-deleghe',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -93,7 +92,8 @@ import { ApiMessageService } from '../../core/api-message.service';
       </li>
 
     </app-list-layout>
-  `
+  `,
+    standalone: false
 })
 export class DelegaListComponent extends CommonListComponent<Delega> implements OnInit {
 

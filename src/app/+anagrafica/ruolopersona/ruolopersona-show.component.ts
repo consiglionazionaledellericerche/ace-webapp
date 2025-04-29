@@ -8,9 +8,8 @@ import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.mo
 import {ServiceReg} from '../../auth/auth.module';
 
 @Component({
-  selector: 'app-ruolopersona-show',
-  template:
-    `
+    selector: 'app-ruolopersona-show',
+    template: `
 
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs *ngIf="!isModal" [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
@@ -52,7 +51,8 @@ import {ServiceReg} from '../../auth/auth.module';
         </app-buttons-layout>
       </app-footer-layout>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class RuoloPersonaShowComponent extends CommonShowComponent<RuoloPersona> implements OnInit {
 

@@ -3,9 +3,8 @@ import {Base} from '../../../common/model/base.model';
 import {ActivatedRoute, Router} from '@angular/router';
 
 @Component({
-  selector: 'app-list-item',
-  template:
-     `
+    selector: 'app-list-item',
+    template: `
      <div *ngIf="item">
          <div class="row pt-2 pb-2">
            <ng-content></ng-content>
@@ -39,11 +38,11 @@ import {ActivatedRoute, Router} from '@angular/router';
          </div>
     </div>
     `,
-  styles:
-      [
+    styles: [
         'div.ddd { display: none; }',
         'div.row:hover div.ddd { display: block; }'
-      ]
+    ],
+    standalone: false
 })
 export class ListItemComponent {
 

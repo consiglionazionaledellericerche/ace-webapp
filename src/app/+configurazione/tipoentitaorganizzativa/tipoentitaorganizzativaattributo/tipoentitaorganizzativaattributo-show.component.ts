@@ -5,9 +5,8 @@ import {TipoEntitaOrganizzativaAttributo} from './tipoentitaorganizzativaattribu
 import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativaattributo.service';
 
 @Component({
-  selector: 'app-tipoentitaorganizzativaattributo-show',
-  template:
-    `
+    selector: 'app-tipoentitaorganizzativaattributo-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -24,7 +23,8 @@ import {TipoEntitaOrganizzativaAttributoService} from './tipoentitaorganizzativa
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaOrganizzativaAttributoShowComponent extends CommonShowComponent<TipoEntitaOrganizzativaAttributo> implements OnInit {
 

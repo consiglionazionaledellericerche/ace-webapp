@@ -16,7 +16,8 @@ import { ApiMessageService, MessageType } from '../../core/api-message.service';
 
 @Component({
     selector: 'helpdesk',
-    templateUrl: './helpdesk.component.html'
+    templateUrl: './helpdesk.component.html',
+    standalone: false
 })
 export class HelpDeskComponent extends CommonEditComponent<Problem> implements OnInit {
     private _problem: IProblem;

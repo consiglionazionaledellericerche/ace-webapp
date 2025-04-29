@@ -5,9 +5,8 @@ import {TipoEntitaLocale} from './tipoentitalocale.model';
 import {TipoEntitaLocaleService} from './tipoentitalocale.service';
 
 @Component({
-  selector: 'app-tipoentitalocale-show',
-  template:
-    `
+    selector: 'app-tipoentitalocale-show',
+    template: `
     <div *ngIf="entity">
 
       <!-- Breadcrumbs -->
@@ -22,7 +21,8 @@ import {TipoEntitaLocaleService} from './tipoentitalocale.service';
       </app-buttons-layout>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class TipoEntitaLocaleShowComponent extends CommonShowComponent<TipoEntitaLocale> implements OnInit {
 

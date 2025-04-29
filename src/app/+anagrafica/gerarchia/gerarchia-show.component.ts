@@ -7,9 +7,8 @@ import {TreeView} from '../gerarchia-tree/tree-view/model/tree-view-default.mode
 import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
 
 @Component({
-  selector: 'app-gerarchia-show',
-  template:
-    `
+    selector: 'app-gerarchia-show',
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -47,7 +46,8 @@ import {GerarchiaTreeService} from '../gerarchia-tree/gerarchia-tree.service';
       </div>
 
     </div>
-  `
+  `,
+    standalone: false
 })
 export class GerarchiaShowComponent extends CommonShowComponent<Gerarchia> implements OnInit {
 

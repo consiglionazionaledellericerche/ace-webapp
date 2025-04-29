@@ -2,12 +2,13 @@ import {Component, Input, Output, EventEmitter} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 
 @Component({
-  selector: 'app-button-new',
-  template: `
+    selector: 'app-button-new',
+    template: `
     <button *ngIf="active" type="button" class="btn btn-info btn-{{ size }}" (click)="navigateCreate()">
       <i class="fa fa-plus"></i> {{ title | translate }}
     </button>
-  `
+  `,
+    standalone: false
 })
 export class ButtonNewComponent {
 

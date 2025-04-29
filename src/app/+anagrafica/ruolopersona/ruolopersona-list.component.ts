@@ -27,10 +27,9 @@ import { ApiMessageService } from '../../core/api-message.service';
 import { CommonListCsvInterface } from '../../common/controller/common-csv-list.interface';
 
 @Component({
-  selector: 'app-ruolopersona',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  template:
-  `
+    selector: 'app-ruolopersona',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    template: `
     <!-- Breadcrumbs -->
     <app-layout-breadcrumbs [breadcrumbs]="getBreadcrumbs()"></app-layout-breadcrumbs>
 
@@ -150,7 +149,8 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
     <app-buttons-layout>
       <app-button-back *ngIf="back" [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
     </app-buttons-layout>
-    `
+    `,
+    standalone: false
 })
 export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPersona> implements OnInit, CommonListCsvInterface<RuoloPersona> {
 

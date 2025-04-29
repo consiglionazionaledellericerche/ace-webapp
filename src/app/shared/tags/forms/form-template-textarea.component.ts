@@ -15,9 +15,8 @@ import {FormCommonTag} from './form-common-tag';
  * https://stackoverflow.com/questions/48176172/angular-click-not-working-after-ngfor-backing-array-updated
  */
 @Component({
-  selector: 'app-control-textarea',
-  template:
-     `
+    selector: 'app-control-textarea',
+    template: `
       <app-form-layout
               [controlDir]="controlDir"
               [inline]="inline"
@@ -47,6 +46,7 @@ import {FormCommonTag} from './form-common-tag';
 
       </app-form-layout>
     `,
+    standalone: false
 })
 export class FormTemplateTextAreaComponent extends FormCommonTag implements ControlValueAccessor, OnInit {
 
