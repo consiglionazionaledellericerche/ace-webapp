@@ -1,7 +1,7 @@
 ### STAGE 1: Build ###
 
 # We label our stage as 'builder'
-FROM node:16-alpine as builder
+FROM node:23-alpine as builder
 
 COPY package.json package-lock.json ./
 
@@ -15,7 +15,7 @@ WORKDIR /ng-app
 COPY . .
 
 ## Build the angular app in production mode and store the artifacts in dist folder
-RUN $(npm bin)/ng build  --build-optimizer --output-hashing=all
+RUN node_modules/.bin/ng build --aot --output-hashing=all
 
 
 ### STAGE 2: Setup ###
@@ -29,7 +29,7 @@ COPY nginx/default.conf /etc/nginx/conf.d/
 RUN rm -rf /usr/share/nginx/html/*
 
 ## From 'builder' stage copy over the artifacts in dist folder to default nginx public folder
-COPY --from=builder /ng-app/dist /usr/share/nginx/html
+COPY --from=builder /ng-app/dist/browser /usr/share/nginx/html
 
 ENV API_URL=http://localhost:5555
 
