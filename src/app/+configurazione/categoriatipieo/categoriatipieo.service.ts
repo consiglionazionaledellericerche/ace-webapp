@@ -39,16 +39,16 @@ export class CategoriaTipiEoService extends CommonService<CategoriaTipiEo> {
     return CategoriaTipiEoService.ROUTE;
   }
 
-  public existingDescr(descr: string, id: number): Observable<boolean> {
+  public existingDescr(descr: string, entity: CategoriaTipiEo): Observable<boolean> {
     return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
-  public existingSigla(sigla: string, id: number): Observable<boolean> {
+  public existingSigla(sigla: string, entity: CategoriaTipiEo): Observable<boolean> {
     return this.getBoolean('/existingsigla', new HttpParams()
       .set('sigla', sigla)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
   public getTable(items: CategoriaTipiEo[]): Table {

@@ -175,7 +175,6 @@ export class Select2Template {
 
   public static entitaLocale(entity, selection: boolean, placeholder: string) {
 
-    console.log(entity);
     if (!entity || selection) {
       return null;
     }

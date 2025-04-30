@@ -48,10 +48,10 @@ export class TipoEntitaOrganizzativaAttributoService extends CommonService<TipoE
     return Table.buildBaseTable(TipoEntitaOrganizzativaAttributo.getTableKeys(), items);
   }
 
-  public existingNome(nome: string, id: number): Observable<boolean> {
+  public existingNome(nome: string, entity: TipoEntitaOrganizzativaAttributo): Observable<boolean> {
     return this.getBoolean('/existingnome', new HttpParams()
       .set('nome', nome)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
 }

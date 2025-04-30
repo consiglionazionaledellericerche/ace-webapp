@@ -41,16 +41,16 @@ export class RuoloService extends CommonService<Ruolo> {
     return RuoloService.ROUTE;
   }
 
-  public existingDescr(descr: string, id: number): Observable<boolean> {
+  public existingDescr(descr: string, entity: Ruolo): Observable<boolean> {
     return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
-  public existingSigla(sigla: string, id: number): Observable<boolean> {
+  public existingSigla(sigla: string, entity: Ruolo): Observable<boolean> {
     return this.getBoolean('/existingsigla', new HttpParams()
       .set('sigla', sigla)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
   public activeByUsername(username: string): Observable<Ruolo[]> {

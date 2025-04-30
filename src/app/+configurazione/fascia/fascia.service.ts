@@ -41,16 +41,16 @@ export class FasciaService extends CommonService<Fascia> {
     return FasciaService.ROUTE;
   }
 
-  public existingDescr(descr: string, id: number): Observable<boolean> {
+  public existingDescr(descr: string, entity: Fascia): Observable<boolean> {
     return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
-  public existingSigla(sigla: string, id: number): Observable<boolean> {
+  public existingSigla(sigla: string, entity: Fascia): Observable<boolean> {
     return this.getBoolean('/existingsigla', new HttpParams()
       .set('sigla', sigla)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
   public permittedForUrl(urls: string): Observable<Fascia[]> {

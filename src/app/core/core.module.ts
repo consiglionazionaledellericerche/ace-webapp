@@ -11,8 +11,6 @@ import {ConfigService} from './config.service';
 import {NavigationService} from './navigation.service';
 import {AuthModule} from '../auth/auth.module';
 import {MenuService} from './header/menu.service';
-import {FeedbackComponent} from './feedback/feedback.component';
-import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 
 /**
  * Nel core module inserisco tutti i components necessari all'avvio dell'applicazione.
@@ -28,15 +26,13 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
     HeaderComponent,
     DropdownNavbarComponent,
     HomeComponent,
-    BadRequestComponent,
-    FeedbackComponent
+    BadRequestComponent
   ],
 
   imports: [
     AppRoutingModule,
     SharedModule,                       // Componenti condivisi da tutta l'applicazione (ex. Tags).
     AuthModule,
-    NgxCnrUictSsoModule,
     SimpleNotificationsModule.forRoot() // Le notifiche (per ora) vengono tutte generate nell'header component.
   ],
 
@@ -46,8 +42,7 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 
     HomeComponent,
     HeaderComponent,
-    BadRequestComponent,
-    FeedbackComponent
+    BadRequestComponent
   ],
 
   providers: [

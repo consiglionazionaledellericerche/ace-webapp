@@ -30,6 +30,7 @@ export class EntitaOrganizzativa extends Period {
                 public telefono2: string,
                 public telefono3: string,
                 public fax: string,
+                public sedeRiferimento: boolean,
                 public valoreAttributoWebDtos: ValoreAttributo[] = undefined,
                 public fasceAppartenenza: FasciaEntitaOrganizzativa[] = undefined,
                 public validDateForFascia: string = undefined

@@ -4,6 +4,7 @@ import {
 } from '@angular/forms';
 import {CheckboxModel} from '../../../common/model/checkbox.model';
 import {FormCommonTag} from './form-common-tag';
+import { ValidationHelper } from '../../../common/validation/validation-helper';
 
 @Component({
     selector: 'app-control-checkbox',
@@ -26,7 +27,7 @@ import {FormCommonTag} from './form-common-tag';
 
             <div class="d-inline" *ngFor="let option of options">
               <input *ngIf="option.selected"
-                class="form-check-input"
+                class="form-check-input"              
                 checked
                 [disabled]="disabled"
                 type="checkbox"
@@ -43,6 +44,11 @@ import {FormCommonTag} from './form-common-tag';
               <label class="form-check-label" for="{{ option.id }}">
                 {{ option.label | translate }}
               </label>
+              @if (isInvalid()) {
+                <label class="badge badge-danger">
+                  {{ errorMessage | translate }}
+                </label>              
+              }
             </div>
 
           </div>
@@ -62,6 +68,8 @@ export class FormTemplateCheckboxComponent extends FormCommonTag implements Cont
   @Input() options: CheckboxModel[];
 
   @Input() booleanBoxDisabled = false;
+
+  @Input() errorMessage = 'Valore non consentito!';
 
   booleanBox = false;
 
@@ -130,5 +138,17 @@ export class FormTemplateCheckboxComponent extends FormCommonTag implements Cont
     this.onTouched = fn;
   }
 
+  /*
+  Utils.
+  */
+
+  isInvalid(): boolean {
+    return this.showValidation
+    && this.controlDir
+    && this.controlDir.control
+    && !this.controlDir.pending
+    && !this.controlDir.control.valid;
+  }
+  
 }
 

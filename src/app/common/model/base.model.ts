@@ -35,7 +35,7 @@ export abstract class Base {
   }
 
   public hasPermission(permission: Permission) {
-    return this.permissions.includes(permission);
+    return this.permissions?.includes(permission);
   }
 
 }

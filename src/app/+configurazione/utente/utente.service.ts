@@ -39,16 +39,16 @@ export class UtenteService extends CommonService<Utente> {
     return UtenteService.ROUTE;
   }
 
-  public existingUsername(username: string, id: number): Observable<boolean> {
+  public existingUsername(username: string, entity: Utente): Observable<boolean> {
     return this.getBoolean('/existingusername', new HttpParams()
       .set('username', username)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
-  public existingEmail(email: string, id: number): Observable<boolean> {
+  public existingEmail(email: string, entity: Utente): Observable<boolean> {
     return this.getBoolean('/existingemail', new HttpParams()
       .set('email', email)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity?.getId() ? entity?.getId() + '' : ''));
   }
 
   public getTable(items: Utente[]): Table {

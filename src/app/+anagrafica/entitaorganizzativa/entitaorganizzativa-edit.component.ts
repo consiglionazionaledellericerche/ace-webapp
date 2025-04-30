@@ -1,5 +1,5 @@
 
-import {of as observableOf, Observable} from 'rxjs';
+import {of as observableOf, Observable, of} from 'rxjs';
 
 import {map, switchMap} from 'rxjs/operators';
 import {Component, Injector, OnInit, Input, ViewChild} from '@angular/core';
@@ -24,6 +24,7 @@ import { AttributoService } from '../../+configurazione/attributo/attributo.serv
 import { AttributoEntity } from '../../common/model/attributoentity.model';
 import { FormTemplateValoreAttributiComponent } from '../../shared/tags/forms/form-template-valore-attributi.component';
 import { ValoreAttributo } from '../../common/model/valoreattributo.model';
+import { ApiMessageService, MessageType } from '../../../app/core/api-message.service';
 
 @Component({
     selector: 'app-entitaorganizzativa-edit',
@@ -72,6 +73,7 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
           [items]="tipi"
           [appendText]="'*'"
           [ttipAppend]="'required' | translate"
+          (onChangeEvent)="onChangeTipo($event)"
           formControlName="tipo"
         >
         </app-control-select-model>
@@ -84,7 +86,13 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
 
         <app-control-text formControlName="cdsuo" [nullIfEmpty]="true"
                           [append]="'info'" [ttipAppend]="'cdsuo.info' | translate"
+                          (onChangeEvent)="onChangeCdsUO($event)"
         ></app-control-text>
+       
+        @if (entity?.cdsuo) {
+          <app-control-checkbox formControlName="sedeRiferimento"
+            [label]="'Sede di riferimento'"></app-control-checkbox>        
+        }
 
         <app-control-select-model formControlName="carattere"
                                   [allowClear]="true"
@@ -189,6 +197,7 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
                      protected entitaLocaleService: EntitaLocaleService,
                      protected gerarchiaTreeService: GerarchiaTreeService,
                      protected attributoService: AttributoService,
+                     protected apiMessageService: ApiMessageService,
                      protected router: Router,
                      protected route: ActivatedRoute,
                      private injector: Injector) {
@@ -219,9 +228,24 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     }
   }
 
+  public saveCall(entity: EntitaOrganizzativa): Observable<any> {
+    if (entity.sedeRiferimento) {
+      return this.service.existingSederif(true, entity).pipe(switchMap((exists) => {
+        if (exists) {
+          this.apiMessageService.sendMessage(MessageType.ERROR, 'Esiste un altra sede di riferimento associata allo stesso CdsUO!');
+          throw new Error();
+        }
+        return this.service.save(entity);  
+      }));
+    } else {
+      return this.service.save(entity);
+    }
+  }
+  
   public buildUpdateForm(id: number, entity: EntitaOrganizzativa) {
 
     const idnsipUnique = new UniqueFieldValidator(this.injector, this.entity, EntitaOrganizzativaService, 'existingIdnsip');
+    const sederifUnique = new UniqueFieldValidator(this.injector, this.entity, EntitaOrganizzativaService, 'existingSederif');
 
     this.tipoService.forSelect({'data': this.dataRif}).subscribe((result) => {
       this.tipi = result;
@@ -242,7 +266,8 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         telefono: new FormControl(entity.telefono),
         telefono2: new FormControl(entity.telefono2),
         telefono3: new FormControl(entity.telefono3),
-        fax: new FormControl(entity.fax)
+        fax: new FormControl(entity.fax),
+        sedeRiferimento: new FormControl(entity.sedeRiferimento || false, [], [sederifUnique.validator.bind(sederifUnique)]),
       });
     });
   }
@@ -273,6 +298,11 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         telefono3: new FormControl(null),
         fax: new FormControl(null)
       });
+      if (!this.entity) {
+        this.entity = this.buildInstance();
+      }
+      const sederifUnique = new UniqueFieldValidator(this.injector, this.entity, EntitaOrganizzativaService, 'existingSederif');
+      this.form.addControl('sedeRiferimento', new FormControl(false, [], [sederifUnique.validator.bind(sederifUnique)]));  
     });
   }
 
@@ -300,11 +330,12 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
       this.form.value.telefono,
       this.form.value.telefono2,
       this.form.value.telefono3,
-      this.form.value.fax
+      this.form.value.fax,
+      this.form.value.sedeRiferimento
     );
     instance['entitaLocale'] = this.form.value.entitaLocale;
     const valoreAttributos: ValoreAttributo[] = [];
-    this.form.value['emails'].forEach(value => {
+    this.form.value['emails']?.forEach(value => {
       valoreAttributos.push(new ValoreAttributo(
           undefined,
           this.attributoEMail,
@@ -349,4 +380,15 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
     );
     this.attributiEMail.addItem(valoreAttributo);
   }
+
+  public onChangeCdsUO(cdsUO: string) {
+    this.entity.cdsuo = cdsUO;
+    this.form.controls.sedeRiferimento.updateValueAndValidity();
+  }
+
+  public onChangeTipo(tipo: TipoEntitaOrganizzativa) {
+    this.entity.tipo = tipo;
+    this.form.controls.sedeRiferimento.updateValueAndValidity();
+  }
+
 }

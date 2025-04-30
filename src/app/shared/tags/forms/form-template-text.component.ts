@@ -60,6 +60,8 @@ export class FormTemplateTextComponent extends FormCommonTag implements ControlV
   
   @Output() public onAppendClick = new EventEmitter();
 
+  @Output() onChangeEvent = new EventEmitter<any>();
+
   /**
    * Self permette di poter innestare form controls... ci assicuriamo
    * che sia esattamente quello fornito dal parent.
@@ -87,11 +89,12 @@ export class FormTemplateTextComponent extends FormCommonTag implements ControlV
   }
 
   change(value: string) {
+    this.onChangeEvent.emit(value);
     if (this.nullIfEmpty && value === '') {
       this.onChange(null);
       return;
     }
-    this.onChange(value);
+    this.onChange(value);    
   }
 
   /*

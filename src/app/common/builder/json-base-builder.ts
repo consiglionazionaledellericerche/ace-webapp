@@ -129,6 +129,7 @@ export class JsonBaseBuilder {
       json.telefono2,
       json.telefono3,
       json.fax,
+      json.sedeRiferimento,
       json.valoreAttributoWebDtos,
       fasceAppartenenza,
       null

@@ -166,8 +166,6 @@ export abstract class Select2AngularComponent extends FormCommonTag {
     if (!this.asyncInitialized && this.path && !this.multiple && this.getSelected()) {
       const selector = this.cssSelector();
       const selected = this.getSelected();
-      console.log(selected.getLabel());
-      console.log(selected.getId());
       const option = new Option(this.getSelected().getLabel(), this.getSelected().getId(), true, true);
       $(selector).append(option).trigger('change');
       // manually trigger the `select2:select` event
