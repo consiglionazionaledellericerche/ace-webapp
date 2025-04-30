@@ -91,7 +91,7 @@ import { ApiMessageService, MessageType } from '../../../app/core/api-message.se
        
         @if (entity?.cdsuo) {
           <app-control-checkbox formControlName="sedeRiferimento"
-            [label]="'Sede di riferimento'"></app-control-checkbox>        
+            [label]="'Sede di riferimento'"></app-control-checkbox>
         }
 
         <app-control-select-model formControlName="carattere"

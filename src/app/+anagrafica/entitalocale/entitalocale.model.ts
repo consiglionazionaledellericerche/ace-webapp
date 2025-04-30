@@ -12,6 +12,7 @@ export class EntitaLocale extends Period {
   constructor(protected id: number,
                 public descr: string,
                 public tipo: TipoEntitaLocale,
+                public sedeDisagiata: Boolean,
                 public codiceIstat: string,
                 public inizioValidita: string,
                 public fineValidita: string,

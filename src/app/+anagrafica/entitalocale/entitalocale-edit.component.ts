@@ -61,6 +61,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
         id: new FormControl(id),
         descr: new FormControl(entity.descr),
         tipo: new FormControl(entity.tipo),
+        sedeDisagiata: new FormControl(entity.sedeDisagiata || false),
         indirizzoPrincipale: new FormControl(entity.getIndirizzoPrincipale(), [Validators.required]),
         altriIndirizzi: new FormControl(entity.getAltriIndirizzi()),
         entitaOrganizzative: new FormControl(entity.entitaOrganizzative),
@@ -77,6 +78,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
       this.form = new FormGroup({
         descr: new FormControl(null),
         tipo: new FormControl(result[0]),
+        sedeDisagiata: new FormControl(false),
         indirizzoPrincipale: new FormControl(null, [Validators.required]),
         altriIndirizzi: new FormControl([]),
         entitaOrganizzative: new FormControl([]),
@@ -91,6 +93,7 @@ export class EntitaLocaleEditComponent extends CommonEditComponent<EntitaLocale>
    const entitaLocale = new EntitaLocale(this.form.value.id,
       this.form.value.descr,
       this.form.value.tipo,
+      this.form.value.sedeDisagiata,
       this.form.value.codiceIstat,
       this.form.value.inizioValidita,
       this.form.value.fineValidita,

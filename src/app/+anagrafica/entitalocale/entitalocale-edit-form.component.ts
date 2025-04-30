@@ -35,6 +35,9 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         >
         </app-control-select-model>
 
+        <app-control-checkbox formControlName="sedeDisagiata"
+          [label]="'Sede disagiata'"></app-control-checkbox>
+
         <app-control-button-event
         formControlName="indirizzoPrincipale"
         [placeholder]="'Nessun indirizzo principale selezionato (obbligatorio)'"

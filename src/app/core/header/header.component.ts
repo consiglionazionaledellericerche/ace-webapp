@@ -53,12 +53,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   public ngOnInit() {
     this.oidcEnable = (environment.oidc.enable === 'true') ? true : false;
 
-    this.authService.getUsername().subscribe((username:string) => {
-      this.utenteService.byUsername(username).subscribe((result) => {
-        this.aceUser = true;
-      });      
-    });
-
     if(this.oidcEnable) {
       this.oidcSecurityService.checkAuth().subscribe(({isAuthenticated, userData}) => {
         this.authenticated = isAuthenticated;
@@ -66,6 +60,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
           this.authService.getUser().subscribe((user: User) => {
             this.authService.userActivated.next(user);
             this.user = user;
+            this.utenteService.byUsername(user.username).subscribe((result) => {
+              this.aceUser = true;
+            });      
           });
         }      
       });  

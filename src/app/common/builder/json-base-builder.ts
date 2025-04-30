@@ -66,6 +66,7 @@ export class JsonBaseBuilder {
     return new EntitaLocale(json.id,
       json.descr,
       JsonBaseBuilder.jsonToTipoEntitaLocale(json.tipo),
+      json.sedeDisagiata,
       json.codiceIstat,
       json.inizioValidita,
       json.fineValidita,

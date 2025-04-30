@@ -50,6 +50,7 @@ export class EntitaLocaleCreateModalComponent {
         null,
         this.formEntitaLocaleCreate.value.descr,
         this.formEntitaLocaleCreate.value.tipo,
+        this.formEntitaLocaleCreate.value.sedeDisagiata,
         this.formEntitaLocaleCreate.value.codiceIstat,
         this.formEntitaLocaleCreate.value.inizioValidita,
         this.formEntitaLocaleCreate.value.fineValidita,
@@ -88,6 +89,7 @@ export class EntitaLocaleCreateModalComponent {
       this.formEntitaLocaleCreate = new FormGroup({
         descr: new FormControl(null),
         tipo: new FormControl(result[0]),
+        sedeDisagiata: new FormControl(false),
         entitaOrganizzative: new FormControl([]),
         indirizzoPrincipale: new FormControl(null, [Validators.required]),
         altriIndirizzi: new FormControl([]),
