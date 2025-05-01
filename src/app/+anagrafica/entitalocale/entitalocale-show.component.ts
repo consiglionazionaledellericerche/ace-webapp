@@ -15,27 +15,19 @@ import {CommonShowComponent} from '../../common/controller/common-show.component
 
       <app-layout-title [title]="'entitalocale.show'"></app-layout-title>
 
-      <!--<app-show-text [label]="'denominazione'" [value]="entity.denominazione"></app-show-text>-->
+      <app-show-text [label]="'tipoentitalocale'" [value]="entity.tipo.getLabel()"></app-show-text>
 
-      <!--<app-show-text [label]="'denominazionebreve'" [value]="entity.denominazionebreve"></app-show-text>-->
+      @for (indirizzo of entity.indirizzi; track indirizzo) {
+        <app-show-text [label]="'Indirizzo'" [value]="indirizzo.getLabel()"></app-show-text>      
+      }
 
-      <!--<app-show-text [label]="'sigla'" [value]="entity.sigla"></app-show-text>-->
+      <app-show-text [label]="'Sede disagiata'" [value]="entity.sedeDisagiata"></app-show-text>
 
-      <!--<app-show-text [label]="'idnsip'" [value]="entity.idnsip"></app-show-text>-->
+      <app-show-text [label]="'Entità organizzative associate'" [value]="entity.entitaOrganizzative.length"></app-show-text>
 
-      <!--<app-show-text [label]="'cdsuo'" [value]="entity.cdsuo"></app-show-text>-->
+      <app-show-text [label]="'Inizio Validità'" [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
-      <!--<app-show-text [label]="'carattere'" [value]="entity.carattere"></app-show-text>-->
-
-      <!--<app-show-text [label]="'tipoentitalocale'" [value]="entity.tipo.getLabel()"></app-show-text>-->
-
-      <!--<app-show-text [value]="entity.inizioValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
-
-      <!--<app-show-text [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>-->
-
-      <alert type="warning">
-        Vista da implementare.
-      </alert>
+      <app-show-text [label]="'Fine Validità'" [value]="entity.fineValidita | date: 'dd/MM/yyyy'"></app-show-text>
 
       <app-buttons-layout>
         <app-button-back [route]="'../..'"></app-button-back>
