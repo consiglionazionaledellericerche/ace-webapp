@@ -6,7 +6,7 @@ services:
     image: docker.si.cnr.it/##{CONTAINER_ID}##
     environment:
       API_URL: 'https://zuul-server.test.si.cnr.it'
-      OIDC_AUTHORITY: 'https://traefik.test.si.cnr.it/auth/realms/cnr/.well-known/openid-configuration'
+      OIDC_AUTHORITY: 'https://sso.test.si.cnr.it/auth/realms/cnr/.well-known/openid-configuration'
     network_mode: bridge
     tmpfs:
     - /tmp/
