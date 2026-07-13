@@ -4,7 +4,7 @@
   
     // Environment variables
     window['env']['oidc.enable'] = 'true';
-    window['env']['oidc.authority'] = 'https://traefik.test.si.cnr.it/auth/realms/cnr/.well-known/openid-configuration';
+    window['env']['oidc.authority'] = 'https://sso.test.si.cnr.it/auth/realms/cnr/.well-known/openid-configuration';
     window['env']['oidc.redirectUrl'] = 'http://localhost:4200';
     window['env']['oidc.clientId'] = 'angular-public';
     window['env']['oidc.postLogoutRedirectUri'] = 'https://apps.cnr.it';

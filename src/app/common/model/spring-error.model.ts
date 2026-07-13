@@ -38,6 +38,10 @@ export class SpringError {
     if (this.isZuulGeneralException()) {
       return 'Il servizio richiesto è momentaneamente non disponibile. Riprovare tra alcuni secondi.';
     }
+    const formValidationMessages = this.getFormValidationMessages();
+    if (formValidationMessages && formValidationMessages.length > 0) {
+      return formValidationMessages.join(' ');
+    }
     return this.getRestError().getMessage();
   }
 
