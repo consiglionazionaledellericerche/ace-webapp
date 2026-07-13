@@ -42,7 +42,7 @@ export class UniqueFieldValidator extends BaseValidator {
     return observableTimer(600).pipe(switchMap(() => {
       const entity: Base = this.getValue(UniqueFieldValidator.ENTITY_KEY);
       const service = this.getInjector().get(this.getValue(UniqueFieldValidator.SERVICE_CLASS_KEY));
-      return service[this.getValue(UniqueFieldValidator.SERVICE_METHOD_KEY)](control.value, entity).pipe(map(result => {
+      return service[this.getValue(UniqueFieldValidator.SERVICE_METHOD_KEY)](control.value, entity.getId()).pipe(map(result => {
         return result ? observableOf(ValidationHelper.getValidator(ValidationHelper.UNIQUE_FIELD)) : null;
       }));
     }));
