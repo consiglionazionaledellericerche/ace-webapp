@@ -42,16 +42,16 @@ export class TipoGerarchiaService extends CommonService<TipoGerarchia> {
     return TipoGerarchiaService.ROUTE;
   }
 
-  public existingDescr(descr: string, id: number): Observable<boolean> {
+  public existingDescr(descr: string, entity: TipoGerarchia): Observable<boolean> {
     return this.getBoolean('/existingdescr', new HttpParams()
       .set('descr', descr)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity.getId() || ''));
   }
 
-  public existingSigla(sigla: string, id: number): Observable<boolean> {
+  public existingSigla(sigla: string, entity: TipoGerarchia): Observable<boolean> {
     return this.getBoolean('/existingsigla', new HttpParams()
       .set('sigla', sigla)
-      .set('id', id ? id + '' : ''));
+      .set('id', entity.getId() || ''));
   }
 
 
