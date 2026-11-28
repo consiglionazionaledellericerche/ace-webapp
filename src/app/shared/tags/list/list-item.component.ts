@@ -21,7 +21,9 @@ import {Permission} from '../../../common/model/permission.enum';
                  <i class="fa fa-fw fa-eye" aria-hidden="true"></i> Visualizza</button>
              </li>
              <li *ngIf="!noEdit" role="menuitem">
-               <a class="dropdown-item" [routerLink]="[editRoute + item.getId()]">
+               <button *ngIf="openModal" type="button" class="dropdown-item" (click)="openEditModal.emit(item)">
+                 <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</button>
+               <a *ngIf="!openModal" class="dropdown-item" [routerLink]="[editRoute + item.getId()]">
                  <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</a>
              </li>
              <li *ngIf="hasEditValidita && !noEdit" role="menuitem">
@@ -62,11 +64,22 @@ export class ListItemComponent {
 
   @Output() onDelete = new EventEmitter();
 
+  /** Elenchi che aprono dettaglio e modifica in una finestra (es. Contesti) invece che in una pagina. */
+  @Input() openModal = false;
+
+  @Output() openShowModal = new EventEmitter();
+
+  @Output() openEditModal = new EventEmitter();
+
   @Input() filterForm;
 
   @Input() page;
 
   public navigateShow() {
+    if (this.openModal) {
+      this.openShowModal.emit(this.item);
+      return;
+    }
     this.router.navigate([this.showRoute + this.item.getId()],
       {
         relativeTo: this.route

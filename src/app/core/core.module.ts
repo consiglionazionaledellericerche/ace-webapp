@@ -1,6 +1,7 @@
 import {NgModule} from '@angular/core';
 import {HomeComponent} from './home/home.component';
 import {AppRoutingModule} from '../app-routing.module';
+import {PwaInstallBannerComponent} from './pwa/pwa-install-banner.component';
 import {SharedModule} from '../shared/shared.module';
 import {ApiMessageService} from './api-message.service';
 import {BadRequestComponent} from './badrequest/badrequest.component';
@@ -29,6 +30,7 @@ import {MenuService} from './header/menu.service';
     AppRoutingModule,
     SharedModule,                       // Componenti condivisi da tutta l'applicazione (ex. Tags).
     AuthModule,
+    PwaInstallBannerComponent,
   ],
 
   exports: [

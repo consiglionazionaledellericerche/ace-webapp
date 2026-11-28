@@ -660,3 +660,14 @@ select.form-select:focus, .select-wrapper select:focus { border-bottom-color: va
   border-radius: 0 0 4px 4px;
   box-shadow: 0 6px 24px rgba(23, 50, 77, .18);
 }
+
+// pulsante hamburger (smartphone) bianco sul rosso dell'intestazione
+.it-header-wrapper .custom-navbar-toggler .icon,
+.it-header-wrapper .custom-navbar-toggler svg {
+  fill: #fff !important;
+  color: #fff;
+}
+.it-header-wrapper .custom-navbar-toggler:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
