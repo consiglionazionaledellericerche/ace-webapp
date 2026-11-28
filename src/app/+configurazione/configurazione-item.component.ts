@@ -5,7 +5,7 @@ import {Component, Input} from '@angular/core';
     template: `
               <div class="card">
                   <div class="card-body">
-                      <div class="float-left">
+                      <div class="float-start">
                           <h5 class="card-title"><i class="fa fa-{{ icon }}" aria-hidden="true"></i> {{ label | translate }}</h5>
                           <p class="card-text">{{ 'presents' | translate }}
                               <a [routerLink]="route">{{ count }} {{ label | translate | lowercase }}</a>.

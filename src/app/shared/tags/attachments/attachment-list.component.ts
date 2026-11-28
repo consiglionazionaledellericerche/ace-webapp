@@ -16,8 +16,8 @@ import {Permission} from '../../../common/model/permission.enum';
         <span>
           <em> {{ attachmentText() }}</em>
         </span>
-        <button *ngIf="attachments.length > 0 || uploadEnabled" class="btn btn-sm btn-light d-inline-block ml-3"
-                data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
+        <button *ngIf="attachments.length > 0 || uploadEnabled" class="btn btn-sm btn-light d-inline-block ms-3"
+                data-bs-toggle="tooltip" data-placement="top" title="Gestisci allegati"
                 (click)="openAttachmentModal()"
                 >
           <i class="fa fa-folder-open-o" aria-hidden="true"></i>

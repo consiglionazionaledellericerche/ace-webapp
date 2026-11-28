@@ -329,7 +329,7 @@ export class GeoIndirizzoCreateComponent extends CommonEditComponent<GeoIndirizz
   }
 
   public onCancel() {
-    this.cancel.next();
+    this.cancel.next(undefined);
     this.indirizzoModalRef.hide();
     return null;
   }

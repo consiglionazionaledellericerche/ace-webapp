@@ -70,7 +70,7 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     
           let html =
             '<div class=\"d-sm-flex align-items-start>'
-            +   '<div class=\"mr-1\">'
+            +   '<div class=\"me-1\">'
             +    '</div><div>';
           html = html + '<span><small> ' + entity.descrizione + '</small></span>';
           html = html + '</div></div>';

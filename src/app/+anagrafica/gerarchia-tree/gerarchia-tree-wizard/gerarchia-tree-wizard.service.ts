@@ -9,7 +9,7 @@ import {GerarchiaTreeWizard} from './gerarchia-tree-wizard.model';
 import {CommonService} from '../../../common/controller/common.service';
 import {ApiMessageService} from '../../../core/api-message.service';
 import {ConfigService} from '../../../core/config.service';
-import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../../app-modules';
 
 @Injectable()
 export class GerarchiaTreeWizardService extends CommonService<GerarchiaTreeWizard> {

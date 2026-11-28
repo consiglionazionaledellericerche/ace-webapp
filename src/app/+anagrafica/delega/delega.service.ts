@@ -6,7 +6,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import { MODULE_ANAGRAFICA, MODULE_CONFIGURAZIONE } from '../../app-routing.module';
+import { MODULE_ANAGRAFICA, MODULE_CONFIGURAZIONE } from '../../app-modules';
 import { Ruolo } from '../../+configurazione/ruolo/ruolo.model';
 import { GerarchiaTreeService } from '../gerarchia-tree/gerarchia-tree.service';
 import { Delega } from './delega.model';

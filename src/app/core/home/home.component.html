@@ -1,3 +1,50 @@
-<app-layout-title [title]="'Ace Home Page'"></app-layout-title>
+<section class="home-hero">
+  <div class="home-hero-text">
+    <h1 class="home-title">{{ 'layout.subtitle' | translate }}</h1>
+    <p class="home-lead">
+      Un unico archivio per persone, strutture, sedi e ruoli del CNR: ogni applicazione dell'ente
+      legge da qui chi è chi, dove lavora e cosa può fare.
+    </p>
+    <a class="btn btn-outline-primary btn-sm" href="https://consiglionazionaledellericerche.github.io/ace-docs/" target="_blank" rel="noopener">
+      Leggi la guida
+    </a>
+  </div>
+  <img class="home-hero-mark" src="assets/images/ace-logo.svg" alt="">
+</section>
 
-<p id="welcome">Complimenti sei nella Home Page di Ace.</p>
+@if (!authenticated && !oidcEnable) {
+  <div class="callout">
+    <div class="callout-title">Accesso richiesto</div>
+    <p>Per consultare e gestire l'anagrafica <a routerLink="/auth/signin">accedi con le tue credenziali</a>.</p>
+  </div>
+} @else if (!sections.length) {
+  <div class="d-flex align-items-center gap-3 my-5 text-secondary" role="status">
+    <div class="progress-spinner progress-spinner-active progress-spinner-sm"></div>
+    Verifica delle funzioni a cui hai accesso…
+  </div>
+} @else {
+  @for (section of sections; track section.name) {
+    <section class="home-section">
+      <h2 class="home-section-title">{{ section.name | translate }}</h2>
+      <div class="row g-3">
+        @for (entry of section.items; track entry.item.path) {
+          @let item = entry.item;
+          <div class="col-12 col-md-6 col-xl-4">
+            <a class="home-card" [routerLink]="[item.path]">
+              <span class="home-card-icon" aria-hidden="true"><i class="fa fa-{{ item.icon }}"></i></span>
+              <span class="home-card-body">
+                @if (entry.group) {
+                  <span class="home-card-group">{{ entry.group | translate }}</span>
+                }
+                <span class="home-card-title">{{ item.label | translate }}</span>
+                @if (description(item)) {
+                  <span class="home-card-text">{{ description(item) }}</span>
+                }
+              </span>
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+}

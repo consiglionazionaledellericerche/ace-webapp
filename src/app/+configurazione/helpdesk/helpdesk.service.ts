@@ -7,7 +7,7 @@ import { switchMap } from 'rxjs/operators';
 import { CommonService } from '../../common/controller/common.service';
 import { ApiMessageService } from '../../core/api-message.service';
 import { Router } from '@angular/router';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 import { Category } from './category.model';
 
 type EntityResponseType = HttpResponse<IProblem>;

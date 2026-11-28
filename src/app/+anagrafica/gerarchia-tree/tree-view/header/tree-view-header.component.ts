@@ -12,18 +12,18 @@ import {TreeViewModel} from '../model/tree-view.model';
         <em><small> Nessuna occorrenza rilevata. </small></em>
       </div>
       <div class="container col clearfix">
-        <div class="btn-group btn-group-sm float-right pb-2" role="group">
+        <div class="btn-group btn-group-sm float-end pb-2" role="group">
           <input class="form-control form-control-sm"
                  #input [ngModel]="getFilter()"
                  [placeholder]="'search' | translate"
                  (input)="onFilterInput($event)">
           <button (click)="tree.onExpandTree()"
-                  class="btn btn-info btn-sm mr-0">
+                  class="btn btn-primary btn-sm me-0">
             <i class="fa fa-plus text-white"
                aria-hidden="true"></i>
           </button>
           <button (click)="tree.onCollapseTree()"
-                  class="btn btn-info }} btn-sm">
+                  class="btn btn-primary }} btn-sm">
             <i class="fa fa-minus text-white"
                aria-hidden="true"></i>
           </button>

@@ -1,17 +1,13 @@
 import {NgModule} from '@angular/core';
-import {HeaderComponent} from './header/header.component';
 import {HomeComponent} from './home/home.component';
 import {AppRoutingModule} from '../app-routing.module';
 import {SharedModule} from '../shared/shared.module';
-import {NotificationsService, SimpleNotificationsModule} from 'angular2-notifications';
 import {ApiMessageService} from './api-message.service';
-import {DropdownNavbarComponent} from './header/dropdown/dropdown-navbar.component';
 import {BadRequestComponent} from './badrequest/badrequest.component';
 import {ConfigService} from './config.service';
 import {NavigationService} from './navigation.service';
 import {AuthModule} from '../auth/auth.module';
 import {MenuService} from './header/menu.service';
-import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 
 
 /**
@@ -25,8 +21,6 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
 @NgModule({
 
   declarations: [
-    HeaderComponent,
-    DropdownNavbarComponent,
     HomeComponent,
     BadRequestComponent
   ],
@@ -35,8 +29,6 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
     AppRoutingModule,
     SharedModule,                       // Componenti condivisi da tutta l'applicazione (ex. Tags).
     AuthModule,
-    NgxCnrUictSsoModule,
-    SimpleNotificationsModule.forRoot() // Le notifiche (per ora) vengono tutte generate nell'header component.
   ],
 
   exports: [
@@ -44,14 +36,12 @@ import { NgxCnrUictSsoModule } from 'ngx-cnr-uict-sso';
     SharedModule,
 
     HomeComponent,
-    HeaderComponent,
     BadRequestComponent
   ],
 
   providers: [
     // Capire il discorso del root-injector e child-injector.
     ApiMessageService,
-    NotificationsService,
     ConfigService,
     NavigationService,
     MenuService

@@ -18,7 +18,7 @@ import {GerarchiaTreeWizard} from './gerarchia-tree-wizard.model';
 import {GerarchiaTreeWizardService} from './gerarchia-tree-wizard.service';
 import {WizardMode} from './wizard-mode.enum';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
-import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../../app-modules';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {TipoGerarchia} from '../../../+configurazione/tipogerarchia/tipogerarchia.model';
 import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipogerarchia.service';
@@ -39,20 +39,20 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
       <alert type="info">
         <div *ngIf="gerarchia">
           <p>
-            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="ps-1">{{ gerarchia.tipo.getLabel() }}</em>
           </p>
           <p>
-            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="ps-1">{{ gerarchia.figlio.getLabel() }}</em>
           </p>
           <p>
             <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-            <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+            <em class="ps-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
           </p>
         </div>
 
         <div *ngIf="tipoGerarchia">
           <p>
-            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipoGerarchia.getLabel() }}</em>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="ps-1">{{ tipoGerarchia.getLabel() }}</em>
           </p>
           <p>
             Difinisci un nuovo nodo radice nella gerarchia.
@@ -165,10 +165,10 @@ import {UniqueFieldValidator} from '../../../common/validation/uniquefield-valid
           <div class="row">
               <div class="container">
 
-                  <button class="btn btn-secondary float-left mr-1" (click)="onBack()">
+                  <button class="btn btn-outline-secondary float-start me-1" (click)="onBack()">
                       Annulla </button>
 
-                  <button class="btn btn-primary float-right mt-2 mb-2" [disabled]="!isWizardValid()"
+                  <button class="btn btn-primary float-end mt-2 mb-2" [disabled]="!isWizardValid()"
                           (click)="onWizardSubmit()">
                       Salva In Gerarchia</button>
               </div>

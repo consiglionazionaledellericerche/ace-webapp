@@ -16,7 +16,7 @@ import {TipoEntitaLocale} from '../../+configurazione/tipoentitalocale/tipoentit
     selector: 'app-entitalocale-create-modal',
     template: `
     <!-- Form -->
-      <div class="btn btn-sm btn-light float-right mb-2 mr-4"
+      <div class="btn btn-sm btn-light float-end mb-2 me-4"
               (click)="creaEntitaLocale()">Nuova entita locale</div>
   `,
     standalone: false

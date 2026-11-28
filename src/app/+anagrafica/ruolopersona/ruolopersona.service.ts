@@ -11,7 +11,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {RuoloPersona} from './ruolopersona.model';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
-import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../app-modules';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {Helpers} from '../../common/helpers/helpers';

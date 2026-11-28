@@ -1,35 +1,23 @@
 ### STAGE 1: Build ###
-
-# We label our stage as 'builder'
-FROM node:23-alpine as builder
-
-COPY package.json package-lock.json ./
-
-RUN npm set progress=false && npm config set depth 0 && npm cache clean --force
-
-## Storing node modules on a separate layer will prevent unnecessary npm installs at each build
-RUN npm i --legacy-peer-deps && mkdir /ng-app && cp -R ./node_modules ./ng-app
+FROM node:22-alpine AS builder
 
 WORKDIR /ng-app
 
+## Le dipendenze in un layer separato: vengono reinstallate solo se cambia package-lock.json
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
 COPY . .
 
-## Build the angular app in production mode and store the artifacts in dist folder
-RUN node_modules/.bin/ng build --aot --output-hashing=all
-
+## Build di produzione (con service worker per la PWA)
+RUN npx ng build --configuration production
 
 ### STAGE 2: Setup ###
-
 FROM nginx:alpine
 
-## Copy our default nginx config
-COPY nginx/default.conf /etc/nginx/conf.d/
-
-## Remove default nginx website
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 RUN rm -rf /usr/share/nginx/html/*
-
-## From 'builder' stage copy over the artifacts in dist folder to default nginx public folder
-COPY --from=builder /ng-app/dist/browser /usr/share/nginx/html
+COPY --from=builder /ng-app/dist /usr/share/nginx/html
 
 ENV API_URL=http://localhost:5555
 
@@ -39,5 +27,5 @@ ENV OIDC_CLIENTID=angular-public
 ENV OIDC_REDIRECTURL=
 ENV OIDC_POSTLOGOUTREDIRECTURL=https://apps.cnr.it
 
-# When the container starts, replace the env.js with values from environment variables
+# All'avvio del container env.js viene generato dalle variabili d'ambiente
 CMD ["/bin/sh",  "-c",  "envsubst < /usr/share/nginx/html/assets/env.template.js > /usr/share/nginx/html/assets/env.js && exec nginx -g 'daemon off;'"]

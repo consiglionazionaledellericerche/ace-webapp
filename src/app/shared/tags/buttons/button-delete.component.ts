@@ -6,7 +6,10 @@ import {Permission} from '../../../common/model/permission.enum';
 @Component({
     selector: 'app-button-delete',
     template: `
-    <button type="button"
+    <button *ngIf="menuItem" type="button" class="dropdown-item text-danger" [disabled]="!canDelete()" (click)="openModal(template)">
+      <i class="fa fa-fw fa-trash" aria-hidden="true"></i> {{ title | translate }}
+    </button>
+    <button *ngIf="!menuItem" type="button"
             class="btn btn-danger" [ngClass]="classes"
             [disabled]="!canDelete()"
             (click)="openModal(template)"
@@ -17,10 +20,8 @@ import {Permission} from '../../../common/model/permission.enum';
 
     <ng-template #template>
       <div class="modal-header">
-        <h4 class="modal-title pull-left">Attenzione</h4>
-        <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <h4 class="modal-title float-start">Attenzione</h4>
+        <button type="button" class="btn-close ms-auto" aria-label="Chiudi" (click)="modalRef.hide()"></button>
       </div>
       <div class="modal-body">
         Vuoi confermare l'eliminazione di <strong>{{ entity.getLabel() }}</strong>?
@@ -48,6 +49,9 @@ export class ButtonDeleteComponent {
   @Input() classes = {};
 
   @Input() showLabel = false;
+
+  /** Reso come voce di un menu a tendina (es. azioni della riga). */
+  @Input() menuItem = false;
 
   @Input() title = 'delete';
   

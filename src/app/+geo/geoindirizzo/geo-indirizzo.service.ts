@@ -10,7 +10,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {GeoIndirizzo} from './geo-indirizzo.model';
-import {MODULE_GEO} from '../../app-routing.module';
+import {MODULE_GEO} from '../../app-modules';
 
 @Injectable()
 export class GeoIndirizzoService extends CommonService<GeoIndirizzo> {

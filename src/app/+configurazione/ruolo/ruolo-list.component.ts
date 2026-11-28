@@ -67,7 +67,7 @@ import { ApiMessageService } from '../../core/api-message.service';
             formControlName="tipoRuolo">
           </app-control-select-model>
           
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
 

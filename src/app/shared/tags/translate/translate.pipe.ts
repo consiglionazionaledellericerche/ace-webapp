@@ -371,6 +371,11 @@ export const translations = {
   'cdsuo.info': 'Vuoto oppure codice di 6 caratteri',
 
   'no_item': 'Non sono presenti elementi.',
+  'layout.subtitle': 'Anagrafica Centralizzata del CNR',
+  'loading': 'Caricamento in corso',
+  'shown': 'caricate',
+  'load_more': 'Carica altre occorrenze',
+  'list_end': 'Hai raggiunto la fine dell\'elenco.',
   'present': 'Presenti',
   'shown_from': 'Mostrate dalla',
   'shown_to': 'alla',

@@ -1,5 +1,5 @@
 import {Breadcrumb} from './breadcrumb.model';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 
 export class Breadcrumbs {
 

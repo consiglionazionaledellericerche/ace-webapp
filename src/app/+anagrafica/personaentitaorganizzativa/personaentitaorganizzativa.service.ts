@@ -11,7 +11,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {PersonaEntitaOrganizzativa} from './personaentitaorganizzativa.model';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
-import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../app-modules';
 
 @Injectable()
 export class PersonaEntitaOrganizzativaService extends CommonService<PersonaEntitaOrganizzativa> {

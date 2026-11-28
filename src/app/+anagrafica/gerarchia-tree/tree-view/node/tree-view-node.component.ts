@@ -37,7 +37,7 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
             <div class="col-lg-12">
               <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
               <span *ngIf="node.gerarchiaTo">
-                  <small class="text-danger"> <i class="fa fa-ban d-inline-block pl-2" aria-hidden="true"></i>
+                  <small class="text-danger"> <i class="fa fa-ban d-inline-block ps-2" aria-hidden="true"></i>
                     {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}</small>
                 </span>
               <div *ngIf="node.figlioGuida">
@@ -93,7 +93,7 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
 
 
 
-                <div *ngIf="hover && showAction" class="btn-group float-right" [ngClass]="hoverClass()">
+                <div *ngIf="hover && showAction" class="btn-group float-end" [ngClass]="hoverClass()">
                   <!-- VISUALIZZA BOSS -->
                   <div placement="bottom right" *ngIf="!node.gerarchiaTo && showVoceMenuPersona()">
                     <button type="button" class="btn btn-light" (click)="openBossModal(node.entity)">
@@ -102,10 +102,10 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
                   </div>
 
                   <div dropdown placement="bottom right">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                    <button dropdownToggle type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle no-caret">
                       <i class="fa fa-cube"></i>
                     </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end" role="menu">
 
                       <!-- MODIFICA ENTITA ORGANIZZATIVA -->
 
@@ -171,10 +171,10 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
 
 
                   <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                    <button dropdownToggle type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle no-caret">
                       <i class="fa fa-code-fork"></i>
                     </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end" role="menu">
 
                       <!-- MODIFICA RAMO -->
                       <li role="menuitem">
@@ -204,10 +204,10 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
                   </div>
 
                   <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
+                    <button dropdownToggle type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle no-caret">
                       <i class="fa fa-plus"></i>
                     </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
+                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-end" role="menu">
 
                       <!-- AZIONI DIPARTIMENTO -->
                       <li *ngIf="node.entity.isDepartment()" role="menuitem">
@@ -286,8 +286,8 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
 
 
 
-                  <div *ngIf="hover && showForDelega && node.delegabile" class="btn-group float-right" [ngClass]="hoverClass()">
-                          <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret"
+                  <div *ngIf="hover && showForDelega && node.delegabile" class="btn-group float-end" [ngClass]="hoverClass()">
+                          <button dropdownToggle type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle no-caret"
                                   (click)="onEntitaOrganizzativaSelectEmit()">
                               <i class="fa fa-check" aria-hidden="true"></i>
                           </button>

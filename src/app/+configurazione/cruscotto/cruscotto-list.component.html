@@ -32,7 +32,7 @@
               [ttip]="'contesto'"
               formControlName="contestoFilter">
         </app-control-select-model>
-        <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+        <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
       </form>
     </app-list-header-layout>
     
@@ -53,7 +53,7 @@
                     <div class="col-md-3" *ngIf="!ruoloutente.fineValidita">senza fine validità</div>
                     <div class="magic-menu">
                       <div class="btn-group">
-                        <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"
+                        <button *ngIf="hasShow(ruoloutente)" class="btn btn-outline-secondary btn-sm"
                                 [routerLink]="['/configurazione/cruscotto/show/' + ruoloutente.getId()]">
                           <i class="fa fa-eye"></i></button>
             

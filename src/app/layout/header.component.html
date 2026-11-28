@@ -1,0 +1,119 @@
+<it-header
+  [loginStyle]="'none'"
+  [showSearch]="false"
+  [sticky]="true"
+  [megamenu]="true"
+  [slimTitle]="(compactSlim ? 'layout.company.short' : 'layout.company.title') | translate"
+  [slimTitleLink]="'https://www.cnr.it/'">
+  <ul class="link-list" slimLinkList>
+    <li><a class="list-item" [href]="helpUrl" target="_blank" rel="noopener">{{ 'layout.help' | translate }}</a></li>
+    @if (aceUser) {
+      <li><a class="list-item" routerLink="/configurazione/helpdesk/new">{{ 'layout.new_report' | translate }}</a></li>
+    }
+  </ul>
+  <ng-container slimRightZone>
+    @if (loading) {
+      <div class="progress-spinner progress-spinner-active progress-spinner-sm slim-spinner me-2" role="status">
+        <span class="visually-hidden">{{ 'layout.loading' | translate }}</span>
+      </div>
+    }
+    @if (oidcEnable && user) {
+      <!-- Applicazioni CNR (apps.cnr.it), come nella versione precedente: solo con l'accesso SSO -->
+      <ngx-cnr-uict-sso-apps-menu class="apps-menu ms-2" [dark]="true" [buttonSize]="'40px'" [iconSize]="'20px'"
+                                  [title]="'layout.apps' | translate" [placement]="'bottom right'" />
+    }
+    @if (user) {
+      <button type="button" class="btn btn-primary btn-full btn-icon user-button ms-2" (click)="panelOpen = true"
+              [attr.aria-expanded]="panelOpen" aria-haspopup="dialog">
+        <span class="rounded-icon user-initials d-lg-none" aria-hidden="true">{{ initials() }}</span>
+        <span class="rounded-icon d-none d-lg-inline-flex"><it-icon name="user" color="primary"></it-icon></span>
+        <span class="visually-hidden d-lg-none">{{ user.firstName }} {{ user.lastName }}</span>
+        <span class="d-none d-lg-block ps-2">{{ user.firstName }} {{ user.lastName }}</span>
+        <it-icon name="expand" color="light" size="sm" class="d-none d-lg-block ms-1"></it-icon>
+      </button>
+    } @else if (!oidcEnable) {
+      <a class="btn btn-primary btn-full btn-icon ms-2" routerLink="/auth/signin">
+        <span class="rounded-icon"><it-icon name="user" color="primary"></it-icon></span>
+        <span class="d-none d-lg-block">{{ 'layout.signin' | translate }}</span>
+      </a>
+    }
+  </ng-container>
+  <ng-container brand>
+    <a routerLink="/" (click)="closeMenu()">
+      <div class="it-brand-text d-flex align-items-center">
+        <img class="brand-logo" src="assets/images/ace-logo.svg" alt="">
+        <div class="it-brand-text">
+          <div class="it-brand-title">{{ 'layout.title' | translate }}</div>
+          <div class="it-brand-tagline d-none d-md-block">{{ 'layout.subtitle' | translate }}</div>
+        </div>
+      </div>
+    </a>
+  </ng-container>
+  <ng-container navItems>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+        <span>{{ 'home' | translate }}</span>
+      </a>
+    </li>
+    @for (menu of menus(); track menu.name) {
+      @if (isMegamenu(menu)) {
+        <li class="nav-item dropdown megamenu" [class.show]="openMega === menu.name">
+          <button type="button" class="nav-link dropdown-toggle" [class.active]="openMega === menu.name"
+                  [attr.aria-expanded]="openMega === menu.name" (click)="toggleMega(menu.name, $event)">
+            <span>{{ menu.name | translate }}</span>
+            <svg class="icon icon-xs ms-1" aria-hidden="true"><use href="/bootstrap-italia/dist/svg/sprites.svg#it-expand"></use></svg>
+          </button>
+          <div class="dropdown-menu" [class.show]="openMega === menu.name">
+            <it-megamenu mode="left-section">
+              <div megamenuLeftZone>
+                <h3 class="h5 mega-title">{{ menu.name | translate }}</h3>
+                <p class="small mb-0">{{ ('layout.mega.' + menu.name) | translate }}</p>
+              </div>
+              <ng-container megamenuLinkList>
+                @for (column of columns(menu); track $index) {
+                  <div class="col-12" [class.col-lg-4]="columns(menu).length > 2" [class.col-lg-6]="columns(menu).length <= 2">
+                    @for (group of column; track $index) {
+                      <div class="link-list-wrapper">
+                        @if (group.title) {
+                          <h4 class="mega-section-title">{{ group.title | translate }}</h4>
+                        }
+                        <ul class="link-list">
+                          @for (item of group.items; track item.path) {
+                            <li>
+                              <a class="list-item" [routerLink]="[item.path]" (click)="closeMega()">
+                                <i class="fa fa-fw fa-{{ item.icon }} me-2 text-primary" aria-hidden="true"></i>
+                                <span>{{ item.label | translate }}</span>
+                              </a>
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                  </div>
+                }
+              </ng-container>
+            </it-megamenu>
+          </div>
+        </li>
+      } @else {
+        <li class="nav-item">
+          <it-dropdown mode="nav">
+            <span button>{{ menu.name | translate }}</span>
+            <ng-container list>
+              @for (item of leaves(menu); track item.path) {
+                <li>
+                  <a class="dropdown-item list-item" [routerLink]="[item.path]" (click)="closeMenu()">
+                    <span><i class="fa fa-fw fa-{{ item.icon }} me-2 text-primary" aria-hidden="true"></i>{{ item.label | translate }}</span>
+                  </a>
+                </li>
+              }
+            </ng-container>
+          </it-dropdown>
+        </li>
+      }
+    }
+  </ng-container>
+</it-header>
+<app-toasts></app-toasts>
+<app-user-panel [open]="panelOpen" [user]="user" [aceUser]="aceUser" [helpUrl]="helpUrl"
+  (close)="panelOpen = false" (logout)="logout()"></app-user-panel>

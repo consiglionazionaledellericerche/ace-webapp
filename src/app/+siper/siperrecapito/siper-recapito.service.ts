@@ -7,7 +7,7 @@ import {Observable, of as observableOf} from 'rxjs';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {MODULE_SIPER} from '../../app-routing.module';
+import {MODULE_SIPER} from '../../app-modules';
 import {SiperRecapito} from './siper-recapito.model';
 
 @Injectable()

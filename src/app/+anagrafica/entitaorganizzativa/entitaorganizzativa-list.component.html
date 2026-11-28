@@ -42,15 +42,15 @@
           <app-control-text formControlName="term" [inline]="true"
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
-          <div class="ml-auto">
-            <app-button-new [active]="canCreate" class="mr-2" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
+          <div class="ms-auto">
+            <app-button-new [active]="canCreate" class="me-2" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
             <div class="btn-group" dropdown placement="bottom right">
-              <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+              <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
               <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv
               </button>
-              <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+              <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
                 role="menu" aria-labelledby="button-basic">
                 <li role="menuitem">
                   <a class="dropdown-item" href="javascript:" (click)="getCsv()">

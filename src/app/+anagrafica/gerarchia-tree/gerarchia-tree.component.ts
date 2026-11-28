@@ -10,7 +10,7 @@ import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Legend} from '../../common/model/legend.model';
 import {TreeView} from './tree-view/model/tree-view-default.model';
 import {Breadcrumbs} from '../../common/model/breadcrumbs.model';
-import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../app-modules';
 import {Helpers} from '../../common/helpers/helpers';
 import {WizardMode} from './gerarchia-tree-wizard/wizard-mode.enum';
 import {NavigationService} from '../../core/navigation.service';
@@ -51,7 +51,7 @@ import { saveAs } from 'file-saver';
           >
           </app-control-select-model>
           <ng-template #popTemplate><h6>Ultimo id NSIP utilizzato <span class="text-info">{{lastIdNSIP}}</span></h6></ng-template>
-          <i class="fa fa-2x fa-sort-amount-asc fa-rotate-180 text-info ml-1 mr-1" [popover]="popTemplate"></i>
+          <i class="fa fa-2x fa-sort-amount-asc fa-rotate-180 text-info ms-1 me-1" [popover]="popTemplate"></i>
           <app-control-datepicker
             [inline]="true"
             [noLabel]="true"
@@ -61,13 +61,13 @@ import { saveAs } from 'file-saver';
           >
           </app-control-datepicker>
 
-          <div class="btn-group ml-auto" dropdown placement="bottom right" *ngIf="hasGrantEditEntitaOrganizzativa()">
-            <button id="button-basic" dropdownToggle type="button" class="btn btn-info dropdown-toggle"
+          <div class="btn-group ms-auto" dropdown placement="bottom right" *ngIf="hasGrantEditEntitaOrganizzativa()">
+            <button id="button-basic" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
                     aria-controls="dropdown-basic">
               <i class="fa fa-plus"></i> Nuova radice
             </button>
 
-            <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-right"
+            <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
                 role="menu" aria-labelledby="button-basic">
               <li role="menuitem">
                 <a [routerLink]="['tree-wizard']"

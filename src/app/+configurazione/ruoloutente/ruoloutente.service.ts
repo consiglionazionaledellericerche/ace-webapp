@@ -7,7 +7,7 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {RuoloUtente} from './ruoloutente.model';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 
 @Injectable()
 export class RuoloUtenteService extends CommonService<RuoloUtente> {

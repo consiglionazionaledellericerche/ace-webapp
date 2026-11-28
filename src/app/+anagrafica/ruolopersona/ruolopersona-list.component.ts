@@ -121,7 +121,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
 
           <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" [openModal]="true" 
                                  (openCreateModal)="openCreateModal($event)"
-                                 class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
+                                 class="ms-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
           <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
 
         </form>
@@ -134,7 +134,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
                        [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)" >
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
-              <div class="col-sm font-weight-bold">
+              <div class="col-sm fw-bold">
                   <em tooltip="{{ 'ruolo' | translate }}"
                       placement="right"
                       triggers="mouseenter:mouseleave">{{ item.ruolo.getLabel() }}</em>

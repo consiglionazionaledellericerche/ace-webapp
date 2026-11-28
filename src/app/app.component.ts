@@ -6,7 +6,6 @@ import {TranslateService} from '@ngx-translate/core';
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
     standalone: false
 })
 export class AppComponent implements OnInit {
@@ -20,7 +19,8 @@ export class AppComponent implements OnInit {
   constructor(private router: Router,
               private location: Location,
               private translate: TranslateService) {
-    translate.setDefaultLang('it');
+    translate.setFallbackLang('it');
+    translate.use('it');
   }
 
   ngOnInit() {

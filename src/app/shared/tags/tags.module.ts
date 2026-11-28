@@ -24,7 +24,7 @@ import {AlertModule} from 'ngx-bootstrap/alert';
 import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
 import {CollapseModule} from 'ngx-bootstrap/collapse';
 import {BsModalRef, BsModalService, ModalModule} from 'ngx-bootstrap/modal';
-import {PaginationModule} from 'ngx-bootstrap/pagination';
+import {InfiniteScrollDirective} from 'ngx-infinite-scroll';
 import {PopoverModule} from 'ngx-bootstrap/popover';
 import {TooltipModule} from 'ngx-bootstrap/tooltip';
 
@@ -50,7 +50,7 @@ import {LayoutWaitComponent} from './layout/layout-wait.component';
 import {AttachmentComponent} from './attachments/attachment.component';
 import {AttachmentListComponent} from './attachments/attachment-list.component';
 import {AttachmentModalComponent} from './attachments/attachment-modal.component';
-import {ColorPickerModule} from 'ngx-color-picker';
+import {ColorPickerDirective} from 'ngx-color-picker';
 import {FormTemplateColorPickerComponent} from './forms/form-template-colorpicker.component';
 import {FormTemplateAttributiComponent} from './forms/form-template-attributi.component';
 import {ShowAttributiComponent} from './show/show-attributi.component';
@@ -135,15 +135,15 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     ReactiveFormsModule,
     CommonModule,
     RouterModule,
-    BsDatepickerModule.forRoot(),
-    BsDropdownModule.forRoot(),
-    CollapseModule.forRoot(),
-    ModalModule.forRoot(),
-    AlertModule.forRoot(),
-    PaginationModule.forRoot(),
-    TooltipModule.forRoot(),
-    PopoverModule.forRoot(),
-    ColorPickerModule
+    BsDatepickerModule,
+    BsDropdownModule,
+    CollapseModule,
+    ModalModule,
+    AlertModule,
+    InfiniteScrollDirective,
+    TooltipModule,
+    PopoverModule,
+    ColorPickerDirective
   ],
   exports: [
     BsDatepickerModule,
@@ -151,10 +151,10 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     ModalModule,
     CollapseModule,
     AlertModule,
-    PaginationModule,
+    InfiniteScrollDirective,
     TooltipModule,
     PopoverModule,
-    ColorPickerModule,
+    ColorPickerDirective,
 
     // Layout
     LayoutTitleComponent,

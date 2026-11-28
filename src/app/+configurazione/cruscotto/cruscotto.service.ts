@@ -6,7 +6,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {Cruscotto} from './cruscotto.model';
 import {ConfigService} from '../../core/config.service';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 import {HttpParams} from '@angular/common/http';
 import { PrincipalService } from '../../common/controller/principal.service';
 

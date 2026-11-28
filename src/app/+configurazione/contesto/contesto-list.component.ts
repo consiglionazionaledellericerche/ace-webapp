@@ -27,7 +27,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
 

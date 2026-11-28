@@ -48,7 +48,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
           </app-control-text>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
           <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>
@@ -59,7 +59,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [item]="item" (onDelete)="onDelete(item.getId())">
             <div class="col-1">
-            <span *ngIf="item.entitaOrganizzative.length > 0" class="badge badge-pill badge-light">
+            <span *ngIf="item.entitaOrganizzative.length > 0" class="badge rounded-pill bg-light">
               {{ item.entitaOrganizzative.length }}
             </span>
             </div>

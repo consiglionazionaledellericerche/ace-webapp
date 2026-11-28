@@ -45,7 +45,7 @@ import { ValidationHelper } from '../../../common/validation/validation-helper';
                 {{ option.label | translate }}
               </label>
               @if (isInvalid()) {
-                <label class="badge badge-danger">
+                <label class="badge bg-danger">
                   {{ errorMessage | translate }}
                 </label>              
               }

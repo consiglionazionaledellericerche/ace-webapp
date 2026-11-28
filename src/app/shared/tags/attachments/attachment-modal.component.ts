@@ -7,7 +7,6 @@ import {BsModalRef} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
 import {ConfigService} from '../../../core/config.service';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 import {ApiMessageService} from '../../../core/api-message.service';
 import {CommonService} from '../../../common/controller/common.service';
 import {Permission} from '../../../common/model/permission.enum';
@@ -16,15 +15,13 @@ import {Permission} from '../../../common/model/permission.enum';
     selector: 'app-attachment-modal',
     template: `
       <div class="modal-header alert-info">
-        <h4 *ngIf="entity" class="modal-title pull-left text-truncate">Gestione allegati per {{ entity.getLabel() }}</h4>
-        <h4 *ngIf="!entity" class="modal-title pull-left text-truncate">Gestione allegati</h4>
-        <button type="button" class="close pull-right" aria-label="Close" (click)="modalRef.hide()">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <h4 *ngIf="entity" class="modal-title float-start text-truncate">Gestione allegati per {{ entity.getLabel() }}</h4>
+        <h4 *ngIf="!entity" class="modal-title float-start text-truncate">Gestione allegati</h4>
+        <button type="button" class="btn-close ms-auto" aria-label="Chiudi" (click)="modalRef.hide()"></button>
       </div>
       <div class="modal-body">
         <table class="table table-bordered">
-          <thead class="thead-light">
+          <thead class="table-light">
           <tr class="">
             <th scope="col">Nome</th>
             <th scope="col">Descrizione</th>
@@ -35,7 +32,7 @@ import {Permission} from '../../../common/model/permission.enum';
             <tr *ngFor="let attachment of attachments">
               <td>
                 <div class="d-flex">
-                  <a class="btn btn-link mr-auto" (click)="getBlob(attachment.key, attachment.filename, false)">{{ attachment.filename }}</a>
+                  <a class="btn btn-link me-auto" (click)="getBlob(attachment.key, attachment.filename, false)">{{ attachment.filename }}</a>
                   <button class="btn btn-link" (click)="getBlob(attachment.key, attachment.filename, true)" [disabled]="disabled">
                     <i class="fa fa-download" aria-hidden="true"></i>
                   </button>
@@ -43,7 +40,7 @@ import {Permission} from '../../../common/model/permission.enum';
               </td>
               <td>{{ attachment.description }}</td>
               <td class="text-center" *ngIf="deleteEnabled">
-                <button class="btn btn-outline-danger btn-xs pt-0 pb-0" (click)="onDelete(attachment.key)" [disabled]="disabled">
+                <button class="btn btn-outline-danger btn-sm pt-0 pb-0" (click)="onDelete(attachment.key)" [disabled]="disabled">
                   <i class="fa fa-trash" aria-hidden="true"></i>
                 </button>
               </td>
