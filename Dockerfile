@@ -1,7 +1,14 @@
 ### STAGE 1: Build ###
-FROM node:22-alpine AS builder
+# Immagine Debian (glibc) e non Alpine: su Alpine (musl) il build di Angular 21 va in SIGSEGV, perché il
+# compilatore Sass gira in un worker thread e lo stack dei thread di musl (128 KB) non basta per gli SCSS
+# di Bootstrap Italia.
+FROM node:22-bookworm-slim AS builder
 
 WORKDIR /ng-app
+
+# CI=true: niente cache persistente su disco (lmdb) e niente domande interattive della CLI
+ENV CI=true \
+    NG_CLI_ANALYTICS=false
 
 ## Le dipendenze in un layer separato: vengono reinstallate solo se cambia package-lock.json
 COPY package.json package-lock.json ./
