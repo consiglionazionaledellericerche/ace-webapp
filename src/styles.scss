@@ -616,3 +616,47 @@ select.form-select:focus, .select-wrapper select:focus { border-bottom-color: va
     &:hover, &:focus { background: var(--app-primary-lighter); color: var(--app-primary-dark); }
   }
 }
+
+// menu delle azioni: punta ("notch") di Bootstrap Italia allineata al pulsante ⋮ (36px, ancorato a destra)
+.row-actions-menu {
+  margin-top: .5rem !important;
+  &::before {
+    left: auto !important;
+    right: 9px;
+  }
+  .dropdown-header {
+    padding: .6rem 1rem .2rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #5d7083;
+  }
+  .dropdown-header:not(:first-child) {
+    margin-top: .25rem;
+    border-top: 1px solid #e3e8ee;
+  }
+  .dropdown-item.text-danger, .dropdown-item.text-danger i { color: var(--bs-danger, #c4135b) !important; }
+}
+
+// ---------------------------------------------------------------- select2 come i campi di Bootstrap Italia
+// solo la linea inferiore, come i campi di testo e l'icona a sinistra (niente riquadro)
+.select2-container--bootstrap .select2-selection,
+.select2-container--bootstrap .select2-selection--single,
+.select2-container--bootstrap .select2-selection--multiple {
+  border: 0 !important;
+  border-bottom: 1px solid #5d7083 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-color: transparent;
+}
+.select2-container--bootstrap.select2-container--focus .select2-selection,
+.select2-container--bootstrap.select2-container--open .select2-selection {
+  border-bottom-color: var(--app-primary) !important;
+  box-shadow: 0 1px 0 0 var(--app-primary) !important;
+}
+.select2-container--bootstrap .select2-dropdown {
+  border: 0;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 6px 24px rgba(23, 50, 77, .18);
+}
