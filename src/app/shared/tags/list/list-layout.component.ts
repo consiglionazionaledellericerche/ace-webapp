@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, EventEmitter, Input, Output} from '@angular/core';
+import {AfterViewChecked, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {Table} from '../../../common/model/table.model';
 import {CommonService} from '../../../common/controller/common.service';
 
@@ -25,9 +25,21 @@ import {CommonService} from '../../../common/controller/common.service';
             <div infiniteScroll [infiniteScrollDistance]="1.5" [infiniteScrollThrottle]="200"
                  [infiniteScrollDisabled]="!hasMore() || waiting()" (scrolled)="next()">
 
-              <ul class="list-group" [ngClass]="classForDisplayList()">
+              <ul #projectedList class="list-group" [ngClass]="classForDisplayList()">
                 <ng-content></ng-content>
               </ul>
+
+              <!-- smartphone, per gli elenchi senza una versione a schede propria: le righe della tabella come schede -->
+              <div *ngIf="table && !hasProjectedItems" class="mobile-cards d-md-none">
+                <div *ngFor="let row of table.rows; trackBy: trackRow" app-table-item class="mobile-card"
+                     (delete)="onDelete($event)" [noEdit]="noEdit"
+                     [queryparams]="queryparams" [keys]="table.keys" [row]="row" [hasEditValidita]="hasEditValidita"
+                     [hasEditValoreAttributo]="hasEditValoreAttributo"
+                     [serviceAttachment]="serviceAttachment" [uploadEnabledAttachment]="uploadEnabledAttachment"
+                     [deleteEnabledAttachment]="deleteEnabledAttachment" [openModal]="openModal"
+                     (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)">
+                </div>
+              </div>
 
               <div *ngIf="table" class="table-responsive" [ngClass]="classForDisplayTable()">
                 <table class="table table-hover">
@@ -72,7 +84,7 @@ import {CommonService} from '../../../common/controller/common.service';
     styles: [`.loadingmask tr { color: lightgray ; }`],
     standalone: false
 })
-export class ListLayoutComponent {
+export class ListLayoutComponent implements AfterViewChecked {
 
   @Input() table: Table = null;
 
@@ -142,6 +154,28 @@ export class ListLayoutComponent {
   public trackRow(index: number, row: any): any {
     const item = row?.item;
     return item && typeof item.getId === 'function' && item.getId() != null ? item.getId() : index;
+  }
+
+  /** La pagina proietta una propria versione a schede per smartphone (li dentro app-list-layout). */
+  public hasProjectedItems = true;
+
+  @ViewChild('projectedList') projectedList: ElementRef<HTMLElement>;
+
+  constructor(private changeDetector: ChangeDetectorRef) {}
+
+  ngAfterViewChecked(): void {
+    const list = this.projectedList?.nativeElement;
+    // si decide solo quando ci sono righe: con l'elenco vuoto non si può sapere se la pagina proietta schede
+    if (!list || !this.table?.rows?.length) {
+      return;
+    }
+    const projected = list.children.length > 0;
+    if (projected !== this.hasProjectedItems) {
+      Promise.resolve().then(() => {
+        this.hasProjectedItems = projected;
+        this.changeDetector.markForCheck();
+      });
+    }
   }
 
   public next(): void {

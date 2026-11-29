@@ -1,4 +1,5 @@
-import { Component, EventEmitter, HostListener, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output, inject, signal } from '@angular/core';
+import { PushNotificationService } from '../core/push/push-notification.service';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { User } from '../auth/model/user.model';
@@ -34,6 +35,32 @@ import { User } from '../auth/model/user.model';
               <dd class="text-truncate mb-0">{{ user.email }}</dd>
             }
           </dl>
+          @if (push.allowed()) {
+            <section class="px-4 py-3 border-bottom" aria-labelledby="push-title">
+              <h3 id="push-title" class="panel-section-title">Notifiche</h3>
+              <div class="form-check form-check-inline m-0 p-0">
+                <div class="toggles">
+                  <label for="push-provvisori" class="push-label">
+                    Nuovi ruoli provvisori
+                    <input type="checkbox" id="push-provvisori"
+                           [checked]="push.state() === 'on'"
+                           [disabled]="push.busy() || push.state() === 'unsupported' || push.state() === 'denied'"
+                           (change)="togglePush($event)" aria-describedby="push-help">
+                    <span class="lever"></span>
+                  </label>
+                </div>
+              </div>
+              <p id="push-help" class="push-help" [class.text-danger]="pushError()">
+                @switch (true) {
+                  @case (!!pushError()) { {{ pushError() }} }
+                  @case (push.state() === 'unsupported') { Su questo browser le notifiche non sono disponibili. Su iPhone e iPad installa prima ACE sulla schermata Home. }
+                  @case (push.state() === 'denied') { Hai bloccato le notifiche di ACE: riattivale dalle impostazioni del sito nel browser. }
+                  @case (push.state() === 'on') { Riceverai una notifica su questo dispositivo quando viene creato un ruolo provvisorio. }
+                  @default { Avvisami su questo dispositivo quando viene creato un ruolo provvisorio da gestire. }
+                }
+              </p>
+            </section>
+          }
           <ul class="list-unstyled mb-0 px-4 py-3">
             <li>
               <a class="panel-link" [href]="helpUrl" target="_blank" rel="noopener">
@@ -74,6 +101,9 @@ import { User } from '../auth/model/user.model';
       border: 0; background: none; text-align: left; text-decoration: none; font-weight: 600;
     }
     .panel-link:hover { text-decoration: underline; }
+    .panel-section-title { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5d7083; margin-bottom: .5rem; }
+    .push-label { font-weight: 600; color: #17324d; margin: 0; }
+    .push-help { font-size: .85rem; line-height: 1.4; color: #5d7083; margin: .35rem 0 0; }
   `]
 })
 export class UserPanelComponent {
@@ -83,6 +113,26 @@ export class UserPanelComponent {
   @Input() helpUrl: string;
   @Output() close = new EventEmitter<void>();
   @Output() logout = new EventEmitter<void>();
+
+  readonly push = inject(PushNotificationService);
+  readonly pushError = signal<string>(null);
+
+  async togglePush(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    this.pushError.set(null);
+    try {
+      if (input.checked) {
+        await this.push.enable();
+      } else {
+        await this.push.disable();
+      }
+    } catch {
+      input.checked = false;
+      if (this.push.state() !== 'denied') {
+        this.pushError.set('Non è stato possibile attivare le notifiche. Riprova più tardi.');
+      }
+    }
+  }
 
   initials(): string {
     return ((this.user?.firstName || '').trim().charAt(0) + (this.user?.lastName || '').trim().charAt(0)).toUpperCase() || 'U';

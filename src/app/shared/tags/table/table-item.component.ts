@@ -20,7 +20,7 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
     selector: '[app-table-item]',
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-     <td class="ps-2" *ngFor="let key of keys">
+     <td class="ps-2" *ngFor="let key of keys" [attr.data-label]="key | translate">
        <span *ngIf="printTemplate(row, key)" [innerHtml]="sanitizedTemplateValue(row, key)"></span>
        <span *ngIf="printTranslate(row, key)">{{ row.getRowValue(key).value | translate }}</span>
        <span *ngIf="printRaw(row, key)">{{ row.getRowValue(key).value }}</span>

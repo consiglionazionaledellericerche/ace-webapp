@@ -881,3 +881,64 @@ input.native-date {
   cursor: not-allowed;
   it-checkbox { pointer-events: none; }
 }
+
+// filtri degli elenchi: la ricerca dell'entità organizzativa (e delle entità padre/figlio della gerarchia) è più
+// larga, perché codice e denominazione delle strutture sono lunghi e a 300px restavano illeggibili
+@media (min-width: 576px) {
+  .form-inline app-control-select-model:is([formcontrolname*="entita" i], [formcontrolname="padre"], [formcontrolname="figlio"]) {
+    width: 560px;
+    max-width: 100%;
+    app-form-layout, .my-form-layout-row, .input-group { width: 100% !important; }
+  }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .form-inline app-control-select-model:is([formcontrolname*="entita" i], [formcontrolname="padre"], [formcontrolname="figlio"]) {
+    width: 100%;
+  }
+}
+
+// ---------------------------------------------------------------- schede automatiche su smartphone
+// (righe della tabella mostrate come schede negli elenchi senza una versione per smartphone propria)
+.mobile-cards {
+  border: 1px solid #e3e8ee;
+  border-radius: 6px;
+  background: #fff;
+}
+.mobile-card {
+  position: relative;
+  display: block;
+  padding: .75rem 3.25rem .75rem 1rem;
+  border-bottom: 1px solid #eef1f4;
+  &:last-child { border-bottom: 0; }
+  &.row-clickable { cursor: pointer; }
+  &.row-clickable:active { background: var(--app-primary-lighter); }
+  > td {
+    display: block;
+    padding: 0 !important;
+    border: 0;
+    font-size: .9rem;
+    line-height: 1.45;
+    color: #455b71;
+  }
+  // nascoste le colonne senza valore
+  > td:not(.row-actions):not(:has(> span:not(:empty))) { display: none; }
+  // prima colonna valorizzata come titolo della scheda, le altre come "etichetta: valore"
+  > td:not(.row-actions)::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #5d7083;
+  }
+  > td:first-child {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #17324d;
+    margin-bottom: .15rem;
+    &::before { content: none; }
+  }
+  > td.row-actions {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    width: auto !important;
+  }
+}
