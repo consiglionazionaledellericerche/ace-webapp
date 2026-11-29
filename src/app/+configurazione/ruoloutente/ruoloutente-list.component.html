@@ -36,15 +36,11 @@
           >
           </app-control-select-model>
 
-          <app-control-checkbox 
-                  formControlName="includiSottostrutture"
-                  [inline]="true"
-                  [prepend]="'sitemap'"
-                  [noLabel]="true"
-                  [ttip]="'Includi Sottostrutture'"
-                  [showValidation]="false"
-                  [disabled]="this.filterForm.value.entitaorganizzativa == null"
-          ></app-control-checkbox>
+          <div class="filter-toggle" [class.is-inactive]="filterForm.value.entitaorganizzativa == null"
+               [attr.aria-disabled]="filterForm.value.entitaorganizzativa == null"
+               [title]="filterForm.value.entitaorganizzativa == null ? 'Scegli prima un’entità organizzativa' : 'Mostra anche le assegnazioni delle strutture che dipendono da quella scelta'">
+            <it-checkbox [toggle]="true" formControlName="includiSottostrutture" label="Includi sottostrutture"></it-checkbox>
+          </div>
           
           <app-control-text formControlName="persona"
                             [inline]="true"

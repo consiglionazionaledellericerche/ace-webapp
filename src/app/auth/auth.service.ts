@@ -205,8 +205,11 @@ export class AuthService {
    */
   public getUser(): Observable<User> {
     if (this.oidcEnable) {
-      return this.oidcSecurityService.getUserData().pipe(map((userData) => {
-        console.log(userData);
+      // I dati utente (userData) possono non essere ancora pubblicati nell'istante in cui isAuthenticated$ diventa
+      // true: in quel caso si leggono dal token id, che è già salvato.
+      return this.oidcSecurityService.getUserData().pipe(
+        switchMap(userData => userData ? observableOf(userData) : this.oidcSecurityService.getPayloadFromIdToken()),
+        map((userData) => {
         var user = new User(
           userData?.auth_time,
           userData?.username_cnr || userData?.preferred_username||' ',

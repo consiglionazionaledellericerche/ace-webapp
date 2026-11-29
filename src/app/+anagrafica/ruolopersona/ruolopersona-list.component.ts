@@ -109,15 +109,11 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
               formControlName="entitaorganizzativa"
           ></app-control-select-model>
 
-          <app-control-checkbox 
-              *ngIf="this.filterForm.value.entitaorganizzativa != null && entorgGerarchiaSearchId==null"
-              formControlName="includiSottostrutture"
-              [inline]="true"
-              [prepend]="'sitemap'"
-              [noLabel]="true"
-              [ttip]="'Includi Sottostrutture'"
-              [showValidation]="false"
-          ></app-control-checkbox>
+          <div *ngIf="entorgGerarchiaSearchId == null" class="filter-toggle" [class.is-inactive]="filterForm.value.entitaorganizzativa == null"
+               [attr.aria-disabled]="filterForm.value.entitaorganizzativa == null"
+               [title]="filterForm.value.entitaorganizzativa == null ? 'Scegli prima un’entità organizzativa' : 'Mostra anche le assegnazioni delle strutture che dipendono da quella scelta'">
+            <it-checkbox [toggle]="true" formControlName="includiSottostrutture" label="Includi sottostrutture"></it-checkbox>
+          </div>
 
           <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" [openModal]="true" 
                                  (openCreateModal)="openCreateModal($event)"

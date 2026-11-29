@@ -52,6 +52,10 @@ export function oidcAuthority(value: string): string {
         ignoreNonceAfterRefresh: true,
         autoUserInfo: false,
         disableIatOffsetValidation: true,
+        // se lo scambio del codice fallisce la libreria naviga qui (il default '/unauthorized' non esiste):
+        // la home, protetta da AutoLoginAllRoutesGuard, riavvia il login
+        unauthorizedRoute: '/',
+        forbiddenRoute: '/',
         logLevel: LogLevel.None,
       },
     }),

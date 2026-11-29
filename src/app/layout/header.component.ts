@@ -4,7 +4,7 @@ import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/
 import { TranslatePipe } from '@ngx-translate/core';
 import { ItDropdownModule, ItHeaderComponent, ItIconComponent, ItMegamenuComponent, ItNavBarModule } from 'design-angular-kit';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { Subscription } from 'rxjs';
+import { Subscription, combineLatest, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { NgxCnrUictSsoAppsMenuComponent } from 'ngx-cnr-uict-sso';
 import { AuthService } from '../auth/auth.service';
 import { User } from '../auth/model/user.model';
@@ -103,15 +103,28 @@ export class HeaderComponent implements OnInit, OnDestroy {
       }
     }));
     if (this.oidcEnable) {
-      this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated }) => {
-        this.authenticated = isAuthenticated;
-        if (isAuthenticated) {
-          this.authService.getUser().subscribe((user: User) => {
+      // Stato dell'autenticazione: si ascolta isAuthenticated$, che si aggiorna dopo qualunque checkAuth.
+      // Utente: quando si è autenticati e ogni volta che arrivano i dati utente (dopo il login o il rinnovo),
+      // una sola volta per nome utente.
+      this.subscriptions.add(combineLatest([this.oidcSecurityService.isAuthenticated$, this.oidcSecurityService.userData$])
+        .pipe(
+          map(([auth]) => auth.isAuthenticated),
+          switchMap(isAuthenticated => isAuthenticated ? this.authService.getUser() : of(null as User)),
+          distinctUntilChanged((a, b) => (a?.username || '') === (b?.username || '')))
+        .subscribe((user: User) => {
+          const valid = !!user && !!user.username?.trim();
+          this.authenticated = valid;
+          if (valid) {
             this.authService.userActivated.next(user);
             this.utenteService.byUsername(user.username).subscribe(() => this.aceUser = true);
-          });
-        }
-      });
+          }
+        }));
+      // Al ritorno dal login (?code=...) lo scambio del codice lo fa già AutoLoginAllRoutesGuard: un secondo
+      // checkAuth in parallelo riusa lo stesso codice, Keycloak risponde 400 e la libreria naviga verso
+      // '/unauthorized' (NG04002). Negli altri casi checkAuth serve a ripristinare la sessione salvata.
+      if (!HeaderComponent.isAuthCallback()) {
+        this.oidcSecurityService.checkAuth().subscribe();
+      }
     } else {
       this.authService.getUser().subscribe((user: User) => {
         if (user) {
@@ -131,6 +144,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (typeof window !== 'undefined' && window.matchMedia) {
       window.matchMedia('(max-width: 991.98px)').addEventListener('change', event => this.compactSlim = event.matches);
     }
+  }
+
+  /** L'indirizzo è il ritorno dal server di autenticazione (contiene il codice da scambiare). */
+  static isAuthCallback(): boolean {
+    const params = new URLSearchParams(window.location.search);
+    return params.has('code') && params.has('state');
   }
 
   ngOnDestroy(): void {

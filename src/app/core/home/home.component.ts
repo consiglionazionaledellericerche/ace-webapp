@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { AuthService } from '../../auth/auth.service';
 import { MenuService } from '../header/menu.service';
 import { Menu } from '../header/model/menu.model';
@@ -62,10 +63,18 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private readonly subscriptions = new Subscription();
 
-  constructor(private menuService: MenuService, private authService: AuthService) {}
+  constructor(private menuService: MenuService, private authService: AuthService,
+              private oidcSecurityService: OidcSecurityService) {}
 
   ngOnInit(): void {
-    this.authService.checkAuth().subscribe(authenticated => this.authenticated = authenticated);
+    // nessun checkAuth qui: lo fanno la guardia e l'header (un checkAuth in più al ritorno dal login
+    // riuserebbe il codice di autorizzazione già scambiato)
+    if (this.oidcEnable) {
+      this.subscriptions.add(this.oidcSecurityService.isAuthenticated$
+        .subscribe(result => this.authenticated = result.isAuthenticated));
+    } else {
+      this.authenticated = this.authService.getToken() != null;
+    }
     this.subscriptions.add(this.authService.userActivated.subscribe(user => this.authenticated = !!user));
     if (this.menuService.navbarMenu) {
       this.build(this.menuService.navbarMenu);

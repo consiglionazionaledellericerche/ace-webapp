@@ -865,3 +865,19 @@ input.native-date {
 .modal-content .select2-container.select2-container--open {
   z-index: 1065;
 }
+
+// interruttore (it-checkbox toggle) tra i filtri degli elenchi
+.form-inline .filter-toggle {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-bottom: .25rem;
+  .form-check { margin: 0; padding-left: 0; }
+  .toggles label { margin: 0; font-size: .95rem; font-weight: 600; color: #17324d; white-space: nowrap; }
+}
+// senza entità organizzativa scelta l'interruttore resta visibile ma non ha effetto: attenuato e non cliccabile
+.form-inline .filter-toggle.is-inactive {
+  opacity: .5;
+  cursor: not-allowed;
+  it-checkbox { pointer-events: none; }
+}

@@ -25,7 +25,7 @@ import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
 import {CollapseModule} from 'ngx-bootstrap/collapse';
 import {BsModalRef, BsModalService, ModalModule} from 'ngx-bootstrap/modal';
 import {InfiniteScrollDirective} from 'ngx-infinite-scroll';
-import {ItUploadDragDropComponent} from 'design-angular-kit';
+import {ItCheckboxComponent, ItUploadDragDropComponent} from 'design-angular-kit';
 import {ComponentLoaderFactory} from 'ngx-bootstrap/component-loader';
 import {PopoverModule} from 'ngx-bootstrap/popover';
 import {TooltipModule} from 'ngx-bootstrap/tooltip';
@@ -136,6 +136,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     FormsModule,
     ReactiveFormsModule,
     ItUploadDragDropComponent,
+    ItCheckboxComponent,
     CommonModule,
     RouterModule,
     BsDatepickerModule,
@@ -149,6 +150,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     ColorPickerDirective
   ],
   exports: [
+    ItCheckboxComponent,
     BsDatepickerModule,
     BsDropdownModule,
     ModalModule,
