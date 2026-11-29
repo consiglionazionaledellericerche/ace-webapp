@@ -118,5 +118,21 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/home-wide.webp",
+      "sizes": "1920x1200",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Home di ACE: accesso diretto a persone, strutture, ruoli e configurazione"
+    },
+    {
+      "src": "screenshots/home-narrow.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Home di ACE su smartphone"
+    }
   ]
 }

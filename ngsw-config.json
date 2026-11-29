@@ -23,6 +23,7 @@
       "resources": {
         "files": [
           "/icons/**",
+          "/screenshots/**",
           "/assets/images/**",
           "/assets/i18n/**",
           "/bootstrap-italia/i18n/**",
