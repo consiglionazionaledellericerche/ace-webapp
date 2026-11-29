@@ -25,6 +25,8 @@ import {BsDropdownModule} from 'ngx-bootstrap/dropdown';
 import {CollapseModule} from 'ngx-bootstrap/collapse';
 import {BsModalRef, BsModalService, ModalModule} from 'ngx-bootstrap/modal';
 import {InfiniteScrollDirective} from 'ngx-infinite-scroll';
+import {ItUploadDragDropComponent} from 'design-angular-kit';
+import {ComponentLoaderFactory} from 'ngx-bootstrap/component-loader';
 import {PopoverModule} from 'ngx-bootstrap/popover';
 import {TooltipModule} from 'ngx-bootstrap/tooltip';
 
@@ -133,6 +135,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
   imports: [
     FormsModule,
     ReactiveFormsModule,
+    ItUploadDragDropComponent,
     CommonModule,
     RouterModule,
     BsDatepickerModule,
@@ -219,7 +222,12 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     TranslatePipe
   ],
   providers: [
+    // Ogni modulo lazy che importa i tag riceve il proprio BsModalService e il proprio ComponentLoaderFactory:
+    // così le finestre modali vengono create con l'injector del modulo e trovano i suoi servizi
+    // (con ComponentLoaderFactory di root si ottiene NG0201 'No provider', es. nuova assegnazione ruolo).
+    // In ngx-bootstrap < 21 lo faceva ModalModule.forRoot().
     BsModalService,
+    ComponentLoaderFactory,
     BsModalRef,
   //   I18n
   //   // {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18n},
