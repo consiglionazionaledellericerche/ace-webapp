@@ -14,10 +14,16 @@ import { AuthService } from '../../auth/auth.service';
 import { Utente } from '../utente/utente.model';
 import { PrincipalListComponent } from '../../common/controller/principal-list-component';
 import {Observable, of} from 'rxjs';
-import {map, switchMap} from 'rxjs/operators';
+import {catchError, switchMap} from 'rxjs/operators';
 import { Contesto } from '../contesto/contesto.model';
 import { Ruolo } from '../ruolo/ruolo.model';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
+
+/** Ruoli attivi dell'utente in un contesto. */
+export interface CruscottoGroup {
+  contesto: Contesto;
+  items: Cruscotto[];
+}
 
 @Component({
     selector: 'app-cruscotto',
@@ -65,90 +71,86 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
     }));
   }
 
+  /** Ruoli raggruppati per contesto, calcolati una volta a ogni caricamento (non a ogni ciclo di rendering). */
+  public groups: CruscottoGroup[] = [];
+  public loading = false;
+
   public loadItems(): Observable<any> {
-    if (this.filterForm)
+    if (this.filterForm) {
       this.utenteSearch = this.filterForm.controls.utente.value;
-    if (this.utenteSearch) {
-      return this.service.getAllRuoliAttivi(this.utenteSearch.getId()).pipe(switchMap(allRuoli => {
-        this.setItems(allRuoli.filter( cruscotto => {
-          return this.filterForm.controls.contestoFilter.value==undefined || cruscotto.ruolo.contesto.sigla===this.filterForm.controls.contestoFilter.value.sigla;
-        }));
-        return of(null);
-      }));  
     }
-    return of(null);
+    if (!this.utenteSearch) {
+      this.setItems([]);
+      return of(null);
+    }
+    this.loading = true;
+    return this.service.getAllRuoliAttivi(this.utenteSearch.getId()).pipe(
+      catchError(() => of([] as Cruscotto[])),
+      switchMap(allRuoli => {
+        const contesto = this.filterForm ? this.filterForm.controls.contestoFilter.value : null;
+        this.setItems(allRuoli.filter(cruscotto => !contesto || cruscotto.ruolo.contesto.sigla === contesto.sigla));
+        this.loading = false;
+        return of(null);
+      }));
   }
 
   public setItems(items: Cruscotto[]) {
-    this.items = items;
-  }
-
-  public getContesti(): Contesto[] {
-    var itemMap = this.items.reduce((h, item) => Object.assign(h, { [item.ruolo.contesto.sigla]:( h[item.ruolo.contesto.sigla] || [] ).concat(item) }), {});
-    var contestiList: Contesto[] = [];
-    Object.keys(itemMap).forEach(siglaContesto=>{
-      var result = this.items.find(obj=>{ 
-        return obj.ruolo.contesto.sigla===siglaContesto
-      });
-      if (result)
-        contestiList.push(result.ruolo.contesto);
-    })
-    return contestiList.sort(function(a, b) {
-      const nameA = a.descr.toUpperCase(); // ignore upper and lowercase
-      const nameB = b.descr.toUpperCase(); // ignore upper and lowercase
-      if (nameA < nameB) {
-        return -1;
+    this.items = items || [];
+    const byContesto = new Map<string, CruscottoGroup>();
+    this.items.forEach(item => {
+      const sigla = item.ruolo.contesto.sigla;
+      if (!byContesto.has(sigla)) {
+        byContesto.set(sigla, { contesto: item.ruolo.contesto, items: [] });
       }
-      if (nameA > nameB) {
-        return 1;
-      }
-      // names must be equal
-      return 0;
+      byContesto.get(sigla).items.push(item);
     });
+    const text = (value: string) => (value || '').toUpperCase();
+    this.groups = Array.from(byContesto.values())
+      .sort((a, b) => text(a.contesto.descr).localeCompare(text(b.contesto.descr)))
+      .map(group => ({
+        contesto: group.contesto,
+        // per ruolo, poi i ruoli globali prima di quelli su una sede, poi per codice della sede
+        items: group.items.sort((a, b) =>
+          text(a.ruolo.descr).localeCompare(text(b.ruolo.descr))
+          || text(a.entitaOrganizzativa?.idnsip || '0').localeCompare(text(b.entitaOrganizzativa?.idnsip || '0')))
+      }));
   }
 
-  public getRuoli(contesto: Contesto): Ruolo[] {
-    var ruoliContesto = this.items.filter(item=>{
-      return item.ruolo.contesto.sigla===contesto.sigla;
-    })
-    var itemMap = ruoliContesto.reduce((h, item) => Object.assign(h, { [item.ruolo.sigla]:( h[item.ruolo.sigla] || [] ).concat(item) }), {});
-    var ruoliList: Ruolo[] = [];
-    Object.keys(itemMap).forEach(siglaRuolo=>{
-      var result = this.items.find(obj=>{ 
-        return obj.ruolo.sigla===siglaRuolo
-      });
-      if (result)
-        ruoliList.push(result.ruolo);
-    })
-    return ruoliList.sort(function(a, b) {
-      const nameA = a.descr.toUpperCase(); // ignore upper and lowercase
-      const nameB = b.descr.toUpperCase(); // ignore upper and lowercase
-      if (nameA < nameB) {
-        return -1;
-      }
-      if (nameA > nameB) {
-        return 1;
-      }
-      // names must be equal
-      return 0;
-    });;
+  /** Numero di ruoli diversi (lo stesso ruolo può essere assegnato su più sedi). */
+  public ruoliCount(): number {
+    return new Set(this.items.map(item => item.ruolo.sigla)).size;
   }
 
-  public getRuoliUtente(ruolo: Ruolo): Cruscotto[] {
-    return this.items.filter(item=>{
-      return item.ruolo.sigla===ruolo.sigla;
-    }).sort(function(a, b) {
-      const nameA = a.entitaOrganizzativa&&a.entitaOrganizzativa.idnsip?a.entitaOrganizzativa.idnsip.toUpperCase():"0"; // ignore upper and lowercase
-      const nameB = b.entitaOrganizzativa&&b.entitaOrganizzativa.idnsip?b.entitaOrganizzativa.idnsip.toUpperCase():"0"; // ignore upper and lowercase
-      if (nameA < nameB) {
-        return -1;
-      }
-      if (nameA > nameB) {
-        return 1;
-      }
-      // names must be equal
-      return 0;
-    });
+  public globaliCount(): number {
+    return this.items.filter(item => !item.entitaOrganizzativa).length;
+  }
+
+  public inScadenzaCount(): number {
+    return this.items.filter(item => this.inScadenza(item)).length;
+  }
+
+  /** Scade entro 30 giorni. */
+  public inScadenza(item: Cruscotto): boolean {
+    const fine = item.getFine();
+    if (!fine) {
+      return false;
+    }
+    const days = (fine.getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000;
+    return days >= 0 && days <= 30;
+  }
+
+  /** Non ancora in vigore (inizio nel futuro). */
+  public futuro(item: Cruscotto): boolean {
+    const inizio = item.getInizio();
+    return !!inizio && inizio.getTime() > new Date().setHours(0, 0, 0, 0);
+  }
+
+  public trackItem(index: number, item: Cruscotto) {
+    return item.getId();
+  }
+
+  public trackGroup(index: number, group: CruscottoGroup) {
+    return group.contesto.sigla;
   }
 
   public getItems(): Cruscotto[] { 
@@ -162,19 +164,4 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
     });
   }
 
-  public hasShow(item: Cruscotto) {
-    return false;
-  }
-
-  public hasUpdate(item: Cruscotto) {
-    return false;
-  }
-
-  public navigateShow(item) {
-    this.router.navigate(['show/' + item.getId()],
-      {
-        relativeTo: this.route,
-        queryParams: { page: 'prova'}
-      });
-  }
 }

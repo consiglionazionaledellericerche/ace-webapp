@@ -671,3 +671,106 @@ select.form-select:focus, .select-wrapper select:focus { border-bottom-color: va
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+// campo data nativo (smartphone e tablet): stessa resa dei campi di testo, data allineata a sinistra
+input.native-date {
+  min-height: 2.5rem;
+  text-align: left;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  &::-webkit-date-and-time-value { text-align: left; }
+}
+
+// ---------------------------------------------------------------- cruscotto ruoli utente
+.cruscotto-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: .5rem 0 2rem;
+}
+.cruscotto-stat {
+  padding: .9rem 1.1rem;
+  border: 1px solid #e3e8ee;
+  border-radius: 6px;
+  background: #fff;
+  dt { font-size: .8rem; font-weight: 600; color: #5d7083; margin-bottom: .2rem; }
+  dd { font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: #17324d; margin: 0; }
+  dd small { font-size: .8rem; font-weight: 400; color: #5d7083; }
+  &.is-warning { border-color: #f0c674; background: #fff8e6; }
+  &.is-warning dd { color: #8a5a00; }
+}
+.cruscotto-context {
+  margin-bottom: 1.75rem;
+  border: 1px solid #e3e8ee;
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+.cruscotto-context-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1.25rem;
+  border-bottom: 2px solid var(--app-primary);
+  background: var(--app-primary-lighter);
+  h2 { font-size: 1.15rem; font-weight: 700; color: var(--app-primary-dark); margin: 0; }
+}
+.cruscotto-count {
+  font-size: .85rem;
+  color: #5d7083;
+  white-space: nowrap;
+}
+.cruscotto-table {
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: #5d7083;
+       border-bottom: 1px solid #e3e8ee !important; padding: .6rem 1.25rem; }
+  td { padding: .7rem 1.25rem; vertical-align: middle; border-color: #eef1f4; }
+  tbody tr:last-child td { border-bottom: 0; }
+  th:first-child, td:first-child { width: 35%; }
+  th:last-child, td:last-child { width: 22%; }
+}
+.cruscotto-role { font-weight: 600; color: #17324d; }
+.scope-badge {
+  display: inline-block;
+  padding: .1rem .5rem;
+  margin-right: .35rem;
+  border-radius: 4px;
+  background: #eef1f4;
+  color: #455b71;
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.scope-global { background: var(--app-primary-lighter); color: var(--app-primary-dark); }
+.validity-badge {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border-radius: 4px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.validity-expiring { background: #fff3cd; color: #8a5a00; }
+.validity-future { background: #e7f1fb; color: #0b4f8a; margin-right: .35rem; }
+.cruscotto-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #5d7083;
+  i { font-size: 2rem; color: var(--app-primary); opacity: .6; }
+  p { margin: 0; max-width: 32rem; }
+}
+// smartphone: ogni riga diventa un blocco con le etichette
+@media (max-width: 767.98px) {
+  .cruscotto-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cruscotto-table, .cruscotto-table tbody, .cruscotto-table tr, .cruscotto-table td { display: block; width: 100% !important; }
+  .cruscotto-table tr { padding: .6rem 1rem; border-bottom: 1px solid #eef1f4; }
+  .cruscotto-table tbody tr:last-child { border-bottom: 0; }
+  .cruscotto-table td { padding: .15rem 0; border: 0; }
+  .cruscotto-validity, .cruscotto-table td[data-label="Ambito"] { font-size: .9rem; }
+  .cruscotto-context-header { padding: .75rem 1rem; }
+}
+.cruscotto-validity > span { white-space: nowrap; }
