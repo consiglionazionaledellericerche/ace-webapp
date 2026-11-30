@@ -942,3 +942,12 @@ input.native-date {
     width: auto !important;
   }
 }
+.cruscotto-utente-corrente {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.5rem;
+  padding-right: 1rem;
+  color: #17324d;
+  i { color: var(--app-primary); }
+}

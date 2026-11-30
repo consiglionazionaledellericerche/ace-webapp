@@ -2,7 +2,12 @@
 
 <app-list-header-layout>
   <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
-    <app-control-select-model
+    <!-- senza permesso di ricerca delle utenze: solo l'utente corrente -->
+    <div *ngIf="!canSearchUtenti && utenteSearch" class="cruscotto-utente-corrente">
+      <i class="fa fa-user" aria-hidden="true"></i>
+      <span><span class="text-secondary">I tuoi ruoli</span> · <strong>{{ utenteSearch.getLabel() }}</strong></span>
+    </div>
+    <app-control-select-model *ngIf="canSearchUtenti"
           [path]="utenteService.getSelect2Mapping()"
           [baseBuilder]="utenteBuilder"
           [template]="utenteSelect2"

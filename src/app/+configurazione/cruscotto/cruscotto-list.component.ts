@@ -17,6 +17,7 @@ import {Observable, of} from 'rxjs';
 import {catchError, switchMap} from 'rxjs/operators';
 import { Contesto } from '../contesto/contesto.model';
 import { Ruolo } from '../ruolo/ruolo.model';
+import { MenuService } from '../../core/header/menu.service';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 
 /** Ruoli attivi dell'utente in un contesto. */
@@ -54,15 +55,25 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
                      protected route: ActivatedRoute,
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
-                     protected apiMessageService: ApiMessageService) {
+                     protected apiMessageService: ApiMessageService,
+                     private menuService: MenuService) {
     super(service, route, changeDetector, navigationService, apiMessageService);
   }
+
+  /**
+   * L'utente può cercare le altre utenze (permesso sulla ricerca /v1/utente/select2). Se no, il cruscotto
+   * mostra solo i ruoli dell'utente corrente, senza la scelta dell'utente.
+   */
+  public canSearchUtenti = false;
 
   public beforeOnInit(): Observable<any> {
     return this.authService.getUsername().pipe(switchMap((username:string) => {
       return this.utenteService.byUsername(username).pipe(switchMap(utente => {
         this.utenteSearch = utente;
-             
+        return this.menuService.isPermitted(this.utenteService.getApiPath() + '/select2');
+      }), switchMap(canSearch => {
+        this.canSearchUtenti = canSearch;
+
         return this.contestoService.getAll().pipe(switchMap((result) => {
           this.contestiFilter = result;
           return of(null);
