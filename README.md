@@ -4,8 +4,7 @@ Frontend di ACE: persone, entità organizzative, sedi, ruoli e gerarchie del Con
 
 Realizzato con **Angular 21** e il design system della Pubblica Amministrazione:
 [design-angular-kit](https://github.com/italia/design-angular-kit) e [Bootstrap Italia](https://italia.github.io/bootstrap-italia/),
-con la stessa impostazione grafica di [Selezioni online](https://github.com/consiglionazionaledellericerche/selezioni-online)
-e il primario rosso.
+e il tema primario rosso.
 
 > Angular 22 è già disponibile, ma design-angular-kit (21.x) richiede Angular 21: l'aggiornamento seguirà il kit.
 
