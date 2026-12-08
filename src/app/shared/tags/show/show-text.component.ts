@@ -4,10 +4,11 @@ import {Component, Input} from '@angular/core';
     selector: 'app-show-text',
     template: `
       <app-show-layout [strong]='strong' [label]="label">
-        <span *ngIf="value">
+        <span *ngIf="isBoolean()">{{ value ? 'Sì' : 'No' }}</span>
+        <span *ngIf="!isBoolean() && value">
           {{ value }}
         </span>
-        <span *ngIf="!value">
+        <span *ngIf="!isBoolean() && !value">
           <em class="text-secondary">Non presente</em>
         </span>
       </app-show-layout>
@@ -19,4 +20,8 @@ export class ShowTextComponent {
   @Input() label;
   @Input() value;
   @Input() strong = true;
+
+  isBoolean(): boolean {
+    return typeof this.value === 'boolean';
+  }
 }

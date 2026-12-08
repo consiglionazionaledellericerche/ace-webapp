@@ -30,7 +30,7 @@ import { ValidationHelper } from '../../../common/validation/validation-helper';
                      [id]="uid + options[0].id"
                      [checked]="options[0].selected"
                      [disabled]="disabled"
-                     [attr.aria-label]="label | translate"
+                     [attr.aria-label]="(label || controlDir?.name) | translate"
                      (change)="change($event.target.checked, options[0])">
               <span class="lever"></span>
             </label>

@@ -25,11 +25,20 @@ import {Helpers} from '../../../common/helpers/helpers';
           <ng-content></ng-content>
 
           <div *ngIf="append || appendText" class="input-group-append" tooltip="{{ ttipAppend | translate }}" placement="left">
-			      <div (click)="runOnAppendClick()" class="input-group-text">
-              <i *ngIf="append" class="fa fa-{{ append }}" aria-hidden="true"></i>
+            <!-- azione (es. aggiungi/rimuovi): un vero pulsante; le classi extra di "append" vanno sul pulsante,
+                 non sull'icona (con "btn" sull'icona Bootstrap Italia cambiava il font e il glifo non compariva) -->
+            <button *ngIf="isAppendAction()" type="button" class="btn btn-sm ace-append-btn"
+                    [ngClass]="appendClasses()"
+                    [attr.aria-label]="ttipAppend | translate"
+                    (click)="runOnAppendClick()">
+              <i *ngIf="append" class="fa fa-{{ appendIcon() }}" aria-hidden="true"></i>
+              {{ appendText }}
+            </button>
+            <div *ngIf="!isAppendAction()" class="input-group-text">
+              <i *ngIf="append" class="fa fa-{{ appendIcon() }}" [ngClass]="appendClasses()" aria-hidden="true"></i>
               {{ appendText }}
             </div>
-		      </div>
+          </div>
 
         </div>
       <!--</div>-->
@@ -47,7 +56,12 @@ import {Helpers} from '../../../common/helpers/helpers';
     </div>
     `,
     styles: [
-        '.input-group-append { height: 100%; }',
+        '.input-group-append { height: 100%; display: flex; align-items: center; }',
+        '.ace-append-btn { display: inline-flex; align-items: center; justify-content: center;'
+          + ' min-width: 2.25rem; height: 2.25rem; padding: 0 .5rem; margin-left: .25rem; box-shadow: none; border-radius: 4px; }',
+        '.ace-append-btn, .ace-append-btn:hover { text-decoration: none; }',
+        '.ace-append-btn .fa { font-size: 1rem; line-height: 1; }',
+        '.ace-append-btn.btn-link:hover { background-color: rgba(0, 0, 0, .05); }',
         '.input-group-prepend { height: 100%;  }'
     ],
     standalone: false
@@ -81,6 +95,9 @@ export class FormLayoutComponent {
   @Input() appendParam;
 
   @Output() public onAppendClick = new EventEmitter();
+
+  /** forza la modalità pulsante (chi incapsula il layout inoltra sempre il click) */
+  @Input() appendAction: boolean = null;
   
   /*
     Utils.
@@ -127,6 +144,21 @@ export class FormLayoutComponent {
       }
       return this.controlDir.name;
     }
+  }
+
+  /** il primo elemento di "append" è l'icona Font Awesome, gli altri sono classi aggiuntive */
+  appendIcon(): string {
+    return (this.append || '').trim().split(/\s+/)[0];
+  }
+
+  appendClasses(): string[] {
+    return (this.append || '').trim().split(/\s+/).slice(1)
+      .filter(c => c && c !== 'btn' && c !== 'btn-sm');
+  }
+
+  /** pulsante solo se qualcuno ascolta il click (le icone "info" restano semplici indicatori) */
+  isAppendAction(): boolean {
+    return this.appendAction ?? this.onAppendClick.observed;
   }
 
   runOnAppendClick(): void {

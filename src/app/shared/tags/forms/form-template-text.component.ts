@@ -29,6 +29,7 @@ import {FormCommonTag} from './form-common-tag';
               [ttipAppend]="ttipAppend"
               [noLabel]="noLabel"
               [appendParam]="appendParam"
+              [appendAction]="onAppendClick.observed"
               (onAppendClick)="notifyOnAppendClick($event)"
               [showValidation]="showValidation"
       >
