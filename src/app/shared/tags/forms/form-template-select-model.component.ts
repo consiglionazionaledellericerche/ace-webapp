@@ -34,7 +34,7 @@ declare var $: any;   // not required
               </div>
             </div>
           
-            <select class="custom-select select2-single"
+            <select class="form-select select2-single"
                     [ngClass]="selectClasses()">
               <option *ngIf="allowClear"></option>
               <option *ngFor="let item of items" [value]=item.getId() [selected]="isItemSelected(item.getId())">
@@ -58,22 +58,22 @@ declare var $: any;   // not required
 
           <div *ngIf="showList()" class="col-12 p-0 mt-0">
             <ul class="list-group">
-              <li *ngFor="let s of showListItems()" class="list-group-item pt-1 pb-1 pr-1">
+              <li *ngFor="let s of showListItems()" class="list-group-item pt-1 pb-1 pe-1">
                 <div class="d-flex">
                   <div *ngIf="template" [innerHtml]=template(s)></div>
                   <div *ngIf="!template">
                     {{ s.getLabel() }}
                   </div>
-                  <div class="ml-auto" *ngIf="!disable">
-                    <button *ngIf="!this.multiple && !editing" type="button" class="btn btn-outline-primary btn-sm pt-0 pb-0 pl-1 pr-1"
+                  <div class="ms-auto" *ngIf="!disable">
+                    <button *ngIf="!this.multiple && !editing" type="button" class="btn btn-outline-primary btn-sm pt-0 pb-0 ps-1 pe-1"
                             (click)="editing=true" title="Modifica">
                       <i class="fa fa-pencil-square-o"></i>
                     </button>
-                    <button *ngIf="editing" type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 pl-1 pr-1"
+                    <button *ngIf="editing" type="button" class="btn btn-outline-secondary btn-sm pt-0 pb-0 ps-1 pe-1"
                               (click)="editing=false" title="Annulla Modifica">
                       <i class="fa fa-undo"></i>
                     </button>
-                    <button *ngIf="!editing" type="button" class="btn btn-outline-danger btn-sm pt-0 pb-0 pl-1 pr-1"
+                    <button *ngIf="!editing" type="button" class="btn btn-outline-danger btn-sm pt-0 pb-0 ps-1 pe-1"
                               (click)="unselect(s)" title="Elimina">
                       <i class="fa fa-times"></i>
                     </button>

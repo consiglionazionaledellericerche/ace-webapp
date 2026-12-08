@@ -9,7 +9,7 @@ import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
 import {Table} from '../../common/model/table.model';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 import {TranslateService} from '@ngx-translate/core';
 
 @Injectable()

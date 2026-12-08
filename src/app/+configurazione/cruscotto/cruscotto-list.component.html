@@ -1,73 +1,121 @@
-    <!-- Breadcrumbs -->
+<app-layout-title [title]="'cruscotto-ruoli-utente'"></app-layout-title>
 
-    <!-- Title -->
-    <app-layout-title [title]="'cruscotto-ruoli-utente'"></app-layout-title>
-    <app-list-header-layout>
-      <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
-        <app-control-select-model
-              [path]="utenteService.getSelect2Mapping()"
-              [baseBuilder]="utenteBuilder"
-              [template]="utenteSelect2"
-              [appendText]="'*'"
-              [inline]="true"
-              [noLabel]="true"
-              [prepend]="'users'"
-              [showValidation]="false"
-              [placeholder]="'Seleziona un utente'"
-              [ttipAppend]="'required' | translate"
-              formControlName="utente"
-              [placeholder]="'Seleziona un utente'"
-              [ttip]="'utente'"
-              #selectUtente
-            >
-        </app-control-select-model>
-        <app-control-select-model
-              [inline]="true"
-              [noLabel]="true"
-              [prepend]="'object-group'"
-              [items]="contestiFilter"
-              [showValidation]="false"
-              [allowClear]="true"
-              [placeholder]="'Tutti i contesti'"
-              [ttip]="'contesto'"
-              formControlName="contestoFilter">
-        </app-control-select-model>
-        <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
-      </form>
-    </app-list-header-layout>
-    
-    <div class="row" *ngFor="let contesto of getContesti()">
-      <div class="col-md-12">
-        <div class="card mb-3">
-          <h5 class="card-header text-white bg-info">{{contesto.descr}}</h5>
-          <div class="card-body">
-            <div class="card mb-3" *ngFor="let ruolo of getRuoli(contesto)">
-              <h5 class="card-header">{{ruolo.descr}}</h5>
-              <div class="card-body">
-                <div class="card-text">
-
-                  <div class="row" *ngFor="let ruoloutente of getRuoliUtente(ruolo)">
-                    <div class="col-md-5" *ngIf="ruoloutente.entitaOrganizzativa">Sede {{ruoloutente.entitaOrganizzativa.idnsip}} - {{ruoloutente.entitaOrganizzativa.denominazione}}</div>
-                    <div class="col-md-5" *ngIf="!ruoloutente.entitaOrganizzativa">RUOLO GLOBALE</div>
-                    <div class="col-md-3" *ngIf="ruoloutente.fineValidita">valido fino al {{ruoloutente.fineValidita | date: 'dd/MM/yyyy'}}</div>
-                    <div class="col-md-3" *ngIf="!ruoloutente.fineValidita">senza fine validità</div>
-                    <div class="magic-menu">
-                      <div class="btn-group">
-                        <button *ngIf="hasShow(ruoloutente)" class="btn btn-secondary btn-sm"
-                                [routerLink]="['/configurazione/cruscotto/show/' + ruoloutente.getId()]">
-                          <i class="fa fa-eye"></i></button>
-            
-                        <button *ngIf="hasUpdate(ruoloutente)" class="btn btn-primary btn-sm"
-                                [routerLink]="['/configurazione/cruscotto/edit/' + ruoloutente.getId()]"
-                                [queryParams]="queryparams">
-                          <i class="fa fa-edit"></i></button>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<app-list-header-layout>
+  <form *ngIf="filterForm" class="form-inline clearfix" [formGroup]="filterForm">
+    <!-- senza permesso di ricerca delle utenze: solo l'utente corrente -->
+    <div *ngIf="!canSearchUtenti && utenteSearch" class="cruscotto-utente-corrente">
+      <i class="fa fa-user" aria-hidden="true"></i>
+      <span><span class="text-secondary">I tuoi ruoli</span> · <strong>{{ utenteSearch.getLabel() }}</strong></span>
     </div>
+    <app-control-select-model *ngIf="canSearchUtenti"
+          [path]="utenteService.getSelect2Mapping()"
+          [baseBuilder]="utenteBuilder"
+          [template]="utenteSelect2"
+          [appendText]="'*'"
+          [inline]="true"
+          [noLabel]="true"
+          [prepend]="'users'"
+          [showValidation]="false"
+          [placeholder]="'Seleziona un utente'"
+          [ttipAppend]="'required' | translate"
+          formControlName="utente"
+          [ttip]="'utente'"
+          #selectUtente>
+    </app-control-select-model>
+    <app-control-select-model
+          [inline]="true"
+          [noLabel]="true"
+          [prepend]="'object-group'"
+          [items]="contestiFilter"
+          [showValidation]="false"
+          [allowClear]="true"
+          [placeholder]="'Tutti i contesti'"
+          [ttip]="'contesto'"
+          formControlName="contestoFilter">
+    </app-control-select-model>
+    <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
+  </form>
+</app-list-header-layout>
+
+<div *ngIf="loading" class="d-flex justify-content-center my-5" role="status">
+  <div class="progress-spinner progress-spinner-active"><span class="visually-hidden">Caricamento in corso</span></div>
+</div>
+
+<ng-container *ngIf="!loading">
+
+  <!-- nessun utente scelto / nessun ruolo -->
+  <div *ngIf="!utenteSearch" class="cruscotto-empty">
+    <i class="fa fa-users" aria-hidden="true"></i>
+    <p>Scegli un utente per vedere i ruoli che ha in ciascuna applicazione.</p>
+  </div>
+  <div *ngIf="utenteSearch && !items.length" class="cruscotto-empty">
+    <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+    <p><strong>{{ utenteSearch.getLabel() }}</strong> non ha ruoli attivi<ng-container *ngIf="filterForm?.controls.contestoFilter.value"> nel contesto scelto</ng-container>.</p>
+  </div>
+
+  <ng-container *ngIf="utenteSearch && items.length">
+
+    <!-- riepilogo -->
+    <dl class="cruscotto-summary">
+      <div class="cruscotto-stat">
+        <dt>Contesti</dt>
+        <dd>{{ groups.length }}</dd>
+      </div>
+      <div class="cruscotto-stat">
+        <dt>Ruoli</dt>
+        <dd>{{ ruoliCount() }}</dd>
+      </div>
+      <div class="cruscotto-stat">
+        <dt>Assegnazioni</dt>
+        <dd>{{ items.length }} <small>di cui {{ globaliCount() }} globali</small></dd>
+      </div>
+      <div class="cruscotto-stat" [class.is-warning]="inScadenzaCount() > 0">
+        <dt>In scadenza entro 30 giorni</dt>
+        <dd>{{ inScadenzaCount() }}</dd>
+      </div>
+    </dl>
+
+    <!-- un riquadro per contesto -->
+    <section *ngFor="let group of groups; trackBy: trackGroup" class="cruscotto-context"
+             [attr.aria-labelledby]="'ctx-' + group.contesto.sigla">
+      <header class="cruscotto-context-header">
+        <h2 [id]="'ctx-' + group.contesto.sigla">{{ group.contesto.descr }}</h2>
+        <span class="cruscotto-count">{{ group.items.length }} {{ group.items.length === 1 ? 'assegnazione' : 'assegnazioni' }}</span>
+      </header>
+
+      <table class="table cruscotto-table mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Ruolo</th>
+            <th scope="col">Ambito</th>
+            <th scope="col">Validità</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ruoloutente of group.items; trackBy: trackItem">
+            <td class="cruscotto-role" data-label="Ruolo">{{ ruoloutente.ruolo.descr }}</td>
+            <td data-label="Ambito">
+              <span *ngIf="!ruoloutente.entitaOrganizzativa" class="scope-badge scope-global">
+                <i class="fa fa-globe" aria-hidden="true"></i> Globale
+              </span>
+              <span *ngIf="ruoloutente.entitaOrganizzativa" class="scope-site">
+                <span class="scope-badge">{{ ruoloutente.entitaOrganizzativa.idnsip }}</span>
+                {{ ruoloutente.entitaOrganizzativa.denominazione }}
+              </span>
+            </td>
+            <td data-label="Validità" class="cruscotto-validity">
+              <span *ngIf="futuro(ruoloutente)" class="validity-badge validity-future">
+                dal {{ ruoloutente.inizioValidita | date: 'dd/MM/yyyy' }}
+              </span>
+              <span *ngIf="!ruoloutente.fineValidita" class="text-secondary">Senza scadenza</span>
+              <span *ngIf="ruoloutente.fineValidita" [class.validity-badge]="inScadenza(ruoloutente)"
+                    [class.validity-expiring]="inScadenza(ruoloutente)">
+                fino al {{ ruoloutente.fineValidita | date: 'dd/MM/yyyy' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </ng-container>
+</ng-container>

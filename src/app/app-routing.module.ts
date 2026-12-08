@@ -3,12 +3,9 @@ import {Routes, RouterModule} from '@angular/router';
 import {HomeComponent} from './core/home/home.component';
 import {BadRequestComponent} from './core/badrequest/badrequest.component';
 import { environment } from '../environments/environment';
+import { MODULE_ANAGRAFICA, MODULE_CONFIGURAZIONE } from './app-modules';
 import { AutoLoginAllRoutesGuard } from 'angular-auth-oidc-client';
 
-export const MODULE_ANAGRAFICA = 'anagrafica';
-export const MODULE_CONFIGURAZIONE = 'configurazione';
-export const MODULE_GEO = 'geo';
-export const MODULE_SIPER = 'siper';
 
 const appRoutes: Routes = [
 

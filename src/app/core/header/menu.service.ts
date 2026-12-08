@@ -1,5 +1,5 @@
 
-import {throwError as observableThrowError, Subject, Observable} from 'rxjs';
+import {throwError as observableThrowError, Subject, Observable, of} from 'rxjs';
 
 import {catchError, map, switchMap} from 'rxjs/operators';
 
@@ -132,6 +132,17 @@ export class MenuService {
       this.navbarMenu.evaluate(permittedPaths);
       this.navbarEvaluated.next(this.navbarMenu);
     });
+  }
+
+  /**
+   * Il backend permette all'utente corrente il percorso indicato (stesso controllo /v1/pcheck del menu).
+   * In caso di errore risponde false, senza mostrare messaggi.
+   */
+  public isPermitted(path: string): Observable<boolean> {
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.post<string[]>(apiBase + ConfigService.ACE + '/v1/pcheck', { 'paths': [path] })),
+      map(result => (result || []).indexOf(path) !== -1),
+      catchError(() => of(false)));
   }
 
   private getPermittedPaths(paths: string[]): Observable<string[]> {

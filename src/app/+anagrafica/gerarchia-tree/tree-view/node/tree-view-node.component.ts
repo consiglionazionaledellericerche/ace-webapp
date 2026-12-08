@@ -13,8 +13,6 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
          class="list-group-item alessandro-row"
          id="n{{ node.getId() }}"
          [ngClass]="node.classes(focusId)"
-         (mouseenter)="hover = true"
-         (mouseleave)="hover = false"
     >
 
 
@@ -37,7 +35,7 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
             <div class="col-lg-12">
               <small class="d-inline text-secondary">{{ node.gerarchiaFrom | date: 'dd/MM/yyyy'}}</small>
               <span *ngIf="node.gerarchiaTo">
-                  <small class="text-danger"> <i class="fa fa-ban d-inline-block pl-2" aria-hidden="true"></i>
+                  <small class="text-danger"> <i class="fa fa-ban d-inline-block ps-2" aria-hidden="true"></i>
                     {{ node.gerarchiaTo | date: 'dd/MM/yyyy'}}</small>
                 </span>
               <div *ngIf="node.figlioGuida">
@@ -62,254 +60,106 @@ import { RuoloPersonaService } from '../../../../+anagrafica/ruolopersona/ruolop
                    triggers="mouseenter:mouseleave"
                    class="fa fa-calendar text-danger" aria-hidden="true"></i>
 
+                <!-- Azioni sul nodo: un solo pulsante sempre visibile, il menu raggruppa le azioni per argomento -->
+                <div *ngIf="showAction && hasActions()" class="row-actions float-end" dropdown container="body" placement="bottom right">
+                  <button dropdownToggle type="button" class="btn btn-row-actions"
+                          [attr.aria-label]="'Azioni su ' + node.entity.getLabel()" title="Azioni">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/bootstrap-italia/dist/svg/sprites.svg#it-more-items"></use></svg>
+                  </button>
+                  <ul *dropdownMenu class="dropdown-menu dropdown-menu-end row-actions-menu" role="menu">
 
+                    <!-- RESPONSABILE -->
+                    <li *ngIf="!node.gerarchiaTo && showVoceMenuPersona()" role="menuitem">
+                      <button type="button" class="dropdown-item" (click)="openBossModal(node.entity)">
+                        <i class="fa fa-fw fa-user-circle" aria-hidden="true"></i> Responsabile della struttura</button>
+                    </li>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                <div *ngIf="hover && showAction" class="btn-group float-right" [ngClass]="hoverClass()">
-                  <!-- VISUALIZZA BOSS -->
-                  <div placement="bottom right" *ngIf="!node.gerarchiaTo && showVoceMenuPersona()">
-                    <button type="button" class="btn btn-light" (click)="openBossModal(node.entity)">
-                      <i class="fa fa-user-circle"></i>
-                    </button>                  
-                  </div>
-
-                  <div dropdown placement="bottom right">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
-                      <i class="fa fa-cube"></i>
-                    </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
-
-                      <!-- MODIFICA ENTITA ORGANIZZATIVA -->
-
-                      <li *ngIf="showModificaEntitaOrganizzativa() && showVoceMenuEntitaOrganizzativa()" role="menuitem">
-                        <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item">
-                          <i class="fa fa-eye"></i> Visualizza entità organizzativa
-                        </a>
-                        <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item">
-                          <i class="fa fa-edit"></i> Modifica entità organizzativa
-                        </a>
-                        <a [routerLink]="['/anagrafica/entitaorganizzativa/editvalidita/' + node.entity.getId()]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-calendar"></i> Modifica validità entità organizzativa
-                        </a>
+                    <!-- ENTITA ORGANIZZATIVA -->
+                    <ng-container *ngIf="showVoceMenuEntitaOrganizzativa() || (!node.gerarchiaTo && (showVoceMenuRuoloPersona() || showVoceMenuPersona()))">
+                      <li class="dropdown-header" role="presentation">Entità organizzativa</li>
+                      <li *ngIf="showVoceMenuEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]" [queryParams]="{back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-eye" aria-hidden="true"></i> Visualizza</a>
                       </li>
-                      <li *ngIf="!showModificaEntitaOrganizzativa()  && showVoceMenuEntitaOrganizzativa()" role="menuitem">
-                        <a [routerLink]="['/anagrafica/entitaorganizzativa/show/' + node.entity.getId()]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item">
-                          <i class="fa fa-eye"></i> Visualizza entità organizzativa
-                        </a>
-                        <div class="dropdown-item disabled">
-                          <i class="fa fa-edit"></i> Modifica entità organizzativa
-                        </div>
+                      <li *ngIf="showVoceMenuEntitaOrganizzativa() && showModificaEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/edit/' + node.entity.getId()]" [queryParams]="{back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</a>
                       </li>
-
-                      <!-- DISASSOCIA ENTITA ORGANIZZATIVA -->
-
-                      <li *ngIf="!node.gerarchiaTo && showVoceMenuGerarchia()" role="menuitem">
-                        <a [routerLink]="['disassociazione']"
-                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-ban"></i> Disassocia entità organizzativa dalla gerarchia
-                        </a>
+                      <li *ngIf="showVoceMenuEntitaOrganizzativa() && showModificaEntitaOrganizzativa()" role="menuitem">
+                        <a [routerLink]="['/anagrafica/entitaorganizzativa/editvalidita/' + node.entity.getId()]" [queryParams]="{back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-calendar" aria-hidden="true"></i> Modifica validità</a>
                       </li>
-
-                      <!-- VISUALIZZA RUOLI ENTITA ORGANIZZATIVA -->
-
                       <li *ngIf="!node.gerarchiaTo && showVoceMenuRuoloPersona()" role="menuitem">
                         <a [routerLink]="['/anagrafica/ruolopersona']"
-                           [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-graduation-cap"></i> Gestione ruoli entità organizzativa
-                        </a>
+                           [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-graduation-cap" aria-hidden="true"></i> Ruoli</a>
                       </li>
-
-                      <!-- VISUALIZZA PERSONE ENTITA ORGANIZZATIVA -->
-
                       <li *ngIf="!node.gerarchiaTo && showVoceMenuPersona()" role="menuitem">
                         <a [routerLink]="['/anagrafica/persona']"
-                           [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-eye"></i> Visualizza persone entità organizzativa
-                        </a>
+                           [queryParams]="{ entorgGerarchiaSearchId: node.entity.getId(), dataRif: node.getDataRif(), back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-users" aria-hidden="true"></i> Persone</a>
                       </li>
-                    </ul>
-                  </div>
+                    </ng-container>
 
-
-                  <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
-                      <i class="fa fa-code-fork"></i>
-                    </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
-
-                      <!-- MODIFICA RAMO -->
+                    <!-- RAMO DELLA GERARCHIA -->
+                    <ng-container *ngIf="showVoceMenuGerarchia()">
+                      <li class="dropdown-header" role="presentation">Ramo della gerarchia</li>
                       <li role="menuitem">
-                        <a [routerLink]="['/anagrafica/gerarchia/edit/' + node.gerarchiaId]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item">
-                          <i class="fa fa-edit"></i> Modifica ramo gerarchia
-                        </a>
-                        <a [routerLink]="['/anagrafica/gerarchia/editvalidita/' + node.gerarchiaId]"
-                           [queryParams]="{back: '1'}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-calendar"></i> Modifica validità ramo gerarchia
-                        </a>
+                        <a [routerLink]="['/anagrafica/gerarchia/edit/' + node.gerarchiaId]" [queryParams]="{back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica ramo</a>
                       </li>
-
-                      <!-- SPOSTA GERARCHIA -->
-
                       <li role="menuitem">
-                        <a [routerLink]="['spostamento']"
-                           [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}"
-                           class="dropdown-item" href="#">
-                          <i class="fa fa-arrows"></i> Sposta ramo in gerarchia
-                        </a>
+                        <a [routerLink]="['/anagrafica/gerarchia/editvalidita/' + node.gerarchiaId]" [queryParams]="{back: '1'}" class="dropdown-item">
+                          <i class="fa fa-fw fa-calendar" aria-hidden="true"></i> Modifica validità ramo</a>
+                      </li>
+                      <li role="menuitem">
+                        <a [routerLink]="['spostamento']" [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-arrows" aria-hidden="true"></i> Sposta ramo</a>
+                      </li>
+                      <li *ngIf="!node.gerarchiaTo" role="menuitem">
+                        <a [routerLink]="['disassociazione']" [queryParams]="{ gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item text-danger">
+                          <i class="fa fa-fw fa-ban" aria-hidden="true"></i> Disassocia dalla gerarchia</a>
                       </li>
 
-                    </ul>
-                  </div>
-
-                  <div dropdown placement="bottom right" *ngIf="showVoceMenuGerarchia()">
-                    <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret">
-                      <i class="fa fa-plus"></i>
-                    </button>
-                    <ul *dropdownMenu class="dropdown-menu dropdown-menu-right" role="menu">
-
-                      <!-- AZIONI DIPARTIMENTO -->
+                      <!-- AGGIUNGI SOTTO QUESTO NODO -->
+                      <li class="dropdown-header" role="presentation">Aggiungi sotto</li>
                       <li *ngIf="node.entity.isDepartment()" role="menuitem">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Crea istituto con sede principale
-                        </a>
+                        <a [routerLink]="['tree-wizard']" [queryParams]="{wizardMode: wizardMode.ISTITUTO_SEDE_PRINCIPALE, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-plus" aria-hidden="true"></i> Istituto con sede principale</a>
                       </li>
-                      <li role="menuitem" *ngIf="node.entity.isDepartment()">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.ISTITUTO,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Crea istituto
-                        </a>
+                      <li *ngIf="node.entity.isDepartment()" role="menuitem">
+                        <a [routerLink]="['tree-wizard']" [queryParams]="{wizardMode: wizardMode.ISTITUTO, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-plus" aria-hidden="true"></i> Istituto</a>
                       </li>
-
-                      <!-- AZIONI ISTITUTO -->
                       <li *ngIf="node.entity.isInstitute()" role="menuitem">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Crea sede principale
-                        </a>
+                        <a [routerLink]="['tree-wizard']" [queryParams]="{wizardMode: wizardMode.SEDE_PRINCIPALE, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-plus" aria-hidden="true"></i> Sede principale</a>
                       </li>
-                      <li role="menuitem" *ngIf="node.entity.isInstitute()">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Crea sede secondaria
-                        </a>
+                      <li *ngIf="node.entity.isInstitute()" role="menuitem">
+                        <a [routerLink]="['tree-wizard']" [queryParams]="{wizardMode: wizardMode.SEDE_SECONDARIA, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-plus" aria-hidden="true"></i> Sede secondaria</a>
                       </li>
-
-                      <!-- NUOVA ENTITA GENERICA -->
                       <li *ngIf="showAltraEntitaOrganizzativa()" role="menuitem">
-                        <a [routerLink]="['tree-wizard']"
-                           [queryParams]="{wizardMode: wizardMode.GENERALE,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-plus"></i> Crea entita organizzativa
-                        </a>
+                        <a [routerLink]="['tree-wizard']" [queryParams]="{wizardMode: wizardMode.GENERALE, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-plus" aria-hidden="true"></i> Nuova entità organizzativa</a>
                       </li>
-
-                      <li role="menuitem" >
-                        <a [routerLink]="['entitaorganizzativa']"
-                           [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                           class="dropdown-item">
-                          <i class="fa fa-link"></i> Associa entità esistente
-                        </a>
+                      <li role="menuitem">
+                        <a [routerLink]="['entitaorganizzativa']" [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-link" aria-hidden="true"></i> Associa entità esistente</a>
                       </li>
-
-                      <li *ngIf="node.entity.isLivelloPadreSedi()" rolse="menuitem" >
-                        <a [routerLink]="['copia-associa']"
-                          [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA,
-                            gerarchiaId: node.gerarchiaId,
-                            dataRif: node.getDataRif()}"
-                          class="dropdown-item">
-                          <i class="fa fa-copy"></i> Associa copiando da...
-                        </a>
+                      <li *ngIf="node.entity.isLivelloPadreSedi()" role="menuitem">
+                        <a [routerLink]="['copia-associa']" [queryParams]="{wizardMode: wizardMode.ENTITA_ESISTENTE_IN_GERARCHIA, gerarchiaId: node.gerarchiaId, dataRif: node.getDataRif()}" class="dropdown-item">
+                          <i class="fa fa-fw fa-copy" aria-hidden="true"></i> Associa copiando da…</a>
                       </li>
-                    </ul>
-                  </div>
+                    </ng-container>
+                  </ul>
                 </div>
 
-
-
-
-                  <div *ngIf="hover && showForDelega && node.delegabile" class="btn-group float-right" [ngClass]="hoverClass()">
-                          <button dropdownToggle type="button" class="btn btn-light dropdown-toggle no-caret"
-                                  (click)="onEntitaOrganizzativaSelectEmit()">
-                              <i class="fa fa-check" aria-hidden="true"></i>
-                          </button>
-                  </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+                <!-- Scelta della struttura per una delega -->
+                <button *ngIf="showForDelega && node.delegabile" type="button" class="btn btn-outline-primary btn-sm float-end"
+                        (click)="onEntitaOrganizzativaSelectEmit()">
+                  <i class="fa fa-check" aria-hidden="true"></i> Seleziona
+                </button>
 
               </div>
             </div>
@@ -357,8 +207,6 @@ export class TreeViewNodeComponent {
 
   wizardMode = WizardMode;
 
-  hover = false;
-
   constructor(protected ruoloPersonaService: RuoloPersonaService,
     protected modalService: BsModalService) {}
 
@@ -366,10 +214,10 @@ export class TreeViewNodeComponent {
   // Utils
   // ---------------------------
 
-  public hoverClass() {
-    return {
-      'd-none': !this.hover
-    };
+  /** C'è almeno un'azione permessa sul nodo (altrimenti il pulsante del menu non compare). */
+  public hasActions(): boolean {
+    return (!this.node.gerarchiaTo && (this.showVoceMenuPersona() || this.showVoceMenuRuoloPersona()))
+      || this.showVoceMenuEntitaOrganizzativa() || this.showVoceMenuGerarchia();
   }
 
   // FIXME formalizzare questi controlli

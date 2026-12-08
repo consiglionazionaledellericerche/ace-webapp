@@ -22,7 +22,7 @@ import {ValidationHelper} from '../../../common/validation/validation-helper';
               [noLabel]="noLabel"
               [showValidation]="showValidation"
       >
-          <div class="btn btn-secondary btn-sm text-sm" (click)="onInputClick()">Scegli file</div>
+          <div class="btn btn-outline-secondary btn-sm text-sm" (click)="onInputClick()">Scegli file</div>
           <input class="form-control"
              type="file"
              #input

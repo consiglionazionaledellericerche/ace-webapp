@@ -1,46 +1,46 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Base} from '../../../common/model/base.model';
 import {ActivatedRoute, Router} from '@angular/router';
+import {Permission} from '../../../common/model/permission.enum';
 
 @Component({
     selector: 'app-list-item',
     template: `
-     <div *ngIf="item">
-         <div class="row pt-2 pb-2">
-           <ng-content></ng-content>
-
-           <div class="ddd">
-             <div class="btn-group" [ngStyle]="buttonStyle()">
-
-               <button class="btn btn-secondary btn-sm" [disabled]="!item.hasId()"
-                      (click)="navigateShow()"><i class="fa fa-eye"></i></button>
-
-               <button class="btn btn-primary btn-sm" [disabled]="!item.hasId() || noEdit" [routerLink]="[editRoute + item.getId()]">
-                 <i class="fa fa-calendar"></i>
-               </button>
-
-               <button *ngIf="hasEditValidita"
-                       class="btn btn-primary btn-sm"
-                       [disabled]="!item.hasId() || noEdit"
-                       [routerLink]="[editValiditaRoute + item.getId()]">
-                 <i class="fa fa-calendar"></i>
-               </button>
-
-               <app-button-delete [disable]="!item.hasId() || noEdit"
-                                  [entity]="item"
-               [style]="{'border-top-left-radius': '0px', 'border-bottom-left-radius': '0px'}"
-               (confirm)="onDelete.emit()"
-               >
-               </app-button-delete>
-
-             </div>
-           </div>
+     <div *ngIf="item" class="list-item-row d-flex align-items-center gap-2 py-2" (click)="onRowClick($event)">
+       <div class="flex-grow-1 min-w-0">
+         <ng-content></ng-content>
+       </div>
+       <div class="row-actions flex-shrink-0">
+         <div class="btn-group" dropdown container="body" placement="bottom right">
+           <button dropdownToggle type="button" class="btn btn-row-actions" [attr.aria-label]="'Azioni su ' + item.getLabel()" title="Azioni">
+             <svg class="icon icon-sm" aria-hidden="true"><use href="/bootstrap-italia/dist/svg/sprites.svg#it-more-items"></use></svg>
+           </button>
+           <ul *dropdownMenu class="dropdown-menu dropdown-menu-end row-actions-menu" role="menu">
+             <li role="menuitem">
+               <button type="button" class="dropdown-item" [disabled]="!item.hasId()" (click)="navigateShow()">
+                 <i class="fa fa-fw fa-eye" aria-hidden="true"></i> Visualizza</button>
+             </li>
+             <li *ngIf="!noEdit" role="menuitem">
+               <button *ngIf="openModal" type="button" class="dropdown-item" (click)="openEditModal.emit(item)">
+                 <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</button>
+               <a *ngIf="!openModal" class="dropdown-item" [routerLink]="[editRoute + item.getId()]">
+                 <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</a>
+             </li>
+             <li *ngIf="hasEditValidita && !noEdit" role="menuitem">
+               <a class="dropdown-item" [routerLink]="[editValiditaRoute + item.getId()]">
+                 <i class="fa fa-fw fa-calendar" aria-hidden="true"></i> Modifica validità</a>
+             </li>
+             <li *ngIf="!noEdit && canDelete()" role="menuitem">
+               <app-button-delete [menuItem]="true" [entity]="item" (confirm)="onDelete.emit()"></app-button-delete>
+             </li>
+           </ul>
          </div>
-    </div>
+       </div>
+     </div>
     `,
     styles: [
-        'div.ddd { display: none; }',
-        'div.row:hover div.ddd { display: block; }'
+        '.list-item-row { cursor: pointer; }',
+        '.min-w-0 { min-width: 0; }'
     ],
     standalone: false
 })
@@ -64,30 +64,38 @@ export class ListItemComponent {
 
   @Output() onDelete = new EventEmitter();
 
+  /** Elenchi che aprono dettaglio e modifica in una finestra (es. Contesti) invece che in una pagina. */
+  @Input() openModal = false;
+
+  @Output() openShowModal = new EventEmitter();
+
+  @Output() openEditModal = new EventEmitter();
+
   @Input() filterForm;
 
   @Input() page;
 
   public navigateShow() {
+    if (this.openModal) {
+      this.openShowModal.emit(this.item);
+      return;
+    }
     this.router.navigate([this.showRoute + this.item.getId()],
       {
-        relativeTo: this.route,
-        queryParams: { page: 'prova'}
+        relativeTo: this.route
       });
   }
 
-  buttonStyle() {
-    return {
-      'position': 'absolute',
-      'top': '-2px',
-      'left': '90%',
-      'z-index': '100000'
-      // 'position': 'absolute',
-      // 'top': '0',
-      // 'left': '0',
-      // 'width': '100%',
-      // 'height': '100%'
-    };
+  /** Un tocco sull'elemento apre il dettaglio; link e pulsanti mantengono il loro comportamento. */
+  onRowClick(event: MouseEvent): void {
+    if ((event.target as HTMLElement).closest('a, button, .row-actions') || !this.item.hasId()) {
+      return;
+    }
+    this.navigateShow();
+  }
+
+  canDelete(): boolean {
+    return this.item.hasPermission(Permission.DELETE);
   }
 }
 

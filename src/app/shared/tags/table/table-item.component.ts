@@ -5,6 +5,8 @@ import {
   Input,
   Output,
   ViewEncapsulation,
+  HostBinding,
+  HostListener,
 } from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {TableRow} from '../../../common/model/table-row.model';
@@ -18,59 +20,46 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
     selector: '[app-table-item]',
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-     <td class="pl-2" *ngFor="let key of keys">
-
-       <!-- print value -->
-
+     <td class="ps-2" *ngFor="let key of keys" [attr.data-label]="key | translate">
        <span *ngIf="printTemplate(row, key)" [innerHtml]="sanitizedTemplateValue(row, key)"></span>
        <span *ngIf="printTranslate(row, key)">{{ row.getRowValue(key).value | translate }}</span>
        <span *ngIf="printRaw(row, key)">{{ row.getRowValue(key).value }}</span>
-       <span *ngIf="printBoolean(row, key)"><i *ngIf="booleanValue(row, key)" class="fa fa-check"></i></span>
+       <span *ngIf="printBoolean(row, key)"><i *ngIf="booleanValue(row, key)" class="fa fa-check" aria-hidden="true"></i>
+         <span class="visually-hidden">{{ booleanValue(row, key) ? 'Sì' : 'No' }}</span></span>
+     </td>
 
-       <!-- side buttons -->
-
-       <div *ngIf="isLastKey(key)" class="magic-menu" [ngStyle]="buttonStyle()">
-         <div class="btn-group" >
-
-           <button *ngIf="hasShow()" class="btn btn-secondary btn-sm"
-                   [disabled]="!hasShow()"
-                   (click)="navigateShow()">
-             <i class="fa fa-eye"></i></button>
-
-           <button *ngIf="hasUpdate()" class="btn btn-primary btn-sm"
-                   [disabled]="!hasUpdate()"
-                   (click)="navigateEdit()">
-             <i class="fa fa-edit"></i></button>
-
-           <button *ngIf="hasUpdateValidity()"
-                   class="btn btn-info btn-sm"
-                   [disabled]="!hasUpdateValidity()"
-                   [routerLink]="[editValiditaRoute + getItem().getId()]">
-             <i class="fa fa-calendar"></i>
-           </button>
-
-           <button *ngIf="hasUpdateValoreAttributo()"
-                  class="btn btn-info btn-sm"
-                  [disabled]="!hasUpdateValoreAttributo()"
-                  [routerLink]="[editValoreAttributoRoute + getItem().getId()]">
-              <i class="fa fa-phone"></i>
-            </button>
-
-           <button *ngIf="hasEnableAttachments()" 
-                   class="btn btn-sm btn-success"
-                   data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
-                   (click)="openAttachmentModal(getItem())">
-             <i class="fa fa-folder-open-o" aria-hidden="true"></i>
-           </button>
-         </div>
+     <!-- Azioni: colonna dedicata con un solo pulsante; il menu elenca le azioni per nome -->
+     <td class="row-actions text-end pe-1">
+       <div *ngIf="hasActions()" class="btn-group" dropdown container="body" placement="bottom right">
+         <button dropdownToggle type="button" class="btn btn-row-actions"
+                 [attr.aria-label]="'Azioni su ' + rowLabel()" title="Azioni">
+           <svg class="icon icon-sm" aria-hidden="true"><use href="/bootstrap-italia/dist/svg/sprites.svg#it-more-items"></use></svg>
+         </button>
+         <ul *dropdownMenu class="dropdown-menu dropdown-menu-end row-actions-menu" role="menu">
+           <li *ngIf="hasShow()" role="menuitem">
+             <button type="button" class="dropdown-item" (click)="navigateShow()">
+               <i class="fa fa-fw fa-eye" aria-hidden="true"></i> Visualizza</button>
+           </li>
+           <li *ngIf="hasUpdate()" role="menuitem">
+             <button type="button" class="dropdown-item" (click)="navigateEdit()">
+               <i class="fa fa-fw fa-pencil" aria-hidden="true"></i> Modifica</button>
+           </li>
+           <li *ngIf="hasUpdateValidity()" role="menuitem">
+             <a class="dropdown-item" [routerLink]="[editValiditaRoute + getItem().getId()]" [queryParams]="queryparams">
+               <i class="fa fa-fw fa-calendar" aria-hidden="true"></i> Modifica validità</a>
+           </li>
+           <li *ngIf="hasUpdateValoreAttributo()" role="menuitem">
+             <a class="dropdown-item" [routerLink]="[editValoreAttributoRoute + getItem().getId()]" [queryParams]="queryparams">
+               <i class="fa fa-fw fa-phone" aria-hidden="true"></i> Recapiti e attributi</a>
+           </li>
+           <li *ngIf="hasEnableAttachments()" role="menuitem">
+             <button type="button" class="dropdown-item" (click)="openAttachmentModal(getItem())">
+               <i class="fa fa-fw fa-folder-open-o" aria-hidden="true"></i> Allegati</button>
+           </li>
+         </ul>
        </div>
      </td>
     `,
-    styles: [
-        'td { position: relative; z-index: initial; }',
-        'div.magic-menu { display: none; position: absolute; z-index: 10 }',
-        'tr:hover div.magic-menu, tr.hovered div.magic-menu{ display: block; right: -3px; top: -7px; }'
-    ],
     encapsulation: ViewEncapsulation.None,
     standalone: false
 })
@@ -79,7 +68,7 @@ export class TableItemComponent {
   constructor(private modalService: BsModalService,
     private router: Router, private route: ActivatedRoute, private sanitizer: DomSanitizer) {}
 
-  @Input() keys: string;
+  @Input() keys: string[];
 
   @Input() row: TableRow;
 
@@ -121,7 +110,39 @@ export class TableItemComponent {
 
   modalRef: BsModalRef;
 
-  public navigateShow(key) {
+  /** Un clic sulla riga apre il dettaglio (o la modifica, se il dettaglio non è permesso). */
+  @HostBinding('class.row-clickable') get clickable(): boolean {
+    return this.hasShow() || this.hasUpdate();
+  }
+
+  @HostListener('click', ['$event'])
+  onRowClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    // link e pulsanti nelle celle e la colonna delle azioni mantengono il loro comportamento;
+    // nessuna navigazione se si sta selezionando del testo
+    if (target.closest('a, button, input, select, .row-actions') || window.getSelection()?.toString()) {
+      return;
+    }
+    if (this.hasShow()) {
+      this.navigateShow();
+    } else if (this.hasUpdate()) {
+      this.navigateEdit();
+    }
+  }
+
+  public hasActions(): boolean {
+    return this.hasShow() || this.hasUpdate() || this.hasUpdateValidity() || this.hasUpdateValoreAttributo()
+      || this.hasEnableAttachments();
+  }
+
+  /** Descrizione della riga per i lettori di schermo (valori delle prime colonne). */
+  public rowLabel(): string {
+    return (this.keys || []).slice(0, 4).map(key => this.row.getRowValue(key)?.value)
+      .filter(value => value !== null && value !== undefined && typeof value !== 'boolean' && value !== '')
+      .join(' ');
+  }
+
+  public navigateShow() {
     if (this.openModal) {
       this.openShowModal.emit(this.getItem());
     } else {
@@ -133,7 +154,7 @@ export class TableItemComponent {
     }
   }
 
-  public navigateEdit(key) {
+  public navigateEdit() {
     if (this.openModal) {
       this.openEditModal.emit(this.getItem());
     } else {
@@ -145,24 +166,8 @@ export class TableItemComponent {
     }
   }
 
-  buttonStyle() {
-    return {
-      // 'position': 'relative',
-      // 'margin-top': '-30px',
-      // 'margin-left': '10%',
-      // 'display': 'inline-block',
-      // 'float': 'right',
-      // 'right': '0px',
-      // 'z-index': '100000'
-    };
-  }
-
   public getItem() {
     return this.row.item;
-  }
-
-  public isLastKey(key) {
-    return this.keys.indexOf(key) === this.keys.length - 1;
   }
 
   public printTemplate(row, key) {

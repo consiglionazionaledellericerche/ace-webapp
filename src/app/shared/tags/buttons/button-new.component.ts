@@ -4,7 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 @Component({
     selector: 'app-button-new',
     template: `
-    <button *ngIf="active" type="button" class="btn btn-info btn-{{ size }}" (click)="navigateCreate()">
+    <button *ngIf="active" type="button" class="btn btn-primary btn-{{ size }}" (click)="navigateCreate()">
       <i class="fa fa-plus"></i> {{ title | translate }}
     </button>
   `,

@@ -23,6 +23,17 @@ import {FormCommonTag} from './form-common-tag';
                        [appendText]="appendText"
                        [ttipAppend]="ttipAppend"
                        [ttip]="ttip">
+          <!-- smartphone e tablet: selettore di data del sistema (rotelle su iOS, calendario su Android) -->
+          <input *ngIf="nativePicker; else widget"
+               class="form-control native-date"
+               type="date"
+               [value]="nativeValue"
+               (change)="nativeChange($event)"
+               (blur)="onTouched()"
+               [disabled]="disabled"
+               [ngClass]="classes()"
+          >
+          <ng-template #widget>
           <input class="form-control"
                type="text"
                #dp="bsDatepicker"
@@ -36,6 +47,7 @@ import {FormCommonTag} from './form-common-tag';
                [disabled]="disabled"
                [ngClass]="classes()"
           >
+          </ng-template>
       </app-form-layout>
   `,
     standalone: false
@@ -45,6 +57,16 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
   colorTheme = 'theme-dark-blue';
 
   bsValue: Date;
+
+  /**
+   * Su dispositivi touch (smartphone, tablet) si usa il campo data nativo del sistema al posto del calendario
+   * di ngx-bootstrap, scomodo da usare con le dita.
+   */
+  readonly nativePicker = typeof window !== 'undefined' && !!window.matchMedia
+    && window.matchMedia('(pointer: coarse)').matches;
+
+  /** Valore del campo nativo, nel formato aaaa-mm-gg. */
+  nativeValue = '';
 
   @Output() onChangeEvent = new EventEmitter<any>();
 
@@ -79,9 +101,11 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
 
   onTouched = () => {};
 
-  writeValue(value: Date): void {
+  writeValue(value: Date | string): void {
     if (value) {
-      this.bsValue = value;
+      const date = value instanceof Date ? value : FormTemplateDatepickerComponent.parse(String(value));
+      this.bsValue = date;
+      this.nativeValue = FormTemplateDatepickerComponent.format(date);
       this.ref.detectChanges();
     }
   }
@@ -108,6 +132,33 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
 
   isValid(): boolean  {
     return this.controlDir.control && ValidationHelper.showValid(this.controlDir, this.showValidation);
+  }
+
+  /** Il campo nativo restituisce aaaa-mm-gg (o vuoto): si passa al form una Date, come fa il calendario. */
+  nativeChange(event: Event) {
+    const raw = (event.target as HTMLInputElement).value;
+    this.nativeValue = raw;
+    const date = raw ? FormTemplateDatepickerComponent.parse(raw) : null;
+    this.bsValue = date;
+    this.change(date);
+  }
+
+  /** aaaa-mm-gg alla mezzanotte locale (new Date('aaaa-mm-gg') la interpreterebbe in UTC). */
+  private static parse(value: string): Date {
+    const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+    if (match) {
+      return new Date(+match[1], +match[2] - 1, +match[3]);
+    }
+    const date = new Date(value);
+    return isNaN(date.getTime()) ? null : date;
+  }
+
+  private static format(date: Date): string {
+    if (!date || isNaN(date.getTime())) {
+      return '';
+    }
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
   }
 
   change(value: Date) {

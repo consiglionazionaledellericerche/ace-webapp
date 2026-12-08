@@ -67,16 +67,16 @@ import { Delega } from './delega.model';
           <div class="container" *ngIf="entitaOrganizzativa && !form.value.assegnatoGlobalmente">
               <div class="row mb-2">
                   <div class="col-2">
-                      <span class="float-right mr-3">Target</span>
+                      <span class="float-end me-3">Target</span>
                   </div>
-                  <div class="col-10 pl-0">
+                  <div class="col-10 ps-0">
                       <ul class="list-group">
-                          <li class="list-group-item mr-3">
+                          <li class="list-group-item me-3">
                               <app-entitaorganizzativa-label *ngIf="entitaOrganizzativa"
                                                              [entity]="entitaOrganizzativa"></app-entitaorganizzativa-label>
                           </li>
                           <div *ngIf="entitaOrganizzativa" class="container">
-                              <button class="btn btn-info float-right"
+                              <button class="btn btn-primary float-end"
                                       (click)="resetEntitaOrganizzativa()"
                               >Cambia</button>
                           </div>
@@ -89,9 +89,9 @@ import { Delega } from './delega.model';
               <div class="row mb-2">
                   <div class="col-2">
                   </div>
-                  <div class="col-10 pl-0">
-                      <ul class="list-group mr-3 ml-4">
-                          <li class="list-group-item mr-3">
+                  <div class="col-10 ps-0">
+                      <ul class="list-group me-3 ms-4">
+                          <li class="list-group-item me-3">
                               <div class="alert alert-info" role="alert">
                                   Seleziona l'entita organizzativa su cui delegare il ruolo selezionato a partire dalle seguenti gerarchie.
                               </div>

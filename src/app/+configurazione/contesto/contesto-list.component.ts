@@ -27,7 +27,7 @@ import { BsModalService } from 'ngx-bootstrap/modal';
                             [noLabel]="true" [prepend]="'search'" [placeholder]="'descr'" [showValidation]="false">
           </app-control-text>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
         </form>
     </app-list-header-layout>
 
@@ -35,6 +35,13 @@ import { BsModalService } from 'ngx-bootstrap/modal';
     <app-list-layout [loading]="loading" [table]="service.getTable(items)" [items]="items" [page]="getPage()"
                      [count]="count" (onChangePage)="onChangePage($event)"
                      [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)">
+      <!-- elenco per smartphone (la tabella si vede da tablet in su) -->
+      <li *ngFor="let item of items" [ngClass]="listItemClasses()">
+        <app-list-item [item]="item" [openModal]="true" (openShowModal)="openShowModal($event)"
+                       (openEditModal)="openEditModal($event)" (onDelete)="onDelete(item.getId())">
+          <div>{{ item.getLabel() }}</div>
+        </app-list-item>
+      </li>
     </app-list-layout>
   `,
     standalone: false

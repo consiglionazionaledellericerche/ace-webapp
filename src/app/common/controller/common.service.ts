@@ -1,5 +1,5 @@
 
-import {throwError as observableThrowError, of as observableOf, Observable, empty} from 'rxjs';
+import {throwError as observableThrowError, throwError, of as observableOf, Observable, EMPTY} from 'rxjs';
 
 import {catchError, map, switchMap} from 'rxjs/operators';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
@@ -15,7 +15,6 @@ import {Router} from '@angular/router';
 import {Enum} from '../model/enum.model';
 import {ConfigService} from '../../core/config.service';
 import {Attachment} from '../model/attachment.model';
-import {ErrorObservable} from 'rxjs-compat/observable/ErrorObservable';
 import {ActivatedRoute} from '@angular/router';
 
 export abstract class CommonService<T extends Base> {
@@ -467,7 +466,7 @@ export abstract class CommonService<T extends Base> {
               catchError((httpErrorResponse: HttpErrorResponse) => {
                 const springError = new SpringError(httpErrorResponse);
                 this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-                return ErrorObservable.create(springError);
+                return throwError(() => springError);
               })
             );
         })
@@ -496,7 +495,7 @@ export abstract class CommonService<T extends Base> {
               catchError((httpErrorResponse: HttpErrorResponse) => {
                 const springError = new SpringError(httpErrorResponse);
                 this.apiMessageService.sendMessage(MessageType.ERROR, springError.getRestErrorMessage());
-                return ErrorObservable.create(springError);
+                return throwError(() => springError);
               })
             );
         })
@@ -516,7 +515,7 @@ export abstract class CommonService<T extends Base> {
                 return result;
               }),
               catchError((responseError: HttpErrorResponse) => {
-                return ErrorObservable.create(responseError);
+                return throwError(() => responseError);
               })
             );
         })
@@ -548,7 +547,7 @@ export abstract class CommonService<T extends Base> {
 
         this.apiMessageService.onApiMessage.error('Immpossibile scaricare il file allegato');
 
-        return ErrorObservable.create(responseError);
+        return throwError(() => responseError);
       }),);
     })).subscribe( () => {});
   }

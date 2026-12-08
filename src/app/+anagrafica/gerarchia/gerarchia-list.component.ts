@@ -58,7 +58,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
                             [ttip]="'gerarchia.ricerca'">
           </app-control-text>
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
           <app-button-csv [loading]="loadingCsv" [active]="isFilterPresent()" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>

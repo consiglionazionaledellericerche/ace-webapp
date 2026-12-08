@@ -15,7 +15,7 @@ import {TipoGerarchia} from '../../+configurazione/tipogerarchia/tipogerarchia.m
 import {CommonService} from '../../common/controller/common.service';
 import {ApiMessageService, MessageType} from '../../core/api-message.service';
 import {Router} from '@angular/router';
-import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../app-modules';
 
 import {SpringError} from '../../common/model/spring-error.model';
 

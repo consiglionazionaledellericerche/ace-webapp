@@ -111,6 +111,13 @@ export abstract class Select2AngularComponent extends FormCommonTag {
 
     const selector = this.cssSelector();
 
+    // Dentro una finestra modale la tendina va agganciata alla modale: agganciata al body finirebbe sotto la
+    // modale (z-index) e la ricerca non riceverebbe il focus, che la modale trattiene al suo interno.
+    const modalContent = $(selector).closest('.modal-content');
+    if (modalContent.length) {
+      obj['dropdownParent'] = modalContent;
+    }
+
     if (this.path) {
 
       this.configService.getApiBase().subscribe( apiBase => {

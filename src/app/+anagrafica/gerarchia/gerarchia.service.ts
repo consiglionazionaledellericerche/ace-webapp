@@ -10,7 +10,7 @@ import {Gerarchia} from './gerarchia.model';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {MODULE_ANAGRAFICA} from '../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../app-modules';
 import {Table} from '../../common/model/table.model';
 
 @Injectable()

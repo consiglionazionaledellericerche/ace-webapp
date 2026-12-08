@@ -17,33 +17,56 @@ import {TipoGerarchiaStruttura} from './tipogerarchiastruttura/tipogerarchiastru
     selector: 'app-configurazione',
     template: `
       <app-layout-title [title]="'configurazione'"></app-layout-title>
+      <p class="config-intro">
+        Le tabelle di base dell'anagrafica: definiscono come sono fatte strutture, gerarchie e ruoli.
+        Il numero indica quante voci contiene ogni tabella.
+      </p>
 
-      <div class="row">
-        <div *ngIf="pCheckRuoli" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="ruoli" [label]="'ruoli'"
-                                   [route]="'ruolo'" [icon]="'graduation-cap'"></app-configurazione-item>
+      <section *ngIf="pCheckRuoli || pCheckContesti" class="config-group">
+        <h2 class="config-group-title">Ruoli e contesti</h2>
+        <div class="row g-3">
+          <div *ngIf="pCheckRuoli" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="ruoli" [label]="'ruoli'" [route]="'ruolo'" [icon]="'graduation-cap'"
+                                     [description]="'I ruoli che si possono assegnare a persone e utenti.'"></app-configurazione-item>
+          </div>
+          <div *ngIf="pCheckContesti" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="contesti" [label]="'contesti'" [route]="'contesto'" [icon]="'object-group'"
+                                     [description]="'Le applicazioni e gli ambiti in cui valgono i ruoli.'"></app-configurazione-item>
+          </div>
         </div>
-        <div *ngIf="pCheckContesti" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="contesti" [label]="'contesti'"
-                                   [route]="'contesto'" [icon]="'object-group'"></app-configurazione-item>
+      </section>
+
+      <section *ngIf="pCheckTipiEntitaOrganizzativa || pCheckTipiEntitaLocale" class="config-group">
+        <h2 class="config-group-title">Strutture e sedi</h2>
+        <div class="row g-3">
+          <div *ngIf="pCheckTipiEntitaOrganizzativa" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="tipiEntitaOrganizzativa" [label]="'tipientitaorganizzativa'"
+                                     [route]="'tipoentitaorganizzativa'" [icon]="'cubes'"
+                                     [description]="'Dipartimenti, istituti, sedi, uffici e gli altri tipi di struttura.'"></app-configurazione-item>
+          </div>
+          <div *ngIf="pCheckTipiEntitaLocale" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="tipiEntitaLocale" [label]="'tipientitalocale'"
+                                     [route]="'tipoentitalocale'" [icon]="'map-marker'"
+                                     [description]="'I tipi di locale delle sedi: stanze, laboratori, depositi.'"></app-configurazione-item>
+          </div>
         </div>
-        <div *ngIf="pCheckTipiEntitaOrganizzativa" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="tipiEntitaOrganizzativa" [label]="'tipientitaorganizzativa'"
-                                   [route]="'tipoentitaorganizzativa'" [icon]="'cubes'"></app-configurazione-item>
+      </section>
+
+      <section *ngIf="pCheckTipiGerarchia || pCheckTipiGerarchiaStruttura" class="config-group">
+        <h2 class="config-group-title">Gerarchie</h2>
+        <div class="row g-3">
+          <div *ngIf="pCheckTipiGerarchia" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"
+                                     [route]="'tipogerarchia'" [icon]="'sitemap'"
+                                     [description]="'Le diverse gerarchie con cui si organizzano le strutture.'"></app-configurazione-item>
+          </div>
+          <div *ngIf="pCheckTipiGerarchiaStruttura" class="col-12 col-md-6 col-xl-4">
+            <app-configurazione-item [count]="tipiGerarchiaStruttura" [label]="'tipigerarchiastruttura'"
+                                     [route]="'tipogerarchiastruttura'" [icon]="'code-fork'"
+                                     [description]="'Quali tipi di struttura possono stare sotto quali, per ogni gerarchia.'"></app-configurazione-item>
+          </div>
         </div>
-        <div *ngIf="pCheckTipiGerarchia" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="tipiGerarchia" [label]="'tipigerarchia'"
-                                   [route]="'tipogerarchia'" [icon]="'sitemap'"></app-configurazione-item>
-        </div>
-        <div *ngIf="pCheckTipiEntitaLocale" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="tipiEntitaLocale" [label]="'tipientitalocale'"
-                                   [route]="'tipoentitalocale'" [icon]="'map-marker'"></app-configurazione-item>
-        </div>
-        <div *ngIf="pCheckTipiGerarchiaStruttura" class="col-lg-4 col-md-6 mb-3">
-          <app-configurazione-item [count]="tipiGerarchiaStruttura" [label]="'tipigerarchiastruttura'"
-                                   [route]="'tipogerarchiastruttura'" [icon]="'sitemap'"></app-configurazione-item>
-        </div>
-      </div>
+      </section>
   `,
     standalone: false
 })
@@ -75,7 +98,7 @@ export class ConfigurazioneComponent implements OnInit {
       this.pCheckRuoli = val;
       if (this.pCheckRuoli) {
         this.ruoloService.getPageable(0, '').subscribe( (result: Page<Ruolo>) => {
-          this.ruoli = result.count==null?0:result.count;
+          this.ruoli = result?.count ?? 0;
         });
       }
     });
@@ -84,7 +107,7 @@ export class ConfigurazioneComponent implements OnInit {
       this.pCheckTipiGerarchia = val;
       if (this.pCheckTipiGerarchia) {
         this.tipoGerarchiaService.getPageable(0, '').subscribe( (result: Page<TipoGerarchia>) => {
-          this.tipiGerarchia = result.count==null?0:result.count;
+          this.tipiGerarchia = result?.count ?? 0;
         });
       }
     });
@@ -94,7 +117,7 @@ export class ConfigurazioneComponent implements OnInit {
       if (this.pCheckTipiEntitaOrganizzativa) {
         this.tipoEntitaOrganizzativaService.getPageable(0, '').subscribe(
           (result: Page<TipoEntitaOrganizzativa>) => {
-          this.tipiEntitaOrganizzativa = result.count==null?0:result.count;
+          this.tipiEntitaOrganizzativa = result?.count ?? 0;
         });
       }
     });
@@ -103,7 +126,7 @@ export class ConfigurazioneComponent implements OnInit {
       this.pCheckContesti = val;
       if (this.pCheckContesti) {
         this.contestoService.getPageable(0, '').subscribe( (result: Page<Contesto>) => {
-          this.contesti = result.count==null?0:result.count;
+          this.contesti = result?.count ?? 0;
         });
       }
     });
@@ -112,7 +135,7 @@ export class ConfigurazioneComponent implements OnInit {
       this.pCheckTipiEntitaLocale = val;
       if (this.pCheckTipiEntitaLocale) {
         this.tipoEntitaLocaleService.getPageable(0, '').subscribe( (result: Page<TipoEntitaLocale>) => {
-          this.tipiEntitaLocale = result.count==null?0:result.count;
+          this.tipiEntitaLocale = result?.count ?? 0;
         });
       }
     });
@@ -122,7 +145,7 @@ export class ConfigurazioneComponent implements OnInit {
       if (this.pCheckTipiGerarchiaStruttura) {
         this.tipoGerarchiaStrutturaService.getPageable(0, '').subscribe(
           (result: Page<TipoGerarchiaStruttura>) => {
-          this.tipiGerarchiaStruttura = result.count==null?0:result.count;
+          this.tipiGerarchiaStruttura = result?.count ?? 0;
         });
       }
     });

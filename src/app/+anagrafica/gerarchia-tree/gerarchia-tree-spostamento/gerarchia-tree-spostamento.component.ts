@@ -11,7 +11,7 @@ import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
 import {Select2Template} from '../../../common/template/select2-template';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
-import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../../app-modules';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 import {TreeView} from '../tree-view/model/tree-view-default.model';
@@ -30,15 +30,15 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
       <alert type="info">
         <div *ngIf="gerarchia">
           <p>
-            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ gerarchia.tipo.getLabel() }}</em>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="ps-1">{{ gerarchia.tipo.getLabel() }}</em>
           </p>
           <p>
             <strong> <i class="fa fa-cube"></i> Entita Organizzativa da spostare</strong>
-            <em class="pl-1">{{ gerarchia.figlio.getLabel() }}</em>
+            <em class="ps-1">{{ gerarchia.figlio.getLabel() }}</em>
           </p>
           <p>
             <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-            <em class="pl-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+            <em class="ps-1">dal {{ gerarchia.figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
           </p>
         </div>
       </alert>
@@ -67,9 +67,9 @@ import {TipoEntitaOrganizzativaService} from '../../../+configurazione/tipoentit
 
         <div class="row class="mt-2>
           <div class="container">
-            <button class="btn btn-secondary float-left mt-4 mb-2"
+            <button class="btn btn-outline-secondary float-start mt-4 mb-2"
                     (click)="onBack()"> <i class="fa fa-arrow-circle-left"></i> Indietro</button>
-            <button class="btn btn-primary float-right mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
+            <button class="btn btn-primary float-end mt-4 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
               Sposta</button>
           </div>
         </div>

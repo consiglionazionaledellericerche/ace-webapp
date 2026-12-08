@@ -7,7 +7,7 @@ import {ApiMessageService} from '../../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
 import {ConfigService} from '../../../core/config.service';
-import {MODULE_CONFIGURAZIONE} from '../../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../../app-modules';
 import {TipoEntitaOrganizzativaAttributoValore} from './tipoentitaorganizzativaattributovalore.model';
 import {
   CommonAttributoValoreService

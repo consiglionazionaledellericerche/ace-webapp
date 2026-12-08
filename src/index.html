@@ -1,107 +1,43 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="utf-8">
-  <title>Ace</title>
+  <title>ACE - Anagrafica Centralizzata del CNR</title>
   <base href="/">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Anagrafica centralizzata del Consiglio Nazionale delle Ricerche">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet"/>
-
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <!-- Variabili d'ambiente (sostituite all'avvio del container, vedi Dockerfile) -->
+  <script src="assets/env.js"></script>
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#b81c2a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ACE">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    // il browser può proporre l'installazione prima che Angular sia avviato: l'evento viene conservato per l'avviso in home
+    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); window.__aceInstallPrompt = event; });
+  </script>
   <style>
-    body {
-      padding-top: 5.6rem;                    /* Definisce la distanza del contenuto dalla navbar (ripetuto) */
-    }
-    .loader {
-      color: #007bff;
-      font-size: 90px;
-      text-indent: -9999em;
-      overflow: hidden;
-      width: 1em;
-      height: 1em;
-      border-radius: 50%;
-      margin: 72px auto;
-      position: relative;
-      -webkit-transform: translateZ(0);
-      -ms-transform: translateZ(0);
-      transform: translateZ(0);
-      -webkit-animation: load6 1.7s infinite ease, round 1.7s infinite ease;
-      animation: load6 1.7s infinite ease, round 1.7s infinite ease;
-    }
-    @-webkit-keyframes load6 {
-      0% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-      5%,
-      95% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-      10%,
-      59% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.46em, -0.297em -0.775em 0 -0.477em;
-      }
-      20% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.338em -0.758em 0 -0.42em, -0.555em -0.617em 0 -0.44em, -0.671em -0.488em 0 -0.46em, -0.749em -0.34em 0 -0.477em;
-      }
-      38% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.377em -0.74em 0 -0.42em, -0.645em -0.522em 0 -0.44em, -0.775em -0.297em 0 -0.46em, -0.82em -0.09em 0 -0.477em;
-      }
-      100% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-    }
-    @keyframes load6 {
-      0% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-      5%,
-      95% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-      10%,
-      59% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.46em, -0.297em -0.775em 0 -0.477em;
-      }
-      20% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.338em -0.758em 0 -0.42em, -0.555em -0.617em 0 -0.44em, -0.671em -0.488em 0 -0.46em, -0.749em -0.34em 0 -0.477em;
-      }
-      38% {
-        box-shadow: 0 -0.83em 0 -0.4em, -0.377em -0.74em 0 -0.42em, -0.645em -0.522em 0 -0.44em, -0.775em -0.297em 0 -0.46em, -0.82em -0.09em 0 -0.477em;
-      }
-      100% {
-        box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.46em, 0 -0.83em 0 -0.477em;
-      }
-    }
-    @-webkit-keyframes round {
-      0% {
-        -webkit-transform: rotate(0deg);
-        transform: rotate(0deg);
-      }
-      100% {
-        -webkit-transform: rotate(360deg);
-        transform: rotate(360deg);
-      }
-    }
-    @keyframes round {
-      0% {
-        -webkit-transform: rotate(0deg);
-        transform: rotate(0deg);
-      }
-      100% {
-        -webkit-transform: rotate(360deg);
-        transform: rotate(360deg);
-      }
-    }
-
+    .app-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; min-height: 100vh; }
+    .app-loader img { width: 96px; height: 96px; animation: app-loader-pulse 1.6s ease-in-out infinite; }
+    .app-loader span { font: 600 1rem/1.4 "Titillium Web", system-ui, sans-serif; color: #5d7083; }
+    @keyframes app-loader-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.92); opacity: .75; } }
+    @media (prefers-reduced-motion: reduce) { .app-loader img { animation: none; } }
   </style>
-
 </head>
 <body>
 <app-root>
-  <div class="loader"></div>
+  <div class="app-loader" role="status">
+    <img src="icons/icon.svg" alt="">
+    <span>Caricamento di ACE…</span>
+  </div>
 </app-root>
-<script type="text/javascript" src="/assets/env.js"></script>
-
+<noscript>Per usare ACE è necessario abilitare JavaScript.</noscript>
 </body>
 </html>

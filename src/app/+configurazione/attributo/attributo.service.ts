@@ -6,7 +6,7 @@ import {Observable} from 'rxjs';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {MODULE_CONFIGURAZIONE} from '../../app-routing.module';
+import {MODULE_CONFIGURAZIONE} from '../../app-modules';
 import { AttributoEntity } from '../../common/model/attributoentity.model';
 
 @Injectable()

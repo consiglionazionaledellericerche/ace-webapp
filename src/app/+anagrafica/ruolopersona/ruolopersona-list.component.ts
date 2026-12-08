@@ -109,19 +109,15 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
               formControlName="entitaorganizzativa"
           ></app-control-select-model>
 
-          <app-control-checkbox 
-              *ngIf="this.filterForm.value.entitaorganizzativa != null && entorgGerarchiaSearchId==null"
-              formControlName="includiSottostrutture"
-              [inline]="true"
-              [prepend]="'sitemap'"
-              [noLabel]="true"
-              [ttip]="'Includi Sottostrutture'"
-              [showValidation]="false"
-          ></app-control-checkbox>
+          <div *ngIf="entorgGerarchiaSearchId == null" class="filter-toggle" [class.is-inactive]="filterForm.value.entitaorganizzativa == null"
+               [attr.aria-disabled]="filterForm.value.entitaorganizzativa == null"
+               [title]="filterForm.value.entitaorganizzativa == null ? 'Scegli prima un’entità organizzativa' : 'Mostra anche le assegnazioni delle strutture che dipendono da quella scelta'">
+            <it-checkbox [toggle]="true" formControlName="includiSottostrutture" label="Includi sottostrutture"></it-checkbox>
+          </div>
 
           <app-button-new *ngIf="!isGestioneRuoliProvvisori" [active]="canCreate" [openModal]="true" 
                                  (openCreateModal)="openCreateModal($event)"
-                                 class="ml-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
+                                 class="ms-auto" [route]="'create'" [queryParams]="getQueryParamsCreateButton()"></app-button-new>
           <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
 
         </form>
@@ -134,7 +130,7 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
                        [openModal]="true" (openEditModal)="openEditModal($event)" (openShowModal)="openShowModal($event)" >
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
           <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
-              <div class="col-sm font-weight-bold">
+              <div class="col-sm fw-bold">
                   <em tooltip="{{ 'ruolo' | translate }}"
                       placement="right"
                       triggers="mouseenter:mouseleave">{{ item.ruolo.getLabel() }}</em>

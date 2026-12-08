@@ -21,7 +21,7 @@ import { ApiMessageService } from '../../../core/api-message.service';
     <app-list-header-layout>
         <form *ngIf="filterForm" class="form-inline" [formGroup]="filterForm">
 
-          <app-button-new [active]="canCreate" class="ml-auto" [route]="'create'"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto" [route]="'create'"></app-button-new>
 
         </form>
     </app-list-header-layout>

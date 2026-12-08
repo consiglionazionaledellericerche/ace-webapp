@@ -1,42 +1,66 @@
-# AceWebApp
+# ACE - Anagrafica Centralizzata del CNR (webapp)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.5.2.
+Frontend di ACE: persone, entità organizzative, sedi, ruoli e gerarchie del Consiglio Nazionale delle Ricerche.
 
-## Development server
+Realizzato con **Angular 21** e il design system della Pubblica Amministrazione:
+[design-angular-kit](https://github.com/italia/design-angular-kit) e [Bootstrap Italia](https://italia.github.io/bootstrap-italia/),
+e il tema primario rosso.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+> Angular 22 è già disponibile, ma design-angular-kit (21.x) richiede Angular 21: l'aggiornamento seguirà il kit.
 
-## Code scaffolding
+## Requisiti
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Node.js 22.12 o successivo
+- npm 10
+
+## Sviluppo
+
+```bash
+npm install
+npm start          # http://localhost:4200
+```
+
+Le variabili d'ambiente (indirizzo delle API, OIDC) sono in `src/assets/env.js`:
+
+| Variabile | Descrizione |
+|---|---|
+| `api.url` | indirizzo del gateway delle API (es. `https://zuul-server.test.si.cnr.it`) |
+| `oidc.enable` | `true` per l'accesso con SSO CNR (Keycloak), `false` per il login con utente e password |
+| `oidc.authority` | realm Keycloak o URL della sua `.well-known/openid-configuration` |
+| `oidc.clientId` | client pubblico OIDC |
+| `oidc.redirectUrl` / `oidc.postLogoutRedirectUri` | pagine di ritorno dopo l'accesso e l'uscita |
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
-
-## Livereload not working on Linux
-
-https://stackoverflow.com/questions/40366212/angular-cli-ng-serve-livereload-not-working
-sudo sysctl fs.inotify.max_user_watches=524288
-sudo sysctl -p --system
-
-export NODE_OPTIONS=--openssl-legacy-provider
-
-#### Aggiornamento container in produzione
+```bash
+npm run build      # produzione, in dist/ (con service worker)
 ```
-docker-compose rm -f -s -v webapp  
+
+## PWA
+
+Nella build di produzione l'applicazione è installabile (manifest in `public/manifest.webmanifest`, icone in
+`public/icons`, cache configurata in `ngsw-config.json`). Il service worker è disattivato in sviluppo.
+`assets/env.js` non viene mai messo in cache, così le variabili del container valgono sempre.
+
+## Elenchi
+
+Tutti gli elenchi (`app-list-layout`) caricano le pagine successive scorrendo (scroll infinito, ngx-infinite-scroll);
+il pulsante «Carica altre occorrenze» resta disponibile per chi usa la tastiera.
+
+## Docker
+
+```bash
+docker build -t ace-webapp .
+docker run -p 8080:80 -e API_URL=https://zuul-server.test.si.cnr.it -e OIDC_ENABLE=true ace-webapp
+```
+
+All'avvio del container `assets/env.js` viene generato da `assets/env.template.js` con le variabili
+`API_URL`, `OIDC_ENABLE`, `OIDC_AUTHORITY`, `OIDC_CLIENTID`, `OIDC_REDIRECTURL`, `OIDC_POSTLOGOUTREDIRECTURL`.
+
+### Aggiornamento container in produzione
+
+```bash
+docker-compose rm -f -s -v webapp
 docker pull docker.si.cnr.it/ace/ace-webapp:latest
 docker-compose up -d webapp
 docker-compose logs -f webapp

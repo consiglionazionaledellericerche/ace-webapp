@@ -50,7 +50,7 @@
                                   [inline]="true" [noLabel]="true" [showValidation]="false"
                                   [ttip]="'personaentitaorganizzativa.validita'"></app-control-datepicker>
 
-          <app-button-new [active]="canCreate" class="ml-auto"  [openModal]="true" (openCreateModal)="openCreateModal($event)"></app-button-new>
+          <app-button-new [active]="canCreate" class="ms-auto"  [openModal]="true" (openCreateModal)="openCreateModal($event)"></app-button-new>
           <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
         </form>
       </app-list-header-layout>

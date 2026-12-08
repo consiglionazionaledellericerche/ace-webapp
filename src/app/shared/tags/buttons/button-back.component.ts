@@ -4,9 +4,9 @@ import { BsModalRef } from 'ngx-bootstrap/modal';
 @Component({
     selector: 'app-button-back',
     template: `
-    <button *ngIf="isModal" type="button" class="btn btn-secondary" (click)="modalRef.hide()"><i class="fa fa-undo"></i> {{ "back" | translate}} </button>
+    <button *ngIf="isModal" type="button" class="btn btn-outline-secondary" (click)="modalRef.hide()"><i class="fa fa-undo"></i> {{ "back" | translate}} </button>
 
-    <button *ngIf="!isModal" type="button" class="btn btn-secondary"
+    <button *ngIf="!isModal" type="button" class="btn btn-outline-secondary"
                      [queryParams]="queryparams" fragment="{{ fragment }}" [routerLink]="[route]" ><i class="fa fa-undo"></i> {{ "back" | translate}} </button> `,
     standalone: false
 })

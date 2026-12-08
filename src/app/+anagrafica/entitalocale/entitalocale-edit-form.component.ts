@@ -78,8 +78,8 @@ import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
         <ng-content></ng-content>
 
         <app-buttons-layout *ngIf="asModal">
-          <button class="btn btn-secondary" (click)="onModalCancel()">Annulla</button>
-          <button class="btn btn-info" [disabled]="!form.valid" (click)="onModalCreate()">Salva</button>
+          <button class="btn btn-outline-secondary" (click)="onModalCancel()">Annulla</button>
+          <button class="btn btn-primary" [disabled]="!form.valid" (click)="onModalCreate()">Salva</button>
         </app-buttons-layout>
 
       </form>

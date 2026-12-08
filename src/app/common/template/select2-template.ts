@@ -13,7 +13,7 @@ export class Select2Template {
   }
 
   private static bootstrapTooltip(label: string) {
-    return 'data-toggle="\tooltip\" data-placement=\"right\" data-trigger="hover" title="' + label + '\"';
+    return 'data-bs-toggle="\tooltip\" data-placement=\"right\" data-trigger="hover" title="' + label + '\"';
   }
 
   public static entitaOrganizzativa(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
@@ -35,7 +35,7 @@ export class Select2Template {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '>'
-        +   '<div class=\"mr-1\">'
+        +   '<div class=\"me-1\">'
         +    Select2Template.entitaOrganizzativaIcon(entity) + '</div><div>';
       html = html + '<span><small> ' + entity.denominazione + '</small></span>';
       if (entity.sigla || entity.idnsip || entity.cdsuo) {
@@ -104,7 +104,7 @@ export class Select2Template {
     html = html + '\">'
 
     // div icon
-    html = html +   '<div class=\"mr-1\">' + Select2Template.icon(icon, false) + '</div>';
+    html = html +   '<div class=\"me-1\">' + Select2Template.icon(icon, false) + '</div>';
 
     // div indirizzo
     html = html + '<div>';
@@ -187,7 +187,7 @@ export class Select2Template {
     html = html + '\">'
 
     // div icon
-    html = html + '<div class=\"mr-3\">' + Select2Template.icon('map-marker', false) + '</div>';
+    html = html + '<div class=\"me-3\">' + Select2Template.icon('map-marker', false) + '</div>';
 
     // div contenuto
     html = html + '<div>';
@@ -228,13 +228,13 @@ export class Select2Template {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
-        +   '<div class=\"mr-1\">'
+        +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'info') + '</div><div class="w-100">';
       html = html + '<span><small> ' + entity.getLabel() + '</small>';
       if (entity.dataNascita)
         html = html + '<i><small> (' + Helpers.showDate(entity.dataNascita) + ')</small></i></span>';
       if (entity.dipendente) {
-        html = html + '<span class="pull-right"><span class="badge badge-info"><small>dipendente</small></span></span>';
+        html = html + '<span class="float-end"><span class="badge bg-info"><small>dipendente</small></span></span>';
       }
       if (entity.sede)
         html = html + '<br><span><small>' + entity.sede.getSigla() + '</small> </span>';
@@ -247,11 +247,11 @@ export class Select2Template {
       }
       if (entity.siperRecapito) {
         if (entity.siperRecapito.getLabel())
-          html = html + '<br><span class="align-items-center">' + Select2Template.icon('home', 'info') + '<small class="ml-2">' + entity.siperRecapito.getLabel() + '</small> </span>';
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('home', 'info') + '<small class="ms-2">' + entity.siperRecapito.getLabel() + '</small> </span>';
         if (entity.siperRecapito.telefono)
-          html = html + '<br><span class="align-items-center">' + Select2Template.icon('phone', 'info') + '<small class="ml-2 mr-2">' + entity.siperRecapito.telefono + '</small> </span>';
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('phone', 'info') + '<small class="ms-2 me-2">' + entity.siperRecapito.telefono + '</small> </span>';
         if (entity.siperRecapito.cellulare)
-          html = html + '<span class="align-items-center">' + Select2Template.icon('mobile', 'info') + '<small class="ml-2">' + entity.siperRecapito.cellulare + '</small> </span>';
+          html = html + '<span class="align-items-center">' + Select2Template.icon('mobile', 'info') + '<small class="ms-2">' + entity.siperRecapito.cellulare + '</small> </span>';
       }
 
       html = html + '</div></div>';
@@ -272,7 +272,7 @@ export class Select2Template {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
-        +   '<div class=\"mr-1\">'
+        +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'primary') + '</div><div>';
       html = html + '<span><small> ' + entity.getLabel() + '</small></span>';
       if (entity.persona) {
@@ -311,7 +311,7 @@ export class Select2Template {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
-        +   '<div class=\"mr-1\">'
+        +   '<div class=\"me-1\">'
         +    Select2Template.ruoloIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + entity.descr + '</small></span>';
       if (entity.sigla) {
@@ -349,7 +349,7 @@ export class Select2Template {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
-        +   '<div class=\"mr-1\">'
+        +   '<div class=\"me-1\">'
         +    Select2Template.contestoIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + entity.descr + '</small></span>';
       if (entity.sigla) {

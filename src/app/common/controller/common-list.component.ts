@@ -161,11 +161,24 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
     return this.navigationService.getPage(this.service.getRoute());
   }
 
+  /**
+   * Scroll infinito: la pagina successiva viene accodata a quelle già caricate; ogni altra pagina
+   * (es. dopo un cambio di filtro) sostituisce l'elenco.
+   */
   public onChangePage(page: number) {
+    if (page === this.getPage() + 1) {
+      this.loadMoreItems();
+      return;
+    }
     this.navigationService.setPage(this.service.getRoute(), page);
     this.executePageable().subscribe((pageResult: Page<T>) => {
       this.pageableResult(pageResult);
     });
+  }
+
+  /** Ci sono altri elementi da caricare con lo scroll infinito. */
+  public hasMoreItems(): boolean {
+    return (this.getItems() || []).length < this.count;
   }
 
   // -------------------------------
@@ -250,25 +263,35 @@ export abstract class CommonListComponent<T extends Base> implements OnInit, OnD
     };
   }
 
+  public loadingMore = false;
+
   loadMoreItems() {
-    this.initialized = true;
-    this.loading = true;
-    this.navigationService.setPage(
-      this.service.getRoute(), 
-      this.navigationService.getPage(this.service.getRoute()) + 1
-    );
-    this.service.getPageable(
-      this.navigationService.getPage(this.service.getRoute()), 
-      this.filterFormValue())
-      .subscribe((pageResult: Page<T>) => {
-        this.loading = false;
-        this.setItems(this.getItems().concat(pageResult.items));
-        this.count = pageResult.count;
-        if (!this.initialized) {
+    if (this.loadingMore || this.loading || !this.hasMoreItems()) {
+      return;
+    }
+    this.loadingMore = true;
+    const page = this.navigationService.getPage(this.service.getRoute()) + 1;
+    this.service.getPageable(page, this.filterFormValue())
+      .subscribe({
+        next: (pageResult: Page<T>) => {
+          this.navigationService.setPage(this.service.getRoute(), page);
+          this.loadingMore = false;
+          this.setItems(this.getItems().concat(pageResult.items));
+          this.count = pageResult.count;
           this.initialized = true;
+          this.detectChanges();
+        },
+        error: () => {
+          this.loadingMore = false;
+          this.detectChanges();
         }
-        this.changeDetector.detectChanges();
       });
+  }
+
+  private detectChanges() {
+    if (this.changeDetector && !(this.changeDetector as ViewRef).destroyed) {
+      this.changeDetector.detectChanges();
+    }
   }
 
   onTermChanged(event: any, field: string) {

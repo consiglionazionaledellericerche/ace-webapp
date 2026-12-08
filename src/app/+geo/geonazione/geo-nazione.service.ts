@@ -9,7 +9,7 @@ import {ApiMessageService} from '../../core/api-message.service';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
-import {MODULE_GEO} from '../../app-routing.module';
+import {MODULE_GEO} from '../../app-modules';
 import {GeoNazione} from './geo-nazione.model';
 
 @Injectable()

@@ -37,7 +37,7 @@ import {Helpers} from '../../../common/helpers/helpers';
     <div *ngIf="showValidation">
       <div *ngIf=isInvalid()>
         <div class="row">
-          <div class="offset-sm-2 pl-3">
+          <div class="offset-sm-2 ps-3">
             <div *ngFor="let error of hasErrors()" class="text-danger"><small class="align-top">{{ error | translate }}</small></div>
           </div>
         </div>
@@ -105,7 +105,7 @@ export class FormLayoutComponent {
     return {
       'col-sm-2': !this.inline,
       'col-form-label': !this.inline,
-      'text-sm-right': true,
+      'text-sm-end': true,
       'text-xs-left': true,
       'pt-0' : this.checkbox
     };

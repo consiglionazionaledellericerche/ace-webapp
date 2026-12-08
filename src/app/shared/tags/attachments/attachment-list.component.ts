@@ -1,5 +1,5 @@
 import {Subscription } from 'rxjs';
-import {Component, Input, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Attachment} from '../../../common/model/attachment.model';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {Base} from '../../../common/model/base.model';
@@ -12,23 +12,21 @@ import {Permission} from '../../../common/model/permission.enum';
     selector: 'app-attachment-list',
     template: `
     <app-show-layout [strong]='true' [label]="'attachments'">
-      <div *ngIf="attachments" [ngStyle]="{'position': 'relative', 'top': '-4px'}">
-        <span>
-          <em> {{ attachmentText() }}</em>
-        </span>
-        <button *ngIf="attachments.length > 0 || uploadEnabled" class="btn btn-sm btn-light d-inline-block ml-3"
-                data-toggle="tooltip" data-placement="top" title="Gestisci allegati"
-                (click)="openAttachmentModal()"
-                >
-          <i class="fa fa-folder-open-o" aria-hidden="true"></i>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span *ngIf="!attachments" class="text-secondary">…</span>
+        <span *ngIf="attachments" class="attachment-summary">{{ attachmentText() }}</span>
+        <button *ngIf="attachments && (attachments.length > 0 || uploadEnabled)" type="button"
+                class="btn btn-outline-primary btn-xs" (click)="openAttachmentModal()">
+          <svg class="icon icon-xs icon-primary me-1" aria-hidden="true"><use href="/bootstrap-italia/dist/svg/sprites.svg#it-clip"></use></svg>
+          {{ uploadEnabled ? 'Gestisci allegati' : 'Vedi allegati' }}
         </button>
       </div>
     </app-show-layout>
     `,
-    styles: [],
+    styles: ['.attachment-summary { color: #455b71; }'],
     standalone: false
 })
-export class AttachmentListComponent implements OnInit {
+export class AttachmentListComponent implements OnInit, OnDestroy {
 
   @Input() entity: Base;
 
@@ -46,45 +44,49 @@ export class AttachmentListComponent implements OnInit {
 
   constructor(private modalService: BsModalService,
               protected apiMessageService: ApiMessageService,
-              protected bsModalRef: BsModalRef) {}
+              protected bsModalRef: BsModalRef,
+              private changeDetector: ChangeDetectorRef) {}
 
   ngOnInit() {
-    this.serviceAttachment.getFiles(this.entity).subscribe(files => {
-      this.attachments = files;
-    });
+    this.reload();
     this.uploadEnabled = this.uploadEnabled && this.entity.hasPermission(Permission.UPDATE);
   }
 
   public attachmentText() {
     if (this.attachments.length === 0) {
-      return 'Non sono presenti file allegati.';
+      return 'Nessun file allegato.';
     }
     if (this.attachments.length === 1) {
-      return 'Presente 1 file allegato.';
+      return '1 file allegato';
     }
-    return 'Presenti ' + this.attachments.length + ' files allegati.';
+    return this.attachments.length + ' file allegati';
   }
 
   openAttachmentModal() {
     const config = {
-      class: 'modal-dialog-centered modal-xl',
-      backdrop: false
+      class: 'modal-dialog-centered modal-lg',
+      // la modale degli allegati si apre sopra a quella di modifica
+      ignoreBackdropClick: false
     };
     const initialState = {
       entity: this.entity,
-      attachments: this.attachments,
       serviceAttachment: this.serviceAttachment,
       uploadEnabled: this.uploadEnabled,
       deleteEnabled: this.deleteEnabled
     };
-    this.subscriptions.push(
-      this.modalService.onHide.subscribe((reason: string) => {
-        this.serviceAttachment.getFiles(this.entity).subscribe(files => {
-          this.attachments = files;
-        });
-      })
-    );
     this.modalRef = this.modalService.show(AttachmentModalComponent, Object.assign({initialState}, config));
+    // alla chiusura si aggiorna il riepilogo (file aggiunti o eliminati)
+    this.subscriptions.push(this.modalRef.onHidden.subscribe(() => this.reload()));
+  }
+
+  ngOnDestroy() {
+    this.subscriptions.forEach(subscription => subscription.unsubscribe());
+  }
+
+  private reload() {
+    this.serviceAttachment.getFiles(this.entity).subscribe(files => {
+      this.attachments = files || [];
+      this.changeDetector.markForCheck();
+    });
   }
 }
-

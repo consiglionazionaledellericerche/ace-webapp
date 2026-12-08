@@ -11,7 +11,7 @@ import {JsonBaseBuilder} from '../../../common/builder/json-base-builder';
 import {Select2Template} from '../../../common/template/select2-template';
 import {PeriodValidator} from '../../../common/validation/period-validator.model';
 import {Breadcrumbs} from '../../../common/model/breadcrumbs.model';
-import {MODULE_ANAGRAFICA} from '../../../app-routing.module';
+import {MODULE_ANAGRAFICA} from '../../../app-modules';
 import {GerarchiaTreeService} from '../gerarchia-tree.service';
 import {GerarchiaTreeWizardService} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.service';
 import {GerarchiaTreeWizard} from '../gerarchia-tree-wizard/gerarchia-tree-wizard.model';
@@ -35,14 +35,14 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
       <alert type="info">
         <div *ngIf="associaARamo()">
           <p>
-            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="ps-1">{{ tipo.getLabel() }}</em>
           </p>
           <p>
-            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="pl-1">{{ figlio.getLabel() }}</em>
+            <strong> <i class="fa fa-cube"></i> Entita Organizzativa Padre</strong> <em class="ps-1">{{ figlio.getLabel() }}</em>
           </p>
           <p>
             <strong> <i class="fa fa-calendar"></i> In Gerarchia </strong>
-            <em class="pl-1">dal {{ figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
+            <em class="ps-1">dal {{ figlio.getInizio() | date: 'dd/MM/yyyy' }}</em>
           </p>
         </div>
 
@@ -51,7 +51,7 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
             <strong>Nuovo elemento radice</strong>
           </p>
           <p>
-            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="pl-1">{{ tipo.getLabel() }}</em>
+            <strong> <i class="fa fa-sitemap"></i> Tipo Gerarchia</strong> <em class="ps-1">{{ tipo.getLabel() }}</em>
           </p>
         </div>
 
@@ -83,14 +83,14 @@ import {TipoGerarchiaService} from '../../../+configurazione/tipogerarchia/tipog
         <app-control-checkbox formControlName="figlioGuida"
                               [label]="'figlioGuida'"></app-control-checkbox>
 
-        <button class="btn btn-primary float-right mt-2 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
+        <button class="btn btn-primary float-end mt-2 mb-2" (click)="onSubmit()" [disabled]="!form.valid">
           Salva In Gerarchia</button>
 
       </form>
 
       <div class="row">
         <div class="container">
-          <button class="btn btn-secondary float-left mt-2 mb-2" (click)="onBack()">
+          <button class="btn btn-outline-secondary float-start mt-2 mb-2" (click)="onBack()">
             <i class="fa fa-arrow-circle-left"></i> Indietro</button>
         </div>
       </div>

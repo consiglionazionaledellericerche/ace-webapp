@@ -4,6 +4,8 @@ services:
 
   ace:
     image: docker.si.cnr.it/##{CONTAINER_ID}##
+    security_opt:
+      - seccomp:unconfined
     environment:
       API_URL: 'https://zuul-server.test.si.cnr.it'
       OIDC_AUTHORITY: 'https://sso.test.si.cnr.it/auth/realms/cnr/.well-known/openid-configuration'

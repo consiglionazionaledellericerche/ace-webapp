@@ -6,21 +6,21 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
     template: `
     <div class="d-sm-flex align-items-start" (click)="onClickIcon.emit()">
 
-      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoPathBottom">
+      <div class="ps-1 me-1" *ngIf="node && !showForDelega && node.eoPathBottom">
         <i class="fa fa-arrow-down text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoPathTop">
+      <div class="ps-1 me-1" *ngIf="node && !showForDelega && node.eoPathTop">
         <i class="fa fa-arrow-top text-secondary"></i>
       </div>
 
-      <div class="pl-1 mr-1" *ngIf="node && !showForDelega && node.eoNode">
+      <div class="ps-1 me-1" *ngIf="node && !showForDelega && node.eoNode">
         <i class="fa fa-arrow-right text-secondary"></i>
       </div>
 
 
       <!-- icon -->
-      <div class="mr-1"
+      <div class="me-1"
            tooltip="{{ entity.tipo.getLabel() }}"
            placement="right"
            triggers="mouseenter:mouseleave">

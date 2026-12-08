@@ -2,11 +2,11 @@ import {Component, OnInit} from '@angular/core';
 import {NavigationEnd, NavigationStart, Router} from '@angular/router';
 import {Location, PopStateEvent} from '@angular/common';
 import {TranslateService} from '@ngx-translate/core';
+import {PwaInstallService} from './core/pwa/pwa-install.service';
 
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
-    styleUrls: ['./app.component.css'],
     standalone: false
 })
 export class AppComponent implements OnInit {
@@ -19,8 +19,11 @@ export class AppComponent implements OnInit {
 
   constructor(private router: Router,
               private location: Location,
-              private translate: TranslateService) {
-    translate.setDefaultLang('it');
+              private translate: TranslateService,
+              // creato all'avvio per ricevere subito l'evento di installazione del browser
+              private pwaInstall: PwaInstallService) {
+    translate.setFallbackLang('it');
+    translate.use('it');
   }
 
   ngOnInit() {
