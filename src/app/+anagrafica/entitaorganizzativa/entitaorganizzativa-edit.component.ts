@@ -1,5 +1,6 @@
 
 import {of as observableOf, Observable, of} from 'rxjs';
+import {telefonoValidator} from '../../common/validation/telefono.validator';
 
 import {map, switchMap} from 'rxjs/operators';
 import {Component, Injector, OnInit, Input, ViewChild} from '@angular/core';
@@ -265,10 +266,10 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         email: new FormControl(entity.email, [Validators.email]),
         pec: new FormControl(entity.pec, [Validators.email]),
         sitoweb: new FormControl(entity.sitoweb),
-        telefono: new FormControl(entity.telefono),
-        telefono2: new FormControl(entity.telefono2),
-        telefono3: new FormControl(entity.telefono3),
-        fax: new FormControl(entity.fax),
+        telefono: new FormControl(entity.telefono, [telefonoValidator]),
+        telefono2: new FormControl(entity.telefono2, [telefonoValidator]),
+        telefono3: new FormControl(entity.telefono3, [telefonoValidator]),
+        fax: new FormControl(entity.fax, [telefonoValidator]),
         sedeRiferimento: new FormControl(entity.sedeRiferimento || false, [], [sederifUnique.validator.bind(sederifUnique)]),
       });
     });
@@ -295,10 +296,10 @@ export class EntitaOrganizzativaEditComponent extends CommonEditComponent<Entita
         email: new FormControl(null, [Validators.email]),
         pec: new FormControl(null, [Validators.email]),
         sitoweb: new FormControl(null),
-        telefono: new FormControl(null),
-        telefono2: new FormControl(null),
-        telefono3: new FormControl(null),
-        fax: new FormControl(null)
+        telefono: new FormControl(null, [telefonoValidator]),
+        telefono2: new FormControl(null, [telefonoValidator]),
+        telefono3: new FormControl(null, [telefonoValidator]),
+        fax: new FormControl(null, [telefonoValidator])
       });
       if (!this.entity) {
         this.entity = this.buildInstance();

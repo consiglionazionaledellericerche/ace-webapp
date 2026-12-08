@@ -25,18 +25,22 @@
 
         <app-show-text [label]="'dataNascita'" [value]="entity.dataNascita | date: 'dd/MM/yyyy'"></app-show-text>
 
-        <app-control-text 
-            [prepend]="'phone'" 
-            [ttipAppend]="'Aggiungi un nuovo numero di telefono ufficio'" 
-            [append]="'plus text-white btn btn-sm btn-link bg-primary'" 
-            [disabled]="'true'"
-            (onAppendClick)="addTelefonoUfficioItem($event)" 
-            formControlName="telefonoUfficio">
-        </app-control-text>
-        
+        <!-- il telefono principale arriva dall'anagrafica e qui non si modifica (questa pagina salva solo
+             i numeri aggiuntivi): lo si mostra come link, con il pulsante per aggiungere altri numeri -->
+        <app-show-layout [label]="'telefonoUfficio'">
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <app-show-telefoni [value]="entity?.telefonoUfficio"></app-show-telefoni>
+            <button type="button" class="btn btn-sm btn-outline-primary ms-auto"
+                    (click)="addTelefonoUfficioItem($event)">
+              <i class="fa fa-plus me-1" aria-hidden="true"></i>Aggiungi numero
+            </button>
+          </div>
+        </app-show-layout>
+
         <app-form-layout-valore-attributi #attributiTelefonoUfficio 
             [attributiForm]="form"
             [formAttributiName]="'telefonoUfficios'"
+        [validator]="telefonoValidator"
             [prepend]="'phone'" 
             [filter]="'telefonoufficio'" 
             [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []" >

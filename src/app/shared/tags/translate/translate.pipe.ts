@@ -364,6 +364,7 @@ export const translations = {
   'consolida': 'Consolida',
   
   'required': 'Obbligatorio',
+  'telefonoNonValido': 'Numero di telefono non valido (cifre, spazi, + - / . ( ), da 4 a 15 cifre)',
   'UniqueValidator': 'Deve essere unico',
   'minlength': 'Lunghezza minima non raggiunta',
   'maxlength': 'Lunghezza massima superata',

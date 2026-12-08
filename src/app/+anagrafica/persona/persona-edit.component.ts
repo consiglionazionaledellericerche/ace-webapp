@@ -1,4 +1,5 @@
 import {of as observableOf, Observable} from 'rxjs';
+import {telefonoValidator} from '../../common/validation/telefono.validator';
 import {switchMap} from 'rxjs/operators';
 
 import {Component, OnInit, ViewChild} from '@angular/core';
@@ -22,6 +23,9 @@ import { ValoreAttributo } from '../../common/model/valoreattributo.model';
     standalone: false
 })
 export class PersonaEditComponent extends CommonEditComponent<Persona> implements OnInit {
+
+  public telefonoValidator = telefonoValidator;
+
 
   public entity: Persona;
 
@@ -54,7 +58,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(entity.dataNascita),
             codiceFiscale: new FormControl(entity.codiceFiscale),
             username: new FormControl(entity.username),
-            telefonoUfficio: new FormControl(entity.telefonoUfficio),
+            telefonoUfficio: new FormControl(entity.telefonoUfficio, [telefonoValidator]),
             tipoContratto: new FormControl(entity.tipoContratto),
             contratto: new FormControl(entity.contratto),
             livello: new FormControl(entity.livello),
@@ -73,7 +77,7 @@ export class PersonaEditComponent extends CommonEditComponent<Persona> implement
             dataNascita: new FormControl(null),
             codiceFiscale: new FormControl(null),
             username: new FormControl(null),
-            telefonoUfficio: new FormControl(null),
+            telefonoUfficio: new FormControl(null, [telefonoValidator]),
             tipoContratto: new FormControl(null),
             contratto: new FormControl(null),
             livello: new FormControl(null),

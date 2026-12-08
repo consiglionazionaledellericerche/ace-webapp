@@ -53,6 +53,7 @@
     <app-form-layout-valore-attributi #attributiTelefonoUfficio 
         [attributiForm]="form"
         [formAttributiName]="'telefonoUfficios'"
+        [validator]="telefonoValidator"
         [prepend]="'phone'" 
         [filter]="'telefonoufficio'" 
         [valoreattributi]="entity ? entity.valoreAttributoWebDtos : []" >

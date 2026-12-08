@@ -49,9 +49,9 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
       <app-show-text [label]="'email'" [value]="emails"></app-show-text>
       <app-show-text [label]="'pec'" [value]="entity.pec"></app-show-text>
       <app-show-text [label]="'sitoweb'" [value]="entity.sitoweb"></app-show-text>
-      <app-show-text [label]="'telefono'" [value]="phones"></app-show-text>
-      <app-show-text [label]="'telefono2'" [value]="entity.telefono2"></app-show-text>
-      <app-show-text [label]="'telefono3'" [value]="entity.telefono3"></app-show-text>
+      <app-show-telefoni [label]="'telefono'" [value]="phones"></app-show-telefoni>
+      <app-show-telefoni [label]="'telefono2'" [value]="entity.telefono2"></app-show-telefoni>
+      <app-show-telefoni [label]="'telefono3'" [value]="entity.telefono3"></app-show-telefoni>
       <app-show-text [label]="'fax'" [value]="entity.fax"></app-show-text>
 
       <hr>
@@ -134,12 +134,12 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
     return email.join(';');
   }
 
-  get phones(): string {
+  get phones(): string[] {
     let phone = this.entity.valoreAttributoWebDtos
       .filter(x => x.attributo.nome === 'telefono')
       .map(x => x.valoreText);
-    phone.push(this.entity.telefono);      
-    return phone.join(" - ");
+    phone.unshift(this.entity.telefono);
+    return phone;
   }
 
 }

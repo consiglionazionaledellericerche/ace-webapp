@@ -1,4 +1,5 @@
 import {of as observableOf, Observable} from 'rxjs';
+import {telefonoValidator} from '../../common/validation/telefono.validator';
 import {switchMap} from 'rxjs/operators';
 
 import {Component, OnInit, ViewChild} from '@angular/core';
@@ -22,6 +23,9 @@ import { PersonaValoreAttributoService } from './persona-valoreattributo.service
     standalone: false
 })
 export class PersonaEditValoreAttributoComponent extends CommonEditComponent<Persona> implements OnInit {
+
+  public telefonoValidator = telefonoValidator;
+
 
   public entity: Persona;
 

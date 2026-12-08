@@ -22,7 +22,7 @@ export class PersonaShowComponent extends CommonShowComponent<Persona> implement
     this.entity = entity;
   }
 
-  get telefonoufficios(): string {
+  get telefonoufficios(): string[] {
     let telefonoufficio = [];
     if (this.entity.telefonoUfficio) {
       telefonoufficio.push(this.entity.telefonoUfficio);
@@ -31,6 +31,6 @@ export class PersonaShowComponent extends CommonShowComponent<Persona> implement
       .filter(x => x.attributo.nome === 'telefonoufficio')
       .map(x => x.valoreText);
 
-    return [ ...telefonoufficio, ...values].join(" - ");
+    return [ ...telefonoufficio, ...values];
   }
 }

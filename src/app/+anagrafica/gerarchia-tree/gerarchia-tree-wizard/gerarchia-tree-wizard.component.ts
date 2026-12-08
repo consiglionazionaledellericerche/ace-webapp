@@ -1,4 +1,5 @@
 import {ChangeDetectorRef, Component, Injector, OnInit} from '@angular/core';
+import {telefonoValidator} from '../../../common/validation/telefono.validator';
 
 
 import {EntitaOrganizzativaService} from '../../entitaorganizzativa/entitaorganizzativa.service';
@@ -297,10 +298,10 @@ export class GerarchiaTreeWizardComponent implements OnInit {
       formEntitaOrganizzativa.addControl('email', new FormControl(null, [Validators.email]));
       formEntitaOrganizzativa.addControl( 'pec', new FormControl(null, [Validators.email]));
       formEntitaOrganizzativa.addControl( 'sitoweb', new FormControl(null));
-      formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null));
-      formEntitaOrganizzativa.addControl(  'telefono2', new FormControl(null));
-      formEntitaOrganizzativa.addControl(  'telefono3', new FormControl(null));
-      formEntitaOrganizzativa.addControl('fax', new FormControl(null));
+      formEntitaOrganizzativa.addControl(  'telefono', new FormControl(null, [telefonoValidator]));
+      formEntitaOrganizzativa.addControl(  'telefono2', new FormControl(null, [telefonoValidator]));
+      formEntitaOrganizzativa.addControl(  'telefono3', new FormControl(null, [telefonoValidator]));
+      formEntitaOrganizzativa.addControl('fax', new FormControl(null, [telefonoValidator]));
 
       if (this.mode === WizardMode.GENERALE) {
         formEntitaOrganizzativa.addControl('tipo', new FormControl(this.tipiEntitaOrganizzativa[0],

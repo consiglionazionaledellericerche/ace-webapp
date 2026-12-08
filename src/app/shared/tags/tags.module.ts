@@ -59,6 +59,7 @@ import {ShowAttributiComponent} from './show/show-attributi.component';
 import {ShowColorComponent} from './show/show-color.component';
 import {ShowBooleanComponent} from './show/show-boolean.component';
 import {TranslatePipe} from './translate/translate.pipe';
+import {ShowTelefoniComponent} from './show/show-telefoni.component';
 import { BodyLayoutComponent } from './layout/layout-body.component';
 import { FooterLayoutComponent } from './layout/layout-footer.component';
 
@@ -129,7 +130,8 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     AttachmentModalComponent,
 
     // Translate
-    TranslatePipe
+    TranslatePipe,
+    ShowTelefoniComponent
 
   ],
   imports: [
@@ -150,6 +152,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     ColorPickerDirective
   ],
   exports: [
+    ShowLayoutComponent,
     ItCheckboxComponent,
     BsDatepickerModule,
     BsDropdownModule,
@@ -221,7 +224,8 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     AttachmentModalComponent,
 
     // Translate
-    TranslatePipe
+    TranslatePipe,
+    ShowTelefoniComponent
   ],
   providers: [
     // Ogni modulo lazy che importa i tag riceve il proprio BsModalService e il proprio ComponentLoaderFactory:
