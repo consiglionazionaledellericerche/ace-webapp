@@ -5,6 +5,7 @@ import localeIt from '@angular/common/locales/it';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { PwaUpdateToastComponent } from './core/pwa/pwa-update-toast.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthModule, LogLevel, OidcSecurityService } from 'angular-auth-oidc-client';
 import { provideDesignAngularKit } from 'design-angular-kit';
@@ -69,6 +70,7 @@ export function oidcAuthority(value: string): string {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000'
     }),
+    PwaUpdateToastComponent,
   ],
   providers: [
     // Il codice dell'applicazione aggiorna la vista dentro subscribe(): serve il change detection basato su zone.js
