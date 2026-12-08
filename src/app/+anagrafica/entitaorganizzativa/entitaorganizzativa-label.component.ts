@@ -29,10 +29,8 @@ import {EntitaOrganizzativa} from './entitaorganizzativa.model';
 
       <!-- labels -->
       <div [ngClass]="ngClass()" class="">
-        <span *ngIf="entity.sigla"> {{entity.sigla}} </span>
-        {{ separator() }}
-        <span *ngIf="entity.indirizzoPrincipale"> {{entity.indirizzoPrincipale.comune}} </span>
-        <br *ngIf="hasCode()">
+        <span *ngIf="entity.getSigla()">{{ entity.getSigla() }}</span>
+        <br *ngIf="entity.getSigla()">
         <span><small>{{entity.denominazione }}</small></span>
         <div *ngIf="entity.idnsip || entity.cdsuo">
           <span>
@@ -77,13 +75,6 @@ export class EntitaOrganizzativaLabelComponent {
       return this.expanded || !this.hasChildren ? 'cube' : 'cubes';
     }
     return this.defaultIcon;
-  }
-
-  public separator() {
-    if (this.entity.sigla && this.entity.indirizzoPrincipale) {
-      return ' - ';
-    }
-    return '';
   }
 
   public isEo() {

@@ -56,20 +56,16 @@ export class EntitaOrganizzativa extends Period {
     return this.idnsip ? this.idnsip + ' - ' + this.denominazione : this.denominazione;
   }
 
+  /**
+   * Etichetta breve dell'entità organizzativa: SIGLA - DENOMINAZIONE BREVE - COMUNE.
+   * Le parti mancanti vengono omesse insieme al loro separatore.
+   */
   public getSigla() {
-    let separator = '';
-    let label = '';
-    if (this.sigla && this.indirizzoPrincipale) {
-      separator = ' - ';
-    }
-    if (this.sigla) {
-      label = label + this.sigla;
-    }
-    if (!this.indirizzoPrincipale) {
-      return label;
-    }
-    label = label + separator + this.indirizzoPrincipale.getLabelComune();
-    return label;
+    const comune = this.indirizzoPrincipale ? this.indirizzoPrincipale.getLabelComune() : null;
+    return [this.sigla, this.denominazioneBreve, comune]
+      .map(parte => (parte || '').trim())
+      .filter(parte => parte.length > 0)
+      .join(' - ');
   }
 
 
