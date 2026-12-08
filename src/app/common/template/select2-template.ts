@@ -12,6 +12,26 @@ export class Select2Template {
     return html;
   }
 
+  /**
+   * Piccolo badge discreto con la tipologia dell'entità organizzativa:
+   * pallino del colore della tipologia + descrizione in grigio.
+   */
+  private static entitaOrganizzativaTipoBadge(entity): string {
+    if (!entity || !entity.tipo || !entity.tipo.descr) {
+      return '';
+    }
+    const descr = Select2Template.escapeHtml(entity.tipo.descr);
+    const colore = /^#?[0-9A-Za-z]{3,20}$/.test(entity.tipo.colore || '') ? entity.tipo.colore : '#6c757d';
+    return '<span class="ace-eo-tipo"><span class="ace-eo-tipo-dot" style="background-color:' + colore + '"></span>'
+      + descr + '</span>';
+  }
+
+  private static escapeHtml(value: string): string {
+    return String(value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   private static bootstrapTooltip(label: string) {
     return 'data-bs-toggle="\tooltip\" data-placement=\"right\" data-trigger="hover" title="' + label + '\"';
   }
@@ -53,10 +73,12 @@ export class Select2Template {
       if (entity.getLabelCurrentFascia()) {
         html = html + '<span><small>  ' + entity.getLabelCurrentFascia() + '</small> </span>';
       }
+      html = html + '<div class="ace-eo-luogo-tipo">';
       if (entity.indirizzoPrincipale) {
-        html = html + '<br><span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
+        html = html + '<span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
           entity.indirizzoPrincipale.siglaProvincia) + '</small></span>';
       }
+      html = html + Select2Template.entitaOrganizzativaTipoBadge(entity) + '</div>';
       html = html + '</div></div>';
 
       return html;

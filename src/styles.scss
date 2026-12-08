@@ -951,3 +951,34 @@ input.native-date {
   color: #17324d;
   i { color: var(--app-primary); }
 }
+
+
+/* Tipologia entità organizzativa nei menu a tendina (select2) */
+.ace-eo-luogo-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
+}
+.ace-eo-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: 0 .45rem;
+  border: 1px solid #d0d5db;
+  border-radius: 1rem;
+  font-size: .72rem;
+  line-height: 1.35rem;
+  color: #5c6f82;
+  background: #fff;
+  white-space: nowrap;
+}
+.ace-eo-tipo-dot {
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.select2-results__option--highlighted .ace-eo-tipo {
+  background: transparent;
+}
