@@ -91,6 +91,8 @@ import { ApiMessageService, MessageType } from '../../../app/core/api-message.se
        
         @if (entity?.cdsuo) {
           <app-control-checkbox formControlName="sedeRiferimento"
+            [toggle]="true"
+            [errorMessage]="'Esiste già una sede di riferimento per questo CdsUO'"
             [label]="'Sede di riferimento'"></app-control-checkbox>
         }
 

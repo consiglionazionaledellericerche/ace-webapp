@@ -982,3 +982,20 @@ input.native-date {
 .select2-results__option--highlighted .ace-eo-tipo {
   background: transparent;
 }
+
+/* Toggle (app-control-checkbox con [toggle]="true") allineato a sinistra, errore sotto */
+.ace-toggle label {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+.ace-toggle label input[type='checkbox'] + .lever {
+  float: none;
+  margin: 0 .75rem 0 .25rem;
+}
+.ace-toggle-error {
+  display: block;
+  margin-top: .25rem;
+}
