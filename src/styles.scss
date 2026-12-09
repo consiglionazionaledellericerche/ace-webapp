@@ -999,3 +999,19 @@ input.native-date {
   display: block;
   margin-top: .25rem;
 }
+.scope-comune {
+  display: inline-block;
+  margin-left: .35rem;
+  color: #5c6f82;
+  font-size: .9rem;
+  white-space: nowrap;
+}
+.scope-comune .fa { margin-right: .15rem; }
+
+/* Entità organizzativa nelle tabelle: icona della tipologia + etichetta */
+.ace-eo-cell { display: inline-flex; align-items: baseline; gap: .4rem; }
+.ace-eo-cell-icon { flex: 0 0 auto; cursor: help; }
+
+/* Cruscotto: tipologia (icona) e Id NSIP in fondo */
+.scope-tipo { margin-right: .35rem; cursor: help; }
+.scope-idnsip { margin-left: .4rem; margin-right: 0; }

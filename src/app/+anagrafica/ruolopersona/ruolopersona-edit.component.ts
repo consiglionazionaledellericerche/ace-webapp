@@ -243,7 +243,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
           indennita: new FormControl(true),
           importoIndennita: new FormControl(''),
           soal: new FormControl(false),
-          inizioValidita: new FormControl(null),
+          inizioValidita: new FormControl(this.oggi()),
           fineValidita: new FormControl(null)
         });
       });
@@ -259,7 +259,7 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
         indennita: new FormControl(true),
         importoIndennita: new FormControl(''),
         soal: new FormControl(false),
-        inizioValidita: new FormControl(null),
+        inizioValidita: new FormControl(this.oggi()),
         fineValidita: new FormControl(null)
       });
     }
@@ -298,6 +298,13 @@ export class RuoloPersonaEditComponent extends CommonEditComponent<RuoloPersona>
     if (this.entorgGerarchiaSearchId)
       return '..'; 
     return super.crudBackRoute();
+  }
+
+  /** data di inizio proposta per una nuova assegnazione: oggi, senza orario */
+  private oggi(): Date {
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    return oggi;
   }
 
   getParamDataInizioValidita() {  

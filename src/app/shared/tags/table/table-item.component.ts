@@ -138,6 +138,8 @@ export class TableItemComponent {
   /** Descrizione della riga per i lettori di schermo (valori delle prime colonne). */
   public rowLabel(): string {
     return (this.keys || []).slice(0, 4).map(key => this.row.getRowValue(key)?.value)
+      .map(value => value && typeof value === 'object' && typeof value.getLabel === 'function' ? value.getLabel() : value)
+      .filter(value => typeof value !== 'object')
       .filter(value => value !== null && value !== undefined && typeof value !== 'boolean' && value !== '')
       .join(' ');
   }

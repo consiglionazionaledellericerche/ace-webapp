@@ -91,6 +91,26 @@ export class Select2Template {
     return html;
   }
 
+  /**
+   * Cella di tabella: icona (cubo) del colore della tipologia, con la tipologia come tooltip
+   * e come testo per lettori di schermo, seguita dall'etichetta dell'entità.
+   */
+  public static entitaOrganizzativaLabelRow(entity) {
+    if (!entity) {
+      return '';
+    }
+    const label = Select2Template.escapeHtml(entity.getLabel ? entity.getLabel() : (entity.denominazione || ''));
+    if (!entity.tipo) {
+      return label;
+    }
+    const tipo = Select2Template.escapeHtml(entity.tipo.descr || '');
+    const colore = /^#?[0-9A-Za-z]{3,20}$/.test(entity.tipo.colore || '') ? entity.tipo.colore : '#6c757d';
+    return '<span class="ace-eo-cell">'
+      + '<i class="fa fa-cube ace-eo-cell-icon" style="color:' + colore + '" title="' + tipo + '" aria-hidden="true"></i>'
+      + '<span class="visually-hidden">' + tipo + ': </span>'
+      + '<span>' + label + '</span></span>';
+  }
+
   public static entitaOrganizzativaSiglaCityRow(entity) {
     let html = '<div ' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '> ';
     html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + entity.sigla;

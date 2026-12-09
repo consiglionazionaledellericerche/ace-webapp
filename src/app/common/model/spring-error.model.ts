@@ -22,8 +22,8 @@ export class SpringError {
   }
 
   public isZuulGeneralException() {
-    return this.httpErrorResponse.error.exception === 'com.netflix.zuul.exception.ZuulException'
-      && this.httpErrorResponse.error.message === 'GENERAL';
+    // "exception" è presente solo se il gateway espone l'eccezione: basta message === 'GENERAL'
+    return !!this.httpErrorResponse.error && this.httpErrorResponse.error.message === 'GENERAL';
   }
 
   public getRestError(): SpringRestError {

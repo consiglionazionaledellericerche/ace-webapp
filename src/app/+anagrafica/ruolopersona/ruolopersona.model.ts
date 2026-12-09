@@ -1,3 +1,4 @@
+import {Select2Template} from '../../common/template/select2-template';
 import {Period} from '../../common/model/period.model';
 import {EntitaOrganizzativa} from '../entitaorganizzativa/entitaorganizzativa.model';
 import {Ruolo} from '../../+configurazione/ruolo/ruolo.model';
@@ -35,7 +36,8 @@ export class RuoloPersona extends Period {
   public toTableRow(): TableRow {
     const rowValues = new Map();
     rowValues.set('persona', new TableRowValue(this.persona.getLabel(), null));
-    rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa ? this.entitaOrganizzativa.getLabel() : null, null));
+    rowValues.set('entitaorganizzativa', new TableRowValue(this.entitaOrganizzativa || null,
+      this.entitaOrganizzativa ? Select2Template.entitaOrganizzativaLabelRow : null));
     rowValues.set('ruolo', new TableRowValue(this.ruolo.getLabel(), null));
     rowValues.set('contesti', new TableRowValue(this.ruolo.getContesti(), null));
     rowValues.set('stato', new TableRowValue(this.stato.getLabelValue(), null, true));

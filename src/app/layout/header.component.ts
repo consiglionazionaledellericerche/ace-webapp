@@ -1,4 +1,5 @@
 import { Component, HostListener, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { BackendStatusService } from '../core/backend-status/backend-status.service';
 import { CommonModule } from '@angular/common';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -248,7 +249,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.notify.success('Sei uscito da ACE.', ' ');
   }
 
+  private readonly backendStatus = inject(BackendStatusService);
+
   private showMessage(message: ApiMessage): void {
+    // con il backend non raggiungibile la pagina di cortesia spiega già il problema: niente notifiche di errore
+    if (message.type === MessageType.ERROR && this.backendStatus.unavailable()) {
+      return;
+    }
     if (message.type === MessageType.SUCCESS) {
       this.notify.success(message.message, ' ');
     } else if (message.type === MessageType.ERROR) {

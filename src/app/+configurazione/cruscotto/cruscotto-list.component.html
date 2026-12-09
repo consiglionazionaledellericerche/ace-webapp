@@ -99,8 +99,22 @@
                 <i class="fa fa-globe" aria-hidden="true"></i> Globale
               </span>
               <span *ngIf="ruoloutente.entitaOrganizzativa" class="scope-site">
-                <span class="scope-badge">{{ ruoloutente.entitaOrganizzativa.idnsip }}</span>
+                @if (ruoloutente.entitaOrganizzativa.tipo) {
+                  <i class="fa fa-cube scope-tipo" aria-hidden="true"
+                     [style.color]="ruoloutente.entitaOrganizzativa.tipo.colore || '#6c757d'"
+                     [title]="ruoloutente.entitaOrganizzativa.tipo.descr"></i>
+                  <span class="visually-hidden">{{ ruoloutente.entitaOrganizzativa.tipo.descr }}:</span>
+                }
                 {{ ruoloutente.entitaOrganizzativa.denominazione }}
+                @if (ruoloutente.entitaOrganizzativa.indirizzoPrincipale?.comune) {
+                  <span class="scope-comune">
+                    <i class="fa fa-map-marker" aria-hidden="true"></i>
+                    {{ ruoloutente.entitaOrganizzativa.indirizzoPrincipale.getLabelComune() }}
+                  </span>
+                }
+                @if (ruoloutente.entitaOrganizzativa.idnsip) {
+                  <span class="scope-badge scope-idnsip" title="Id NSIP">{{ ruoloutente.entitaOrganizzativa.idnsip }}</span>
+                }
               </span>
             </td>
             <td data-label="Validità" class="cruscotto-validity">

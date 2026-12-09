@@ -1,5 +1,6 @@
 
 import {of as observableOf, Observable} from 'rxjs';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
@@ -81,8 +82,18 @@ export class RuoloService extends CommonService<Ruolo> {
     return this.getBoolean('/isSuperUtente', new HttpParams());
   }
 
+  /**
+   * Ruoli assegnati automaticamente dal ruolo gruppo indicato.
+   * Il backend lo consente solo ad alcuni profili (es. manager di contesto): per gli altri risponde 403.
+   * In quel caso, come per ogni altro errore, si restituisce una lista vuota senza mostrare messaggi:
+   * la sezione resta semplicemente vuota.
+   */
   public getRuoliAssegnati(sigla: string): Observable<Ruolo[]> {
-    return this.getArray('/ruoliassegnati', new HttpParams()
-      .set('siglaRuolo', sigla));
+    const params = new HttpParams().set('siglaRuolo', sigla);
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.get<any[]>(apiBase + this.getRequestMapping() + '/ruoliassegnati', {params})),
+      map(result => (result || []).map(item => this._buildInstance(item))),
+      catchError(() => observableOf([] as Ruolo[]))
+    );
   }
 }

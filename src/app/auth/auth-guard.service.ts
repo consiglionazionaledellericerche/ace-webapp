@@ -6,6 +6,7 @@ import {CommonService} from '../common/controller/common.service';
 import {Observable} from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
 import { AuthService } from './auth.service';
+import { BackendStatusService, SERVIZIO_NON_DISPONIBILE } from '../core/backend-status/backend-status.service';
 
 
 @Injectable()
@@ -14,7 +15,8 @@ export class AuthGuard  {
   constructor(private router: Router,
               private authService: AuthService,
               protected injector: Injector,
-              protected apiMessageService: ApiMessageService) {}
+              protected apiMessageService: ApiMessageService,
+              private backendStatus: BackendStatusService) {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
 
@@ -28,9 +30,13 @@ export class AuthGuard  {
       if (result != null) {
         this.router.navigate(['/']);
         this.apiMessageService.sendMessage(MessageType.ERROR, 'Permessi non sufficienti');
+      } else if (this.backendStatus.unavailable()) {
+        // il controllo permessi è fallito perché il backend non risponde: pagina di cortesia, non il login
+        this.router.navigate(['/' + SERVIZIO_NON_DISPONIBILE]);
       } else {
         this.router.navigate(['auth/signin']);
       }
+      return false;
     }));
   }
 

@@ -6,6 +6,7 @@ import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@a
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { PwaUpdateToastComponent } from './core/pwa/pwa-update-toast.component';
+import { BackendStatusInterceptor } from './core/backend-status/backend-status.interceptor';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthModule, LogLevel, OidcSecurityService } from 'angular-auth-oidc-client';
 import { provideDesignAngularKit } from 'design-angular-kit';
@@ -83,6 +84,7 @@ export function oidcAuthority(value: string): string {
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true, deps: [Injector, OidcSecurityService] },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorHandlerInterceptor, multi: true, deps: [OidcSecurityService, ApiMessageService] },
+    { provide: HTTP_INTERCEPTORS, useClass: BackendStatusInterceptor, multi: true, deps: [Injector] },
   ],
   bootstrap: [AppComponent]
 })
