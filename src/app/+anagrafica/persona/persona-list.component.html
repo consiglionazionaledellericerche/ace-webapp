@@ -9,60 +9,61 @@
 
     <!-- Header : filtro e tasto new -->
     <app-list-header-layout>
-        <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline" [formGroup]="filterForm">
-            <app-control-select-model
-                [path]="entitaOrganizzativaService.getSelect2Mapping()"
-                [pathParams]="{'data': getFilterFormValueData()}"
-                [template]="entitaOrganizzativaSelect2"
-                [baseBuilder]="entitaOrganizzativaBuilder"
-                [inline]="true"
-                [noLabel]="true"
-                [prepend]="'cube'"
-                [showValidation]="false"
-                [allowClear]="true"
-                [placeholder]="'Tutte le entità organizzative'"
-                [ttip]="'entitaorganizzativa'"
-                formControlName="entitaorganizzativa">
-            </app-control-select-model>
-
-            <app-control-select-model
-                    [inline]="true"
-                    [noLabel]="true"
-                    [prepend]="'briefcase'"
-                    [showValidation]="false"
-                    [allowClear]="true"
-                    [placeholder]="'Dipendenti e Non Dipendenti'"
-                    [ttip]="'dipendente'"
-                    [enums]="dipendente"
-                    formControlName="dipendente">
-            </app-control-select-model>
-
-            <app-control-select-model
-                    [inline]="true"
-                    [noLabel]="true"
-                    [prepend]="'briefcase'"
-                    [showValidation]="false"
-                    [allowClear]="true"
-                    [placeholder]="'Tutti i tipi di contratto'"
-                    [ttip]="'tipocontratto'"
-                    [enums]="tipiContratto"
-                    formControlName="tipocontratto">
-            </app-control-select-model>
-
-            <app-control-datepicker formControlName="data"
-                                    [inline]="true" [noLabel]="true"
-                                    [showValidation]="false" [ttip]="'appartenenza'"></app-control-datepicker>
-
+        <form *ngIf="filterForm" (keydown.enter)="$event.preventDefault()" class="form-inline persona-filtri" [formGroup]="filterForm">
             <app-control-text formControlName="term" [inline]="true"
                                     [noLabel]="true" [prepend]="'search'" [placeholder]="'search'" [showValidation]="false">
             </app-control-text>
-            <div class="ms-auto">
+            <app-filtri-mobile [attivi]="filtriAttivi()">
+                <app-control-select-model
+                    [path]="entitaOrganizzativaService.getSelect2Mapping()"
+                    [pathParams]="{'data': getFilterFormValueData()}"
+                    [template]="entitaOrganizzativaSelect2"
+                    [baseBuilder]="entitaOrganizzativaBuilder"
+                    [inline]="true"
+                    [noLabel]="true"
+                    [prepend]="'cube'"
+                    [showValidation]="false"
+                    [allowClear]="true"
+                    [placeholder]="'Tutte le entità organizzative'"
+                    [ttip]="'entitaorganizzativa'"
+                    formControlName="entitaorganizzativa">
+                </app-control-select-model>
+
+                <app-control-select-model
+                        [inline]="true"
+                        [noLabel]="true"
+                        [prepend]="'briefcase'"
+                        [showValidation]="false"
+                        [allowClear]="true"
+                        [placeholder]="'Dipendenti e Non Dipendenti'"
+                        [ttip]="'dipendente'"
+                        [enums]="dipendente"
+                        formControlName="dipendente">
+                </app-control-select-model>
+
+                <app-control-select-model
+                        [inline]="true"
+                        [noLabel]="true"
+                        [prepend]="'briefcase'"
+                        [showValidation]="false"
+                        [allowClear]="true"
+                        [placeholder]="'Tutti i tipi di contratto'"
+                        [ttip]="'tipocontratto'"
+                        [enums]="tipiContratto"
+                        formControlName="tipocontratto">
+                </app-control-select-model>
+
+                <app-control-datepicker formControlName="data"
+                                        [inline]="true" [noLabel]="true"
+                                        [showValidation]="false" [ttip]="'appartenenza'"></app-control-datepicker>
+            </app-filtri-mobile>
+            <div class="ms-auto persona-actions">
                 <app-button-new [active]="canCreate" class="me-2" [route]="'create'"></app-button-new>
                 <div class="btn-group" dropdown placement="bottom right">
                     <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
                             aria-controls="dropdown-basic">
                         <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
-                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv
+                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> <span class="d-none d-sm-inline">Estrazione </span>csv
                     </button>
                     <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
                         role="menu" aria-labelledby="button-basic">
@@ -93,16 +94,19 @@
                      [count]="count" (onChangePage)="onChangePage($event)" [hasEditValoreAttributo]="true">
         <li *ngFor="let item of items" [ngClass]="listItemClasses()">
             <app-list-item [item]="item" (onDelete)="onDelete(item.getId())" [noEdit]="false">
-                <div class="col-sm">
-                    <em tooltip="{{ 'matricola' | translate }}"
-                        placement="right"
-                        triggers="mouseenter:mouseleave">{{ item.matricola }}</em>
-                </div>
-                <div class="col-sm-6">
-                    {{ item.getLabel() }}
-                </div>
-                <div class="col-sm">
-                    {{ item.username }}
+                <!-- scheda (smartphone): iniziali, nome e, su una riga, username, matricola e sede -->
+                <div class="persona-card">
+                    <span class="persona-avatar" aria-hidden="true">{{ iniziali(item) }}</span>
+                    <div class="persona-card-main">
+                        <div class="persona-card-name">{{ item.getLabel() }}</div>
+                        <div class="persona-card-meta">
+                            <span *ngIf="item.username"><i class="fa fa-user-o" aria-hidden="true"></i> {{ item.username }}</span>
+                            <span *ngIf="item.matricola"><span class="visually-hidden">{{ 'matricola' | translate }}</span>
+                                <i class="fa fa-id-badge" aria-hidden="true"></i> {{ item.matricola }}</span>
+                            <span *ngIf="item.sede?.sigla"><i class="fa fa-map-marker" aria-hidden="true"></i> {{ item.sede.sigla }}</span>
+                        </div>
+                    </div>
+                    <span *ngIf="item.dipendente === false" class="persona-card-badge">Non dip.</span>
                 </div>
             </app-list-item>
         </li>

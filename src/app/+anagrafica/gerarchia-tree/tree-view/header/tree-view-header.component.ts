@@ -9,7 +9,7 @@ import {TreeViewModel} from '../model/tree-view.model';
         <ng-container *ngIf="tree.getSize(); else nessuna">Mostrate <span class="fw-bold">{{ tree.getSize() }}</span> occorrenze.</ng-container>
         <ng-template #nessuna>Nessuna occorrenza rilevata.</ng-template>
       </p>
-      <div class="d-flex align-items-end gap-2">
+      <div class="tree-tools d-flex align-items-end gap-2">
         <div class="tree-search input-group">
           <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"></i></span>
           <input class="form-control" type="search"
@@ -30,7 +30,9 @@ import {TreeViewModel} from '../model/tree-view.model';
     styles: [
         '.tree-search { width: 260px; flex-wrap: nowrap; }',
         '.tree-search .form-control { border-bottom: 1px solid #5d7083; }',
-        '.btn-tree { white-space: nowrap; }'
+        '.btn-tree { white-space: nowrap; }',
+        '@media (max-width: 767.98px) { .tree-tools { width: 100%; } .tree-search { width: auto; flex: 1 1 auto; min-width: 0; }'
+          + ' .btn-tree { flex: 0 0 auto; padding: .35rem .6rem; } }'
     ],
     standalone: false
 })

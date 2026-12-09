@@ -4,34 +4,27 @@ import {Legend} from '../../../common/model/legend.model';
 @Component({
     selector: 'app-layout-legend',
     template: `
-        <div *ngIf="legend" class="btn-group">
-          <div class="magic-menu-container">
-            <i class="fa fa-2x fa-list-ul text-secondary pe-2 pb-1"></i>
-
-            <div class="card magic-menu ">
-              <div class="container mt-1 mb-1">
-              <!-- Legend items -->
-                <p>
-                  <strong>Legenda</strong>
-                </p>
-
-              <span *ngFor="let leg of legend" class="d-inline-block mb-2">
-                <span class="me-2">
-                  <i class="fa fa-{{ leg.icon }}" aria-hidden="true" [ngStyle]="{'color': leg.entity.colore}"></i>
-                  <em>{{ leg.entity.getLabel() }}</em>
-                </span>
-                <br>
-              </span>
-            </div>
-
-          </div>
-        </div>
-
+        <ng-container *ngIf="legend">
+          <!-- pulsante con popover: funziona anche al tocco (prima la legenda compariva solo al passaggio del mouse) -->
+          <button type="button" class="btn btn-outline-secondary btn-sm legend-btn"
+                  [popover]="legendTpl" popoverTitle="Legenda" placement="bottom" containerClass="legend-popover"
+                  [outsideClick]="true" container="body" aria-label="Legenda delle tipologie">
+            <i class="fa fa-list-ul" aria-hidden="true"></i><span class="d-none d-lg-inline ms-1">Legenda</span>
+          </button>
+          <ng-template #legendTpl>
+            <ul class="legend-list">
+              <li *ngFor="let leg of legend">
+                <i class="fa fa-fw fa-{{ leg.icon }}" aria-hidden="true" [ngStyle]="{'color': leg.entity.colore}"></i>
+                {{ leg.entity.getLabel() }}
+              </li>
+            </ul>
+          </ng-template>
+        </ng-container>
     `,
     styles: [
-        '.magic-menu-container { position: relative; z-index: initial; }',
-        'div.magic-menu { display: none; position: absolute; z-index: 10; width: 250px; }',
-        '.magic-menu-container:hover .magic-menu { display: block; left: 0px; top: 35px; }'
+        '.legend-btn { white-space: nowrap; }',
+        '.legend-list { list-style: none; padding: 0; margin: 0; max-height: 60vh; overflow-y: auto; }',
+        '.legend-list li { padding: .15rem 0; font-size: .9rem; white-space: nowrap; }'
     ],
     standalone: false
 })

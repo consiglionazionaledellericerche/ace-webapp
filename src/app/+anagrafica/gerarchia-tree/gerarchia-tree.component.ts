@@ -35,61 +35,67 @@ import { saveAs } from 'file-saver';
     <div *ngIf="form && tree">
 
       <app-list-header-layout>
-        <form [formGroup]="form" class="form-inline" (ngSubmit)="update()">
+        <form [formGroup]="form" class="gt-toolbar" (ngSubmit)="update()">
 
-          <app-layout-legend [legend]="getLegend()"></app-layout-legend>
+          <div class="gt-field gt-tipo">
+            <app-control-select-model
+              [inline]="true"
+              label="tipogerarchia"
+              [noLabel]="true"
+              [prepend]="'sitemap'"
+              [ttip]="'tipogerarchia'"
+              [items]="tipiGerarchia"
+              [showValidation]="false"
+              formControlName="tipoGerarchia"
+            >
+            </app-control-select-model>
+          </div>
+          <div class="gt-field gt-data">
+            <app-control-datepicker
+              [inline]="true"
+              [noLabel]="true"
+              [ttip]="'validita'"
+              [showValidation]="false"
+              formControlName="data"
+            >
+            </app-control-datepicker>
+          </div>
 
-          <app-control-select-model
-            [inline]="true"
-            label="tipogerarchia"
-            [noLabel]="true"
-            [prepend]="'sitemap'"
-            [ttip]="'tipogerarchia'"
-            [items]="tipiGerarchia"
-            [showValidation]="false"
-            formControlName="tipoGerarchia"
-          >
-          </app-control-select-model>
-          <ng-template #popTemplate><h6>Ultimo id NSIP utilizzato <span class="text-info">{{lastIdNSIP}}</span></h6></ng-template>
-          <i class="fa fa-2x fa-sort-amount-asc fa-rotate-180 text-info ms-1 me-1" [popover]="popTemplate"></i>
-          <app-control-datepicker
-            [inline]="true"
-            [noLabel]="true"
-            [ttip]="'validita'"
-            [showValidation]="false"
-            formControlName="data"
-          >
-          </app-control-datepicker>
-
-          <div class="btn-group ms-auto" dropdown placement="bottom right" *ngIf="hasGrantEditEntitaOrganizzativa()">
-            <button id="button-basic" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
-                    aria-controls="dropdown-basic">
-              <i class="fa fa-plus"></i> Nuova radice
+          <div class="gt-buttons">
+            <app-layout-legend [legend]="getLegend()"></app-layout-legend>
+            <ng-template #popTemplate>Ultimo Id NSIP utilizzato: <strong>{{ lastIdNSIP }}</strong></ng-template>
+            <button type="button" class="btn btn-outline-secondary btn-sm" [popover]="popTemplate" [outsideClick]="true"
+                    placement="bottom" container="body" aria-label="Ultimo Id NSIP utilizzato">
+              <i class="fa fa-sort-numeric-desc" aria-hidden="true"></i><span class="d-none d-lg-inline ms-1">Ultimo Id NSIP</span>
             </button>
 
-            <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
-                role="menu" aria-labelledby="button-basic">
-              <li role="menuitem">
-                <a [routerLink]="['tree-wizard']"
-                   [queryParams]="nuovaEntitaParams()"
-                   class="dropdown-item">
-                  <i class="fa fa-plus"></i> Crea nuova entita organizzativa
-                </a>
-              </li>
-              <li class="divider dropdown-divider"></li>
-              <li role="menuitem">
-                <a [routerLink]="['entitaorganizzativa']"
-                   [queryParams]="entitaEsistenteParams()"
-                   class="dropdown-item">
-                  <i class="fa fa-link"></i> Associa entita organizzativa esistente
-                </a>
-              </li>
-            </ul>
-          </div>
-          <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
-          <!--<app-button-new class="" [title]="'Nuova radice'" [route]="'tree-wizard'"-->
-                          <!--[queryParams]="getNewRootQueryParams()"></app-button-new>-->
+            <div class="btn-group ms-auto" dropdown placement="bottom right" *ngIf="hasGrantEditEntitaOrganizzativa()">
+              <button id="button-basic" dropdownToggle type="button" class="btn btn-outline-primary btn-sm dropdown-toggle"
+                      aria-controls="dropdown-basic">
+                <i class="fa fa-plus" aria-hidden="true"></i> Nuova radice
+              </button>
 
+              <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
+                  role="menu" aria-labelledby="button-basic">
+                <li role="menuitem">
+                  <a [routerLink]="['tree-wizard']"
+                     [queryParams]="nuovaEntitaParams()"
+                     class="dropdown-item">
+                    <i class="fa fa-plus"></i> Crea nuova entita organizzativa
+                  </a>
+                </li>
+                <li class="divider dropdown-divider"></li>
+                <li role="menuitem">
+                  <a [routerLink]="['entitaorganizzativa']"
+                     [queryParams]="entitaEsistenteParams()"
+                     class="dropdown-item">
+                    <i class="fa fa-link"></i> Associa entita organizzativa esistente
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <app-button-csv [loading]="loadingCsv" (click)="getCsv()"></app-button-csv>
+          </div>
         </form>
       </app-list-header-layout>
 
@@ -104,6 +110,16 @@ import { saveAs } from 'file-saver';
     <br>
     <br>
   `,
+    styles: [`
+      .gt-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; width: 100%; }
+      .gt-field { flex: 1 1 14rem; min-width: 0; }
+      .gt-data { flex: 0 1 12rem; }
+      .gt-buttons { display: flex; align-items: center; gap: .5rem; flex: 1 1 auto; justify-content: flex-end; }
+      @media (max-width: 767.98px) {
+        .gt-field, .gt-data { flex: 1 1 100%; }
+        .gt-buttons { flex-basis: 100%; }
+      }
+    `],
     standalone: false
 })
 export class GerarchiaTreeComponent implements OnInit {

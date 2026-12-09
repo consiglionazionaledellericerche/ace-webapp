@@ -99,6 +99,23 @@ export class PersonaListComponent extends CommonListComponent<Persona> implement
     return GerarchiaTreeComponent.handleBackFragment(this.back, this.entorgGerarchiaSearch);
   }
 
+  /** filtri secondari impostati (per il contatore del pulsante "Filtri" su smartphone) */
+  filtriAttivi(): number {
+    if (!this.filterForm) {
+      return 0;
+    }
+    return ['entitaorganizzativa', 'dipendente', 'tipocontratto']
+      .filter(nome => {
+        const valore = this.filterForm.controls[nome]?.value;
+        return valore !== null && valore !== undefined && valore !== '';
+      }).length;
+  }
+
+  iniziali(persona): string {
+    const iniziale = (testo: string) => (testo || '').trim().charAt(0).toUpperCase();
+    return (iniziale(persona.cognome) + iniziale(persona.nome)) || '?';
+  }
+
   getFilterFormValueData() {
     return this.filterForm.value.data;
  }

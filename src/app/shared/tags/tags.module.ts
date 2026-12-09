@@ -35,6 +35,7 @@ import {ListItemComponent} from './list/list-item.component';
 import {ButtonCrudComponent} from './buttons/button-crud.component';
 import {ButtonDeleteComponent} from './buttons/button-delete.component';
 import {ListHeaderLayoutComponent} from './list/list-header-layout.component';
+import {FiltriMobileComponent} from './list/filtri-mobile.component';
 import {EditHeaderLayoutComponent} from './layout/layout-edit-header.component';
 import {FormTemplateCheckboxComponent} from './forms/form-template-checkbox.component';
 import {ShowEnumComponent} from './show/show-enum.component';
@@ -110,6 +111,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     // List
     ListLayoutComponent,
     ListHeaderLayoutComponent,
+    FiltriMobileComponent,
     ListItemComponent,
     TableItemComponent,
 
@@ -205,6 +207,7 @@ import { FooterLayoutComponent } from './layout/layout-footer.component';
     // List
     ListLayoutComponent,
     ListHeaderLayoutComponent,
+    FiltriMobileComponent,
     ListItemComponent,
     TableItemComponent,
 
