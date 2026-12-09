@@ -84,6 +84,8 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
 
   /** Ruoli raggruppati per contesto, calcolati una volta a ogni caricamento (non a ogni ciclo di rendering). */
   public groups: CruscottoGroup[] = [];
+  /** l'utente corrente non ha le abilitazioni per vedere i ruoli dell'utenza scelta */
+  public nonAbilitato = false;
   public loading = false;
 
   public loadItems(): Observable<any> {
@@ -95,9 +97,11 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
       return of(null);
     }
     this.loading = true;
-    return this.service.getAllRuoliAttivi(this.utenteSearch.getId()).pipe(
-      catchError(() => of([] as Cruscotto[])),
-      switchMap(allRuoli => {
+    this.nonAbilitato = false;
+    return this.service.getRuoliAttiviCruscotto(this.utenteSearch.getId()).pipe(
+      switchMap(risposta => {
+        this.nonAbilitato = risposta.nonAbilitato;
+        const allRuoli = risposta.ruoli;
         const contesto = this.filterForm ? this.filterForm.controls.contestoFilter.value : null;
         this.setItems(allRuoli.filter(cruscotto => !contesto || cruscotto.ruolo.contesto.sigla === contesto.sigla));
         this.loading = false;

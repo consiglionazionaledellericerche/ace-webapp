@@ -48,7 +48,13 @@
     <i class="fa fa-users" aria-hidden="true"></i>
     <p>Scegli un utente per vedere i ruoli che ha in ciascuna applicazione.</p>
   </div>
-  <div *ngIf="utenteSearch && !items.length" class="cruscotto-empty">
+  <div *ngIf="utenteSearch && nonAbilitato" class="cruscotto-empty">
+    <i class="fa fa-lock" aria-hidden="true"></i>
+    <p>Non hai le abilitazioni per vedere i ruoli assegnati a <strong>{{ utenteSearch.getLabel() }}</strong>.</p>
+    <p class="small">Per consultare i ruoli di qualunque utenza serve il ruolo <em>Consultazione Ruoli</em>;
+      i manager e i gestori di contesto vedono i ruoli dei propri contesti.</p>
+  </div>
+  <div *ngIf="utenteSearch && !nonAbilitato && !items.length" class="cruscotto-empty">
     <i class="fa fa-graduation-cap" aria-hidden="true"></i>
     <p><strong>{{ utenteSearch.getLabel() }}</strong> non ha ruoli attivi<ng-container *ngIf="filterForm?.controls.contestoFilter.value"> nel contesto scelto</ng-container>.</p>
   </div>
