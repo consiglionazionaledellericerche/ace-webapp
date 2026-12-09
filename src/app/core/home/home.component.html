@@ -19,6 +19,23 @@
     <div class="callout-title">Accesso richiesto</div>
     <p>Per consultare e gestire l'anagrafica <a routerLink="/auth/signin">accedi con le tue credenziali</a>.</p>
   </div>
+} @else if (senzaAccesso) {
+  <!-- utenza autenticata ma senza alcuna funzione disponibile in ACE -->
+  <div class="home-noaccess" role="status">
+    <div class="home-noaccess-icon" aria-hidden="true"><i class="fa fa-lock"></i></div>
+    <div>
+      <h2 class="home-noaccess-title">Non hai ancora accesso alle funzioni di ACE</h2>
+      <p>
+        L'accesso è riuscito@if (username) { come <strong>{{ username }}</strong>}, ma alla tua utenza non è
+        assegnato nessun ruolo che permetta di consultare o gestire l'anagrafica.
+      </p>
+      <p>
+        Se ti serve accedere, chiedi l'abilitazione al referente della tua struttura o al gestore
+        dell'applicazione per cui ti è stato indicato di usare ACE. Una volta assegnato il ruolo,
+        esci ed entra di nuovo per vedere le nuove funzioni.
+      </p>
+    </div>
+  </div>
 } @else if (!sections.length) {
   <div class="d-flex align-items-center gap-3 my-5 text-secondary" role="status">
     <div class="progress-spinner progress-spinner-active progress-spinner-sm"></div>

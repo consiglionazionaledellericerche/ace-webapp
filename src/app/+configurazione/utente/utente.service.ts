@@ -3,7 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import {CommonService} from '../../common/controller/common.service';
 
 import {ApiMessageService} from '../../core/api-message.service';
-import {Observable} from 'rxjs';
+import {Observable, of} from 'rxjs';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Router} from '@angular/router';
 import {JsonBaseBuilder} from '../../common/builder/json-base-builder';
 import {ConfigService} from '../../core/config.service';
@@ -53,6 +54,17 @@ export class UtenteService extends CommonService<Utente> {
 
   public getTable(items: Utente[]): Table {
     return Table.buildBaseTable(Utente.getTableKeys(), items);
+  }
+
+  /**
+   * true se l'utenza esiste in ACE ed è leggibile dall'utente corrente, false altrimenti (403/404/errore),
+   * senza mostrare notifiche: usato dall'header per sapere se l'utente è un utente ACE.
+   */
+  public isUtenteAce(username: string): Observable<boolean> {
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.get(apiBase + this.getRequestMapping() + '/' + encodeURIComponent(username))),
+      map(result => !!result),
+      catchError(() => of(false)));
   }
 
   public byUsername(username: string): Observable<Utente> {

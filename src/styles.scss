@@ -1015,3 +1015,28 @@ input.native-date {
 /* Cruscotto: tipologia (icona) e Id NSIP in fondo */
 .scope-tipo { margin-right: .35rem; cursor: help; }
 .scope-idnsip { margin-left: .4rem; margin-right: 0; }
+
+/* Home: utenza senza funzioni disponibili */
+.home-noaccess {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin: 2.5rem 0;
+  padding: 1.75rem;
+  border-radius: 8px;
+  background: #fff;
+  border-left: 4px solid var(--app-primary, #b81c2a);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+}
+.home-noaccess p { color: #455b71; max-width: 48rem; }
+.home-noaccess-title { font-size: 1.35rem; color: #17324d; margin-bottom: .75rem; }
+.home-noaccess-icon {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--app-primary-lighter, #f9e8ea); color: var(--app-primary, #b81c2a); font-size: 1.5rem;
+}
+@media (max-width: 575.98px) {
+  .home-noaccess { flex-direction: column; padding: 1.25rem; }
+}
+.home-noaccess p:last-child { margin-bottom: 0; }

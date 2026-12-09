@@ -117,7 +117,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
           this.authenticated = valid;
           if (valid) {
             this.authService.userActivated.next(user);
-            this.utenteService.byUsername(user.username).subscribe(() => this.aceUser = true);
+            this.utenteService.isUtenteAce(user.username).subscribe(aceUser => this.aceUser = aceUser);
           }
         }));
       // Al ritorno dal login (?code=...) lo scambio del codice lo fa già AutoLoginAllRoutesGuard: un secondo

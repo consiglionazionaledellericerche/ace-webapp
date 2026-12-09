@@ -19,6 +19,9 @@ export class MenuService {
 
   public navbarMenu: NavbarMenu = null;
 
+  /** true quando i permessi delle voci di menu sono stati verificati dal backend */
+  public evaluated = false;
+
   public constructor(private injector: Injector,
                      private configService: ConfigService,
                      private apiMessageService: ApiMessageService,
@@ -26,6 +29,7 @@ export class MenuService {
 
   public destroyNavbar() {
     this.navbarMenu = null;
+    this.evaluated = false;
     this.navbarEvaluated.next(this.navbarMenu);
   }
 
@@ -130,6 +134,7 @@ export class MenuService {
 
     this.getPermittedPaths(this.navbarMenu.getPaths(this.injector)).subscribe(permittedPaths => {
       this.navbarMenu.evaluate(permittedPaths);
+      this.evaluated = true;
       this.navbarEvaluated.next(this.navbarMenu);
     });
   }

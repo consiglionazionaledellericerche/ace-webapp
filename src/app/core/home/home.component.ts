@@ -60,6 +60,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   public sections: HomeSection[] = [];
   public authenticated = false;
   public evaluated = false;
+  public username = '';
 
   private readonly subscriptions = new Subscription();
 
@@ -75,7 +76,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     } else {
       this.authenticated = this.authService.getToken() != null;
     }
-    this.subscriptions.add(this.authService.userActivated.subscribe(user => this.authenticated = !!user));
+    if (this.authenticated || this.oidcEnable) {
+      this.subscriptions.add(this.authService.getUser().subscribe(user => this.username = user?.username?.trim() || this.username));
+    }
+    this.subscriptions.add(this.authService.userActivated.subscribe(user => {
+      this.authenticated = !!user;
+      this.username = user?.username || '';
+    }));
     if (this.menuService.navbarMenu) {
       this.build(this.menuService.navbarMenu);
     }
@@ -99,7 +106,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.sections = navbarMenu.menus
       .map(menu => ({ name: menu.name, items: this.leaves(menu) }))
       .filter(section => section.items.length);
-    this.evaluated = this.sections.length > 0 || navbarMenu.menus.some(menu => menu.isActive());
+    this.evaluated = this.menuService.evaluated || this.sections.length > 0;
+  }
+
+  /** Permessi verificati e nessuna funzione disponibile: l'utenza non ha ruoli in ACE. */
+  get senzaAccesso(): boolean {
+    return this.authenticated && this.evaluated && !this.sections.length;
   }
 
   private leaves(menu: Menu, group?: string): HomeEntry[] {
