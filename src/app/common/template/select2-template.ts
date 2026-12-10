@@ -7,7 +7,7 @@ import {Helpers} from '../helpers/helpers';
 export class Select2Template {
 
   private static entitaOrganizzativaIcon(entity): string {
-    const color = entity.tipo.colore;
+    const color = entity.tipo ? entity.tipo.colore : null;
     const html =  Select2Template.icon('cube', color);
     return html;
   }
@@ -26,14 +26,26 @@ export class Select2Template {
       + descr + '</span>';
   }
 
-  private static escapeHtml(value: string): string {
+  /**
+   * Codifica i caratteri speciali HTML. Tutti i valori che arrivano dal backend e finiscono nei template
+   * devono passare da qui: l'HTML generato viene inserito nel DOM senza sanificazione (select2, tabelle).
+   */
+  public static escapeHtml(value: any): string {
+    if (value === null || value === undefined) {
+      return '';
+    }
     return String(value)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /** Colore ammesso in un attributo style: esadecimale o nome semplice, altrimenti il colore di default. */
+  private static safeColor(color: any, fallback = 'inherit'): string {
+    return /^#?[0-9A-Za-z]{1,20}$/.test(color || '') ? color : fallback;
+  }
+
   private static bootstrapTooltip(label: string) {
-    return 'data-bs-toggle="\tooltip\" data-placement=\"right\" data-trigger="hover" title="' + label + '\"';
+    return ' data-bs-toggle="tooltip" data-placement="right" data-trigger="hover" title="' + Select2Template.escapeHtml(label) + '"';
   }
 
   public static entitaOrganizzativa(entity, selection: boolean, placeholder: string, showAsList: boolean): string {
@@ -47,36 +59,36 @@ export class Select2Template {
     } else if (selection) {
       let html = Select2Template.entitaOrganizzativaIcon(entity);
       if (entity.idnsip) {
-        html = html + ' ' + entity.idnsip;
+        html = html + ' ' + Select2Template.escapeHtml(entity.idnsip);
       }
-      html = html + ' - ' + entity.denominazione;
+      html = html + ' - ' + Select2Template.escapeHtml(entity.denominazione);
       return  html;
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '>'
+        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.tipo ? entity.tipo.descr : '') + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.entitaOrganizzativaIcon(entity) + '</div><div>';
-      html = html + '<span><small> ' + entity.denominazione + '</small></span>';
+      html = html + '<span><small> ' + Select2Template.escapeHtml(entity.denominazione) + '</small></span>';
       if (entity.sigla || entity.idnsip || entity.cdsuo) {
         html = html + '<br>';
       }
       if (entity.sigla) {
-        html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
+        html = html + '<span><small>  ' + Select2Template.escapeHtml(entity.sigla) + '</small> </span>';
       }
       if (entity.idnsip) {
-        html = html + '<span><small>  <b>IdNsip:</b>' + entity.idnsip + '</small> </span>';
+        html = html + '<span><small>  <b>IdNsip:</b>' + Select2Template.escapeHtml(entity.idnsip) + '</small> </span>';
       }
       if (entity.cdsuo) {
-        html = html + '<span><small>  <b>CDSUO:</b>' + entity.cdsuo + '</small> </span>';
+        html = html + '<span><small>  <b>CDSUO:</b>' + Select2Template.escapeHtml(entity.cdsuo) + '</small> </span>';
       }
       if (entity.getLabelCurrentFascia()) {
-        html = html + '<span><small>  ' + entity.getLabelCurrentFascia() + '</small> </span>';
+        html = html + '<span><small>  ' + Select2Template.escapeHtml(entity.getLabelCurrentFascia()) + '</small> </span>';
       }
       html = html + '<div class="ace-eo-luogo-tipo">';
       if (entity.indirizzoPrincipale) {
-        html = html + '<span><small>' + Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
-          entity.indirizzoPrincipale.siglaProvincia) + '</small></span>';
+        html = html + '<span><small>' + Select2Template.escapeHtml(Indirizzo.getLabelComune(entity.indirizzoPrincipale.comune,
+          entity.indirizzoPrincipale.siglaProvincia)) + '</small></span>';
       }
       html = html + Select2Template.entitaOrganizzativaTipoBadge(entity) + '</div>';
       html = html + '</div></div>';
@@ -86,8 +98,8 @@ export class Select2Template {
   }
 
   public static entitaOrganizzativaRow(entity) {
-    let html = '<div ' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '> ';
-    html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + entity.denominazione + '</div>';
+    let html = '<div' + Select2Template.bootstrapTooltip(entity.tipo ? entity.tipo.descr : '') + '> ';
+    html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + Select2Template.escapeHtml(entity.denominazione) + '</div>';
     return html;
   }
 
@@ -112,10 +124,10 @@ export class Select2Template {
   }
 
   public static entitaOrganizzativaSiglaCityRow(entity) {
-    let html = '<div ' + Select2Template.bootstrapTooltip(entity.tipo.descr) + '> ';
-    html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + entity.sigla;
+    let html = '<div' + Select2Template.bootstrapTooltip(entity.tipo ? entity.tipo.descr : '') + '> ';
+    html = html + Select2Template.entitaOrganizzativaIcon(entity) + ' ' + Select2Template.escapeHtml(entity.sigla);
     if (entity.indirizzoPrincipale) {
-      html = html + ' - ' + entity.indirizzoPrincipale.getLabelComune();
+      html = html + ' - ' + Select2Template.escapeHtml(entity.indirizzoPrincipale.getLabelComune());
     }
     html = html + '</div>';
     return html;
@@ -123,7 +135,8 @@ export class Select2Template {
 
 
   public static icon(faicon, color) {
-    return '<i class=\"fa fa-' + faicon + '\" aria-hidden=\"true\" style=\"color:' + color + ';\"></i>';
+    const fa = /^[a-z0-9-]+$/.test(faicon || '') ? faicon : 'circle';
+    return '<i class=\"fa fa-' + fa + '\" aria-hidden=\"true\" style=\"color:' + Select2Template.safeColor(color) + ';\"></i>';
   }
 
 
@@ -193,20 +206,21 @@ export class Select2Template {
 
     // div indirizzo content
 
-    let html = via;
+    const e = Select2Template.escapeHtml;
+    let html = e(via);
     if (civico) {
-      html = html + ' ' + civico + ' ';
+      html = html + ' ' + e(civico) + ' ';
     }
     if (comune || provincia || cap) {
       html = html + ' - <span><small> ';
       if (comune) {
-        html = html + comune;
+        html = html + e(comune);
       }
       if (provincia) {
-        html = html + ' (' + provincia + ') ';
+        html = html + ' (' + e(provincia) + ') ';
       }
       if (cap) {
-        html = html + cap;
+        html = html + e(cap);
       }
       html = html + '</small></span>';
     }
@@ -234,10 +248,10 @@ export class Select2Template {
     // div contenuto
     html = html + '<div>';
 
-    html = html + '<em><small>' + entity.tipo.getLabel() + '</small></em><br>';
+    html = html + '<em><small>' + Select2Template.escapeHtml(entity.tipo.getLabel()) + '</small></em><br>';
 
     if (entity.descr) {
-      html = html + '<strong>' + entity.descr + '</strong><br>';
+      html = html + '<strong>' + Select2Template.escapeHtml(entity.descr) + '</strong><br>';
     }
     html = html + Select2Template.indirizzo(entity.getIndirizzoDisponibile()) + '<br>';
 
@@ -265,35 +279,35 @@ export class Select2Template {
     if (showAsList) {
       return null;
     } else if (selection) {
-      return Select2Template.personaIcon(entity, 'info') + ' ' + entity.getLabel();
+      return Select2Template.personaIcon(entity, 'info') + ' ' + Select2Template.escapeHtml(entity.getLabel());
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'info') + '</div><div class="w-100">';
-      html = html + '<span><small> ' + entity.getLabel() + '</small>';
+      html = html + '<span><small> ' + Select2Template.escapeHtml(entity.getLabel()) + '</small>';
       if (entity.dataNascita)
-        html = html + '<i><small> (' + Helpers.showDate(entity.dataNascita) + ')</small></i></span>';
+        html = html + '<i><small> (' + Select2Template.escapeHtml(Helpers.showDate(entity.dataNascita)) + ')</small></i></span>';
       if (entity.dipendente) {
         html = html + '<span class="float-end"><span class="badge bg-info"><small>dipendente</small></span></span>';
       }
       if (entity.sede)
-        html = html + '<br><span><small>' + entity.sede.getSigla() + '</small> </span>';
+        html = html + '<br><span><small>' + Select2Template.escapeHtml(entity.sede.getSigla()) + '</small> </span>';
       if (entity.matricola)
-        html = html + '<br><span><small><b>Matr:</b> ' + entity.matricola + '</small> </span>';
+        html = html + '<br><span><small><b>Matr:</b> ' + Select2Template.escapeHtml(entity.matricola) + '</small> </span>';
       if (entity.livelloProfilo) {
         if (entity.matricola)
           html = html + ' - ';
-        html = html + '<span><small>[' + entity.livelloProfilo + ']</small> </span>';
+        html = html + '<span><small>[' + Select2Template.escapeHtml(entity.livelloProfilo) + ']</small> </span>';
       }
       if (entity.siperRecapito) {
         if (entity.siperRecapito.getLabel())
-          html = html + '<br><span class="align-items-center">' + Select2Template.icon('home', 'info') + '<small class="ms-2">' + entity.siperRecapito.getLabel() + '</small> </span>';
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('home', 'info') + '<small class="ms-2">' + Select2Template.escapeHtml(entity.siperRecapito.getLabel()) + '</small> </span>';
         if (entity.siperRecapito.telefono)
-          html = html + '<br><span class="align-items-center">' + Select2Template.icon('phone', 'info') + '<small class="ms-2 me-2">' + entity.siperRecapito.telefono + '</small> </span>';
+          html = html + '<br><span class="align-items-center">' + Select2Template.icon('phone', 'info') + '<small class="ms-2 me-2">' + Select2Template.escapeHtml(entity.siperRecapito.telefono) + '</small> </span>';
         if (entity.siperRecapito.cellulare)
-          html = html + '<span class="align-items-center">' + Select2Template.icon('mobile', 'info') + '<small class="ms-2">' + entity.siperRecapito.cellulare + '</small> </span>';
+          html = html + '<span class="align-items-center">' + Select2Template.icon('mobile', 'info') + '<small class="ms-2">' + Select2Template.escapeHtml(entity.siperRecapito.cellulare) + '</small> </span>';
       }
 
       html = html + '</div></div>';
@@ -309,24 +323,24 @@ export class Select2Template {
     }
 
     if (selection) {
-      return Select2Template.personaIcon(entity, 'primary') + ' ' + entity.getLabel();
+      return Select2Template.personaIcon(entity, 'primary') + ' ' + Select2Template.escapeHtml(entity.getLabel());
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'primary') + '</div><div>';
-      html = html + '<span><small> ' + entity.getLabel() + '</small></span>';
+      html = html + '<span><small> ' + Select2Template.escapeHtml(entity.getLabel()) + '</small></span>';
       if (entity.persona) {
         html = html + '<br>';
-        html = html + '<span><small>  ' + entity.persona.getLabel() + '</small> </span>';
+        html = html + '<span><small>  ' + Select2Template.escapeHtml(entity.persona.getLabel()) + '</small> </span>';
       }
       if (entity.persona && entity.persona.sede) {
         html = html + '<br>';
-        html = html + '<span><small>  ' + entity.persona.sede.getSigla() + '</small> </span>';
+        html = html + '<span><small>  ' + Select2Template.escapeHtml(entity.persona.sede.getSigla()) + '</small> </span>';
       }
       if (entity.persona && entity.persona.matricola) {
-        html = html + '<br><span><small>  ' + entity.persona.matricola + '</small> </span>';
+        html = html + '<br><span><small>  ' + Select2Template.escapeHtml(entity.persona.matricola) + '</small> </span>';
       }
       html = html + '</div></div>';
 
@@ -348,21 +362,21 @@ export class Select2Template {
     if (showAsList) {
       return null;
     } else if (selection) {
-      return Select2Template.ruoloIcon('primary') + ' ' + entity.descr;
+      return Select2Template.ruoloIcon('primary') + ' ' + Select2Template.escapeHtml(entity.descr);
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.ruoloIcon('primary') + '</div><div>';
-      html = html + '<span><small> ' + entity.descr + '</small></span>';
+      html = html + '<span><small> ' + Select2Template.escapeHtml(entity.descr) + '</small></span>';
       if (entity.sigla) {
         html = html + '<br>';
-        html = html + '<span><small>Sigla: ' + entity.sigla + '</small> </span>';
+        html = html + '<span><small>Sigla: ' + Select2Template.escapeHtml(entity.sigla) + '</small> </span>';
       }
       if (detail && entity.contesto) {
         html = html + '<br>';
-        html = html + '<span><small>Contesto: ' + entity.contesto.sigla + '</small> </span>';
+        html = html + '<span><small>Contesto: ' + Select2Template.escapeHtml(entity.contesto.sigla) + '</small> </span>';
       }
       html = html + '</div></div>';
 
@@ -386,17 +400,17 @@ export class Select2Template {
     }
 
     if (selection) {
-      return Select2Template.contestoIcon('primary') + ' ' + entity.descr;
+      return Select2Template.contestoIcon('primary') + ' ' + Select2Template.escapeHtml(entity.descr);
     } else {
 
       let html =
         '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.contestoIcon('primary') + '</div><div>';
-      html = html + '<span><small> ' + entity.descr + '</small></span>';
+      html = html + '<span><small> ' + Select2Template.escapeHtml(entity.descr) + '</small></span>';
       if (entity.sigla) {
         html = html + '<br>';
-        html = html + '<span><small>  ' + entity.sigla + '</small> </span>';
+        html = html + '<span><small>  ' + Select2Template.escapeHtml(entity.sigla) + '</small> </span>';
       }
       html = html + '</div></div>';
 

@@ -188,6 +188,11 @@ export class TableItemComponent {
     return typeof(row.getRowValue(key).value) === 'boolean';
   }
 
+  /**
+   * L'HTML dei template (Select2Template) viene marcato come sicuro perché il sanitizer di Angular rimuoverebbe gli
+   * attributi style (colori delle icone). Per questo i template DEVONO codificare ogni valore che arriva dal backend
+   * con Select2Template.escapeHtml().
+   */
   public sanitizedTemplateValue(row, key) {
     const html =  row.getRowValue(key).template(row.getRowValue(key).value);
     const sanitized = this.sanitizer.bypassSecurityTrustHtml(html);

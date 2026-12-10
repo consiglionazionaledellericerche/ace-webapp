@@ -13,6 +13,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { map, switchMap } from 'rxjs/operators';
 import { Category } from './category.model';
 import { ApiMessageService, MessageType } from '../../core/api-message.service';
+import { Select2Template } from '../../common/template/select2-template';
+import { saveAs } from 'file-saver';
 
 @Component({
     selector: 'helpdesk',
@@ -64,15 +66,16 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
           return placeholder;
         }
     
+        const descrizione = Select2Template.escapeHtml(entity.descrizione);
         if (selection) {
-          return entity.descrizione;
+          return descrizione;
         } else {
     
           let html =
-            '<div class=\"d-sm-flex align-items-start>'
+            '<div class=\"d-sm-flex align-items-start\">'
             +   '<div class=\"me-1\">'
             +    '</div><div>';
-          html = html + '<span><small> ' + entity.descrizione + '</small></span>';
+          html = html + '<span><small> ' + descrizione + '</small></span>';
           html = html + '</div></div>';
           return html;
         }
@@ -179,25 +182,26 @@ export class HelpDeskComponent extends CommonEditComponent<Problem> implements O
     }
 
 
+    /**
+     * Apre l'allegato (base64) in una nuova scheda tramite un Blob URL.
+     * Il content type viene validato: i tipi che il browser eseguirebbe come pagina (HTML, SVG, XML...) vengono
+     * scaricati invece che aperti, così un allegato non può eseguire script nell'origine di ACE.
+     */
     openFile(contentType, data) {
-        let newVariable: any = window.navigator;
-        if (window.navigator && newVariable.msSaveOrOpenBlob) {
-            // To support IE and Edge
-            var byteCharacters = atob(data);
-            var byteNumbers = new Array(byteCharacters.length);
-            for (var i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
-            }
-            var byteArray = new Uint8Array(byteNumbers);
-            var blob = new Blob([byteArray], {
-                type: contentType
-            });
-            newVariable.msSaveOrOpenBlob(blob);
+        const byteCharacters = atob(data);
+        const byteArray = new Uint8Array(byteCharacters.length);
+        for (let i = 0; i < byteCharacters.length; i++) {
+            byteArray[i] = byteCharacters.charCodeAt(i);
+        }
+        const type = /^[\w.+-]+\/[\w.+-]+$/.test(contentType || '') ? contentType.toLowerCase() : 'application/octet-stream';
+        const viewable = /^(image\/(png|jpe?g|gif|webp|bmp)|application\/pdf|text\/plain)$/.test(type);
+        const blob = new Blob([byteArray], {type: viewable ? type : 'application/octet-stream'});
+        if (viewable) {
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank', 'noopener');
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
         } else {
-            // Other browsers
-            var fileURL = "data:" + contentType + ";base64," + data;
-            var win = window.open();
-            win.document.write('<iframe src="' + fileURL + '" frameborder="0" style="border:0; top:0px; left:0px; bottom:0px; right:0px; width:100%; height:100%;" allowfullscreen></iframe>');
+            saveAs(blob, this.allegatoFileName || 'allegato');
         }
     }
 

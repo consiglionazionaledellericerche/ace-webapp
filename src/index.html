@@ -19,10 +19,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ACE">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <script>
-    // il browser può proporre l'installazione prima che Angular sia avviato: l'evento viene conservato per l'avviso in home
-    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); window.__aceInstallPrompt = event; });
-  </script>
+  <!-- il browser può proporre l'installazione prima che Angular sia avviato: l'evento viene conservato per l'avviso in home
+       (script esterno e non inline, per la Content-Security-Policy) -->
+  <script src="pwa-early.js"></script>
   <style>
     .app-loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; min-height: 100vh; }
     .app-loader img { width: 96px; height: 96px; animation: app-loader-pulse 1.6s ease-in-out infinite; }

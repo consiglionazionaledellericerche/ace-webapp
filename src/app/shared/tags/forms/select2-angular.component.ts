@@ -2,6 +2,7 @@ import {
   Input, Directive
 } from '@angular/core';
 import {Base} from '../../../common/model/base.model';
+import {Select2Template} from '../../../common/template/select2-template';
 import {AuthService} from '../../../auth/auth.service';
 import {ConfigService} from '../../../core/config.service';
 import {Helpers} from '../../../common/helpers/helpers';
@@ -81,6 +82,14 @@ export abstract class Select2AngularComponent extends FormCommonTag {
       return markup;
     };
 
+    // escapeMarkup restituisce il markup senza codificarlo (serve per i template HTML, che codificano da sé i valori):
+    // senza template il testo delle opzioni, che arriva dal backend, va quindi codificato qui.
+    if (!this.template) {
+      const escapeText = (data) => (data && data.loading) ? data.text : Select2Template.escapeHtml(data ? data.text : '');
+      obj['templateResult'] = escapeText;
+      obj['templateSelection'] = escapeText;
+    }
+
     if (this.template) {
       obj['templateResult'] = function(data) {
         if (data.loading) {
@@ -158,7 +167,7 @@ export abstract class Select2AngularComponent extends FormCommonTag {
   public transport(params, success, failure) {
     params.url = params.url + '?' + Helpers.objToQueryParam(this.pathParams);
     return this.authService.getRefreshedToken().subscribe( (tok) => {
-      params['headers'] = {'Authorization': 'Bearer' + tok.access_token};
+      params['headers'] = {'Authorization': 'Bearer ' + tok.access_token};
       const $request = $.ajax(params);
       $request.then(success);
       $request.fail(failure);
