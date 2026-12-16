@@ -150,6 +150,14 @@ export class MenuService {
       catchError(() => of(false)));
   }
 
+  /** Percorsi permessi tra quelli indicati, senza notifiche: in caso di errore nessuno. */
+  public permittedPaths(paths: string[]): Observable<string[]> {
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.post<string[]>(apiBase + ConfigService.ACE + '/v1/pcheck', { 'paths': paths })),
+      map(result => result || []),
+      catchError(() => of([] as string[])));
+  }
+
   private getPermittedPaths(paths: string[]): Observable<string[]> {
 
     return this.configService.getApiBase().pipe(switchMap((apiBase) => {

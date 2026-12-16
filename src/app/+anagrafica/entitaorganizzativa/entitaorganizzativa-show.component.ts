@@ -62,7 +62,12 @@ import {GerarchiaTreeComponent} from '../gerarchia-tree/gerarchia-tree.component
         <app-button-back [queryparams]="{ 'ref': showBackFragment()}" [route]="getBack()"></app-button-back>
       </app-buttons-layout>
 
-      <div class="card mt-2" *ngIf="trees">
+      <p *ngIf="gerarchiaNonDisponibile" class="text-secondary small mt-3">
+        <i class="fa fa-info-circle" aria-hidden="true"></i>
+        La gerarchia di questa entità organizzativa non è disponibile con le tue abilitazioni.
+      </p>
+
+      <div class="card mt-2" *ngIf="trees?.length">
         <div class="card-body">
           <h5 class="card-title"><i class="fa fa-info-circle" aria-hidden="true"></i> Info</h5>
 
@@ -96,18 +101,27 @@ export class EntitaOrganizzativaShowComponent extends CommonShowComponent<Entita
     this.entity = entity;
   }
 
+  /** la gerarchia non è stata caricata (permesso mancante o errore) */
+  public gerarchiaNonDisponibile = false;
+
   public isLoaded() {
     return this.trees && super.isLoaded();
   }
 
   public onEntityFetch() {
     if (this.entity) {
-      this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe(trees => {
-        this.trees = trees;
+      // se la gerarchia non è accessibile (es. 403) la scheda si mostra comunque, senza il riquadro della gerarchia
+      this.gerarchiaTreeService.treesByEntitaOrganizzativa(this.entity, new Date(), null).subscribe({
+        next: trees => this.trees = trees,
+        error: () => {
+          this.trees = [];
+          this.gerarchiaNonDisponibile = true;
+        }
       });
     }
     if (this.entity.entitaLocaleId) {
-      this.entitaLocaleService.getById(this.entity.entitaLocaleId).subscribe(entitaLocale => {
+      // dato accessorio (descrizione dell'entità locale): senza permesso si mostra solo l'indirizzo, senza errori
+      this.entitaLocaleService.getByIdSilenzioso(this.entity.entitaLocaleId).subscribe(entitaLocale => {
         this.entitaLocale = entitaLocale;
       });
     }

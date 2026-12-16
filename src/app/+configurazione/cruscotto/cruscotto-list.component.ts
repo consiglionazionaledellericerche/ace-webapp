@@ -18,6 +18,8 @@ import {catchError, switchMap} from 'rxjs/operators';
 import { Contesto } from '../contesto/contesto.model';
 import { Ruolo } from '../ruolo/ruolo.model';
 import { MenuService } from '../../core/header/menu.service';
+import { EntitaOrganizzativaService } from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
+import { RuoloUtenteService } from '../ruoloutente/ruoloutente.service';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 
 /** Ruoli attivi dell'utente in un contesto. */
@@ -25,6 +27,12 @@ export interface CruscottoGroup {
   contesto: Contesto;
   items: Cruscotto[];
 }
+
+/**
+ * Posizione verticale del cruscotto al momento del click su un link, per ritrovarla tornando con "Indietro".
+ * In memoria (vale finché l'app resta aperta) e legata all'indirizzo di ritorno.
+ */
+let posizioneRitorno: { url: string, y: number } = null;
 
 @Component({
     selector: 'app-cruscotto',
@@ -56,7 +64,8 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
                      protected changeDetector: ChangeDetectorRef,
                      protected navigationService: NavigationService,
                      protected apiMessageService: ApiMessageService,
-                     private menuService: MenuService) {
+                     private menuService: MenuService,
+                     private ruoloUtenteService: RuoloUtenteService) {
     super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
@@ -70,16 +79,99 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
     return this.authService.getUsername().pipe(switchMap((username:string) => {
       return this.utenteService.byUsername(username).pipe(switchMap(utente => {
         this.utenteSearch = utente;
+        this.idUtenteCorrente = utente?.getId();
         return this.menuService.isPermitted(this.utenteService.getApiPath() + '/select2');
       }), switchMap(canSearch => {
         this.canSearchUtenti = canSearch;
+        // ritorno da un link del cruscotto: si riapre l'utenza che si stava guardando
+        const idUtente = +this.route.snapshot.queryParamMap.get('utente');
+        if (canSearch && idUtente && idUtente !== this.utenteSearch?.getId()) {
+          return this.utenteService.getById(idUtente).pipe(
+            catchError(() => of(null)),
+            switchMap(utente => {
+              if (utente) {
+                this.utenteSearch = utente;
+              }
+              return of(true);
+            }));
+        }
+        return of(canSearch);
+      }), switchMap(() => {
+        return this.menuService.permittedPaths(Object.values(CruscottoListComponent.LINK_PATHS));
+      }), switchMap(permessi => {
+        Object.keys(CruscottoListComponent.LINK_PATHS).forEach(chiave =>
+          this.linkAttivi[chiave] = permessi.indexOf(CruscottoListComponent.LINK_PATHS[chiave]) !== -1);
 
         return this.contestoService.getAll().pipe(switchMap((result) => {
           this.contestiFilter = result;
+          const sigla = this.route.snapshot.queryParamMap.get('contesto');
+          this.contestoIniziale = sigla ? (result || []).find(contesto => contesto.sigla === sigla) || null : null;
           return of(null);
         }));
       }));  
     }));
+  }
+
+  /** Permessi di dettaglio che rendono attivi i link del cruscotto (verificati una volta all'apertura). */
+  private static readonly LINK_PATHS = {
+    ruolo: '/v1/' + RuoloService.ROUTE + '/{id}',
+    contesto: '/v1/' + ContestoService.ROUTE + '/{id}',
+    entita: '/v1/' + EntitaOrganizzativaService.ROUTE + '/{id}',
+    assegnazione: '/v1/' + RuoloUtenteService.ROUTE + '/{id}',
+  };
+
+  /** link attivi: senza il permesso il testo resta semplice testo */
+  public linkAttivi: { [chiave: string]: boolean } = { ruolo: false, contesto: false, entita: false, assegnazione: false };
+
+  private contestoIniziale: Contesto = null;
+  private idUtenteCorrente: number = null;
+
+  /** i propri ruoli non si modificano né si cancellano (la stessa regola è applicata dal backend) */
+  public ruoliPropri(): boolean {
+    return !!this.idUtenteCorrente && this.utenteSearch?.getId() === this.idUtenteCorrente;
+  }
+
+  /**
+   * Parametri dei link verso le risorse: returnUrl riporta al cruscotto con la stessa utenza e lo stesso
+   * contesto selezionati (usato dal pulsante "Indietro" delle pagine di dettaglio).
+   */
+  /** cancellazione di un'assegnazione diretta dalla riga, poi ricarica il cruscotto */
+  public elimina(ruoloutente: Cruscotto): void {
+    this.ruoloUtenteService.delete(ruoloutente.getId()).pipe(
+      switchMap(() => this.loadItems())
+    ).subscribe({
+      next: () => this.changeDetector.markForCheck(),
+      error: () => this.changeDetector.markForCheck()
+    });
+  }
+
+  /** al click su un link: ricorda dove si trovava la pagina */
+  public ricordaPosizione(): void {
+    posizioneRitorno = { url: this.ritorno().returnUrl, y: window.scrollY };
+  }
+
+  /** dopo il caricamento: se si torna allo stesso cruscotto, riporta la pagina alla posizione salvata */
+  private ripristinaPosizione(): void {
+    if (!posizioneRitorno || posizioneRitorno.url !== this.ritorno().returnUrl) {
+      return;
+    }
+    const y = posizioneRitorno.y;
+    posizioneRitorno = null;
+    // dopo il disegno delle righe (la lista viene ridisegnata in un setTimeout)
+    setTimeout(() => requestAnimationFrame(() => window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })), 50);
+  }
+
+  public ritorno(): { returnUrl: string } {
+    const params = new URLSearchParams();
+    if (this.utenteSearch?.getId()) {
+      params.set('utente', String(this.utenteSearch.getId()));
+    }
+    const contesto = this.filterForm?.controls.contestoFilter.value;
+    if (contesto?.sigla) {
+      params.set('contesto', contesto.sigla);
+    }
+    const query = params.toString();
+    return { returnUrl: '/configurazione/cruscotto' + (query ? '?' + query : '') };
   }
 
   /** Ruoli raggruppati per contesto, calcolati una volta a ogni caricamento (non a ogni ciclo di rendering). */
@@ -105,6 +197,7 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
         const contesto = this.filterForm ? this.filterForm.controls.contestoFilter.value : null;
         this.setItems(allRuoli.filter(cruscotto => !contesto || cruscotto.ruolo.contesto.sigla === contesto.sigla));
         this.loading = false;
+        this.ripristinaPosizione();
         return of(null);
       }));
   }
@@ -175,7 +268,7 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
   public buildFilterForm(): FormGroup {
     return new FormGroup({
       utente: new FormControl(this.utenteSearch),
-      contestoFilter: new FormControl(null)
+      contestoFilter: new FormControl(this.contestoIniziale)
     });
   }
 

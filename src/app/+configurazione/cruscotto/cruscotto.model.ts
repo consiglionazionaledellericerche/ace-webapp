@@ -8,6 +8,12 @@ import {Utente} from '../utente/utente.model';
 
 export class Cruscotto extends Period {
 
+  /** assegnazione registrata (non derivata da propagazione, ruoli gruppo, ruoli di entità o contesti) */
+  public diretta = false;
+  /** l'utente corrente può modificarla / cancellarla (calcolato dal backend) */
+  public modificabile = false;
+  public cancellabile = false;
+
   constructor(protected id: number,
                 public utente: Utente,
                 public ruolo: Ruolo,

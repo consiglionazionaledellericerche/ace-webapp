@@ -85,7 +85,14 @@
     <section *ngFor="let group of groups; trackBy: trackGroup" class="cruscotto-context"
              [attr.aria-labelledby]="'ctx-' + group.contesto.sigla">
       <header class="cruscotto-context-header">
-        <h2 [id]="'ctx-' + group.contesto.sigla">{{ group.contesto.descr }}</h2>
+        <h2 [id]="'ctx-' + group.contesto.sigla">
+          @if (linkAttivi['contesto'] && group.contesto.getId()) {
+            <a class="cruscotto-link" [queryParams]="ritorno()" (click)="ricordaPosizione()" [routerLink]="['/configurazione/contesto/show', group.contesto.getId()]"
+               title="Apri il contesto">{{ group.contesto.descr }}</a>
+          } @else {
+            {{ group.contesto.descr }}
+          }
+        </h2>
         <span class="cruscotto-count">{{ group.items.length }} {{ group.items.length === 1 ? 'assegnazione' : 'assegnazioni' }}</span>
       </header>
 
@@ -95,11 +102,19 @@
             <th scope="col">Ruolo</th>
             <th scope="col">Ambito</th>
             <th scope="col">Validità</th>
+            <th scope="col" class="cruscotto-col-azioni"><span class="visually-hidden">Dettaglio</span></th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let ruoloutente of group.items; trackBy: trackItem">
-            <td class="cruscotto-role" data-label="Ruolo">{{ ruoloutente.ruolo.descr }}</td>
+            <td class="cruscotto-role" data-label="Ruolo">
+              @if (linkAttivi['ruolo'] && ruoloutente.ruolo.getId()) {
+                <a class="cruscotto-link" [queryParams]="ritorno()" (click)="ricordaPosizione()" [routerLink]="['/configurazione/ruolo/show', ruoloutente.ruolo.getId()]"
+                   title="Apri il ruolo">{{ ruoloutente.ruolo.descr }}</a>
+              } @else {
+                {{ ruoloutente.ruolo.descr }}
+              }
+            </td>
             <td data-label="Ambito">
               <span *ngIf="!ruoloutente.entitaOrganizzativa" class="scope-badge scope-global">
                 <i class="fa fa-globe" aria-hidden="true"></i> Globale
@@ -111,7 +126,12 @@
                      [title]="ruoloutente.entitaOrganizzativa.tipo.descr"></i>
                   <span class="visually-hidden">{{ ruoloutente.entitaOrganizzativa.tipo.descr }}:</span>
                 }
-                {{ ruoloutente.entitaOrganizzativa.denominazione }}
+                @if (linkAttivi['entita'] && ruoloutente.entitaOrganizzativa.getId()) {
+                  <a class="cruscotto-link" [queryParams]="ritorno()" (click)="ricordaPosizione()" [routerLink]="['/anagrafica/entitaorganizzativa/show', ruoloutente.entitaOrganizzativa.getId()]"
+                     title="Apri l'entità organizzativa">{{ ruoloutente.entitaOrganizzativa.denominazione }}</a>
+                } @else {
+                  {{ ruoloutente.entitaOrganizzativa.denominazione }}
+                }
                 @if (ruoloutente.entitaOrganizzativa.indirizzoPrincipale?.comune) {
                   <span class="scope-comune">
                     <i class="fa fa-map-marker" aria-hidden="true"></i>
@@ -132,6 +152,31 @@
                     [class.validity-expiring]="inScadenza(ruoloutente)">
                 fino al {{ ruoloutente.fineValidita | date: 'dd/MM/yyyy' }}
               </span>
+            </td>
+            <td class="cruscotto-col-azioni">
+              <div class="cruscotto-azioni">
+                @if (!ruoloutente.diretta) {
+                  <span class="cruscotto-derivata" title="Assegnazione derivata (propagazione alle sedi, ruolo gruppo, ruolo di entità o contesto): non si modifica da qui">derivata</span>
+                }
+                @if (linkAttivi['assegnazione'] && ruoloutente.getId()) {
+                  <a class="btn btn-link btn-sm cruscotto-azione" [queryParams]="ritorno()" (click)="ricordaPosizione()"
+                     [routerLink]="['/configurazione/ruoloutente/show', ruoloutente.getId()]"
+                     [attr.aria-label]="'Dettaglio assegnazione ' + ruoloutente.ruolo.descr" title="Dettaglio assegnazione">
+                    <i class="fa fa-external-link" aria-hidden="true"></i>
+                  </a>
+                }
+                @if (ruoloutente.diretta && ruoloutente.modificabile && ruoloutente.getId() && !ruoliPropri()) {
+                  <a class="btn btn-link btn-sm cruscotto-azione" [queryParams]="ritorno()" (click)="ricordaPosizione()"
+                     [routerLink]="['/configurazione/ruoloutente/edit', ruoloutente.getId()]"
+                     [attr.aria-label]="'Modifica assegnazione ' + ruoloutente.ruolo.descr" title="Modifica assegnazione">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                  </a>
+                }
+                @if (ruoloutente.diretta && ruoloutente.cancellabile && ruoloutente.getId() && !ruoliPropri()) {
+                  <app-button-delete [entity]="ruoloutente" [classes]="{'btn-sm': true, 'cruscotto-azione': true, 'cruscotto-elimina': true}"
+                                     title="Elimina assegnazione" (confirm)="elimina(ruoloutente)"></app-button-delete>
+                }
+              </div>
             </td>
           </tr>
         </tbody>

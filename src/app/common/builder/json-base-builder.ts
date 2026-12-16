@@ -343,12 +343,17 @@ export class JsonBaseBuilder {
       entitaOrganizzativa = JsonBaseBuilder.jsonToEntitaOrganizzativa(json.entitaOrganizzativa);
     }
 
-    return new Cruscotto(json.id,
+    const cruscotto = new Cruscotto(json.id,
       JsonBaseBuilder.jsonToUtente(json.utente),
       JsonBaseBuilder.jsonToRuolo(json.ruolo),
       entitaOrganizzativa,
       json.inizioValidita,
       json.fineValidita);
+    cruscotto.diretta = !!json.diretta;
+    cruscotto.modificabile = !!json.modificabile;
+    cruscotto.cancellabile = !!json.cancellabile;
+    cruscotto.setPermissions(json.cancellabile ? ['DELETE'] : []);
+    return cruscotto;
   }
 
   public static jsonToRuoloPersona(json: any): RuoloPersona {

@@ -1,5 +1,6 @@
 
 import {of as observableOf, Observable} from 'rxjs';
+import {ButtonBackComponent} from '../../shared/tags/buttons/button-back.component';
 
 import {map, switchMap} from 'rxjs/operators';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -173,6 +174,9 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
 
       this.service.delete(this.form.value.id).subscribe(() => {
         this.operazioneSuccess = "DELETE";
+        if (!this.isModal && this.tornaAReturnUrl()) {
+          return;
+        }
         if (!this.isModal) {
           this.router.navigate(['../..'], extras);
         } else if (this.modalRef) {
@@ -182,7 +186,23 @@ export abstract class CommonEditComponent<T extends Base> implements OnInit {
     );
   }
 
+  /**
+   * Pagina aperta con ?returnUrl=/percorso (es. dal cruscotto): dopo salvataggio o cancellazione si torna lì.
+   * Solo percorsi interni all'applicazione.
+   */
+  protected tornaAReturnUrl(): boolean {
+    const returnUrl = ButtonBackComponent.percorsoInterno(this.route?.snapshot?.queryParamMap.get('returnUrl'));
+    if (!returnUrl) {
+      return false;
+    }
+    this.router.navigateByUrl(returnUrl);
+    return true;
+  }
+
   public onSuccess(value) {
+    if (!this.isModal && this.tornaAReturnUrl()) {
+      return;
+    }
     if (!this.isModal) {
       const crudRoute = this.crudBackRoute() ? this.crudBackRoute() : '../show/' + value.getId();
       const editRoute = this.editBackRoute() ? this.editBackRoute() : '../' + crudRoute;

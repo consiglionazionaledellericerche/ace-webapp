@@ -19,21 +19,23 @@ import {Permission} from '../../../common/model/permission.enum';
     </button>
 
     <ng-template #template>
-      <div class="modal-header">
-        <h4 class="modal-title float-start">Attenzione</h4>
-        <button type="button" class="btn-close ms-auto" aria-label="Chiudi" (click)="modalRef.hide()"></button>
-      </div>
-      <div class="modal-body">
-        Vuoi confermare l'eliminazione di <strong>{{ entity.getLabel() }}</strong>?
-        <div class="container text-center mt-2">
-          <button class="btn btn-danger btn-sm"
-                  [disabled]="disable"
-                  (click)="onConfirm()"
-          >
-            Conferma
+      <div class="ace-confirm" role="alertdialog" aria-labelledby="ace-confirm-title" aria-describedby="ace-confirm-text">
+        <div class="ace-confirm-head">
+          <span class="ace-confirm-icon" aria-hidden="true"><i class="fa fa-trash-o"></i></span>
+          <h2 class="ace-confirm-title" id="ace-confirm-title">Confermi l'eliminazione?</h2>
+          <button type="button" class="btn-close ace-confirm-close" aria-label="Chiudi" (click)="modalRef.hide()"></button>
+        </div>
+        <div class="ace-confirm-body" id="ace-confirm-text">
+          <p class="ace-confirm-label">{{ entity.getLabel() }}</p>
+          <p class="ace-confirm-hint">L'operazione non può essere annullata.</p>
+        </div>
+        <div class="ace-confirm-foot">
+          <button type="button" class="btn btn-outline-secondary btn-sm" (click)="modalRef.hide()">Annulla</button>
+          <button type="button" class="btn btn-danger btn-sm" [disabled]="disable" (click)="onConfirm()">
+            <i class="fa fa-trash me-1" aria-hidden="true"></i>Elimina
           </button>
         </div>
-     </div>
+      </div>
     </ng-template>
   `,
     standalone: false
@@ -63,7 +65,7 @@ export class ButtonDeleteComponent {
     @Optional() public modalRefPrinc: BsModalRef) {}
 
   openModal(template: TemplateRef<any>) {
-    this.modalRef = this.modalService.show(template, {'class': 'modal-dialog-centered'});
+    this.modalRef = this.modalService.show(template, {'class': 'modal-dialog-centered ace-confirm-dialog'});
   }
 
   onConfirm() {

@@ -180,6 +180,20 @@ export abstract class CommonService<T extends Base> {
   }
 
   /**
+   * Come getById, ma senza notifiche: in caso di errore (es. 403 per mancanza di permessi) restituisce null.
+   * Per dati accessori di una pagina, che si mostra comunque anche senza.
+   */
+  public getByIdSilenzioso(id: number): Observable<T> {
+    if (!id) {
+      return observableOf(null);
+    }
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.get<T>(apiBase + this.getRequestMapping() + '/' + id)),
+      map(item => this._buildInstance(item)),
+      catchError(() => observableOf(null)));
+  }
+
+  /**
    * Get entity by id.
    * @param {number} id
    * @returns {Observable<T>}
