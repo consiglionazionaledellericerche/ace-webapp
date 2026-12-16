@@ -875,12 +875,6 @@ input.native-date {
   .form-check { margin: 0; padding-left: 0; }
   .toggles label { margin: 0; font-size: .95rem; font-weight: 600; color: #17324d; white-space: nowrap; }
 }
-// senza entità organizzativa scelta l'interruttore resta visibile ma non ha effetto: attenuato e non cliccabile
-.form-inline .filter-toggle.is-inactive {
-  opacity: .5;
-  cursor: not-allowed;
-  it-checkbox { pointer-events: none; }
-}
 
 // filtri degli elenchi: la ricerca dell'entità organizzativa (e delle entità padre/figlio della gerarchia) è più
 // larga, perché codice e denominazione delle strutture sono lunghi e a 300px restavano illeggibili

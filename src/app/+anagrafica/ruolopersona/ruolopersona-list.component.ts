@@ -109,9 +109,8 @@ import { CommonListCsvInterface } from '../../common/controller/common-csv-list.
               formControlName="entitaorganizzativa"
           ></app-control-select-model>
 
-          <div *ngIf="entorgGerarchiaSearchId == null" class="filter-toggle" [class.is-inactive]="filterForm.value.entitaorganizzativa == null"
-               [attr.aria-disabled]="filterForm.value.entitaorganizzativa == null"
-               [title]="filterForm.value.entitaorganizzativa == null ? 'Scegli prima un’entità organizzativa' : 'Mostra anche le assegnazioni delle strutture che dipendono da quella scelta'">
+          <div *ngIf="entorgGerarchiaSearchId == null" class="filter-toggle"
+               title="Quando scegli un’entità organizzativa mostra anche le assegnazioni delle strutture che dipendono da essa">
             <it-checkbox [toggle]="true" formControlName="includiSottostrutture" label="Includi sottostrutture"></it-checkbox>
           </div>
 
@@ -229,6 +228,18 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
     return this.items = items;
   }
 
+  /**
+   * Il backend estende la ricerca alle sottostrutture solo con un'entità organizzativa e una data (senza data
+   * risponde 400): l'interruttore resta sempre attivo, ma si invia true solo quando ha effetto.
+   */
+  public filterFormValue() {
+    const value = {...this.filterForm.value};
+    if (value.entitaorganizzativa == null || value.data == null) {
+      value.includiSottostrutture = false;
+    }
+    return value;
+  }
+
   public getItems(): RuoloPersona[] {
     return this.items;
   }
@@ -238,7 +249,7 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
       ruolo: new FormControl(null),
       persona: new FormControl(null),
       entitaorganizzativa: new FormControl(this.entorgGerarchiaSearch),
-      includiSottostrutture: new FormControl(false),
+      includiSottostrutture: new FormControl(true),
       contesto: new FormControl(this.contestoSearch),
       data: new FormControl(this.dataRif),
       fromGerarchia: new FormControl(this.entorgGerarchiaSearchId!==undefined),
