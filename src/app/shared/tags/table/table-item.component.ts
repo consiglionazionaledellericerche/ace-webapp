@@ -16,6 +16,18 @@ import {CommonService} from '../../../common/controller/common.service';
 import {BsModalRef, BsModalService} from 'ngx-bootstrap/modal';
 import {AttachmentModalComponent} from '../attachments/attachment-modal.component';
 
+/** Azione mostrata come pulsante sulla riga di un elenco. */
+export interface AzioneRiga {
+  etichetta: string;
+  titolo?: string;
+  /** classe Font Awesome, es. fa-check */
+  icona?: string;
+  /** classi del pulsante, es. btn-success */
+  classe?: string;
+  /** se assente il pulsante compare su tutte le righe */
+  visibile?: (item: any) => boolean;
+}
+
 @Component({
     selector: '[app-table-item]',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,6 +42,11 @@ import {AttachmentModalComponent} from '../attachments/attachment-modal.componen
 
      <!-- Azioni: colonna dedicata con un solo pulsante; il menu elenca le azioni per nome -->
      <td class="row-actions text-end pe-1">
+       <button *ngIf="mostraAzioneRiga()" type="button" class="btn btn-xs me-1 btn-azione-riga" [ngClass]="azioneRiga.classe || 'btn-primary'"
+               [title]="azioneRiga.titolo || azioneRiga.etichetta" [attr.aria-label]="azioneRiga.etichetta + ' ' + rowLabel()"
+               (click)="azione.emit(getItem())">
+         <i *ngIf="azioneRiga.icona" class="fa {{ azioneRiga.icona }} me-1" aria-hidden="true"></i>{{ azioneRiga.etichetta }}
+       </button>
        <div *ngIf="hasActions()" class="btn-group" dropdown container="body" placement="bottom right">
          <button dropdownToggle type="button" class="btn btn-row-actions"
                  [attr.aria-label]="'Azioni su ' + rowLabel()" title="Azioni">
@@ -103,6 +120,15 @@ export class TableItemComponent {
   @Input() queryparams = {};
 
   @Input() openModal: boolean = false;
+
+  /** Azione principale mostrata come pulsante direttamente sulla riga (es. «Consolida»). */
+  @Input() azioneRiga: AzioneRiga = null;
+
+  @Output() azione = new EventEmitter<any>();
+
+  public mostraAzioneRiga(): boolean {
+    return !!this.azioneRiga && (!this.azioneRiga.visibile || this.azioneRiga.visibile(this.getItem()));
+  }
 
   @Output() openEditModal = new EventEmitter();
 

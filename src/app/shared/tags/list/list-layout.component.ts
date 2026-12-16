@@ -1,6 +1,7 @@
 import {AfterViewChecked, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {Table} from '../../../common/model/table.model';
 import {CommonService} from '../../../common/controller/common.service';
+import {AzioneRiga} from '../table/table-item.component';
 
 @Component({
     selector: 'app-list-layout',
@@ -37,7 +38,8 @@ import {CommonService} from '../../../common/controller/common.service';
                      [hasEditValoreAttributo]="hasEditValoreAttributo"
                      [serviceAttachment]="serviceAttachment" [uploadEnabledAttachment]="uploadEnabledAttachment"
                      [deleteEnabledAttachment]="deleteEnabledAttachment" [openModal]="openModal"
-                     (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)">
+                     (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)"
+                     [azioneRiga]="azioneRiga" (azione)="azione.emit($event)">
                 </div>
               </div>
 
@@ -55,7 +57,8 @@ import {CommonService} from '../../../common/controller/common.service';
                       [hasEditValoreAttributo]="hasEditValoreAttributo"
                       [serviceAttachment]="serviceAttachment" [uploadEnabledAttachment]="uploadEnabledAttachment"
                       [deleteEnabledAttachment]="deleteEnabledAttachment" [openModal]="openModal"
-                      (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)">
+                      (openEditModal)="innerOpenEditModal($event)" (openShowModal)="innerOpenShowModal($event)"
+                     [azioneRiga]="azioneRiga" (azione)="azione.emit($event)">
                   </tr>
                   </tbody>
                 </table>
@@ -119,6 +122,11 @@ export class ListLayoutComponent implements AfterViewChecked {
   @Output() openEditModal = new EventEmitter();
 
   @Output() openShowModal = new EventEmitter();
+
+  /** Azione mostrata come pulsante su ogni riga della tabella (vedi AzioneRiga). */
+  @Input() azioneRiga: AzioneRiga = null;
+
+  @Output() azione = new EventEmitter<any>();
 
   @Input() showPage: boolean = true;
 

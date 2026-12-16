@@ -1105,6 +1105,7 @@ input.native-date {
   display: inline-flex; align-items: center; justify-content: center;
   background: #fbe9eb; color: #a3192a; font-size: 1.2rem;
 }
+.ace-confirm-icon-ok { background: #e3f4ec; color: #00744b; }
 .ace-confirm-title { flex: 1 1 auto; margin: 0; font-size: 1.2rem; line-height: 1.3; font-weight: 700; color: #17324d; }
 .ace-confirm-close { align-self: flex-start; }
 .ace-confirm-body { margin: 1rem 0 0 3.6rem; }
@@ -1118,3 +1119,6 @@ input.native-date {
   .ace-confirm-body { margin-left: 0; }
   .ace-confirm-foot .btn { flex: 1 1 0; }
 }
+
+// azione principale sulla riga di un elenco (es. «Consolida» nei ruoli provvisori)
+.btn-azione-riga { padding: .2rem .6rem; font-size: .8rem; line-height: 1.3; white-space: nowrap; vertical-align: middle; }
