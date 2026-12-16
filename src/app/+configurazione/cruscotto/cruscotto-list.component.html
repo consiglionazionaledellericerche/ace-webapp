@@ -166,11 +166,10 @@
                   </a>
                 }
                 @if (ruoloutente.diretta && ruoloutente.modificabile && ruoloutente.getId() && !ruoliPropri()) {
-                  <a class="btn btn-link btn-sm cruscotto-azione" [queryParams]="ritorno()" (click)="ricordaPosizione()"
-                     [routerLink]="['/configurazione/ruoloutente/edit', ruoloutente.getId()]"
-                     [attr.aria-label]="'Modifica assegnazione ' + ruoloutente.ruolo.descr" title="Modifica assegnazione">
+                  <button type="button" class="btn btn-link btn-sm cruscotto-azione" (click)="modifica(ruoloutente)"
+                          [attr.aria-label]="'Modifica assegnazione ' + ruoloutente.ruolo.descr" title="Modifica assegnazione">
                     <i class="fa fa-pencil" aria-hidden="true"></i>
-                  </a>
+                  </button>
                 }
                 @if (ruoloutente.diretta && ruoloutente.cancellabile && ruoloutente.getId() && !ruoliPropri()) {
                   <app-button-delete [entity]="ruoloutente" [classes]="{'btn-sm': true, 'cruscotto-azione': true, 'cruscotto-elimina': true}"

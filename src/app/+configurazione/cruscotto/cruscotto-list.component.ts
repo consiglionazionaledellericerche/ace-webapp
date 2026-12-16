@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewChild, Injector, createNgModule } from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormControl, FormGroup} from '@angular/forms';
 import {Cruscotto} from './cruscotto.model';
@@ -20,6 +20,11 @@ import { Ruolo } from '../ruolo/ruolo.model';
 import { MenuService } from '../../core/header/menu.service';
 import { EntitaOrganizzativaService } from '../../+anagrafica/entitaorganizzativa/entitaorganizzativa.service';
 import { RuoloUtenteService } from '../ruoloutente/ruoloutente.service';
+import { RuoloPersonaService } from '../../+anagrafica/ruolopersona/ruolopersona.service';
+import { RuoloPersonaEditComponent } from '../../+anagrafica/ruolopersona/ruolopersona-edit.component';
+import { PersonaService } from '../../+anagrafica/persona/persona.service';
+import { SiperRecapitoService } from '../../+siper/siperrecapito/siper-recapito.service';
+import { BsModalService } from 'ngx-bootstrap/modal';
 import { FormTemplateSelectModelComponent } from '../../shared/tags/forms/form-template-select-model.component';
 
 /** Ruoli attivi dell'utente in un contesto. */
@@ -36,6 +41,8 @@ let posizioneRitorno: { url: string, y: number } = null;
 
 @Component({
     selector: 'app-cruscotto',
+    // RuoloPersonaService è fornito dal modulo Anagrafica (caricato a richiesta): qui serve un'istanza propria
+    providers: [RuoloPersonaService],
     changeDetection: ChangeDetectionStrategy.OnPush,
     templateUrl: './cruscotto-list.component.html',
     standalone: false
@@ -65,7 +72,9 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
                      protected navigationService: NavigationService,
                      protected apiMessageService: ApiMessageService,
                      private menuService: MenuService,
-                     private ruoloUtenteService: RuoloUtenteService) {
+                     private ruoloPersonaService: RuoloPersonaService,
+                     private modalService: BsModalService,
+                     private injector: Injector) {
     super(service, route, changeDetector, navigationService, apiMessageService);
   }
 
@@ -137,11 +146,43 @@ export class CruscottoListComponent extends PrincipalListComponent<Cruscotto> im
    */
   /** cancellazione di un'assegnazione diretta dalla riga, poi ricarica il cruscotto */
   public elimina(ruoloutente: Cruscotto): void {
-    this.ruoloUtenteService.delete(ruoloutente.getId()).pipe(
+    // stessa operazione della pagina "Assegnazioni ruolo a persona": DELETE /v1/ruolopersona/delete/{id}
+    this.ruoloPersonaService.delete(ruoloutente.getId()).pipe(
       switchMap(() => this.loadItems())
     ).subscribe({
       next: () => this.changeDetector.markForCheck(),
       error: () => this.changeDetector.markForCheck()
+    });
+  }
+
+  /**
+   * Modifica dell'assegnazione nella stessa modale della pagina "Assegnazioni ruolo a persona".
+   * I servizi del modulo Anagrafica (caricato a richiesta) sono passati alla modale come provider.
+   * Dopo un salvataggio o un'eliminazione il cruscotto si ricarica.
+   */
+  public modifica(ruoloutente: Cruscotto): void {
+    // il componente di modifica appartiene al modulo Anagrafica, caricato a richiesta: lo si carica qui
+    // (così il componente ha i suoi tag e servizi, anche con il server di sviluppo) e la modale usa il suo injector
+    import('../../+anagrafica/anagrafica.module').then(m => {
+      const anagrafica = createNgModule(m.AnagraficaModule, this.injector).injector;
+      const ruoloPersonaService = anagrafica.get(RuoloPersonaService);
+      ruoloPersonaService.getById(ruoloutente.getId()).subscribe(entity => {
+        const servizi: any[] = [RuoloPersonaService, PersonaService, EntitaOrganizzativaService, SiperRecapitoService,
+          RuoloService, ContestoService];
+        const modalRef = this.modalService.show(RuoloPersonaEditComponent, {
+          class: 'modal-dialog-centered modal-lg',
+          backdrop: 'static',
+          initialState: { entity, isModal: true, id: entity.getId() } as any,
+          providers: servizi.map(servizio => ({ provide: servizio, useValue: anagrafica.get(servizio) }))
+        });
+        const chiusura = this.modalService.onHide.subscribe(() => {
+          chiusura.unsubscribe();
+          const esito = (modalRef.content as any)?.operazioneSuccess;
+          if (esito === 'EDIT' || esito === 'DELETE') {
+            this.loadItems().subscribe(() => this.changeDetector.markForCheck());
+          }
+        });
+      });
     });
   }
 
