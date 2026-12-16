@@ -229,12 +229,12 @@ export class RuoloPersonaListComponent extends CommonModalListComponent<RuoloPer
   }
 
   /**
-   * Il backend estende la ricerca alle sottostrutture solo con un'entità organizzativa e una data (senza data
-   * risponde 400): l'interruttore resta sempre attivo, ma si invia true solo quando ha effetto.
+   * Si invia il valore dell'interruttore così com'è; l'unica eccezione è la data vuota, perché il backend
+   * con includiSottostrutture=true e senza data risponde 400.
    */
   public filterFormValue() {
     const value = {...this.filterForm.value};
-    if (value.entitaorganizzativa == null || value.data == null) {
+    if (value.data == null) {
       value.includiSottostrutture = false;
     }
     return value;
