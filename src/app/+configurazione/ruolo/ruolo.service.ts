@@ -96,4 +96,20 @@ export class RuoloService extends CommonService<Ruolo> {
       catchError(() => observableOf([] as Ruolo[]))
     );
   }
+
+  /**
+   * Cosa permette di fare il ruolo in ACE, calcolato dal backend con le regole di permesso.
+   * In caso di errore (es. backend non aggiornato) restituisce null senza messaggi: il riquadro non compare.
+   */
+  public getCapacita(id: number): Observable<CapacitaRuolo | null> {
+    return this.configService.getApiBase().pipe(
+      switchMap(apiBase => this.httpClient.get<CapacitaRuolo>(apiBase + this.getRequestMapping() + '/' + id + '/capacita')),
+      catchError(() => observableOf(null))
+    );
+  }
+}
+
+export interface CapacitaRuolo {
+  sintesi: string[];
+  capacita: { area: string; descrizione: string; livello: 'SEMPRE' | 'AMBITO' | 'TUTTI' }[];
 }
