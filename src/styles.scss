@@ -672,14 +672,31 @@ select.form-select:focus, .select-wrapper select:focus { border-bottom-color: va
   outline-offset: 2px;
 }
 
-// campo data nativo (smartphone e tablet): stessa resa dei campi di testo, data allineata a sinistra
-input.native-date {
-  min-height: 2.5rem;
-  text-align: left;
-  -webkit-appearance: none;
-  appearance: none;
-  background-color: transparent;
-  &::-webkit-date-and-time-value { text-align: left; }
+// campo data nativo (smartphone e tablet): si vede un campo di testo con la data o il placeholder; sopra c'è il
+// campo data del sistema, trasparente, che riceve il tocco e apre il calendario nativo
+.native-date-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  .native-date-text { width: 100%; min-height: 2.5rem; pointer-events: none; background-color: transparent; }
+  .native-date-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    z-index: 2;
+    cursor: pointer;
+    font-size: 16px; // sotto i 16px iOS ingrandisce la pagina al tocco
+    -webkit-appearance: none;
+    appearance: none;
+    &:disabled { cursor: not-allowed; }
+  }
+  &:focus-within .native-date-text { border-bottom-color: var(--bs-primary, #b81c2a); box-shadow: 0 1px 0 var(--bs-primary, #b81c2a); }
 }
 
 // ---------------------------------------------------------------- cruscotto ruoli utente

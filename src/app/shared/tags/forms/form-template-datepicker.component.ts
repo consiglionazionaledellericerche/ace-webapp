@@ -23,16 +23,21 @@ import {FormCommonTag} from './form-common-tag';
                        [appendText]="appendText"
                        [ttipAppend]="ttipAppend"
                        [ttip]="ttip">
-          <!-- smartphone e tablet: selettore di data del sistema (rotelle su iOS, calendario su Android) -->
-          <input *ngIf="nativePicker; else widget"
-               class="form-control native-date"
-               type="date"
-               [value]="nativeValue"
-               (change)="nativeChange($event)"
-               (blur)="onTouched()"
-               [disabled]="disabled"
-               [ngClass]="classes()"
-          >
+          <!-- smartphone e tablet: selettore di data del sistema (rotelle su iOS, calendario su Android).
+               Il campo di testo mostra la data (gg/mm/aaaa) o il placeholder; sopra c'è il campo data nativo,
+               trasparente, che riceve il tocco e apre il selettore del sistema. -->
+          <div *ngIf="nativePicker; else widget" class="native-date-wrap">
+            <input class="form-control native-date-text" type="text" readonly tabindex="-1" aria-hidden="true"
+                   [value]="testoData()" [placeholder]="placeholderData()" [disabled]="disabled" [ngClass]="classes()">
+            <input class="native-date-input"
+                 type="date"
+                 [value]="nativeValue"
+                 (change)="nativeChange($event)"
+                 (blur)="onTouched()"
+                 [disabled]="disabled"
+                 [attr.aria-label]="(label ? (label | translate) + ' ' : '') + placeholderData()"
+                 [attr.aria-invalid]="isInvalid() ? true : null">
+          </div>
           <ng-template #widget>
           <input class="form-control"
                type="text"
@@ -43,6 +48,7 @@ import {FormCommonTag} from './form-common-tag';
                (blur)="onTouched()"
                [bsConfig]="bsConfig"
                [(bsValue)]="bsValue"
+               [placeholder]="placeholderData()"
 
                [disabled]="disabled"
                [ngClass]="classes()"
@@ -62,8 +68,30 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
    * Su dispositivi touch (smartphone, tablet) si usa il campo data nativo del sistema al posto del calendario
    * di ngx-bootstrap, scomodo da usare con le dita.
    */
-  readonly nativePicker = typeof window !== 'undefined' && !!window.matchMedia
-    && window.matchMedia('(pointer: coarse)').matches;
+  readonly nativePicker = FormTemplateDatepickerComponent.dispositivoTouch();
+
+  /** Smartphone e tablet: puntatore impreciso o senza hover, oppure user agent mobile (anche iPad in modalità desktop). */
+  private static dispositivoTouch(): boolean {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+    const media = (query: string) => !!window.matchMedia && window.matchMedia(query).matches;
+    const ua = navigator.userAgent || '';
+    return media('(pointer: coarse)') || media('(hover: none)')
+      || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  }
+
+  /** Testo mostrato quando la data è vuota. */
+  public placeholderData(): string {
+    return this.placeholder || 'gg/mm/aaaa';
+  }
+
+  /** Data del campo nativo nel formato italiano. */
+  public testoData(): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.nativeValue || '');
+    return match ? `${match[3]}/${match[2]}/${match[1]}` : '';
+  }
 
   /** Valore del campo nativo, nel formato aaaa-mm-gg. */
   nativeValue = '';
@@ -102,12 +130,11 @@ export class FormTemplateDatepickerComponent extends FormCommonTag implements Co
   onTouched = () => {};
 
   writeValue(value: Date | string): void {
-    if (value) {
-      const date = value instanceof Date ? value : FormTemplateDatepickerComponent.parse(String(value));
-      this.bsValue = date;
-      this.nativeValue = FormTemplateDatepickerComponent.format(date);
-      this.ref.detectChanges();
-    }
+    // anche il valore vuoto va scritto, altrimenti un reset del form lascia la data precedente
+    const date = !value ? null : (value instanceof Date ? value : FormTemplateDatepickerComponent.parse(String(value)));
+    this.bsValue = date;
+    this.nativeValue = FormTemplateDatepickerComponent.format(date);
+    this.ref.markForCheck();
   }
 
   registerOnChange(fn: (value: any) => void): void {
