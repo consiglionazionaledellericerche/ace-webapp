@@ -3,7 +3,7 @@ import {Component, Input} from '@angular/core';
 @Component({
     selector: 'app-show-color',
     template: `
-      <app-show-layout [strong]='strong' [label]="label">
+      <app-show-layout [strong]='strong' [label]="label" [vuoto]="!value">
 
         <span *ngIf="value">
           <div class="d-block" [ngStyle]="{'background-color': value, 'width': '25px'}">&nbsp;</div>

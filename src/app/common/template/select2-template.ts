@@ -66,7 +66,7 @@ export class Select2Template {
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.tipo ? entity.tipo.descr : '') + '>'
+        '<div class=\"d-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.tipo ? entity.tipo.descr : '') + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.entitaOrganizzativaIcon(entity) + '</div><div>';
       html = html + '<span><small> ' + Select2Template.escapeHtml(entity.denominazione) + '</small></span>';
@@ -152,7 +152,7 @@ export class Select2Template {
     }
 
     // start d-flex
-    let html = '<div class=\"d-sm-flex align-items-start';
+    let html = '<div class=\"d-flex align-items-start';
     if (entity.dug) {
       html = html + ' text-darkgreen ';
     }
@@ -236,7 +236,7 @@ export class Select2Template {
     }
 
     // start d-flex
-    let html = '<div class=\"d-sm-flex align-items-start';
+    let html = '<div class=\"d-flex align-items-start';
     if (entity.dug) {
       html = html + ' text-darkgreen ';
     }
@@ -283,7 +283,7 @@ export class Select2Template {
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
+        '<div class=\"d-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'info') + '</div><div class="w-100">';
       html = html + '<span><small> ' + Select2Template.escapeHtml(entity.getLabel()) + '</small>';
@@ -327,7 +327,7 @@ export class Select2Template {
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
+        '<div class=\"d-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.getLabel()) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.personaIcon(entity, 'primary') + '</div><div>';
       html = html + '<span><small> ' + Select2Template.escapeHtml(entity.getLabel()) + '</small></span>';
@@ -366,7 +366,7 @@ export class Select2Template {
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
+        '<div class=\"d-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.ruoloIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + Select2Template.escapeHtml(entity.descr) + '</small></span>';
@@ -404,7 +404,7 @@ export class Select2Template {
     } else {
 
       let html =
-        '<div class=\"d-sm-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
+        '<div class=\"d-flex align-items-start\"' + Select2Template.bootstrapTooltip(entity.descr) + '>'
         +   '<div class=\"me-1\">'
         +    Select2Template.contestoIcon('primary') + '</div><div>';
       html = html + '<span><small> ' + Select2Template.escapeHtml(entity.descr) + '</small></span>';

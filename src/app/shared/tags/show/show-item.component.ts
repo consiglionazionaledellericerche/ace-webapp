@@ -3,7 +3,7 @@ import {Component, Input} from '@angular/core';
 @Component({
     selector: 'app-show-item',
     template: `
-      <app-show-layout [strong]='strong' [label]="label">
+      <app-show-layout [strong]='strong' [label]="label" [vuoto]="!item">
         <span *ngIf="item">
           <div *ngIf="template" [innerHtml]=template(item)></div>
           <div *ngIf="!template">

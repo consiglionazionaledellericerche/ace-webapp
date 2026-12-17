@@ -45,24 +45,28 @@
           <div class="ms-auto">
             <app-button-new [active]="canCreate" class="me-2" [queryParams]="{'dataRif': getDataRif()}" [route]="'create'"></app-button-new>
             <div class="btn-group" dropdown placement="bottom right">
-              <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
-                    aria-controls="dropdown-basic">
-              <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
-              <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> Estrazione csv
-              </button>
-              <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
-                role="menu" aria-labelledby="button-basic">
-                <li role="menuitem">
-                  <a class="dropdown-item" href="javascript:" (click)="getCsv()">
-                    <i class="fa fa-file-excel-o"></i> Estrazione con numero dei dipendenti
-                  </a>
-                </li>
-                <li class="divider dropdown-divider"></li>
-                <li role="menuitem">
-                  <a class="dropdown-item" href="javascript:" (click)="getCsv('/csvistat', true)">
-                    <i class="fa fa-file-excel-o"></i> Estrazione con responsabile
-                  </a>
-                </li>
+              <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle ace-btn-csv"
+                            aria-controls="dropdown-basic">
+                        <i *ngIf="!loadingCsv" class="fa fa-file-excel-o" aria-hidden="true"></i>
+                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw" aria-hidden="true"></i>
+                        <span><span class="d-none d-sm-inline">Estrazione </span>csv</span>
+                    </button>
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end ace-menu-csv"
+                        role="menu" aria-labelledby="button-basic">
+                        <li role="menuitem">
+                            <button type="button" class="dropdown-item ace-menu-csv-voce" (click)="getCsv()">
+                                <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+                                <span><span class="ace-menu-csv-titolo">Con numero dei dipendenti</span>
+                                <span class="ace-menu-csv-descr">Le entità dell’elenco, con i filtri impostati</span></span>
+                            </button>
+                        </li>
+                        <li role="menuitem">
+                            <button type="button" class="dropdown-item ace-menu-csv-voce" (click)="getCsv('/csvistat', true)">
+                                <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                <span><span class="ace-menu-csv-titolo">Con responsabile</span>
+                                <span class="ace-menu-csv-descr">L’estrazione prosegue in background e il file arriva per email</span></span>
+                            </button>
+                        </li>
               </ul>
             </div>
           </div>

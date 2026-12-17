@@ -6,7 +6,7 @@ import {telefonoHref} from '../../../common/validation/telefono.validator';
     selector: 'app-show-telefoni',
     template: `
       @if (label !== null) {
-        <app-show-layout [strong]="strong" [label]="label">
+        <app-show-layout [strong]="strong" [label]="label" [vuoto]="!numeri().length">
           <ng-container *ngTemplateOutlet="listaNumeri"></ng-container>
         </app-show-layout>
       } @else {

@@ -60,28 +60,35 @@
             <div class="ms-auto persona-actions">
                 <app-button-new [active]="canCreate" class="me-2" [route]="'create'"></app-button-new>
                 <div class="btn-group" dropdown placement="bottom right">
-                    <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-primary dropdown-toggle"
+                    <button id="button-basic" [disabled]="loadingCsv" dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle ace-btn-csv"
                             aria-controls="dropdown-basic">
-                        <i *ngIf="!loadingCsv" class="fa fa-file-excel-o"></i>
-                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw"></i> <span class="d-none d-sm-inline">Estrazione </span>csv
+                        <i *ngIf="!loadingCsv" class="fa fa-file-excel-o" aria-hidden="true"></i>
+                        <i *ngIf="loadingCsv" class="fa fa-spinner fa-pulse fa-fw" aria-hidden="true"></i>
+                        <span><span class="d-none d-sm-inline">Estrazione </span>csv</span>
                     </button>
-                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end"
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu dropdown-menu-end ace-menu-csv"
                         role="menu" aria-labelledby="button-basic">
                         <li role="menuitem">
-                            <a class="dropdown-item" href="javascript:" (click)="getCsv()">
-                            <i class="fa fa-file-excel-o"></i> Estrazione 
-                            </a>
+                            <button type="button" class="dropdown-item ace-menu-csv-voce" (click)="getCsv()">
+                                <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+                                <span><span class="ace-menu-csv-titolo">Elenco persone</span>
+                                <span class="ace-menu-csv-descr">Le persone dell’elenco, con i filtri impostati</span></span>
+                            </button>
                         </li>
-                        <li class="divider dropdown-divider"></li>
+                        <li class="ace-menu-csv-gruppo" role="presentation">Con il responsabile della struttura</li>
                         <li role="menuitem">
-                            <a class="dropdown-item" href="javascript:" (click)="getCsv('/csv-width-boss', false)">
-                            <i class="fa fa-file-excel-o"></i> Estrazione con responsabile SINCRONA
-                            </a>
+                            <button type="button" class="dropdown-item ace-menu-csv-voce" (click)="getCsv('/csv-width-boss', false)">
+                                <i class="fa fa-download" aria-hidden="true"></i>
+                                <span><span class="ace-menu-csv-titolo">Scarica subito</span>
+                                <span class="ace-menu-csv-descr">Attendi qui il file: con molte persone può richiedere qualche minuto</span></span>
+                            </button>
                         </li>
                         <li role="menuitem">
-                            <a class="dropdown-item" href="javascript:" (click)="getCsv('/csv-width-boss', true)">
-                            <i class="fa fa-file-excel-o"></i> Estrazione con responsabile ASINCRONA
-                            </a>
+                            <button type="button" class="dropdown-item ace-menu-csv-voce" (click)="getCsv('/csv-width-boss', true)">
+                                <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                <span><span class="ace-menu-csv-titolo">Ricevi per email</span>
+                                <span class="ace-menu-csv-descr">L’estrazione prosegue in background e il file arriva per email</span></span>
+                            </button>
                         </li>
                     </ul>
                 </div>    
